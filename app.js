@@ -58,6 +58,8 @@ const idb = () => new Promise((res, rej) => {
   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
 });
 async function putPhoto(id, file) {
+  // a PDF (e.g. a warranty document) is kept as it is; photos are shrunk to save space
+  if (file.type && !file.type.startsWith('image/')) { const d = await idb(); return new Promise((res, rej) => { const tx = d.transaction('photos', 'readwrite'); tx.objectStore('photos').put(file, id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
   const bmp = await createImageBitmap(file);
   const k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
@@ -468,6 +470,7 @@ Answer the owner's question using ONLY the JSON records below. Rules:
 - Dates marked "estimated" come from the owner's average driving; say "around" for them.
 - Service intervals are CarBook defaults. The owner's manual comes first. Never state specs as fact.
 - Never diagnose a fault. Suggest questions to ask a mechanic instead. For brakes or tyres, always recommend a professional check.
+- Warranties: when a document has a "warrantyDocument", answer from it. Name the warranty, quote the line from the document the answer rests on (each point's "source"), and say whether it is still valid by date and km. If the document does not say, say so. Remind the owner the warranty document itself is what counts and suggest confirming a claim with the provider. Point out conditions that keep it valid when they matter (servicing, receipts). If no warranty has been read, suggest adding the warranty document under My car.
 - Reply in the language the owner writes in.`;
 
 function aiContext(v) {
@@ -481,7 +484,10 @@ function aiContext(v) {
   return JSON.stringify({
     today: todayISO(),
     vehicle: { name: v.name, plate: v.plate, year: v.year, type: v.type, fuel: v.fuel, odometerKm: v.odo, averageKmPerDay: rate ? Math.round(rate) : null },
-    documents: mine(db.docs, v).map(d => ({ type: kindName(d.kind), name: d.title || undefined, expires: d.expiry, daysLeft: daysTo(d.expiry), earlierExpiries: (d.history || []).map(h => h.expiry) })),
+    documents: mine(db.docs, v).map(d => ({ type: kindName(d.kind), name: d.title || undefined, expires: d.expiry, daysLeft: daysTo(d.expiry), earlierExpiries: (d.history || []).map(h => h.expiry),
+      warrantyDocument: d.warranty ? { provider: d.warranty.provider || undefined, item: d.warranty.item || undefined, summary: d.warranty.summary || undefined, startDate: d.warranty.startDate || undefined,
+        kmLimit: d.warranty.kmLimit || undefined, kmLimitEndsAtOdometerKm: d.warranty.kmLimit ? (d.warranty.kmBasis === 'fromStart' ? (d.warranty.startOdo ? d.warranty.startOdo + d.warranty.kmLimit : undefined) : d.warranty.kmLimit) : undefined,
+        covered: d.warranty.covered, notCovered: d.warranty.notCovered, keepItValid: d.warranty.conditions, howToClaim: d.warranty.claim } : undefined })),
     upcoming: reminders(v).map(x => ({ item: x.title, due: x.date, daysLeft: x.days, kmLeft: x.kmLeft, estimated: !!x.est, status: { bad: 'due', warn: 'soon', ok: 'fine', none: 'no record' }[x.s] })),
     dashboardLights: alertsOf(v).slice(0, 20).map(a => ({ light: lightName(lightOf(a.code) || { code: a.code }), urgency: lightOf(a.code)?.level, date: a.date, odometerKm: a.odo || undefined, stillOn: a.still, note: a.note || undefined, fixed: a.resolvedAt || undefined })),
     services: mine(db.service, v).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 40).map(s => ({ date: s.date, work: s.kind, odometerKm: s.odo, costRs: s.cost, garage: s.garage || undefined, oil: s.oil || undefined, parts: s.part || undefined, note: s.note || undefined })),
@@ -507,6 +513,10 @@ function localAnswer(v, q) {
   }
   if (/spen|spent|cost|fuel|petrol|diesel/.test(q)) {
     const d = periodData(v, per), c = d.cur; return c.fills ? t('laSpend', t('per_' + per), n0(c.spent), n0(c.litres), c.fills, d.prev.fills ? n0(d.prev.spent) : null) : t('laNoFuel');
+  }
+  if (/warrant|guarantee/.test(q)) {
+    const ws = mine(db.docs, v).filter(d => d.kind === 'warranty' && d.warranty);
+    if (ws.length) return ws.map(d => t('laWarranty', docTitle(d), fmtD(d.expiry), (d.warranty.covered || []).slice(0, 3).map(p => p.point).join('; ') || t('laWarrantyNoCover'), (d.warranty.conditions || []).slice(0, 2).map(p => p.point).join('; '))).join('\n\n') + '\n\n' + t('wDisclaimer');
   }
   for (const [re, rk] of [[/oil/, /oil/i], [/battery/, /battery/i], [/plug/, /plug/i], [/emission|smoke/, /emission/i], [/insurance/, /insurance/i], [/licen[cs]e|revenue/, /revenue|driving/i], [/warrant/, /warranty/i]]) {
     if (re.test(q)) { const x = find(rk); return x ? when(x) : t('laNotFound'); }
@@ -572,7 +582,7 @@ const field = (lbl, name, o = {}) => `<label for="f_${name}">${esc(lbl)}</label>
 // A dropdown whose stored values stay the same in every language.
 const select = (lbl, name, values, current, prefix, blank) => `<label for="f_${name}">${esc(lbl)}</label><select id="f_${name}" name="${name}">${blank ? `<option value="">${esc(blank)}</option>` : ''}${values.map(x => `<option value="${esc(x)}" ${x === current ? 'selected' : ''}>${esc(prefix ? label(prefix, x) : x)}</option>`).join('')}</select>`;
 const photoField = (hasPhoto, lbl) => `<label for="f_photo">${esc(t(hasPhoto ? 'photoReplace' : lbl || 'photoOptional'))}</label><input id="f_photo" name="photo" type="file" accept="image/*" capture="environment"><div id="thumb"></div>`;
-async function showThumb(f, id) { try { const b = await getPhoto(id); if (b) { const i = document.createElement('img'); i.className = 'photo-thumb'; i.alt = t('attachedPhoto'); i.src = URL.createObjectURL(b); f.querySelector('#thumb').append(i); } } catch (e) {} }
+async function showThumb(f, id) { try { const b = await getPhoto(id); if (b && b.type === 'application/pdf') { const p = document.createElement('p'); p.className = 'hint'; p.textContent = t('pdfAttached'); f.querySelector('#thumb').append(p); } else if (b) { const i = document.createElement('img'); i.className = 'photo-thumb'; i.alt = t('attachedPhoto'); i.src = URL.createObjectURL(b); f.querySelector('#thumb').append(i); } } catch (e) {} }
 async function savePhoto(fd, rec) { const file = fd.get('photo'); if (file && file.size) { await putPhoto(rec.id, file); rec.photo = true; } }
 
 // ---------- forms ----------
@@ -607,14 +617,124 @@ function docForm(d, kind) {
     `<label for="f_kind">${esc(t('type'))}</label><select id="f_kind" name="kind">${DOC_KINDS.map(k => `<option value="${k}" ${k === kind ? 'selected' : ''}>${esc(kindName(k))}</option>`).join('')}</select>` +
     field(t('docName'), 'title', { value: d?.title, ph: t('docNamePh') }) +
     field(t('expiresOn'), 'expiry', { type: 'date', value: d?.expiry, req: true, help: past ? t('previousExpiries', past) : '' }) +
-    field(t('note'), 'note', { value: d?.note, ph: t('docNotePh') }) + photoField(d?.photo),
+    field(t('note'), 'note', { value: d?.note, ph: t('docNotePh') }) +
+    `<div id="wBox" hidden><label for="f_wdoc">${esc(t('wDocLabel'))}</label><input id="f_wdoc" name="wdoc" type="file" multiple accept="image/*,application/pdf">
+      <button type="button" class="btn quiet wide" id="wReadBtn">${svg(ICONS.doc)}${esc(t('wReadBtn'))}</button><p class="read-status" id="wStatus" aria-live="polite"></p><div id="wOut">${d?.warranty ? warrantyCard(d.warranty, d) : ''}</div></div>` +
+    photoField(d?.photo),
     async fd => {
       if (!fd.get('expiry')) return t('errExpiry');
       const rec = d || newRecord(v);
       Object.assign(rec, { kind: fd.get('kind'), title: fd.get('title').trim(), expiry: fd.get('expiry'), note: fd.get('note').trim(), updatedAt: Date.now() });
-      await savePhoto(fd, rec); if (isNew) db.docs.push(rec); save();
+      // what was read from the warranty document, kept with the record for the details page and for Ask
+      const w = dlg.querySelector('form')?._warranty;
+      if (w && rec.kind === 'warranty') { rec.warranty = { ...w, readAt: todayISO() }; if (w.kmLimit && w.kmBasis === 'fromStart' && !rec.warranty.startOdo) rec.warranty.startOdo = v.odo; }
+      await savePhoto(fd, rec);
+      // keep the warranty document itself with the record when no separate photo was added
+      const wfile = fd.getAll('wdoc').find(x => x && x.size);
+      if (!rec.photo && wfile) { await putPhoto(rec.id, wfile); rec.photo = true; }
+      if (isNew) db.docs.push(rec); save();
     },
-    { del: !isNew && (async () => { db.docs = db.docs.filter(x => x.id !== d.id); if (d.photo) delPhoto(d.id); save(); }), after: f => d?.photo && showThumb(f, d.id) });
+    { del: !isNew && (async () => { db.docs = db.docs.filter(x => x.id !== d.id); if (d.photo) delPhoto(d.id); save(); }), after: f => { if (d?.photo) showThumb(f, d.id); warrantyReader(f, v, d); } });
+}
+
+// ---------- reading a warranty document (only where the app can ask Claude, e.g. the claude.ai preview) ----------
+// Photos of the pages or a PDF (each PDF page is turned into an image first). Claude reads what is covered, what is not,
+// what the owner must do to keep it valid, how to claim, and the dates and km limit. Every point keeps the line it came
+// from, the owner checks it before saving, and it is stored with the record so the details page and Ask can use it.
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let pdfjsReady = null;
+function loadPdfjs() {
+  return pdfjsReady ||= new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = PDFJS + 'pdf.min.js';
+    sc.onload = () => { try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; res(window.pdfjsLib); } catch (e) { rej(e); } };
+    sc.onerror = () => { pdfjsReady = null; rej(new Error('pdfjs')); }; document.head.append(sc);
+  });
+}
+async function pdfToImages(file, max) {
+  const lib = await loadPdfjs(), pdf = await lib.getDocument({ data: await file.arrayBuffer() }).promise, out = [];
+  for (let i = 1; i <= Math.min(pdf.numPages, max); i++) {
+    const page = await pdf.getPage(i), vp0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: Math.min(2.5, 1600 / vp0.width) });
+    const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    out.push(await new Promise(r => c.toBlob(r, 'image/jpeg', .88)));
+  }
+  return { images: out, pages: pdf.numPages };
+}
+// The summary card: on the form after reading, and on the warranty's details page.
+function warrantyCard(w, d) {
+  const sec = (k, list, cls) => Array.isArray(list) && list.length ? `<h4>${esc(t(k))}</h4><ul class="w-list ${cls}">${list.map(p => `<li><span>${esc(p.point || p)}</span>${p.source ? `<q>${esc(p.source)}</q>` : ''}</li>`).join('')}</ul>` : '';
+  const km = w.kmLimit ? (w.kmBasis === 'fromStart' && w.startOdo ? t('wKmFrom', n0(w.kmLimit), n0(w.startOdo + w.kmLimit)) : t('wKmOdo', n0(w.kmLimit))) : '';
+  return `<div class="w-card">${w.summary ? `<p class="w-sum">${esc(w.summary)}</p>` : ''}
+    ${km ? `<p class="w-km">${esc(km)}</p>` : ''}
+    ${sec('wSecCovered', w.covered, 'yes')}${sec('wSecNot', w.notCovered, 'no')}${sec('wSecCond', w.conditions, 'cond')}${sec('wSecClaim', w.claim, 'claim')}
+    <p class="hint w-note">${esc(t('wDisclaimer'))}</p></div>`;
+}
+async function warrantyReader(f, v, d) {
+  const box = f.querySelector('#wBox'), kindSel = f.querySelector('[name=kind]');
+  const show = () => { box.hidden = kindSel.value !== 'warranty' || !f._canRead; };
+  kindSel.addEventListener('change', show);
+  if (!aiSample?.json) return;
+  const caps = await aiSample.limits().catch(() => null); if (!caps?.images || !f.isConnected) return;
+  f._canRead = true; show();
+  const inp = f.querySelector('#f_wdoc'), btn = f.querySelector('#wReadBtn'), st = f.querySelector('#wStatus'), outBox = f.querySelector('#wOut');
+  const max = Math.max(1, Math.min(caps.images.maxCount || 5, 8));
+  const update = () => { btn.disabled = !inp.files.length; }; update(); inp.addEventListener('change', update);
+  const setField = (name, val) => { const el = f.querySelector(`[name="${name}"]`); if (!el || val == null || val === '') return; el.value = val; el.classList.add('filled'); setTimeout(() => el.classList.remove('filled'), 2500); };
+  btn.onclick = async () => {
+    btn.disabled = true; st.className = 'read-status busy'; st.textContent = t('wReading');
+    const notes = [];
+    try {
+      let images = [];
+      for (const file of inp.files) {
+        if (images.length >= max) break;
+        if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+          try { const r = await pdfToImages(file, max - images.length); images.push(...r.images); if (r.pages > r.images.length) notes.push(t('wTooMany', images.length)); }
+          catch (e) { st.className = 'read-status none'; st.textContent = t('wPdfFail'); btn.disabled = false; return; }
+        } else images.push(file);
+      }
+      if (inp.files.length > images.length && !notes.length) notes.push(t('wTooMany', images.length));
+      const prompt = `These images are the pages of a warranty document for a vehicle or a vehicle part, kept by an owner in Sri Lanka. Today is ${todayISO()}.
+Read it and reply with only this JSON:
+{"provider":string|null,"item":string|null,"summary":string,"startDate":"YYYY-MM-DD"|null,"expiryDate":"YYYY-MM-DD"|null,"durationMonths":number|null,"kmLimit":number|null,"kmBasis":"odometer"|"fromStart"|null,
+ "covered":[{"point":string,"source":string}],"notCovered":[{"point":string,"source":string}],"conditions":[{"point":string,"source":string}],"claim":[{"point":string,"source":string}]}
+Rules:
+- "provider" is who gives the warranty (dealer, maker or shop). "item" is what it covers, in a few words (e.g. "Car battery", "Tyres", "New vehicle").
+- "summary": two short, plain sentences an owner who is not a car expert understands.
+- Dates only if printed. "expiryDate" if an end date is printed; otherwise "durationMonths" if it says how long it lasts (e.g. 24 months). "startDate" is the purchase, fitting or delivery date if printed.
+- "kmLimit" if there is a distance limit ("or 100,000 km, whichever comes first"); "kmBasis" is "odometer" if the limit is an odometer reading, "fromStart" if it counts from when the warranty started.
+- covered / notCovered / conditions (what the owner must do to keep the warranty valid, e.g. service at an authorised dealer, keep receipts) / claim (how to make a claim, who to contact, what to bring, time limits): each point under 15 plain words, and "source" is a short exact quote (under 20 words) from the document that the point comes from.
+- Only what the document says. Never invent or assume anything. Leave a list empty if the document does not say. If the document is in Sinhala or Tamil, write the points in English and keep the quotes in the original language.
+- If this is not a warranty document, reply {"summary":"","covered":[]}.`;
+      const w = await aiSample.json(prompt, { images, cache: false });
+      const lists = ['covered', 'notCovered', 'conditions', 'claim'];
+      lists.forEach(k => { w[k] = (Array.isArray(w[k]) ? w[k] : []).filter(p => p && typeof p.point === 'string' && p.point.trim()).slice(0, 10).map(p => ({ point: String(p.point).slice(0, 160), source: typeof p.source === 'string' ? p.source.slice(0, 200) : '' })); });
+      const okDate = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : null;
+      const found = (w.summary && w.summary.trim()) || lists.some(k => w[k].length);
+      if (!found) { st.className = 'read-status none'; st.textContent = t('wReadNone'); return; }
+      const clean = { provider: typeof w.provider === 'string' ? w.provider.slice(0, 80) : null, item: typeof w.item === 'string' ? w.item.slice(0, 60) : null, summary: typeof w.summary === 'string' ? w.summary.slice(0, 400) : '',
+        startDate: okDate(w.startDate), expiryDate: okDate(w.expiryDate), durationMonths: +w.durationMonths > 0 ? Math.round(+w.durationMonths) : null,
+        kmLimit: +w.kmLimit > 0 ? Math.round(+w.kmLimit) : null, kmBasis: w.kmBasis === 'odometer' || w.kmBasis === 'fromStart' ? w.kmBasis : null };
+      lists.forEach(k => clean[k] = w[k]);
+      // dates: printed expiry first, then start date + duration, else duration counted from today (the owner can change it)
+      let expiry = clean.expiryDate;
+      if (!expiry && clean.durationMonths) {
+        if (clean.startDate) expiry = addMonthsISO(clean.startDate, clean.durationMonths);
+        else { expiry = addMonthsISO(todayISO(), clean.durationMonths); notes.push(t('wFromToday', clean.durationMonths)); }
+      }
+      setField('expiry', expiry);
+      const titleEl = f.querySelector('[name=title]');
+      if (titleEl && !titleEl.value.trim()) setField('title', [clean.item, clean.provider].filter(Boolean).join(', '));
+      if (clean.kmLimit && clean.kmBasis === 'fromStart') clean.startOdo = v.odo;
+      f._warranty = clean;
+      outBox.innerHTML = warrantyCard(clean, d);
+      st.className = 'read-status ok';
+      st.innerHTML = `<span>${esc(expiry ? t('wReadDone') : t('wReadNoDate'))}</span>${notes.length ? `<ul class="read-notes">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`;
+    } catch (e) {
+      st.className = 'read-status none';
+      if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed', 'images_unavailable'].includes(e?.code)) { f._canRead = false; show(); }
+      else st.textContent = t(e?.code === 'rate_limited' ? 'readBusy' : e?.code === 'image_rejected' ? 'readBadImage' : e?.code === 'invalid_json' ? 'wReadNone' : 'readFailed');
+    } finally { btn.disabled = !inp.files.length; }
+  };
 }
 
 function renewForm(d) {
@@ -761,6 +881,12 @@ function addExample() {
   db.vehicles.push(v); db.active = v.id;
   [['emission', 12, ''], ['insurance', 64, ''], ['revenue', 140, ''], ['driving', 610, ''], ['warranty', 150, t('exampleBatteryWarranty')], ['warranty', 290, t('exampleTyreWarranty')]]
     .forEach(([kind, n, title]) => db.docs.push({ ...newRecord(v), kind, title, expiry: day(n), note: '' }));
+  const bw = db.docs.find(d => d.vid === v.id && d.title === t('exampleBatteryWarranty'));
+  if (bw) bw.warranty = { provider: t('exampleBatteryShop'), item: t('exampleBatteryItem'), summary: t('exampleWSummary'), startDate: day(-580), expiryDate: day(150), durationMonths: 24, kmLimit: 40000, kmBasis: 'fromStart', startOdo: 41000, readAt: todayISO(),
+    covered: [{ point: t('exampleWCov1'), source: t('exampleWCov1Q') }, { point: t('exampleWCov2'), source: t('exampleWCov2Q') }],
+    notCovered: [{ point: t('exampleWNot1'), source: t('exampleWNot1Q') }, { point: t('exampleWNot2'), source: t('exampleWNot2Q') }],
+    conditions: [{ point: t('exampleWCond1'), source: t('exampleWCond1Q') }],
+    claim: [{ point: t('exampleWClaim1'), source: t('exampleWClaim1Q') }] };
   // Fill-ups every 12 to 16 days going back about three years. Example prices only, drifting down over time.
   const fills = []; let d = -6, odo = 52230;
   while (d > -1100) {
@@ -1204,8 +1330,9 @@ function itemDetail(key) {
     const d = db.docs.find(r => r.id === x.id);
     if (d) {
       body = facts([[t('expiresOn'), fmtD(d.expiry)], [t('noteLabel'), d.note], [t('earlierExpiryLabel'), (d.history || []).map(h => fmtD(h.expiry)).reverse().join(', ')]]);
+      if (d.warranty) body += `<h4 class="sub-h">${esc(t('wFromDocTitle'))}</h4>` + warrantyCard(d.warranty, d);
       const renewable = ['emission', 'insurance', 'revenue', 'driving'].includes(d.kind);
-      actions = `<button class="btn quiet" data-act="doc" data-id="${d.id}">${esc(t('edit'))}</button>${renewable ? `<button class="btn" data-act="renew" data-id="${d.id}">${esc(t('markRenewedShort'))}</button>` : ''}`;
+      actions = `<button class="btn quiet" data-act="doc" data-id="${d.id}">${esc(t('edit'))}</button>${renewable ? `<button class="btn" data-act="renew" data-id="${d.id}">${esc(t('markRenewedShort'))}</button>` : ''}${d.warranty ? `<button class="btn" data-act="askWarranty" data-id="${d.id}">${esc(t('wAskBtn'))}</button>` : ''}`;
     } else actions = `<button class="btn wide" data-act="addDoc" data-kind="${esc(x.kind)}">${esc(t('addThis', x.title))}</button>`;
   } else {
     const hist = mine(db.service, v).filter(s => s.kind === x.kind).sort((a, b) => b.date.localeCompare(a.date)), last = hist[0];
@@ -1500,6 +1627,7 @@ document.addEventListener('click', e => {
     case 'odo': return odoForm();
     case 'addDoc': return docForm(null, el.dataset.kind);
     case 'doc': return docForm(db.docs.find(x => x.id === id));
+    case 'askWarranty': { const d = db.docs.find(x => x.id === id); if (!d) return; dlg.close(); tab = 'ask'; render(); return sendChat(t('wAskQ', docTitle(d))); }
     case 'renew': return renewForm(db.docs.find(x => x.id === id));
     case 'addFuel': return fuelForm(null);
     case 'fuel': return fuelForm(db.fuel.find(x => x.id === id));

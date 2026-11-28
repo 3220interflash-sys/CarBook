@@ -929,3 +929,24 @@ body { background: var(--bg); color: var(--fg); }
 #dlg input.filled { box-shadow: 0 0 0 2px var(--green); transition: box-shadow .3s; }
 .read-notes { margin: 8px 0 0; padding-left: 18px; color: var(--fg); }
 .read-notes li + li { margin-top: 6px; }
+
+/* ---------- Warranty summary (read from the document) ---------- */
+#wBox .btn { margin-top: 10px; }
+#wBox .btn svg { width: 20px; height: 20px; margin-right: 8px; vertical-align: -4px; }
+.w-card { margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--surface-2); }
+.w-card h4 { margin: 14px 0 6px; font-size: 14px; }
+.w-card h4:first-of-type { margin-top: 10px; }
+.w-sum { margin: 0; line-height: 1.5; }
+.w-km { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--green-ink); }
+.w-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.w-list li { position: relative; padding-left: 22px; line-height: 1.4; }
+.w-list li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+.w-list.yes li::before { content: "✓"; color: var(--green-ink); }
+.w-list.no li::before { content: "✕"; color: var(--amber-text); }
+.w-list.cond li::before { content: "!"; color: var(--amber-text); left: 4px; }
+.w-list.claim { counter-reset: c; }
+.w-list.claim li { counter-increment: c; }
+.w-list.claim li::before { content: counter(c) "."; color: var(--mut); }
+.w-list q { display: block; margin-top: 3px; font-size: 13px; color: var(--mut); font-style: normal; }
+.w-list q::before { content: "“"; } .w-list q::after { content: "”"; }
+.w-note { margin: 12px 0 0 !important; }
