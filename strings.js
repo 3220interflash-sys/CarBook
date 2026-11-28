@@ -1145,8 +1145,6 @@ const STRINGS = {
     where_home: 'Home',
     where_public: 'Public charger',
     where_work: 'Work',
-    homeRate: 'Your home electricity rate (Rs per kWh)',
-    homeRateHelp: 'From your electricity bill. MotorPal remembers it and works out the total for home charging.',
     whereMeta: (kwh, n, per) => `${kwh} kWh, ${n} ${n === 1 ? 'charge' : 'charges'}, Rs ${per} per kWh`,
     laSpend_ev: (per, rs, l, n, before) => `You spent Rs ${rs} on charging in ${per}: ${l} kWh over ${n} charges${before ? `. The period before was Rs ${before}` : ''}.`,
     laKpl_ev: (per, now, before) => `You averaged ${now} km per kWh in ${per}${before ? `, compared with ${before} before that` : ''}.`,

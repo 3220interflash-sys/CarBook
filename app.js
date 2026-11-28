@@ -503,7 +503,7 @@ function aiContext(v) {
     upcoming: reminders(v).map(x => ({ item: x.title, due: x.date, daysLeft: x.days, kmLeft: x.kmLeft, estimated: !!x.est, status: { bad: 'due', warn: 'soon', ok: 'fine', none: 'no record' }[x.s] })),
     dashboardLights: alertsOf(v).slice(0, 20).map(a => ({ light: lightName(lightOf(a.code) || { code: a.code }), urgency: lightOf(a.code)?.level, date: a.date, odometerKm: a.odo || undefined, stillOn: a.still, note: a.note || undefined, fixed: a.resolvedAt || undefined })),
     services: mine(db.service, v).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 40).map(s => ({ date: s.date, work: s.kind, odometerKm: s.odo, costRs: s.cost, garage: s.garage || undefined, oil: s.oil || undefined, parts: s.part || undefined, note: s.note || undefined })),
-    [isEV(v) ? 'chargingByMonth' : 'fuelByMonth']: months, homeElectricityRateRsPerKWh: isEV(v) ? v.homeRate || undefined : undefined,
+    [isEV(v) ? 'chargingByMonth' : 'fuelByMonth']: months,
     defaultIntervals: INTERVALS
   });
 }
@@ -766,8 +766,7 @@ function fuelForm(r) {
     `<div id="pumpBox" hidden><label for="f_pump">${esc(t('pumpPhoto'))}</label><input id="f_pump" name="pump" type="file" accept="image/*" capture="environment"></div>` +
     photoField(r?.photo, 'dashPhoto') + `<div class="help" id="photoHelp">${esc(t('fuelPhotoHelp'))}</div>` +
     `<div class="reader" id="reader" hidden><button type="button" class="btn quiet wide" id="readBtn">${svg(ICONS.camera)}${esc(t('readBtn'))}</button><p class="read-status" id="readStatus" aria-live="polite"></p><div id="readWarn"></div></div>` +
-    (ev ? `<label>${esc(t('chargeWhere'))}</label><div class="choice" id="f_where">${WHERE.map(k => `<label class="opt"><input type="radio" name="where" value="${k}" ${(r?.where || 'home') === k ? 'checked' : ''}><span>${esc(t('where_' + k))}</span></label>`).join('')}</div>`
-      + `<div id="rateBox">${field(t('homeRate'), 'rate', { type: 'number', step: '0.01', mode: 'decimal', value: v.homeRate, help: t('homeRateHelp') })}</div>` : '') +
+    (ev ? `<label>${esc(t('chargeWhere'))}</label><div class="choice" id="f_where">${WHERE.map(k => `<label class="opt"><input type="radio" name="where" value="${k}" ${(r?.where || 'home') === k ? 'checked' : ''}><span>${esc(t('where_' + k))}</span></label>`).join('')}</div>` : '') +
     `<div class="two"><div>${field(t('litres'), 'litres', { type: 'number', step: '0.01', mode: 'decimal', value: r?.kwh ?? r?.litres, req: true })}</div><div>${field(t('totalRs'), 'total', { type: 'number', step: '0.01', mode: 'decimal', value: r?.total, req: true })}</div></div>` +
     field(t('odometer'), 'odo', { type: 'number', mode: 'numeric', value: r?.odo ?? v.odo, req: true }) +
     field(t('date'), 'date', { type: 'date', value: r?.date || todayISO(), req: true }),
@@ -775,8 +774,7 @@ function fuelForm(r) {
       const litres = +fd.get('litres'), total = +fd.get('total'), odo = +fd.get('odo');
       if (!(litres > 0) || !(total > 0) || !(odo > 0)) return t('errFuel');
       const rec = r || newRecord(v);
-      if (ev) { Object.assign(rec, { kwh: litres, where: fd.get('where') || 'home', total, odo, date: fd.get('date') }); delete rec.litres;
-        const rate = +fd.get('rate'); if (rec.where === 'home' && rate > 0) v.homeRate = rate; }
+      if (ev) { Object.assign(rec, { kwh: litres, where: fd.get('where') || 'home', total, odo, date: fd.get('date') }); delete rec.litres; }
       else Object.assign(rec, { litres, total, odo, date: fd.get('date') });
       if (!isNew) rec.updatedAt = Date.now();
       await savePhoto(fd, rec); if (isNew) db.fuel.push(rec); v.odo = Math.max(v.odo, odo);
@@ -785,20 +783,11 @@ function fuelForm(r) {
         db.alerts.push({ ...newRecord(v), code, date: rec.date, odo, still: 'on', note: t('fromPhotoNote') }); });
       save();
     },
-    { del: !isNew && (async () => { db.fuel = db.fuel.filter(x => x.id !== r.id); if (r.photo) delPhoto(r.id); save(); }), after: f => { if (r?.photo) showThumb(f, r.id); photoReader(f, v); if (ev) chargeHelper(f, v); } });
+    { del: !isNew && (async () => { db.fuel = db.fuel.filter(x => x.id !== r.id); if (r.photo) delPhoto(r.id); save(); }), after: f => { if (r?.photo) showThumb(f, r.id); photoReader(f, v); } });
 }
 
-// Electric vehicles: the home rate box shows only for home charging, and the total is worked out from kWh × rate
-// until the owner types their own total.
+// Electric vehicles: where each charge was made (a plain manual log: the owner types the kWh and what they paid).
 const WHERE = ['home', 'public', 'work'];
-function chargeHelper(f, v) {
-  const box = f.querySelector('#rateBox'), qty = f.querySelector('[name=litres]'), total = f.querySelector('[name=total]'), rate = f.querySelector('[name=rate]');
-  let typed = !!total.value;
-  const where = () => f.querySelector('[name=where]:checked')?.value || 'home';
-  const calc = () => { box.hidden = where() !== 'home'; if (where() === 'home' && !typed && +qty.value > 0 && +rate.value > 0) total.value = Math.round(+qty.value * +rate.value * 100) / 100; };
-  total.addEventListener('input', () => { typed = !!total.value; });
-  [qty, rate].forEach(el => el.addEventListener('input', calc)); f.querySelectorAll('[name=where]').forEach(el => el.addEventListener('change', calc)); calc();
-}
 
 // ---------- reading the pump and dashboard photos (only where the app can ask Claude, e.g. the claude.ai preview) ----------
 // Reads the amount, litres and price from the pump and the odometer from the dashboard, and fills the form for the owner
