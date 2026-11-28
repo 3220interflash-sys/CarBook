@@ -9,7 +9,11 @@ const LANG_KEY = 'carbook.lang';
 // A language shows in the picker once its translation has started (it has a langName).
 const languages = () => Object.keys(STRINGS).filter(k => k === 'en' || STRINGS[k].langName);
 let lang = (() => { try { const l = localStorage.getItem(LANG_KEY); if (l && languages().includes(l)) return l; } catch (e) {} return 'en'; })();
+// Electric vehicles charge instead of filling up: while the active vehicle is electric, any wording that has an
+// "_ev" version (e.g. addFuelTitle_ev "Log a charge", kplUnit_ev "km/kWh") is used instead. Set in render().
+let energy = 'fuel';
 function t(key, ...args) {
+  if (energy === 'charge' && (STRINGS[lang]?.[key + '_ev'] ?? STRINGS.en[key + '_ev']) != null) key += '_ev';
   const s = STRINGS[lang]?.[key] ?? STRINGS.en[key];
   if (s == null) { console.warn('Missing string:', key); return key; }
   return typeof s === 'function' ? s(...args) : s;
@@ -99,7 +103,8 @@ const partFits = (kind, v) => {
   if (kind === 'Engine tune-up') return !ev;
   if (kind === 'Air filter' || kind === 'Gearbox oil') return !ev && !bike;
   if (kind === 'AC filter') return v.type === 'Car' || v.type === 'Van' || !v.type;
-  if (kind === 'Wiper blades' || kind === 'Coolant') return !bike;
+  if (kind === 'Wiper blades') return !bike;
+  if (kind === 'Coolant') return !bike && !ev;   // an electric car's battery coolant is its own tile
   return true;
 };
 // Stored values. Labels come from strings.js.
@@ -114,6 +119,7 @@ const FILTERS = ['Changed', 'Not changed'];
 const kindName = k => t('kind_' + k);
 const kindHint = k => HINTED.includes(k) ? t('hint_' + k) : '';
 const label = (prefix, value) => typeof value === 'string' && value.startsWith('c:') ? t('cat_' + value.slice(2) + '_name') : STRINGS.en[prefix + value] ? t(prefix + value) : value;
+const isEV = v => v?.fuel === 'Electric';
 const exemptEmission = v => v.fuel === 'Electric' || v.fuel === 'Hybrid';
 const requiredKinds = v => exemptEmission(v) ? ['insurance', 'revenue'] : ['emission', 'insurance', 'revenue'];
 const docTitle = d => d.title || kindName(d.kind);
@@ -129,8 +135,9 @@ function status(days) {
 
 function fuelRows(v) {
   const f = mine(db.fuel, v).sort((a, b) => a.odo - b.odo || a.date.localeCompare(b.date));
-  return f.map((x, i) => { const ok = i && x.litres > 0 && x.odo > f[i - 1].odo;
-    return { ...x, prevOdo: i ? f[i - 1].odo : null, dist: ok ? x.odo - f[i - 1].odo : null, kpl: ok ? (x.odo - f[i - 1].odo) / x.litres : null }; });
+  // charges keep kWh where fill-ups keep litres; the sums below work the same for both
+  return f.map(x => x.kwh != null ? { ...x, litres: x.kwh } : x).map((x, i, f2) => { const ok = i && x.litres > 0 && x.odo > f2[i - 1].odo;
+    return { ...x, prevOdo: i ? f2[i - 1].odo : null, dist: ok ? x.odo - f2[i - 1].odo : null, kpl: ok ? (x.odo - f2[i - 1].odo) / x.litres : null }; });
 }
 const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
 
@@ -345,7 +352,8 @@ function fuelStats(v, start, end) {
   // km per litre = distance driven between fill-ups / litres pumped (needs a full tank each time)
   const price = litres ? spent / litres : null, kpl = kl ? km / kl : null;
   // cost of each km driven = price per litre ÷ km per litre
-  return { fills: rows.length, spent, litres, km, price, kpl, ckm: price && kpl ? price / kpl : null };
+  const where = {}; rows.forEach(x => { if (x.where) { const w = where[x.where] ||= { n: 0, spent: 0, kwh: 0 }; w.n++; w.spent += x.total; w.kwh += x.litres; } });
+  return { fills: rows.length, spent, litres, km, price, kpl, ckm: price && kpl ? price / kpl : null, where };
 }
 function periodData(v, p) {
   const bs = buckets(p), start = bs[0].start, end = bs.at(-1).end;
@@ -450,6 +458,8 @@ const ICONS = {
   brake: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3"/>',
   tyre: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 3.5v4.5M12 16v4.5M3.5 12H8M16 12h4.5"/>',
   plug: '<path d="M13 3L6 13h5l-1 8 7-10h-5z"/>',
+  bolt: '<path d="M13 2.5L5.5 13.5H11l-1 8 7.5-11H12z"/>',
+  charge: '<path d="M9 3v5M15 3v5"/><path d="M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/>',
   fuel: '<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M5 21h10M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M8 8h4"/>',
   wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   gauge: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
@@ -478,7 +488,9 @@ function aiContext(v) {
   const now = new Date(todayISO() + 'T00:00');
   for (let i = 59; i >= 0; i--) {
     const s = isoOf(new Date(now.getFullYear(), now.getMonth() - i, 1)), e = isoOf(new Date(now.getFullYear(), now.getMonth() - i + 1, 1)), st = fuelStats(v, s, e);
-    if (st.fills) months.push({ month: s.slice(0, 7), spentRs: Math.round(st.spent), litres: +st.litres.toFixed(1), avgPricePerLitreRs: +st.price.toFixed(1), fillUps: st.fills, kmPerLitre: st.kpl ? +st.kpl.toFixed(1) : null });
+    if (st.fills) months.push(isEV(v)
+      ? { month: s.slice(0, 7), spentOnChargingRs: Math.round(st.spent), kWh: +st.litres.toFixed(1), avgPricePerKWhRs: +st.price.toFixed(1), charges: st.fills, kmPerKWh: st.kpl ? +st.kpl.toFixed(1) : null, byPlace: st.where }
+      : { month: s.slice(0, 7), spentRs: Math.round(st.spent), litres: +st.litres.toFixed(1), avgPricePerLitreRs: +st.price.toFixed(1), fillUps: st.fills, kmPerLitre: st.kpl ? +st.kpl.toFixed(1) : null });
   }
   const rate = kmPerDay(v);
   return JSON.stringify({
@@ -491,7 +503,7 @@ function aiContext(v) {
     upcoming: reminders(v).map(x => ({ item: x.title, due: x.date, daysLeft: x.days, kmLeft: x.kmLeft, estimated: !!x.est, status: { bad: 'due', warn: 'soon', ok: 'fine', none: 'no record' }[x.s] })),
     dashboardLights: alertsOf(v).slice(0, 20).map(a => ({ light: lightName(lightOf(a.code) || { code: a.code }), urgency: lightOf(a.code)?.level, date: a.date, odometerKm: a.odo || undefined, stillOn: a.still, note: a.note || undefined, fixed: a.resolvedAt || undefined })),
     services: mine(db.service, v).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 40).map(s => ({ date: s.date, work: s.kind, odometerKm: s.odo, costRs: s.cost, garage: s.garage || undefined, oil: s.oil || undefined, parts: s.part || undefined, note: s.note || undefined })),
-    fuelByMonth: months,
+    [isEV(v) ? 'chargingByMonth' : 'fuelByMonth']: months, homeElectricityRateRsPerKWh: isEV(v) ? v.homeRate || undefined : undefined,
     defaultIntervals: INTERVALS
   });
 }
@@ -749,19 +761,23 @@ function renewForm(d) {
 }
 
 function fuelForm(r) {
-  const v = veh(), isNew = !r;
+  const v = veh(), isNew = !r, ev = isEV(v);
   sheet(t(isNew ? 'addFuelTitle' : 'editFuelTitle'),
     `<div id="pumpBox" hidden><label for="f_pump">${esc(t('pumpPhoto'))}</label><input id="f_pump" name="pump" type="file" accept="image/*" capture="environment"></div>` +
     photoField(r?.photo, 'dashPhoto') + `<div class="help" id="photoHelp">${esc(t('fuelPhotoHelp'))}</div>` +
     `<div class="reader" id="reader" hidden><button type="button" class="btn quiet wide" id="readBtn">${svg(ICONS.camera)}${esc(t('readBtn'))}</button><p class="read-status" id="readStatus" aria-live="polite"></p><div id="readWarn"></div></div>` +
-    `<div class="two"><div>${field(t('litres'), 'litres', { type: 'number', step: '0.01', mode: 'decimal', value: r?.litres, req: true })}</div><div>${field(t('totalRs'), 'total', { type: 'number', step: '0.01', mode: 'decimal', value: r?.total, req: true })}</div></div>` +
+    (ev ? `<label>${esc(t('chargeWhere'))}</label><div class="choice" id="f_where">${WHERE.map(k => `<label class="opt"><input type="radio" name="where" value="${k}" ${(r?.where || 'home') === k ? 'checked' : ''}><span>${esc(t('where_' + k))}</span></label>`).join('')}</div>`
+      + `<div id="rateBox">${field(t('homeRate'), 'rate', { type: 'number', step: '0.01', mode: 'decimal', value: v.homeRate, help: t('homeRateHelp') })}</div>` : '') +
+    `<div class="two"><div>${field(t('litres'), 'litres', { type: 'number', step: '0.01', mode: 'decimal', value: r?.kwh ?? r?.litres, req: true })}</div><div>${field(t('totalRs'), 'total', { type: 'number', step: '0.01', mode: 'decimal', value: r?.total, req: true })}</div></div>` +
     field(t('odometer'), 'odo', { type: 'number', mode: 'numeric', value: r?.odo ?? v.odo, req: true }) +
     field(t('date'), 'date', { type: 'date', value: r?.date || todayISO(), req: true }),
     async fd => {
       const litres = +fd.get('litres'), total = +fd.get('total'), odo = +fd.get('odo');
       if (!(litres > 0) || !(total > 0) || !(odo > 0)) return t('errFuel');
       const rec = r || newRecord(v);
-      Object.assign(rec, { litres, total, odo, date: fd.get('date') });
+      if (ev) { Object.assign(rec, { kwh: litres, where: fd.get('where') || 'home', total, odo, date: fd.get('date') }); delete rec.litres;
+        const rate = +fd.get('rate'); if (rec.where === 'home' && rate > 0) v.homeRate = rate; }
+      else Object.assign(rec, { litres, total, odo, date: fd.get('date') });
       if (!isNew) rec.updatedAt = Date.now();
       await savePhoto(fd, rec); if (isNew) db.fuel.push(rec); v.odo = Math.max(v.odo, odo);
       // warning lights the owner chose to record from the dashboard photo
@@ -769,7 +785,19 @@ function fuelForm(r) {
         db.alerts.push({ ...newRecord(v), code, date: rec.date, odo, still: 'on', note: t('fromPhotoNote') }); });
       save();
     },
-    { del: !isNew && (async () => { db.fuel = db.fuel.filter(x => x.id !== r.id); if (r.photo) delPhoto(r.id); save(); }), after: f => { if (r?.photo) showThumb(f, r.id); photoReader(f, v); } });
+    { del: !isNew && (async () => { db.fuel = db.fuel.filter(x => x.id !== r.id); if (r.photo) delPhoto(r.id); save(); }), after: f => { if (r?.photo) showThumb(f, r.id); photoReader(f, v); if (ev) chargeHelper(f, v); } });
+}
+
+// Electric vehicles: the home rate box shows only for home charging, and the total is worked out from kWh × rate
+// until the owner types their own total.
+const WHERE = ['home', 'public', 'work'];
+function chargeHelper(f, v) {
+  const box = f.querySelector('#rateBox'), qty = f.querySelector('[name=litres]'), total = f.querySelector('[name=total]'), rate = f.querySelector('[name=rate]');
+  let typed = !!total.value;
+  const where = () => f.querySelector('[name=where]:checked')?.value || 'home';
+  const calc = () => { box.hidden = where() !== 'home'; if (where() === 'home' && !typed && +qty.value > 0 && +rate.value > 0) total.value = Math.round(+qty.value * +rate.value * 100) / 100; };
+  total.addEventListener('input', () => { typed = !!total.value; });
+  [qty, rate].forEach(el => el.addEventListener('input', calc)); f.querySelectorAll('[name=where]').forEach(el => el.addEventListener('change', calc)); calc();
 }
 
 // ---------- reading the pump and dashboard photos (only where the app can ask Claude, e.g. the claude.ai preview) ----------
@@ -789,14 +817,15 @@ async function photoReader(f, v) {
   btn.onclick = async () => {
     const [pump, dash] = picked(), images = [pump, dash].filter(Boolean);
     btn.disabled = true; st.className = 'read-status busy'; st.textContent = t('reading'); warnBox.innerHTML = '';
-    const which = pump && dash ? 'Image 1 is a fuel pump display. Image 2 is the vehicle dashboard.' : pump ? 'The image is a fuel pump display.' : 'The image is a vehicle dashboard.';
+    const ev = isEV(v), meter = ev ? 'an electric vehicle charger screen, charging receipt or charging app' : 'a fuel pump display';
+    const which = pump && dash ? `Image 1 is ${meter}. Image 2 is the vehicle dashboard.` : pump ? `The image is ${meter}.` : 'The image is a vehicle dashboard.';
     const codes = LIGHTS.filter(l => l.level !== 'info').map(l => `${l.code}: ${STRINGS.en['light_' + l.code + '_name'] || l.code}`).join('\n');
     const prompt = `You read photos for MotorPal, a vehicle records app. ${which}
 Read only what is clearly visible. Use null for anything you cannot read with confidence; never guess.
 Reply with only this JSON:
 {"pump":{"total":number|null,"currency":string|null,"litres":number|null,"pricePerLitre":number|null,"fuel":"petrol"|"diesel"|null},
  "dashboard":{"odometer":number|null,"unit":"km"|"miles"|null,"warnings":[string]}}
-Pump: "total" is the amount of this sale, "litres" the volume delivered, "pricePerLitre" the price of the grade that was dispensed (the highlighted one), in the same money unit as the total (158.9 pence next to a pound total is 1.589). "currency" is an ISO code from the symbol or label: Rs or LKR is "LKR", £ is "GBP"; null if no symbol is shown. Use null for the whole pump object's fields if there is no pump photo.
+${ev ? 'This is an electric vehicle: under "pump", put the energy charged in kWh into "litres" and the price per kWh into "pricePerLitre"; "fuel" is null.\n' : ''}Pump: "total" is the amount of this sale, "litres" the volume delivered, "pricePerLitre" the price of the grade that was dispensed (the highlighted one), in the same money unit as the total (158.9 pence next to a pound total is 1.589). "currency" is an ISO code from the symbol or label: Rs or LKR is "LKR", £ is "GBP"; null if no symbol is shown. Use null for the whole pump object's fields if there is no pump photo.
 Dashboard: "odometer" is the vehicle's total distance (the odometer, not a trip meter and not the range left), with its unit. "warnings" lists codes from the list below, only for lights that signal a fault or a problem. Leave out normal status lights: the parking brake or brake light while the vehicle is parked or the handbrake is on, the seat belt reminder, door open, headlights, fog lights, high beam, turn signals, cruise control, eco or ready lights. If unsure, leave it out.
 Codes:
 ${codes}`;
@@ -935,7 +964,9 @@ function partIv(v, kind) {
   return { km: tr && 'km' in tr ? tr.km || null : c.km || null, months: tr && 'months' in tr ? tr.months || null : c.months || null };
 }
 const kindIcon = k => typeof k === 'string' && k.startsWith('c:') ? CATALOGUE_GROUPS[(catOf(k.slice(2)) || {}).g] || 'wrench' : KIND_ICON[k];
-const maintKinds = v => [...maintKindsBase(v), ...trackedOf(v).map(x => x.comp).filter(k => k.startsWith('c:') && catOf(k.slice(2)))];
+// Hybrids and electric vehicles get their key battery items as standard Car health tiles (from the parts catalogue).
+const STANDARD_PARTS = { Hybrid: ['hybrid-hybrid-battery-cooling-fan-filter', 'hybrid-hybrid-battery-health', 'hybrid-inverter-coolant'], Electric: ['ev-high-voltage-battery-health', 'ev-battery-coolant'] };
+const maintKinds = v => [...new Set([...maintKindsBase(v), ...(STANDARD_PARTS[v.fuel] || []).filter(id => catOf(id)).map(id => 'c:' + id), ...trackedOf(v).map(x => x.comp).filter(k => k.startsWith('c:') && catOf(k.slice(2)))])];
 const maintKindsBase = v => ['Oil change', 'Battery', 'Brake pads', 'Tyres', 'Wheel alignment', 'Spark plugs', ...TIMED_PARTS.map(p => p[0])].filter(k => !(k === 'Oil change' && v.fuel === 'Electric') && !(k === 'Spark plugs' && (v.fuel === 'Electric' || v.fuel === 'Diesel')) && partFits(k, v));
 
 // Car health: how much life a part has left (0 to 1) from its last record and the default interval. Null when there is no record.
@@ -1186,7 +1217,7 @@ function delta(cur, prev, goodWhenUp, per) {
   return `<span class="cmp"><span class="chg ${good ? 'up' : 'down'}">${pct > 0 ? '↑' : '↓'} ${Math.abs(r)}%</span> ${esc(t('vsPrev', t('prev_' + per)))}</span>`;
 }
 
-const fillRow = x => `<li><button class="item" data-act="fuelDetail" data-id="${x.id}"><span class="ic plain">${svg(ICONS.fuel)}</span><span class="it"><span class="t">${esc(t('rs', n0(x.total)))}</span><span class="s">${fmtD(x.date)}</span></span><span class="side">${x.kpl ? esc(t('kpl', n1(x.kpl))) : ''}${x.dist ? `<small>${esc(t('kmShort', n0(x.dist)))}</small>` : ''}</span><span class="chev">${svg(ICONS.chev)}</span></button></li>`;
+const fillRow = x => `<li><button class="item" data-act="fuelDetail" data-id="${x.id}"><span class="ic plain">${svg(x.kwh != null ? ICONS.charge : ICONS.fuel)}</span><span class="it"><span class="t">${esc(t('rs', n0(x.total)))}</span><span class="s">${fmtD(x.date)}</span></span><span class="side">${x.kpl ? esc(t('kpl', n1(x.kpl))) : ''}${x.dist ? `<small>${esc(t('kmShort', n0(x.dist)))}</small>` : ''}</span><span class="chev">${svg(ICONS.chev)}</span></button></li>`;
 function allFills() {
   const rows = fuelRows(veh()).reverse();
   infoSheet(t('allFillsTitle'), `<ul class="list mini">${rows.map(fillRow).join('')}</ul>`, `<button class="btn wide" data-act="addFuel">${esc(t('addFuelTitle'))}</button>`);
@@ -1213,13 +1244,14 @@ function viewMoney(v) {
   <div class="period"><label for="periodSel">${esc(t('periodLabel'))}</label><select id="periodSel" class="pill-select">${PERIODS.map(k => `<option value="${k}" ${k === period ? 'selected' : ''}>${esc(t('pl_' + k))}</option>`).join('')}</select></div>
   ${period === 'C' ? `<div class="two range"><div><label for="cFrom">${esc(t('fromDate'))}</label><input type="date" id="cFrom" value="${cFrom}" max="${cTo}"></div><div><label for="cTo">${esc(t('toDate'))}</label><input type="date" id="cTo" value="${cTo}" min="${cFrom}" max="${todayISO()}"></div></div>` : ''}
   <section class="hero-num"><p class="l">${esc(t('spentIn', t('per_' + period, fmtD(cFrom), fmtD(cTo))))}</p><p class="n">${esc(t('rs', n0(c.spent)))}</p>${delta(c.spent, p.spent, false, period)}
-    <div class="hero-sub"><span><i class="hs-ic">${svg(ICONS.gauge)}</i><span><b>${n0(c.km)}</b>${esc(t('kmDriven'))}</span></span><span><i class="hs-ic">${svg(ICONS.drop)}</i><span><b>${n0(c.litres)}</b>${esc(t('litresWord'))}</span></span><span><i class="hs-ic">${svg(ICONS.fuel)}</i><span><b>${c.fills}</b>${esc(t('colFills').toLowerCase())}</span></span></div></section>
+    <div class="hero-sub"><span><i class="hs-ic">${svg(ICONS.gauge)}</i><span><b>${n0(c.km)}</b>${esc(t('kmDriven'))}</span></span><span><i class="hs-ic">${svg(isEV(v) ? ICONS.bolt : ICONS.drop)}</i><span><b>${n0(c.litres)}</b>${esc(t('litresWord'))}</span></span><span><i class="hs-ic">${svg(isEV(v) ? ICONS.charge : ICONS.fuel)}</i><span><b>${c.fills}</b>${esc(t('colFills').toLowerCase())}</span></span></div></section>
   <h2>${esc(t('howDoing'))}</h2>
   <div class="duo">
     <div class="duo-t key"><span class="l">${esc(t('kplTileL'))}</span><span class="n">${c.kpl ? n1(c.kpl) : '–'}</span><span class="u">${esc(t('kplTileU'))}</span>${chg(kp, true, 'chgBetter', 'chgLower')}</div>
     <div class="duo-t"><span class="l">${esc(t('ckmTileL'))}</span><span class="n">${c.ckm ? esc(t('rs', n1(c.ckm))) : '–'}</span><span class="u">${esc(t('ckmTileU'))}</span>${chg(cp, false, 'chgDearer', 'chgCheaper')}</div>
   </div>
   <p class="say">${esc(say)}</p>
+  ${isEV(v) && Object.keys(c.where).length ? `<div class="where-row">${WHERE.filter(k => c.where[k]).map(k => `<div><span class="l">${esc(t('where_' + k))}</span><b>${esc(t('rs', n0(c.where[k].spent)))}</b><span class="u">${esc(t('whereMeta', n1(c.where[k].kwh), c.where[k].n, c.where[k].kwh ? n1(c.where[k].spent / c.where[k].kwh) : '–'))}</span></div>`).join('')}</div>` : ''}
   <section class="anal">
     <h2>${esc(t('monthByMonth'))}</h2>
     <div class="legend"><span><i class="sw bar"></i>${esc(t('legSpent'))}</span><span><i class="sw ln"></i>${esc(t('legKpl'))}</span></div>
@@ -1569,6 +1601,7 @@ function addMenu() {
 
 function render() {
   const v = veh(), main = $('#view'), tabs = $('#tabs'), fab = $('#fab');
+  energy = isEV(v) ? 'charge' : 'fuel';
   tabs.setAttribute('aria-label', t('mainNav'));
   if (!v) { main.innerHTML = viewOnboard(); tabs.innerHTML = ''; fab.hidden = true; return; }
   const keep = $('#chatin')?.value || '';
