@@ -5,6 +5,7 @@ New artwork, posts, videos, decks and listing material go in this folder.
 
 | What | Where |
 |---|---|
+| Creative themes to keep using: no more "aiya" (empowering women owners), the F1 pit-crew feel, a Knight Rider nod, and the heartbeat line | `creative-themes.md` |
 | Logo (final, "Four pillars", deep mint on black) | `logo/final/` (SVG, PNG, Canva-ready PDF, how-to note) |
 | Logo explorations and the Logo Studio | `logo/` and https://claude.ai/artifact/3sof6fvxcFHr7bPCqZVqRo |
 | Instagram posts: English (16), Sinhala (16), Tamil (10) | `instagram/posts`, `instagram/posts-si`, `instagram/posts-ta`; captions in `instagram/posts-copy-english.md`, Tamil plan in `instagram/plan-tamil.md` |

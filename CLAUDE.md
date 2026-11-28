@@ -17,6 +17,7 @@ Open a terminal in this folder and run `python3 -m http.server 8080`, then visit
 - `research/`: studies, business cases, market and competitor research, reports, source notes. One sub-folder each, with its PDF and the HTML it is built from. Listed in `research/README.md`.
 - `marketing/`: brand and logo, artwork, posts, videos, one-pagers, decks, the Play Store listing. Listed in `marketing/README.md`.
 - `development/`: technical notes, plans and tools (for example `tools/app-screenshots.js`). The app's own files stay in the main folder and the website in `website/`, because the live links and installed phones depend on those places.
+- Marketing work should draw on `marketing/creative-themes.md` (the owner's recurring themes: empowering women owners instead of relying on an "aiya", the F1 pit-crew feel, a Knight Rider nod, and "Every vehicle has a heartbeat. Most of us only notice when it skips.").
 - When something new is added, put it in the right area and add a line to that area's README. Links to claude.ai artifacts (decks, plans) go in the README of their area.
 
 ## Product rules
