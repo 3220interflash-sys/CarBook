@@ -886,7 +886,7 @@ function switchVehicle() {
   dlg.querySelector('[data-close]').onclick = () => dlg.close();
   dlg.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { db.active = b.dataset.v; save(); dlg.close(); render(); });
   dlg.querySelector('[data-edit]').onclick = () => vehicleForm(veh());
-  dlg.querySelector('[data-add]').onclick = () => vehicleForm(null);
+  dlg.querySelector('[data-add]').onclick = () => quickStart();
   if (!dlg.open) dlg.showModal();
 }
 
@@ -1040,12 +1040,89 @@ const partName = k => k === 'Oil change' ? t('engineOil') : label('svc_', k);
 const ring = (okN, n) => `<div class="ring-wrap"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="ring-bg"/><circle cx="32" cy="32" r="27" class="ring-fg" stroke-dasharray="${(n ? okN / n * 169.6 : 0).toFixed(1)} 169.6" transform="rotate(-90 32 32)"/></svg><span class="ring-n">${okN}<small>/${n}</small></span></div>`;
 const partKey = p => p.it ? p.it.key : 'none-' + p.k;
 
+// ---------- getting a new owner going ----------
+// The parts a new owner is asked about first (only ones that fit the vehicle).
+const starterParts = v => ['Oil change', 'Tyres', 'Battery', 'Brake pads'].filter(k => maintKinds(v).includes(k)).concat(isEV(v) ? ['c:ev-high-voltage-battery-health'] : []).slice(0, 4);
+// What makes MotorPal useful for this vehicle, and whether each is done. Shown on Home until done or hidden.
+function setupSteps(v) {
+  const has = kind => mine(db.docs, v).some(d => d.kind === kind);
+  const keyDocs = ['insurance', 'revenue', ...(exemptEmission(v) && isEV(v) ? [] : ['emission'])];
+  const missing = keyDocs.filter(k => !has(k));
+  return [
+    { k: 'dates', done: !missing.length, act: `data-act="addDoc" data-kind="${missing[0] || 'insurance'}"`, icon: 'doc', sub: missing.length ? t('setupDatesLeft', missing.length) : '' },
+    { k: 'service', done: mine(db.service, v).length > 0, act: `data-act="addService"`, icon: 'wrench' },
+    { k: 'fuel', done: mine(db.fuel, v).length > 0, act: `data-act="addFuel"`, icon: isEV(v) ? 'charge' : 'fuel' },
+    { k: 'driving', done: has('driving'), act: `data-act="addDoc" data-kind="driving"`, icon: 'doc' },
+    { k: 'warranty', done: has('warranty'), act: `data-act="addDoc" data-kind="warranty"`, icon: 'shield' },
+  ];
+}
+function setupCard(v) {
+  if (v.setupHidden) return '';
+  const steps = setupSteps(v), n = steps.filter(x => x.done).length;
+  if (n === steps.length) return '';
+  return `<section class="setup">
+    <div class="setup-h">${ring(n, steps.length)}<div><h2>${esc(t('setupTitle'))}</h2><p>${esc(t('setupSub'))}</p></div></div>
+    <ul class="setup-list">${steps.map(x => `<li><button class="setup-i ${x.done ? 'done' : ''}" ${x.done ? 'disabled' : x.act}><span class="setup-ic">${svg(x.done ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : ICONS[x.icon] || ICONS.doc)}</span><span class="it"><span class="t">${esc(t('setup_' + x.k))}</span>${!x.done && (x.sub || t('setupWhy_' + x.k)) ? `<span class="s">${esc(x.sub || t('setupWhy_' + x.k))}</span>` : ''}</span>${x.done ? '' : `<span class="chev">${svg(ICONS.chev)}</span>`}</button></li>`).join('')}</ul>
+    <button class="link-btn" data-act="hideSetup">${esc(t('setupHide'))}</button>
+  </section>`;
+}
+
+// The two-minute quick start for a new vehicle: the vehicle, the three dates that keep it legal, and the last oil change.
+// Every step after the first can be skipped; what is entered is saved as normal records.
+function quickStart(step = 1, v = null) {
+  const total = v && isEV(v) ? 2 : 3;
+  const page = (title, sub, body, next, onNext, skip) => {
+    dlg.innerHTML = `<form class="qs"><div class="sheet-h"><div><p class="qs-step">${esc(t('qsStep', step, total))}</p><h3>${esc(title)}</h3></div><button type="button" class="x" aria-label="${esc(t('close'))}" data-close>&times;</button></div>
+      <div class="qs-dots">${Array.from({ length: total }, (_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('')}</div>
+      <p class="qs-sub">${esc(sub)}</p>${body}<div class="err" id="err" role="alert"></div>
+      <div class="actions">${skip ? `<button type="button" class="btn quiet" data-skip>${esc(t('qsSkip'))}</button>` : ''}<button class="btn" type="submit">${esc(next)}</button></div></form>`;
+    const f = dlg.querySelector('form');
+    f.querySelector('[data-close]').onclick = () => { dlg.close(); render(); };
+    if (skip) f.querySelector('[data-skip]').onclick = skip;
+    f.onsubmit = e => { e.preventDefault(); const msg = onNext(new FormData(f)); if (msg) f.querySelector('#err').textContent = msg; };
+    if (!dlg.open) dlg.showModal();
+  };
+  const finish = () => { dlg.close(); render(); toast(t('qsDone')); };
+  const chips = (name, values, current, prefix) => `<div class="choice qs-choice">${values.map(k => `<label class="opt"><input type="radio" name="${name}" value="${k}" ${k === current ? 'checked' : ''}><span>${esc(label(prefix, k))}</span></label>`).join('')}</div>`;
+  if (step === 1) return page(t('qsVehicleTitle'), t('qsVehicleSub'),
+    `<label>${esc(t('type'))}</label>${chips('type', VEHICLE_TYPES, v?.type || 'Car', 'type_')}
+     <label>${esc(t('fuel'))}</label>${chips('fuel', FUELS, v?.fuel || 'Petrol', 'fuel_')}
+     <div class="two"><div>${field(t('plate'), 'plate', { value: v?.plate, ph: 'CAB-1234' })}</div><div>${field(t('odometer'), 'odo', { type: 'number', mode: 'numeric', min: 0, value: v?.odo, req: true, help: t('qsOdoHelp') })}</div></div>`,
+    t('qsNext'), fd => {
+      const odo = +fd.get('odo'); if (!(odo >= 0) || fd.get('odo') === '') return t('errOdo');
+      const plate = fd.get('plate').trim().toUpperCase();
+      const rec = v || { id: uid(), createdAt: Date.now() };
+      Object.assign(rec, { name: rec.name || plate || t('myVehicle'), plate, year: rec.year || '', type: fd.get('type') || 'Car', fuel: fd.get('fuel') || 'Petrol', odo });
+      if (!v) { db.vehicles.push(rec); db.active = rec.id; }
+      save(); quickStart(2, rec);
+    });
+  if (step === 2) {
+    const kinds = [...(exemptEmission(v) && isEV(v) ? [] : ['emission']), 'insurance', 'revenue'];
+    return page(t('qsDatesTitle'), t('qsDatesSub'),
+      kinds.map(k => field(t('qsDate_' + k), 'd_' + k, { type: 'date', help: t('qsWhere_' + k) + (k === 'emission' && exemptEmission(v) ? ' ' + t('qsHybridNote') : '') })).join(''),
+      total === 2 ? t('qsDone2') : t('qsNext'), fd => {
+        kinds.forEach(k => { const d = fd.get('d_' + k); if (d && !mine(db.docs, v).some(x => x.kind === k)) db.docs.push({ ...newRecord(v), kind: k, title: '', expiry: d, note: '' }); });
+        save(); total === 2 ? finish() : quickStart(3, v);
+      }, () => total === 2 ? finish() : quickStart(3, v));
+  }
+  return page(t('qsOilTitle'), t('qsOilSub'),
+    `<div class="two"><div>${field(t('date'), 'date', { type: 'date' })}</div><div>${field(t('odometer'), 'odo', { type: 'number', mode: 'numeric', min: 0, ph: n0(Math.max(0, v.odo - 3000)) })}</div></div>`,
+    t('qsFinish'), fd => {
+      const date = fd.get('date'); if (!date) return finish();
+      db.service.push({ ...newRecord(v), kind: 'Oil change', oil: '', filter: '', odo: +fd.get('odo') || v.odo, cost: null, date, garage: '', part: '', note: '' });
+      save(); finish();
+    }, finish);
+}
+
 function viewHome(v) {
   const R = allItems(v), parts = healthParts(v, R), tracked = parts.filter(p => p.s !== 'none'), okN = tracked.filter(p => p.s === 'ok').length;
   const attn = [...parts.filter(p => p.s === 'bad'), ...parts.filter(p => p.s === 'warn')].slice(0, 4);
+  // while few parts are recorded, the free tiles ask about the main ones still missing
+  const ask = tracked.length < 4 ? starterParts(v).filter(k => !tracked.some(p => p.k === k)).slice(0, 4 - attn.length) : [];
+  const askTile = k => `<button class="attn-i" data-act="addService" data-kind="${esc(k)}"><span class="attn-ic">${svg(ICONS[kindIcon(k)] || ICONS.wrench)}</span><span class="attn-n">${esc(partName(k))}</span><span class="attn-s">${esc(t('whenLastDone'))}</span></button>`;
   const health = `<section class="health compact">
     <div class="health-h">${tracked.length ? ring(okN, tracked.length) : ''}<div class="health-t"><h2>${esc(t('healthTitle'))}</h2><p>${esc(tracked.length ? t('healthSub', okN, tracked.length) : t('healthEmpty'))}</p></div></div>
-    ${attn.length ? `<div class="attn">${attn.map(p => `<button class="attn-i ${p.s}" data-act="detail" data-key="${esc(partKey(p))}"><span class="attn-ic">${svg(ICONS[kindIcon(p.k)] || ICONS.wrench)}</span><span class="attn-n">${esc(partName(p.k))}</span><span class="attn-s">${esc(p.it ? whenText(p.it) : t('noRecordYet'))}</span></button>`).join('')}</div>`
+    ${attn.length || ask.length ? `<div class="attn">${attn.map(p => `<button class="attn-i ${p.s}" data-act="detail" data-key="${esc(partKey(p))}"><span class="attn-ic">${svg(ICONS[kindIcon(p.k)] || ICONS.wrench)}</span><span class="attn-n">${esc(partName(p.k))}</span><span class="attn-s">${esc(p.it ? whenText(p.it) : t('noRecordYet'))}</span></button>`).join('')}${ask.map(askTile).join('')}</div>`
       : `<p class="all-ok">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}${esc(t('allOnTrack'))}</p>`}
     <button class="btn quiet wide" data-tab="health">${esc(t('openHealth'))}</button>
   </section>`;
@@ -1061,7 +1138,8 @@ function viewHome(v) {
   const lights = openAlerts(v).filter(a => a !== redLight).map(a => { const l = lightOf(a.code); return `<button class="alert-card ${l.level}" data-act="alertDetail" data-id="${a.id}">${lightArt(l)}<span class="it"><span class="t">${esc(lightName(l))}</span><span class="s">${esc(t('recordedAgo', ago(a.date)))} · ${esc(t('still_' + (a.still || 'on')))}</span></span><span class="chev">${svg(ICONS.chev)}</span></button>`; }).join('');
   // coming up: tests, insurance, licences, warranties and the owner's own reminders
   const upcoming = R.filter(x => x.s !== 'none' && (x.cat !== 'service' || x.reminder)).slice(0, 4);
-  const missingDocs = R.filter(x => x.s === 'none' && x.cat === 'doc');
+  const setupShowing = !v.setupHidden && setupSteps(v).some(x => !x.done);
+  const missingDocs = setupShowing ? [] : R.filter(x => x.s === 'none' && x.cat === 'doc');
   const coming = `<div class="sec-h"><h2>${esc(t('comingUp'))}</h2><button class="link-btn" data-tab="car">${esc(t('seeAll'))}</button></div>
     ${upcoming.length ? `<ul class="list">${upcoming.map(x => itemRow(x)).join('')}</ul>` : ''}
     ${missingDocs.length ? `<button class="setup-card" data-tab="car"><span class="setup-icons">${missingDocs.slice(0, 3).map(x => `<span>${iconOf(x)}</span>`).join('')}</span><span class="it"><span class="t">${esc(t('finishSetup'))}</span><span class="s">${esc(t('papersMissing', missingDocs.length))}</span></span><span class="chev">${svg(ICONS.chev)}</span></button>` : ''}`;
@@ -1074,6 +1152,7 @@ function viewHome(v) {
     <div class="nudge-b"><button class="btn small" data-act="perfShow" data-id="${ps.id}">${esc(t('showMe'))}</button><button class="btn quiet small" data-act="perfHide" data-id="${ps.id}">${esc(t('notNow'))}</button></div></div></section>` : '';
   return `${header(v)}
   ${banner}
+  ${setupCard(v)}
   ${health}
   ${nudge ? nudgeCard(nudge) : ''}
   ${perfAsk}
@@ -1617,7 +1696,8 @@ document.addEventListener('click', e => {
   if (el.dataset.tab) { if (dlg.open) dlg.close(); tab = el.dataset.tab; window.scrollTo(0, 0); return render(); }
   const id = el.dataset.id, v = veh();
   switch (el.dataset.act) {
-    case 'addVehicle': return vehicleForm(null);
+    case 'addVehicle': return quickStart();
+    case 'hideSetup': v.setupHidden = true; save(); return render();
     case 'editVehicle': return vehicleForm(v);
     case 'switch': return switchVehicle();
     case 'example': addExample(); return render();
