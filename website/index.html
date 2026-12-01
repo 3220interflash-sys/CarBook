@@ -11,7 +11,7 @@
 <meta property="og:image" content="img/home.jpg">
 <meta name="theme-color" content="#030B08">
 <link rel="icon" href="img/motorpal-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
 /* MotorPal website (formerly MotorPal). Same brand as the app: black and mint from the logo, Plus Jakarta Sans.
    Layout: one column of full-width bands; each band has a centred inner wrapper. */
@@ -363,6 +363,31 @@ footer { border-top-color: var(--edge); }
 .p-wheel { stroke: #00C47F; stroke-width: 2.4; opacity: 0; }
 @media (max-width: 700px) { .pulse { top: 26px; height: 70px; } }
 @media (prefers-reduced-motion: reduce) { .p-tail, .p-head { display: none; } .p-car, .p-wheel { opacity: 1; } }
+
+/* ---------- Telemetry rules (December 2026, DESIGN.md) ----------
+   Same rules as the app: obsidian page, carbon panels with 1px hairlines, 8px corners on panels and 6px on
+   buttons, badges and icon tiles (no pill buttons), JetBrains Mono for numbers, small uppercase section labels.
+   The owner's exception for the website: it keeps its glows and the neon pulse line. Green stays the original. */
+:root { --bg: #0A0A0A; --soft: #121413; --ink: #FFFFFF; --mut: #8A948E; --line: #1F2421; --edge: #1F2421;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+body { background:
+    radial-gradient(900px 520px at 85% -120px, rgba(0, 196, 127, .18), transparent 70%) no-repeat,
+    linear-gradient(rgba(0, 196, 127, .03) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(0, 196, 127, .03) 1px, transparent 1px) 0 0 / 40px 40px,
+    #0A0A0A; }
+.nav { background: rgba(10, 10, 10, .88); border-bottom: 1px solid #1F2421; }
+.step, .pain, .promise, .person, .how, .say, .fx, .lis, .value, .feature .shot, .badge-float, .dl {
+  background-color: #121413 !important; border: 1px solid #1F2421 !important; border-radius: 8px !important; }
+.step.last { border-color: rgba(0, 196, 127, .45) !important; }
+.final-card, .wallet-float, .chain-note, .covered, .say .a { border-radius: 8px !important; }
+.btn, .nav .btn, .hello span, .faq summary::after { border-radius: 6px !important; }
+.pain .ic, .promise .ic, .person .ic, .fx .ic, .lis .ic, .value .ic, .points .pi, .badge-float .dot, .step .num { border-radius: 6px !important; }
+.eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #8A948E; }
+.eyebrow::before { background: #00A86B; height: 2px; }
+.lead, .pain p, .promise p, .person p, .how p, .say .m, .fx p, .lis p, .value span, .faq details p, footer { color: #8A948E; }
+.wf-big, .wf-row b, .how .n, .step .num, .faq summary::after { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.wf-big { letter-spacing: -0.01em; }
+.faq details { border-color: #1F2421; }
 </style>
 </head>
 <body>

@@ -70,6 +70,14 @@ Do not invent new shades or use Tailwind default `indigo`, `purple`, `cyan`, or 
 6. **NO** decorative hero banners, greeting headers ("Welcome back, Driver!"), or empty-state cartoons.
 7. **NO** bouncy hover animations (`hover:scale-105`). Use crisp `150ms` border or background color transitions only.
 
+#### The owner's decisions on these rules (1 December 2026)
+- **The green stays as the original brand green; do not replace it with `#10A35A`.** Wherever the rules above say `#10A35A`, use the logo's mint `#00A86B` (`marketing/logo/final/`). Keep the app's existing greens for what they already do: the deep mint `#007A51` and the bright mint `#00C47F`. Button text on the mint is the dark `#051B10` (white on `#00A86B` is too faint to read). The 12% tint becomes `rgba(0, 168, 107, 0.12)` and the on-track status `rgba(0, 168, 107, 0.14)` with `#34D38B` text.
+- **The website follows the same rules, with one exception: it keeps its glows and the neon pulse line** (the line that blips and traces the car under the menu bar). Everything else on the website (obsidian colours, hairline borders, 8px and 6px corners, no pill buttons, JetBrains Mono for numbers, uppercase section labels) follows the rules above. In the app itself, the ban on glows still applies.
+
+#### Where these rules live in the code
+- App: the "Telemetry finish" block at the end of `styles.css` (`:root[data-bg="tele"]`), the default background; every phone was moved to it once (storage key `carbook.bg2`). The older finishes (Glow, Deep green, Light) remain as choices under My car > Background until the owner decides to drop them. JetBrains Mono is loaded in `index.html` with system monospace as the offline fallback.
+- Still to do in the app (from section 5 and 6): the fuel log as a sortable table, service records as a timeline, segmented reminder bars, and Lucide icons.
+
 #### Applying these rules in MotorPal (Sri Lanka)
 The rules above win over everything under "Rules so far" where the two disagree. MotorPal is for Sri Lanka, so where the examples above are British, use the Sri Lankan equivalent:
 - Money in rupees (`Rs 8,272`), distance in km (`64,210 km`), fuel economy in km per litre (`13.8 km/L`), electric cars in km per kWh, cost per km instead of cost per mile.

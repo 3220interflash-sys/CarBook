@@ -1259,6 +1259,7 @@ const STRINGS = {
     saySum: (k, c) => (k > 0 ? "Good news: your car is going further on each litre" : k < 0 ? "Your car is going a little less far on each litre" : "Your car is going about as far on each litre as before") + (c < 0 ? ", and each km is costing you less." : c > 0 ? ", and each km is costing you more." : ", and each km costs about the same."),
     perfTitleLast: "Since the last service",
     bgTitle: "Background",
+    bg_tele: "Telemetry",
     bg_glow: "Glow",
     bg_deep: "Deep green",
     bg_light: "Light",

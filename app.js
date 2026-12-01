@@ -1010,9 +1010,11 @@ function header(v) {
 
 // Shown only once a second language has a translation started in strings.js.
 // Page background: deep brand green (default) or the calm light finish. A setting for this phone only.
-const BGS = ['glow', 'deep', 'light'];
-let bg = (() => { try { return localStorage.getItem('carbook.bg') || 'glow'; } catch (e) { return 'glow'; } })();
-function applyBg() { document.documentElement.dataset.bg = bg; document.querySelector('meta[name=theme-color]')?.setAttribute('content', ({ glow: '#030B08', deep: '#06150F' })[bg] || '#EEF3F0'); }
+// Telemetry (DESIGN.md, the owner's rules, December 2026) is the default; every phone moves to it once
+// (a new storage key), and the older finishes stay as choices.
+const BGS = ['tele', 'glow', 'deep', 'light'];
+let bg = (() => { try { return localStorage.getItem('carbook.bg2') || 'tele'; } catch (e) { return 'tele'; } })();
+function applyBg() { document.documentElement.dataset.bg = bg; document.querySelector('meta[name=theme-color]')?.setAttribute('content', ({ tele: '#0A0A0A', glow: '#030B08', deep: '#06150F' })[bg] || '#EEF3F0'); }
 applyBg();
 const bgPicker = () => `<h2>${esc(t('bgTitle'))}</h2><div class="actions" style="margin-top:0">${BGS.map(k => `<button class="btn ${k === bg ? '' : 'quiet'}" data-act="bg" data-bg="${k}" ${k === bg ? 'aria-pressed="true"' : ''}>${esc(t('bg_' + k))}</button>`).join('')}</div>`;
 function langPicker() {
@@ -1717,7 +1719,7 @@ document.addEventListener('click', e => {
     case 'svcDetail': return serviceDetail(id);
     case 'fuelDetail': return fuelDetail(id);
     case 'allFills': return allFills();
-    case 'bg': bg = el.dataset.bg; try { localStorage.setItem('carbook.bg', bg); } catch (e) {} applyBg(); return render();
+    case 'bg': bg = el.dataset.bg; try { localStorage.setItem('carbook.bg2', bg); } catch (e) {} applyBg(); return render();
     case 'serviceList': return serviceList();
     case 'track': return trackForm(el.dataset.comp);
     case 'pickPart': return pickPart(el.dataset.id);

@@ -982,3 +982,138 @@ body { background: var(--bg); color: var(--fg); }
 .qs-dots i.on { background: var(--green); }
 .qs-sub { margin: 0 0 6px; color: var(--mut); line-height: 1.45; }
 .qs-choice { margin-bottom: 6px; }
+
+/* ==========================================================================
+   Telemetry finish (December 2026, the default) — the owner's rules in DESIGN.md.
+   An automotive instrument cluster: obsidian page, carbon panels separated by 1px hairlines, no shadows,
+   no glows, no gradients, 8px corners on panels and 6px on buttons, inputs and badges, numbers in
+   JetBrains Mono with tabular figures, small uppercase section labels. The green stays the logo's
+   original mint #00A86B (dark #051B10 text on it). Status colours: green on track, amber soon, red due,
+   always at 14% behind lighter text. Built on top of everything above, so it only applies to data-bg="tele".
+   ========================================================================== */
+:root[data-bg="tele"] {
+  --bg: #0A0A0A; --surface: #121413; --surface-2: #181D1A; --line: #1F2421;
+  --fg: #FFFFFF; --mut: #8A948E;
+  --green: #00A86B; --green-ink: #34D38B; --green-tint: rgba(0, 168, 107, .12); --on-green: #051B10;
+  --yellow: #00A86B; --yellow-tint: rgba(0, 168, 107, .12); --on-yellow: #051B10;
+  --red: #EF4444; --red-tint: rgba(239, 68, 68, .14); --red-text: #F87171;
+  --amber: #EAB308; --amber-tint: rgba(234, 179, 8, .14); --amber-text: #FACC15;
+  --lift: none; --r: 8px;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+:root[data-bg="tele"] body { background: #0A0A0A; color: #FFFFFF; font-size: 14px; }
+/* no shadows, glows or text glows anywhere */
+:root[data-bg="tele"] *, :root[data-bg="tele"] *::before, :root[data-bg="tele"] *::after { box-shadow: none !important; text-shadow: none !important; }
+:root[data-bg="tele"] .chart .line, :root[data-bg="tele"] .chart .pt, :root[data-bg="tele"] svg [filter] { filter: none !important; }
+
+/* panels: carbon surface, 1px hairline, 8px corners, no gradients */
+:root[data-bg="tele"] :is(.list, .stat, .mini, .chart-card, .light-tile, .alert-card, .light-cta, .glance, .q, .nudge, .perf, .anal, .help-card, .health, .health-top, .grp-t, .vault-t, .setup, .duo-t, .where-row > div, .hero-num, .car-card, .hero, .empty, .setup-card, .chat-head, .composer input) {
+  background: #121413 !important; background-image: none !important; border: 1px solid #1F2421 !important; border-radius: 8px !important; color: #FFFFFF;
+}
+/* panels inside panels: no fill of their own, just the hairline */
+:root[data-bg="tele"] :is(.attn-i, .setup-i, .eq-c, .perf-nums > div, .readout, .w-card, .read-warn, .health.compact .attn-i) {
+  background: transparent !important; border: 1px solid #1F2421 !important; border-radius: 8px !important; color: #FFFFFF;
+}
+:root[data-bg="tele"] .health.compact .attn-s, :root[data-bg="tele"] .health.compact .health-t p, :root[data-bg="tele"] .car-card .car-sub { color: #8A948E; }
+:root[data-bg="tele"] .list li + li { border-top: 1px solid #1F2421; }
+:root[data-bg="tele"] :is(.item, .setup-i, .attn-i, .grp-t, .vault-t, .light-tile, .alert-card, .chipbtn, .btn, .qa .c, #tabs button) { transition: background-color 150ms, border-color 150ms; }
+:root[data-bg="tele"] :is(.item, .setup-i:not(.done), .attn-i, .grp-t, .vault-t, .light-tile, .alert-card):hover { background: #181D1A !important; }
+
+/* page title, no greeting, small uppercase section labels */
+:root[data-bg="tele"] .hello { display: none; }
+:root[data-bg="tele"] .vname, :root[data-bg="tele"] .health-top h1, :root[data-bg="tele"] .lights-h h1, :root[data-bg="tele"] main h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+:root[data-bg="tele"] :is(#view > h2, .sec-h h2, .grp-h, .chips-h, .anal h2, .perf h2, .sub-h, .w-card h4, .explain h4) {
+  font-size: 12px !important; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #8A948E !important;
+}
+:root[data-bg="tele"] .health-t h2, :root[data-bg="tele"] .setup-h h2, :root[data-bg="tele"] .help-h h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+
+/* numbers: JetBrains Mono with tabular figures */
+:root[data-bg="tele"] :is(.hero-num .n, .duo-t .n, .eq-c .n, .perf-nums .n, .d-big, .stat .n, .where-row b, .vault-n, .ring-n, .hero-sub b, .side, .amt, .readout span, .tbl td, .w-km, .kpl-val) { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+:root[data-bg="tele"] :is(.hero-num .n, .duo-t .n, .d-big) { font-size: 28px !important; font-weight: 700; }
+:root[data-bg="tele"] .duo-t.key .n, :root[data-bg="tele"] .eq-c.key .n, :root[data-bg="tele"] .perf-nums > div:last-child .n { color: #FFFFFF; }
+:root[data-bg="tele"] :is(.duo-t.key, .eq-c.key, .perf-nums > div:last-child) { border-color: #00A86B !important; }
+:root[data-bg="tele"] .hero-num .l, :root[data-bg="tele"] .hero-sub { color: #8A948E; }
+:root[data-bg="tele"] .hero-sub { border-top: 1px solid #1F2421; }
+:root[data-bg="tele"] .hero-sub > span + span { border-left: 1px solid #1F2421; }
+:root[data-bg="tele"] .hs-ic { border: 1px solid #1F2421; border-radius: 6px; color: #00A86B; }
+
+/* buttons, inputs and badges: 6px corners, no pills */
+:root[data-bg="tele"] .btn { border-radius: 6px !important; min-height: 48px; }
+:root[data-bg="tele"] .btn:not(.quiet):not(.danger) { background: #00A86B !important; color: #051B10 !important; border: 1px solid #00A86B !important; }
+:root[data-bg="tele"] .btn:not(.quiet):not(.danger):hover { background: #00965F !important; border-color: #00965F !important; }
+:root[data-bg="tele"] .btn.quiet { background: transparent !important; color: #FFFFFF !important; border: 1px solid #1F2421 !important; }
+:root[data-bg="tele"] .btn.quiet:hover { background: #181D1A !important; }
+:root[data-bg="tele"] .health.compact .btn.quiet { color: #FFFFFF !important; }
+:root[data-bg="tele"] :is(.chipbtn, .opt span, .tag, .duo-c, .seg, .seg button, .pill-select, .hero-btn, .bubble-btn, .link-btn, .soon, .covered) { border-radius: 6px !important; }
+:root[data-bg="tele"] .chipbtn { background: transparent !important; border: 1px solid #1F2421 !important; color: #FFFFFF; }
+:root[data-bg="tele"] .opt span { border: 1px solid #1F2421; }
+:root[data-bg="tele"] .opt input:checked + span { border-color: #00A86B; background: rgba(0, 168, 107, .12); color: #34D38B; }
+:root[data-bg="tele"] #dlg input:not([type=file]), :root[data-bg="tele"] #dlg select, :root[data-bg="tele"] .search, :root[data-bg="tele"] .range input, :root[data-bg="tele"] .composer input {
+  background: #0A0A0A !important; border: 1px solid #1F2421 !important; border-radius: 6px !important; color: #FFFFFF;
+}
+:root[data-bg="tele"] #dlg input:focus, :root[data-bg="tele"] #dlg select:focus, :root[data-bg="tele"] .search:focus-within { border-color: #00A86B !important; outline: none; }
+:root[data-bg="tele"] :focus-visible { outline: 2px solid #00A86B; outline-offset: 2px; }
+:root[data-bg="tele"] #dlg input.filled { border-color: #00A86B !important; }
+:root[data-bg="tele"] #dlg input[type=file] { background: #0A0A0A; border: 1px dashed #1F2421; border-radius: 6px; }
+:root[data-bg="tele"] #dlg input[type=file]::file-selector-button { border-radius: 6px; background: #00A86B; color: #051B10; }
+:root[data-bg="tele"] .pill-select { background-color: #121413 !important; border: 1px solid #1F2421; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") !important; }
+
+/* status colours: data and reminders only, 14% behind lighter text */
+:root[data-bg="tele"] :is(.tag.ok, .duo-c.good) { background: rgba(0, 168, 107, .14) !important; color: #34D38B !important; }
+:root[data-bg="tele"] :is(.tag.warn, .duo-c.bad) { background: rgba(234, 179, 8, .14) !important; color: #FACC15 !important; }
+:root[data-bg="tele"] .tag.bad { background: rgba(239, 68, 68, .14) !important; color: #F87171 !important; }
+:root[data-bg="tele"] .duo-c.same { background: #181D1A !important; color: #8A948E !important; }
+
+/* icons in square tiles with 6px corners */
+:root[data-bg="tele"] :is(.ic, .grp-ic, .vault-ic, .attn-ic, .setup-ic, .nudge-ic, .help-av, .car-ic) { border-radius: 6px !important; background: transparent !important; border: 1px solid #1F2421; }
+:root[data-bg="tele"] :is(.ic.ok, .ic.plain, .ic.none, .grp-ic, .vault-ic, .attn-ic, .setup-ic, .nudge-ic, .help-av, .car-ic) { color: #00A86B !important; }
+:root[data-bg="tele"] .ic.bad, :root[data-bg="tele"] .attn-i.bad .attn-ic { color: #F87171 !important; }
+:root[data-bg="tele"] .ic.warn, :root[data-bg="tele"] .attn-i.warn .attn-ic { color: #FACC15 !important; }
+:root[data-bg="tele"] .setup-i.done .setup-ic { background: rgba(0, 168, 107, .14) !important; color: #34D38B !important; }
+
+/* quick buttons, + button and tab bar: square-cornered, flat */
+:root[data-bg="tele"] .qa .c { border-radius: 8px !important; background: #121413 !important; border: 1px solid #1F2421; color: #00A86B !important; }
+:root[data-bg="tele"] .qa:first-child .c { background: #00A86B !important; border-color: #00A86B; color: #051B10 !important; }
+:root[data-bg="tele"] .fab { border-radius: 8px !important; background: #00A86B !important; color: #051B10 !important; }
+:root[data-bg="tele"] #tabs { background: #0A0A0A !important; border-top: 1px solid #1F2421; border-radius: 0 !important; }
+:root[data-bg="tele"] #tabs .in { background: transparent !important; border-radius: 0 !important; }
+:root[data-bg="tele"] #tabs button { color: #8A948E; }
+:root[data-bg="tele"] #tabs button[aria-current="page"] { color: #FFFFFF; }
+:root[data-bg="tele"] #tabs button[aria-current="page"] svg { background: rgba(0, 168, 107, .12) !important; color: #00A86B !important; border-radius: 6px !important; }
+:root[data-bg="tele"] #menu { background: #0A0A0A; border-right: 1px solid #1F2421; }
+:root[data-bg="tele"] #dlg { background: #121413 !important; border: 1px solid #1F2421; border-radius: 8px 8px 0 0 !important; }
+
+/* progress: ring and bars in the brand mint on a hairline track; bars 6px with 2px corners */
+:root[data-bg="tele"] .ring-bg, :root[data-bg="tele"] .health.compact .ring-bg { stroke: #1F2421 !important; }
+:root[data-bg="tele"] .ring-fg, :root[data-bg="tele"] .health.compact .ring-fg { stroke: #00A86B !important; }
+:root[data-bg="tele"] .life { height: 6px; border-radius: 2px; background: #1F2421 !important; }
+:root[data-bg="tele"] .life span { border-radius: 2px; }
+
+/* charts: flat bars, a plain mint line, solid hairline grid, no fade */
+:root[data-bg="tele"] .chart .grid { stroke: #1F2421 !important; stroke-dasharray: none !important; }
+:root[data-bg="tele"] .chart .bar { fill: #FFFFFF !important; opacity: .12 !important; }
+:root[data-bg="tele"] .chart .bar.sel { fill: #00A86B !important; opacity: .55 !important; }
+:root[data-bg="tele"] .chart .line.k, :root[data-bg="tele"] .chart .line { stroke: #00A86B !important; stroke-width: 2 !important; }
+:root[data-bg="tele"] .chart .pt.k, :root[data-bg="tele"] .chart .pt { fill: #0A0A0A !important; stroke: #00A86B !important; stroke-width: 2; }
+:root[data-bg="tele"] .chart .pt.sel { fill: #00A86B !important; }
+:root[data-bg="tele"] .chart .ax { fill: #8A948E !important; font-family: var(--mono); }
+:root[data-bg="tele"] .chart .ax.k { fill: #FFFFFF !important; }
+:root[data-bg="tele"] .chart .cross { stroke: #8A948E !important; opacity: .5 !important; }
+:root[data-bg="tele"] .karea { display: none; }
+:root[data-bg="tele"] .sw.bar { background: #FFFFFF !important; opacity: .25; border-radius: 2px; }
+:root[data-bg="tele"] .sw.ln { background: #00A86B !important; }
+
+/* chat */
+:root[data-bg="tele"] .msg.me .bubble { background: #00A86B !important; color: #051B10 !important; border-radius: 8px !important; }
+:root[data-bg="tele"] .msg.bot .bubble { background: #121413 !important; border: 1px solid #1F2421; border-radius: 8px !important; }
+:root[data-bg="tele"] .avatar, :root[data-bg="tele"] .send { border-radius: 6px !important; }
+:root[data-bg="tele"] .send { background: #00A86B !important; color: #051B10 !important; }
+:root[data-bg="tele"] .avatar { background: #121413 !important; border: 1px solid #1F2421; color: #00A86B !important; }
+:root[data-bg="tele"] .dot-on { background: #00A86B !important; }
+:root[data-bg="tele"] :is(.count, .vchev, #dlg .x, .x, .light-art, .lt-art, .alert-card .la, .menu-btn) { border-radius: 6px !important; }
+:root[data-bg="tele"] .vchev { background: transparent !important; border: 1px solid #1F2421; color: #8A948E; }
+:root[data-bg="tele"] .count { background: #181D1A !important; color: #8A948E !important; font-family: var(--mono); }
+:root[data-bg="tele"] #dlg .x { background: transparent !important; border: 1px solid #1F2421; }
+:root[data-bg="tele"] [data-act="fuelDetail"] .t, :root[data-bg="tele"] .activity .amt, :root[data-bg="tele"] .w-big { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+:root[data-bg="tele"] .dash { border-radius: 6px !important; }
