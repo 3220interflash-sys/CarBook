@@ -19,6 +19,7 @@ const SEG = [
 const head = (W, H, bg) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:PJS;src:url(${font('plus-jakarta-sans/PlusJakartaSans-Light.ttf')});font-weight:300}
 @font-face{font-family:PJS;src:url(${font('plus-jakarta-sans/PlusJakartaSans-Regular.ttf')});font-weight:400}
+@font-face{font-family:PJS;src:url(${font('plus-jakarta-sans/PlusJakartaSans-Bold.ttf')});font-weight:700}
 @font-face{font-family:PJS;src:url(${font('plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf')});font-weight:800}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:PJS,sans-serif;color:#EAF2EE;background:${bg}}
@@ -26,17 +27,22 @@ svg{position:absolute;inset:0}
 </style></head><body>`;
 
 // ---------- profile pictures ----------
-// The dial sits well inside the circle that Instagram, Facebook and LinkedIn cut the picture to.
+// The dial with "MotorPal" below it, sized to sit well inside the circle that Instagram, Facebook and LinkedIn cut the picture to.
 function profile(W, variant) {
-  const s = W * 0.00175, cy = W * 0.545;
+  const s = W * 0.00118, fs = W * 0.118, gap = W * 0.04;
+  const groupH = 293.6 * s + gap + fs * 0.95, top = (W - groupH) / 2;
+  const cy = top + (282 - 110) * s, textTop = cy + (403.6 - 282) * s + gap;
   const g = `transform="translate(${W / 2 - 256 * s} ${cy - 282 * s}) scale(${s})"`;
-  if (variant === 'solid') return head(W, W, '#050505') + `<svg width="${W}" height="${W}"><g ${g}>${SEG.map(d => `<path d="${d}" fill="#00A86B"/>`).join('')}
-    <path d="M256 282 L352 232" stroke="#fff" stroke-width="28" stroke-linecap="round"/><circle cx="256" cy="282" r="30" fill="#fff"/></g></svg></body></html>`;
-  // neon: glowing outlined segments, like the website's pulse line
-  return head(W, W, `radial-gradient(circle at 50% ${cy}px,rgba(0,196,127,.16),transparent 55%),#030B08`) + `<svg width="${W}" height="${W}"><defs>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${2.4 / s * W / 1000}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    <g ${g} filter="url(#glow)">${SEG.map(d => `<path d="${d}" fill="rgba(0,196,127,.22)" stroke="#00C47F" stroke-width="5" stroke-linejoin="round"/>`).join('')}
-    <path d="M256 282 L352 232" stroke="#fff" stroke-width="26" stroke-linecap="round"/><circle cx="256" cy="282" r="28" fill="#fff"/></g></svg></body></html>`;
+  const neon = variant === 'neon';
+  const dial = neon
+    ? `<g ${g} filter="url(#glow)">${SEG.map(d => `<path d="${d}" fill="rgba(0,196,127,.22)" stroke="#00C47F" stroke-width="6" stroke-linejoin="round"/>`).join('')}
+       <path d="M256 282 L352 232" stroke="#fff" stroke-width="26" stroke-linecap="round"/><circle cx="256" cy="282" r="28" fill="#fff"/></g>`
+    : `<g ${g}>${SEG.map(d => `<path d="${d}" fill="#00A86B"/>`).join('')}
+       <path d="M256 282 L352 232" stroke="#fff" stroke-width="28" stroke-linecap="round"/><circle cx="256" cy="282" r="30" fill="#fff"/></g>`;
+  const bg = neon ? `radial-gradient(circle at 50% ${W / 2}px,rgba(0,196,127,.16),transparent 55%),#030B08` : '#050505';
+  return head(W, W, bg) + `<svg width="${W}" height="${W}"><defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${3 / s * W / 1000}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${dial}</svg>
+  <p style="position:absolute;left:0;right:0;top:${textTop}px;text-align:center;line-height:1;font-size:${fs}px;font-weight:700;letter-spacing:-.04em;color:#fff${neon ? `;text-shadow:0 0 ${W * .03}px rgba(0,196,127,.35)` : ''}">Motor<span style="color:${neon ? '#00C47F' : '#00A86B'}">Pal</span></p></body></html>`;
 }
 
 // ---------- covers ----------
