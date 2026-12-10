@@ -13,6 +13,10 @@ const PAL = {
   // more vibrant versions of the owner's three palettes (same hues, richer and brighter)
   rose:   { name: 'Dusty Rose',   s: ['#3D0F24','#7A1A43','#C2366D','#EC6A97','#FFA3C2','#FFE6EF'] },
   copper: { name: 'Burnt Copper', s: ['#3F1A05','#7D300B','#C8501A','#F57A35','#FFAE66','#FFEBD8'] },
+  // second round: vibrant versions of the owner's forest olive, sage and gold, and mocha palettes
+  forest:   { name: 'Forest Olive', s: ['#0F2418','#1E4A33','#3F7A3F','#7DBA5A','#C2E07A','#EEF2DC'] },
+  sagegold: { name: 'Sage and Gold', tint: '#2E5A3A', bright: 3, s: ['#0B1A10','#2C5A35','#4F8A55','#E9B04E','#A6D6A6','#F5E9CF'] },
+  mocha:    { name: 'Mocha', s: ['#1E110A','#4A2814','#9A5A2A','#D99A5E','#F0C08A','#F7EADB'] },
   coral:  { name: 'Sunset Coral', s: ['#3A0A12','#B51D33','#F2414F','#FF6E57','#FFA48C','#FFE5DD'] },
 };
 const hex2rgb = h => [1,3,5].map(i => parseInt(h.substr(i,2),16));
@@ -24,10 +28,10 @@ const toHex = c => '#' + c.map(v => v.toString(16).padStart(2,'0')).join('').toU
 function mapColour(rgb, P) {
   if (P.keep) return rgb;
   const [h,s,l] = rgb2hsl(rgb);
-  const ph = rgb2hsl(hex2rgb(P.s[3]))[0];
+  const ph = rgb2hsl(hex2rgb(P.tint || P.s[3]))[0];
   const green = h >= 85 && h <= 185;
   if (green && s >= .35 && l >= .12) {            // brand greens -> palette shades
-    const i = l < .27 ? 2 : l < .36 ? 3 : 4;
+    const i = l < .27 ? 2 : l < .36 ? 3 : l < .45 ? (P.bright ?? 4) : 4;   // P.bright: which shade the bright mint becomes
     return hex2rgb(P.s[i]);
   }
   if (green && s >= .35) return hsl2rgb([ph, .45, l]);                  // very dark green (button text) -> very dark palette tone

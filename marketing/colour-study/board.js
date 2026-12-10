@@ -7,6 +7,9 @@ const B = {
   green:  { n: 'Current green', sub: 'What MotorPal uses today, for comparison', bg: '#0A0A0A', ink: '#00C47F', s: ['#051B10','#006E47','#007A51','#00A86B','#00C47F','#E6FFF4'], roles: ['Button text','Logo "Pal" on white','Deep mint','Brand mint','Bright mint','Light'] },
   rose:   { n: 'Dusty Rose, vibrant', sub: 'Bright rose pink on a deep plum-black', bg: '#170710', ink: '#FFA3C2', s: ['#3D0F24','#7A1A43','#C2366D','#EC6A97','#FFA3C2','#FFE6EF'] },
   copper: { n: 'Burnt Copper, vibrant', sub: 'Glowing copper on a warm brown-black', bg: '#160A03', ink: '#FFAE66', s: ['#3F1A05','#7D300B','#C8501A','#F57A35','#FFAE66','#FFEBD8'] },
+  forest:   { n: 'Forest Olive, vibrant', sub: 'Bright moss green with a lime glow on a deep forest-black', bg: '#08140D', ink: '#C2E07A', s: ['#0F2418','#1E4A33','#3F7A3F','#7DBA5A','#C2E07A','#EEF2DC'] },
+  sagegold: { n: 'Sage and Gold, vibrant', sub: 'Gold for actions and the logo, sage green alongside, on a green-black', bg: '#08110B', ink: '#E9B04E', neon: '#E9B04E', s: ['#0B1A10','#2C5A35','#4F8A55','#E9B04E','#A6D6A6','#F5E9CF'], roles: ['Button text','Shade','Sage: deep accent','Gold: buttons, rings, logo','Light sage: highlights','Light'] },
+  mocha:    { n: 'Mocha, vibrant', sub: 'Warm caramel on a deep coffee-black', bg: '#140B06', ink: '#F0C08A', s: ['#1E110A','#4A2814','#9A5A2A','#D99A5E','#F0C08A','#F7EADB'] },
   coral:  { n: 'Sunset Coral, vibrant', sub: 'Bright coral on a deep maroon-black', bg: '#170507', ink: '#FFA48C', s: ['#3A0A12','#B51D33','#F2414F','#FF6E57','#FFA48C','#FFE5DD'] },
 };
 const SEG = ['M134.38 403.62 A172.0 172.0 0 0 1 90.76 234.26 L133.03 246.47 A128.0 128.0 0 0 0 165.49 372.51 Z','M99.51 210.62 A172.0 172.0 0 0 1 242.91 110.50 L246.26 154.37 A128.0 128.0 0 0 0 139.54 228.88 Z','M268.11 110.43 A172.0 172.0 0 0 1 412.08 209.73 L372.15 228.22 A128.0 128.0 0 0 0 265.01 154.32 Z','M420.97 233.31 A172.0 172.0 0 0 1 378.32 402.92 L347.03 371.99 A128.0 128.0 0 0 0 378.76 245.77 Z'];
@@ -19,7 +22,7 @@ const logos = P => {
   <div class="lg" style="background:#050505"><div style="width:150px;height:150px;border-radius:35px;background:#050505;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center">${dial(main,'#fff',118)}</div><p>App icon</p></div>
   <div class="lg" style="background:#050505"><div style="display:flex;align-items:center;gap:14px">${dial(main,'#fff',96)}${name(main,'#fff',64)}</div><p>Logo on dark</p></div>
   <div class="lg" style="background:#fff;color:#222"><div style="display:flex;align-items:center;gap:14px"><div style="width:96px;height:96px;border-radius:22px;background:#050505;display:flex;align-items:center;justify-content:center">${dial(main,'#fff',76)}</div>${name(d2,'#0A0A0A',64)}</div><p>Logo on white</p></div>
-  <div class="lg" style="background:radial-gradient(circle,${main}33,transparent 60%),${P.bg}"><div style="width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,${main}2A,transparent 65%),${P.bg};border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">${dial(hi,'#fff',84,true)}${name(hi,'#fff',24)}</div><p>Neon profile picture</p></div>
+  <div class="lg" style="background:radial-gradient(circle,${main}33,transparent 60%),${P.bg}"><div style="width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,${main}2A,transparent 65%),${P.bg};border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">${dial(P.neon || hi,'#fff',84,true)}${name(P.neon || hi,'#fff',24)}</div><p>Neon profile picture</p></div>
   </div>`;
 };
 const ROLES = ['Button text','Shade','Deep accent','Main accent: buttons, rings, charts','Highlights and links','Light'];
@@ -27,6 +30,7 @@ const ROLES = ['Button text','Shade','Deep accent','Main accent: buttons, rings,
   const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
   for (const [k, P] of Object.entries(B)) {
     const d = path.join(OUT, k), roles = P.roles || ROLES;
+    if (!fs.existsSync(path.join(d, 'website.jpg'))) continue;   // only palettes that have screens in this folder
     const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:PJS;font-weight:300;src:url(${b64('plus-jakarta-sans/PlusJakartaSans-Light.ttf')})}
 @font-face{font-family:PJS;font-weight:700;src:url(${b64('plus-jakarta-sans/PlusJakartaSans-Bold.ttf')})}
