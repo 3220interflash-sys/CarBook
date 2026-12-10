@@ -25,8 +25,31 @@ function rgb2hsl([r,g,b]) { r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn
 function hsl2rgb([h,s,l]) { const k=n=>(n+h/30)%12, a=s*Math.min(l,1-l), f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))); return [f(0),f(8),f(4)].map(v=>Math.round(v*255)); }
 const toHex = c => '#' + c.map(v => v.toString(16).padStart(2,'0')).join('').toUpperCase();
 
+// Light version: the palette's lightest shade as the page, white cards, dark text, and darker accents so they stay readable.
+const LIGHT = process.argv[4] === 'light';
+const LACC = { sagegold: ['#B8801C', '#3F7A45'] };   // [buttons and brand, text highlights]; default is the palette's deep accent for both
+function mapLight(rgb, P) {
+  const [h,s,l] = rgb2hsl(rgb), ph = rgb2hsl(hex2rgb(P.tint || P.s[3]))[0];
+  const [acc, ink] = LACC[P.key] || [P.s[2], P.s[2]];
+  const green = h >= 85 && h <= 185;
+  if (green && s >= .35 && l >= .12) return hex2rgb(l < .45 ? acc : ink);
+  if (green && s >= .35) return [255, 255, 255];                        // dark text on mint buttons -> white text on the accent
+  const hx = toHex(rgb);
+  const STATUS = { '#FACC15': '#A16207', '#F87171': '#C81E1E', '#34D38B': ink };
+  if (STATUS[hx]) return hex2rgb(STATUS[hx]);
+  if (green || s < .08) {
+    if (l < .06) return hex2rgb(P.s[5]);                                 // page
+    if (l < .09) return [255, 255, 255];                                 // cards
+    if (l < .115) return hsl2rgb([ph, .35, .95]);                        // hover
+    if (l < .3) return hsl2rgb([ph, .25, .86]);                          // hairlines
+    if (l < .85) return hsl2rgb([ph, .1, Math.max(.3, 1 - l - .05)]);    // secondary text
+    return hsl2rgb([ph, .35, .11]);                                      // white text -> near-black
+  }
+  return rgb;
+}
 function mapColour(rgb, P) {
-  if (P.keep) return rgb;
+  if (P.keep && !LIGHT) return rgb;
+  if (LIGHT) return mapLight(rgb, P);
   const [h,s,l] = rgb2hsl(rgb);
   const ph = rgb2hsl(hex2rgb(P.tint || P.s[3]))[0];
   const green = h >= 85 && h <= 185;
@@ -43,6 +66,7 @@ function mapColour(rgb, P) {
   return rgb;                                      // red, amber, blue status colours stay as they are
 }
 function remap(text, P) {
+  if (LIGHT) text = text.replace(/#fff\b/gi, '#FFFFFF');   // the short code for white text (other short codes are left alone: #fab is the + button's id)
   return text
     .replace(/#([0-9a-fA-F]{6})\b/g, m => toHex(mapColour(hex2rgb(m), P)))
     .replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g, (m, r, g, b, a) => {
@@ -50,7 +74,7 @@ function remap(text, P) {
 }
 
 async function run(key) {
-  const P = PAL[key], dir = path.join(OUT, key); fs.mkdirSync(dir, { recursive: true });
+  const P = { ...PAL[key], key }, dir = path.join(OUT, key + (LIGHT ? '-light' : '')); fs.mkdirSync(dir, { recursive: true });
   const b = await chromium.launch();
   const route = async ctx => ctx.route('**/*', async r => {
     const u = new URL(r.request().url());
