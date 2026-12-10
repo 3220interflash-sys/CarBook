@@ -10,9 +10,10 @@ const FONTCSS = [[400,'Regular'],[500,'Medium'],[600,'SemiBold'],[700,'Bold'],[8
 
 const PAL = {
   green:  { name: 'Current green', keep: true, s: ['#051B10','#006E47','#007A51','#00A86B','#00C47F','#E6FFF4'] },
-  rose:   { name: 'Dusty Rose',   s: ['#381A27','#6E2D40','#98546D','#C27C92','#E7A9BA','#F7E4E9'] },
-  copper: { name: 'Burnt Copper', s: ['#3B1F0E','#6A2E14','#A14E22','#D2693C','#E8A067','#FCE9D8'] },
-  coral:  { name: 'Sunset Coral', s: ['#351016','#A52E36','#E25454','#FF806A','#FFB29D','#FFE5DE'] },
+  // more vibrant versions of the owner's three palettes (same hues, richer and brighter)
+  rose:   { name: 'Dusty Rose',   s: ['#3D0F24','#7A1A43','#C2366D','#EC6A97','#FFA3C2','#FFE6EF'] },
+  copper: { name: 'Burnt Copper', s: ['#3F1A05','#7D300B','#C8501A','#F57A35','#FFAE66','#FFEBD8'] },
+  coral:  { name: 'Sunset Coral', s: ['#3A0A12','#B51D33','#F2414F','#FF6E57','#FFA48C','#FFE5DD'] },
 };
 const hex2rgb = h => [1,3,5].map(i => parseInt(h.substr(i,2),16));
 function rgb2hsl([r,g,b]) { r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2; let h=0, s=0;
@@ -31,7 +32,7 @@ function mapColour(rgb, P) {
   }
   if (green && s >= .35) return hsl2rgb([ph, .45, l]);                  // very dark green (button text) -> very dark palette tone
   if (green || s < .08) {                          // green-black panels, greenish greys, neutral darks -> palette-tinted
-    if (l < .3) return hsl2rgb([ph, Math.max(s, .32), l * 1.15]);
+    if (l < .3) return hsl2rgb([ph, Math.max(s, .5), l * 1.2]);
     if (l < .85) return hsl2rgb([ph, Math.min(Math.max(s, .1), .25), l]);
     return rgb;                                    // whites stay white
   }
