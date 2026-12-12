@@ -17,6 +17,7 @@ New artwork, posts, videos, decks and listing material go in this folder.
 | "Coming soon" story video (10 s, 1080 x 1920: one white dot runs the pulse and draws the gauge, the needle jerks up, then the dot glides off the line, lights the name letter by letter and drops into the label) | `coming-soon/motorpal-coming-soon-story.mp4`; made from `coming-soon/story.html`, rebuild with `node marketing/coming-soon/render-story.js` |
 | "Coming soon" still for all socials (neon pulse tracing the gauge, name, Coming soon): square, 4:5 portrait and 9:16 story | `coming-soon/`; rebuild with `node marketing/coming-soon/make.js` |
 | LinkedIn launch posts (5, with captions) | `linkedin/posts/`, captions in `linkedin/captions.md`; rebuild with `node marketing/linkedin/make.js` |
+| LinkedIn company page text: tagline, About description and the other page fields | `linkedin/company-page.md` |
 | Short videos (three 20-second parts and a 60-second cut) | `video/out/` |
 | One-pagers (CarBook and MotorPal versions) | `one-pager/` |
 | Google Play listing text and images | `play-store/` |
