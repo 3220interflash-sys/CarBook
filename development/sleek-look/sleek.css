@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Sleek finish (mock-up): the owner's reference screen's look on top of the Telemetry finish.
+   Only the look changes: softer green-black page with a faint glow at the top, glossy cards with
+   rounded 18px corners, a soft lift and a thin light edge, tinted icon chips in each item's own
+   colour, glowing mint buttons, pill badges, glowing progress bars and ring, a floating tab bar.
+   Words, numbers, layout and features stay exactly as they are.
+   ========================================================================== */
+html:root[data-bg="tele"] body {
+  background: radial-gradient(120% 50% at 50% -8%, rgba(0, 196, 127, .16), transparent 60%),
+              linear-gradient(180deg, #0D1814 0%, #08110D 55%, #060B09 100%) fixed !important;
+}
+/* glossy cards */
+html:root[data-bg="tele"] :is(.list, .stat, .mini, .chart-card, .light-tile, .alert-card, .light-cta, .glance, .q, .nudge, .perf, .anal, .help-card, .health, .health-top, .grp-t, .vault-t, .setup, .duo-t, .where-row > div, .hero-num, .car-card, .hero, .empty, .setup-card, .chat-head) {
+  background: linear-gradient(165deg, rgba(31, 48, 41, .92) 0%, rgba(17, 27, 23, .94) 55%, rgba(13, 21, 18, .96) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .07) !important; border-radius: 18px !important;
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .06) !important;
+}
+html:root[data-bg="tele"] :is(.attn-i, .setup-i, .eq-c, .perf-nums > div, .readout, .w-card, .read-warn, .health.compact .attn-i) {
+  background: linear-gradient(170deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015)) !important;
+  border: 1px solid rgba(255, 255, 255, .07) !important; border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+}
+html:root[data-bg="tele"] .list li + li { border-top-color: rgba(255, 255, 255, .06) !important; }
+html:root[data-bg="tele"] :is(.item, .attn-i, .grp-t, .vault-t, .light-tile, .alert-card):hover { background: rgba(255, 255, 255, .05) !important; }
+
+/* icon chips tinted in the item's own colour */
+html:root[data-bg="tele"] :is(.attn-ic, .ic, .nudge-ic, .help-av, .hs-ic) {
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent) !important; border-radius: 12px !important;
+  background: color-mix(in srgb, currentColor 13%, transparent) !important;
+  box-shadow: 0 0 18px -6px color-mix(in srgb, currentColor 55%, transparent) !important;
+}
+html:root[data-bg="tele"] .alert-card .dash { border-radius: 12px !important; }
+html:root[data-bg="tele"] .qa .c {
+  border: 1px solid rgba(255, 255, 255, .08) !important; border-radius: 16px !important;
+  background: linear-gradient(165deg, rgba(31, 48, 41, .95), rgba(15, 24, 20, .95)) !important;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .06) !important; color: #19D08C;
+}
+
+/* buttons */
+html:root[data-bg="tele"] .btn { border-radius: 12px !important; }
+html:root[data-bg="tele"] .btn:not(.quiet):not(.danger), html:root[data-bg="tele"] .qa:first-child .c {
+  background: linear-gradient(180deg, #1BD892 0%, #00A86B 100%) !important; border: 0 !important; color: #051B10 !important;
+  box-shadow: 0 8px 22px -8px rgba(0, 196, 127, .7), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+}
+html:root[data-bg="tele"] .btn.quiet, html:root[data-bg="tele"] .chipbtn {
+  background: rgba(255, 255, 255, .04) !important; border: 1px solid rgba(255, 255, 255, .09) !important; border-radius: 12px !important;
+}
+html:root[data-bg="tele"] .fab {
+  border-radius: 18px !important; background: linear-gradient(180deg, #1BD892, #00A86B) !important; color: #051B10 !important;
+  box-shadow: 0 12px 28px -8px rgba(0, 196, 127, .75), inset 0 1px 0 rgba(255, 255, 255, .3) !important;
+}
+html:root[data-bg="tele"] .vchev { border-radius: 10px !important; background: rgba(255, 255, 255, .05) !important; }
+html:root[data-bg="tele"] .link-btn { color: #19D08C !important; }
+
+/* pill badges */
+html:root[data-bg="tele"] :is(.tag, .duo-c, .soon, .covered) { border-radius: 999px !important; padding-left: 12px; padding-right: 12px; }
+
+/* glowing ring and life bars */
+html:root[data-bg="tele"] .ring { overflow: visible; }
+html:root[data-bg="tele"] .ring-fg { filter: drop-shadow(0 0 6px rgba(0, 196, 127, .55)) !important; }
+html:root[data-bg="tele"] .ring-bg { stroke: rgba(255, 255, 255, .07) !important; }
+html:root[data-bg="tele"] .life { height: 6px; border-radius: 99px !important; background: rgba(255, 255, 255, .07) !important; }
+html:root[data-bg="tele"] .life span { border-radius: 99px !important; background: linear-gradient(90deg, #00A86B, #2BE39F) !important; box-shadow: 0 0 10px rgba(0, 196, 127, .55) !important; }
+html:root[data-bg="tele"] .part.warn .life span { background: linear-gradient(90deg, #EAB308, #FACC15) !important; box-shadow: 0 0 10px rgba(234, 179, 8, .5) !important; }
+html:root[data-bg="tele"] .part.bad .life span { background: linear-gradient(90deg, #EF4444, #F87171) !important; box-shadow: 0 0 10px rgba(239, 68, 68, .5) !important; }
+
+/* inputs */
+html:root[data-bg="tele"] :is(#dlg input:not([type=file]), #dlg select, .search, .range input, .composer input, .pill-select) {
+  border-radius: 12px !important; background-color: rgba(255, 255, 255, .04) !important; border-color: rgba(255, 255, 255, .09) !important;
+}
+
+/* tab bar: solid dark glass, the current tab lit up as a soft mint pill */
+html:root[data-bg="tele"] #tabs {
+  background: linear-gradient(180deg, #13201B, #0B1310) !important;
+  border-top: 1px solid rgba(255, 255, 255, .07) !important; box-shadow: 0 -14px 30px -12px rgba(0, 0, 0, .7) !important;
+}
+html:root[data-bg="tele"] #tabs button[aria-current="page"] { color: #2BE39F !important; }
+html:root[data-bg="tele"] #tabs button[aria-current="page"] svg {
+  background: linear-gradient(180deg, rgba(0, 196, 127, .28), rgba(0, 196, 127, .10)) !important; color: #2BE39F !important;
+  border-radius: 12px !important; width: 56px; height: 32px; padding: 4px 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 0 18px -4px rgba(0, 196, 127, .55) !important;
+}
+
+/* pop-up sheets and the side menu: the same glossy panel */
+html:root[data-bg="tele"] #dlg {
+  background: linear-gradient(180deg, #1A2A23 0%, #111C17 40%, #0D1612 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .08) !important; border-bottom: 0 !important; border-radius: 22px 22px 0 0 !important;
+  box-shadow: 0 -20px 50px -10px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .07) !important;
+}
+html:root[data-bg="tele"] #dlg .sheet-h { background: transparent !important; }
+html:root[data-bg="tele"] #dlg :is(.list, .tbl, table) { background: rgba(255, 255, 255, .035) !important; box-shadow: none !important; border-radius: 14px !important; }
+html:root[data-bg="tele"] #dlg .x, html:root[data-bg="tele"] .menu-btn { border-radius: 12px !important; background: rgba(255, 255, 255, .05) !important; border: 1px solid rgba(255, 255, 255, .08) !important; }
+html:root[data-bg="tele"] #dlg input[type=file] { border-radius: 12px !important; background: rgba(255, 255, 255, .03) !important; border-color: rgba(255, 255, 255, .12) !important; }
+html:root[data-bg="tele"] #dlg input[type=file]::file-selector-button { border-radius: 10px; background: linear-gradient(180deg, #1BD892, #00A86B); }
+html:root[data-bg="tele"] #dlg :is(.dash, .light-art, .lt-art, .ic) { border-radius: 14px !important; }
+html:root[data-bg="tele"] #menu {
+  background: linear-gradient(180deg, #14221C 0%, #0C1511 100%) !important; border-right: 1px solid rgba(255, 255, 255, .07) !important;
+  box-shadow: 20px 0 50px -10px rgba(0, 0, 0, .7) !important; border-radius: 0 22px 22px 0;
+}
+html:root[data-bg="tele"] #menu :is(button, a) { border-radius: 12px !important; }
+
+/* chat bubbles */
+html:root[data-bg="tele"] .msg.me .bubble { background: linear-gradient(180deg, #1BD892, #00A86B) !important; border-radius: 16px 16px 4px 16px !important; box-shadow: 0 8px 20px -10px rgba(0, 196, 127, .7) !important; }
+html:root[data-bg="tele"] .msg.bot .bubble { background: linear-gradient(165deg, rgba(31, 48, 41, .95), rgba(15, 24, 20, .95)) !important; border: 1px solid rgba(255, 255, 255, .07) !important; border-radius: 16px 16px 16px 4px !important; }
+html:root[data-bg="tele"] :is(.avatar, .send) { border-radius: 12px !important; }
+html:root[data-bg="tele"] .send { background: linear-gradient(180deg, #1BD892, #00A86B) !important; }
+html:root[data-bg="tele"] .dash { border-radius: 12px !important; }
+html:root[data-bg="tele"] :is(.light-art, .lt-art, .alert-card .la) { border-radius: 14px !important; }
+
+/* charts: the selected month glows, the km/L line glows softly */
+html:root[data-bg="tele"] .chart .bar.sel { opacity: .9 !important; filter: drop-shadow(0 0 6px rgba(0, 196, 127, .6)); }
+html:root[data-bg="tele"] .chart .line { filter: drop-shadow(0 0 4px rgba(0, 196, 127, .6)) !important; }
+html:root[data-bg="tele"] .d-status {
+  background: linear-gradient(170deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015)) !important;
+  border: 1px solid rgba(255, 255, 255, .07) !important; border-radius: 16px !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+}
+html:root[data-bg="tele"] .d-art {
+  border-radius: 16px !important; background: color-mix(in srgb, currentColor 13%, transparent) !important;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent) !important; box-shadow: 0 0 22px -6px color-mix(in srgb, currentColor 55%, transparent) !important;
+}
