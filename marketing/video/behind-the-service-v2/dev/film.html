@@ -4,7 +4,7 @@
 import { buildWorld } from "../assets/world/world.js";
 import { makeDirector } from "../assets/world/director.js";
 const W = buildWorld(document.getElementById("c"));
-const D = makeDirector(W); window.W = W; window.D = D;
+await W.ready; const D = makeDirector(W); window.W = W; window.D = D;
 window.at = (t) => { const t0 = performance.now(); D.renderAt(t); const g = W.renderer.getContext(); g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4)); return performance.now() - t0; };
 window.ready = true;
 </script></body></html>

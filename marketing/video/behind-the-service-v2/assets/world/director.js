@@ -391,7 +391,8 @@ export function makeDirector(W) {
     for (const g of sprung) if (g) g.position.y = heave;
     // floor scroll while driving
     if (floorMap) floorMap.offset.x = (dist / 6) % 1;
-    floor.material.opacity = floorK; floor.material.roughness = lerp(0.62, 0.12, sprayK); floor.material.envMapIntensity = lerp(0.06, 0.5, sprayK); floor.visible = floorK > 0.01;
+    floor.material.opacity = floorK; floor.material.roughness = lerp(W.look === "holo" ? 0.62 : 0.5, 0.12, sprayK); floor.material.envMapIntensity = W.look === "holo" ? lerp(0.06, 0.5, sprayK) : lerp(0.4, 1.1, sprayK); floor.visible = floorK > 0.01;
+    if (W.R.contactShadow) { W.R.contactShadow.visible = floorK > 0.01; W.R.contactShadow.material.opacity = floorK; }
     // FL wheel ghosting for the dive into the brake
     setLook(wheels.FL.userData.spin, { opacity: flGhost, glow: Math.max((1 - flGhost) * 0.3, 0.5 * ringK) });
     for (const k of ["FR", "RR"]) setLook(wheels[k].userData.spin, { glow: 0.5 * ringK });
@@ -477,8 +478,13 @@ export function makeDirector(W) {
     scan.visible = scanK > 0.01; scan.position.set(scanX, 0.72, 0); scan.userData.mat.uniforms.uOpacity.value = scanK;
     // ------------- floor motion (the road moves under a car that stays put)
     // ------------- camera
-    if (!W.holo) { W.holo = makeHolo(W, scene.children.filter(o => o.name !== "floor" && o.name !== "turntable" && !o.isLight)); W.bloom = makeBloom(W.renderer); }
-    W.holo.swapIn(); W.bloom.render(scene, camera, W.renderer.toneMappingExposure); W.holo.swapOut();
+    if (!W.bloom) {
+      if (W.look === "holo") W.holo = makeHolo(W, scene.children.filter(o => o.name !== "floor" && o.name !== "turntable" && !o.isLight));
+      W.bloom = W.look === "holo" ? makeBloom(W.renderer) : makeBloom(W.renderer, 1920, 1080, { strength: 0.32, threshold: 0.95, film: true });
+    }
+    if (W.holo) W.holo.swapIn();
+    W.bloom.render(scene, camera, W.renderer.toneMappingExposure, t);
+    if (W.holo) W.holo.swapOut();
   }
 
   // project a car-space point to the 1920x1080 frame

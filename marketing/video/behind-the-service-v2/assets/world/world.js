@@ -4,6 +4,8 @@ import { makeRenderer, makeEnv, buildStudio } from "./studio.js";
 import { makeMaterials, buildCar, buildTyre, buildWheel, AXLE, DIM, topY } from "./car.js";
 import { partMaterials, buildEngineBay, buildHarness, buildBrakeLines, buildCabin, buildUnderbody } from "./parts.js";
 import { turntable } from "./holo.js";
+import { loadCine } from "./cine.js";
+export const LOOK = "cine"; // "cine": real studio light and materials; "holo": glowing mint lines
 import { xrayMaterial, ownMaterials, setLook, setTransparent, MINT } from "./fx.js";
 
 export function buildWorld(canvas) {
@@ -69,9 +71,11 @@ export function buildWorld(canvas) {
   for (const m of [M.paint, M.glass, M.trim, M.chrome, M.lampF, M.lampR, M.amber, M.drl, R.bonnet.children[1].material]) m.clippingPlanes = [clipSolid];
   for (const m of [xrMat, xrGlass]) { m.clipping = true; m.clippingPlanes = [clipXray]; }
   for (const o of [bay, cabin, under, lines, harness]) o.traverse(c => { if (c.isMesh && c.material && !Array.isArray(c.material)) { if (c.material.isShaderMaterial) c.material.clipping = true; c.material.clippingPlanes = [clipXray]; } });
-  const tt = turntable(); scene.add(tt); R.turntable = tt;
+  const tt = turntable(); scene.add(tt); R.turntable = tt; tt.visible = LOOK === "holo";
   const camera = new THREE.PerspectiveCamera(32, 1920 / 1080, 0.02, 120);
-  return { clipSolid, clipXray, renderer, scene, camera, studio, car, body, shell, M, PM, R, A, env };
+  const W = { clipSolid, clipXray, renderer, scene, camera, studio, car, body, shell, M, PM, R, A, env, look: LOOK };
+  W.ready = LOOK === "cine" ? loadCine(W) : Promise.resolve();
+  return W;
 }
 
 // skin visibility: 0 solid, 1 full X-ray

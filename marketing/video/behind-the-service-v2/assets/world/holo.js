@@ -90,7 +90,7 @@ export function makeHolo(W, roots, { edgeAngle = 24, lineK = 1.0 } = {}) {
 
 // --- bloom: bright parts bleed light, so the lines glow like the reference
 const quadVS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
-export function makeBloom(renderer, w = 1920, h = 1080, { strength = 0.9, threshold = 0.3 } = {}) {
+export function makeBloom(renderer, w = 1920, h = 1080, { strength = 0.9, threshold = 0.3, film = false } = {}) {
   const opts = { type: THREE.HalfFloatType, colorSpace: THREE.LinearSRGBColorSpace };
   const rtScene = new THREE.WebGLRenderTarget(w, h, { ...opts, samples: 4 });
   const levels = [2, 4, 8, 16].map(d => [new THREE.WebGLRenderTarget(w / d, h / d, opts), new THREE.WebGLRenderTarget(w / d, h / d, opts)]);
@@ -103,19 +103,30 @@ export function makeBloom(renderer, w = 1920, h = 1080, { strength = 0.9, thresh
         s += (texture2D(tDiffuse, vUv + uDir * 1.385).rgb + texture2D(tDiffuse, vUv - uDir * 1.385).rgb) * 0.316;
         s += (texture2D(tDiffuse, vUv + uDir * 3.231).rgb + texture2D(tDiffuse, vUv - uDir * 3.231).rgb) * 0.070;
         gl_FragColor = vec4(s, 1.0); }` });
-  const comp = new THREE.ShaderMaterial({ uniforms: { tScene: { value: rtScene.texture }, t1: { value: levels[0][0].texture }, t2: { value: levels[1][0].texture }, t3: { value: levels[2][0].texture }, t4: { value: levels[3][0].texture }, uS: { value: strength }, uExp: { value: 1 } },
+  const comp = new THREE.ShaderMaterial({ uniforms: { tScene: { value: rtScene.texture }, t1: { value: levels[0][0].texture }, t2: { value: levels[1][0].texture }, t3: { value: levels[2][0].texture }, t4: { value: levels[3][0].texture }, uS: { value: strength }, uExp: { value: 1 }, uFilm: { value: film ? 1 : 0 }, uTime: { value: 0 } },
     vertexShader: quadVS, toneMapped: true,
-    fragmentShader: `uniform sampler2D tScene, t1, t2, t3, t4; uniform float uS, uExp; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tScene, t1, t2, t3, t4; uniform float uS, uExp, uFilm, uTime; varying vec2 vUv;
+      float hash(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
       void main(){ vec3 c = texture2D(tScene, vUv).rgb; if (!(c.r + c.g + c.b >= 0.0) || c.r + c.g + c.b > 1e4) c = vec3(0.0);
         vec3 b = texture2D(t1, vUv).rgb * 0.55 + texture2D(t2, vUv).rgb * 0.75 + texture2D(t3, vUv).rgb * 0.9 + texture2D(t4, vUv).rgb * 1.0;
         gl_FragColor = vec4((c + b * uS) * uExp, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
+        if (uFilm > 0.5) {
+          vec3 g = gl_FragColor.rgb;
+          float l = dot(g, vec3(0.299, 0.587, 0.114));
+          g = mix(g, g * vec3(0.94, 1.0, 0.97) + vec3(0.0, 0.006, 0.004), smoothstep(0.5, 0.0, l)); // cool green-black shadows
+          g = mix(g, g * vec3(1.03, 1.0, 0.97), smoothstep(0.45, 1.0, l));                             // slightly warm highlights
+          vec2 q = vUv - 0.5; q.x *= 1.777;
+          g *= mix(1.0, 0.62, smoothstep(0.35, 1.05, length(q)));                                     // vignette
+          g += (hash(vUv * vec2(1920.0, 1080.0) + fract(uTime * 7.31) * 97.0) - 0.5) * 0.035;        // film grain
+          gl_FragColor.rgb = g;
+        }
       }` });
   const pass = (mat, target) => { quad.material = mat; renderer.setRenderTarget(target); renderer.render(qs, qc); };
   return {
     comp,
-    render(scene, camera, exposure = 1) {
+    render(scene, camera, exposure = 1, time = 0) {
       const te = renderer.toneMappingExposure;
       renderer.setRenderTarget(rtScene); renderer.render(scene, camera);
       bright.uniforms.tDiffuse.value = rtScene.texture; pass(bright, levels[0][1]);
@@ -128,7 +139,7 @@ export function makeBloom(renderer, w = 1920, h = 1080, { strength = 0.9, thresh
         blur.uniforms.tDiffuse.value = b.texture; blur.uniforms.uDir.value.set(0, 0); pass(blur, a);
         src = a;
       });
-      comp.uniforms.uExp.value = exposure;
+      comp.uniforms.uExp.value = exposure; comp.uniforms.uTime.value = time;
       renderer.toneMappingExposure = 1;
       pass(comp, null);
       renderer.toneMappingExposure = te;

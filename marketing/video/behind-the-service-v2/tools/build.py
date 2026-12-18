@@ -129,6 +129,7 @@ def world_html():
     const [w, d, T] = await Promise.all([import(new URL("assets/world/world.js", base).href), import(new URL("assets/world/director.js", base).href), import(new URL("assets/js/three.module.min.js", base).href)]);
     if (document.fonts) {{ await document.fonts.load("600 26px 'JetBrains Mono'"); await document.fonts.load("700 30px 'JetBrains Mono'"); }}
     W = w.buildWorld(document.getElementById("world-canvas"));
+    await W.ready;
     D = d.makeDirector(W);
     for (const l of labels) {{ l.p = D.anchors[l.a] ? D.anchors[l.a].clone() : new T.Vector3(...l.a.split(",").map(Number)); if (l.dx < 0) l.el.classList.add("r"); }}
     await W.renderer.compileAsync(W.scene, W.camera);
