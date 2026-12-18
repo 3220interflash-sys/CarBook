@@ -19,6 +19,7 @@ New artwork, posts, videos, decks and listing material go in this folder.
 | LinkedIn launch posts (5, with captions) | `linkedin/posts/`, captions in `linkedin/captions.md`; rebuild with `node marketing/linkedin/make.js` |
 | LinkedIn company page text: tagline, About description and the other page fields | `linkedin/company-page.md` |
 | Short videos (three 20-second parts and a 60-second cut) | `video/out/` |
+| "Behind the Service" YouTube explainer (1 min 36 s, 1920 x 1080, motion graphics only): what is commonly checked, replaced when due, or a separate job across engine, tyres, brakes, electrical, fluids and underbody, then four questions to ask before you leave. Local voice-over, music composed in code, sound design; clean and captioned versions. Concept, script and storyboard in `PRODUCTION.md` | `video/behind-the-service/out/`; HyperFrames project in `video/behind-the-service/` (rebuild steps in `PRODUCTION.md`) |
 | One-pagers (CarBook and MotorPal versions) | `one-pager/` |
 | Google Play listing text and images | `play-store/` |
 | Investor deck | https://claude.ai/artifact/EZeDmWJobdKvvpjmXynyx5 (private until shared) |

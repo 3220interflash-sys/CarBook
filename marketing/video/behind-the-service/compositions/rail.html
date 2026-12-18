@@ -1,0 +1,28 @@
+<template>
+<style>
+#root{position:absolute;inset:0}
+#rail{position:absolute;left:50%;top:1004px;margin-left:-399px;display:flex;gap:9px;opacity:0}
+.seg{width:126px;height:6px;border-radius:2px;background:#1F2421;overflow:hidden}
+.fill{width:100%;height:100%;background:#00A86B}
+</style>
+<div id="root" data-composition-id="rail" data-width="1920" data-height="1080"><div id="rail"><div class="seg" id="rail-g0"><div class="fill" id="rail-f0"></div></div><div class="seg" id="rail-g1"><div class="fill" id="rail-f1"></div></div><div class="seg" id="rail-g2"><div class="fill" id="rail-f2"></div></div><div class="seg" id="rail-g3"><div class="fill" id="rail-f3"></div></div><div class="seg" id="rail-g4"><div class="fill" id="rail-f4"></div></div><div class="seg" id="rail-g5"><div class="fill" id="rail-f5"></div></div></div></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".fill", {scaleX: 0, transformOrigin: "0% 50%"}, {scaleX: 0, duration: 0.01}, 0);
+tl.fromTo("#rail", {opacity: 0}, {opacity: 1, duration: 0.5, ease: "power2.out"}, 0.3);
+tl.to("#rail-f0", {scaleX: 1, duration: 0.5, ease: "power3.out"}, 0.400);
+tl.to("#rail-f1", {scaleX: 1, duration: 0.5, ease: "power3.out"}, 12.667);
+tl.to("#rail-f0", {backgroundColor: "#006E47", duration: 0.4}, 12.567);
+tl.to("#rail-f2", {scaleX: 1, duration: 0.5, ease: "power3.out"}, 23.400);
+tl.to("#rail-f1", {backgroundColor: "#006E47", duration: 0.4}, 23.300);
+tl.to("#rail-f3", {scaleX: 1, duration: 0.5, ease: "power3.out"}, 35.267);
+tl.to("#rail-f2", {backgroundColor: "#006E47", duration: 0.4}, 35.167);
+tl.to("#rail-f4", {scaleX: 1, duration: 0.5, ease: "power3.out"}, 46.367);
+tl.to("#rail-f3", {backgroundColor: "#006E47", duration: 0.4}, 46.267);
+tl.to("#rail-f5", {scaleX: 1, duration: 0.5, ease: "power3.out"}, 56.467);
+tl.to("#rail-f4", {backgroundColor: "#006E47", duration: 0.4}, 56.367);
+
+tl.to("#rail", {opacity: 0, duration: 0.4, ease: "power2.in"}, 66.017);
+window.__timelines["rail"] = tl;
+</script>
+</template>

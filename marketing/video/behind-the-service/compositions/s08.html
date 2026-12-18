@@ -1,0 +1,127 @@
+<template>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#FFFFFF}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.ld{fill:none;stroke:#00A86B;stroke-width:1.5;stroke-dasharray:100 120;stroke-dashoffset:110}
+.ldot{fill:#00A86B;opacity:0}
+.drw{stroke-dasharray:100 120;stroke-dashoffset:110}
+.lb{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:10px;white-space:nowrap}
+.lb.r{align-items:flex-end}
+.lt{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:30px;letter-spacing:.08em;color:#FFFFFF;opacity:0}
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:23px;letter-spacing:.06em;padding:7px 12px 7px 10px;border-radius:6px;opacity:0;line-height:1}
+.tg svg{width:22px;height:22px;flex:none}
+.tg.chk{border:1.5px solid #00A86B;color:#34D38B}
+.tg.rep{background:#00A86B;color:#051B10;border:1.5px solid #00A86B}
+.tg.sep{border:1.5px dashed #8A948E;color:#C9D1CC}
+.chap{position:absolute;left:120px;top:96px;display:flex;flex-direction:column;gap:14px}
+.chap .k{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:22px;letter-spacing:.14em;color:#00A86B;opacity:0}
+.chap .t{font-weight:700;font-size:76px;letter-spacing:-.02em;line-height:1;display:flex;gap:20px}
+.chap .t span{opacity:0}
+.h{opacity:0}
+.mono{font-family:'JetBrains Mono',monospace}
+#s08-cr-body{stroke-dasharray:none}
+.q{position:absolute;left:1000px;display:flex;align-items:center;gap:26px}
+.q .qt{font-weight:700;font-size:42px;letter-spacing:-.01em;opacity:0;white-space:nowrap}
+.q .bx{stroke-dasharray:100 120;stroke-dashoffset:110}
+.q .tk{stroke-dasharray:100 120;stroke-dashoffset:110}</style>
+<div id="root" data-composition-id="s08" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div id="s08-cam" class="cam">
+ <svg class="full" viewBox="0 0 1920 1080">
+  <g id="s08-car"><g transform="translate(130 300) scale(0.46)"><g id="s08-cr"><path id="s08-cr-body" d="M160 410 L259 410 A135 135 0 0 1 501 410 L1099 410 A135 135 0 0 1 1341 410 L1520 410 C1541 408 1549 396 1547 372 L1541 330 C1537 305 1521 293 1491 287 L1196 252 C1118 199 1058 160 998 150 L662 146 C601 150 561 171 503 210 L470 238 L232 262 C191 268 166 285 159 315 L153 380 C153 398 156 408 160 410 Z" fill="#101311" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" pathLength="100" class="drw"/><path id="s08-cr-glass" d="M548 236 C590 196 626 172 674 168 L840 166 L840 246 Z M862 166 L990 168 C1040 175 1088 206 1140 247 L862 247 Z" fill="#0c100e" stroke="#3a443e" stroke-width="1.5"/><path id="s08-cr-det" d="M560 262 L560 404 M850 255 L850 404 M1092 258 L1092 404 M232 300 C500 292 1100 290 1500 306 M1035 236 L1100 236 L1108 252 L1040 254 Z M650 330 L700 330 M935 330 L985 330" fill="none" stroke="#3a443e" stroke-width="1.5"/><path id="s08-cr-lf" d="M1468 296 L1530 305 C1537 312 1538 322 1534 330 L1490 326 Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><path id="s08-cr-lr" d="M164 300 L205 294 L200 326 L158 330 Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><g id="s08-cr-w0"><circle cx="380" cy="470" r="112.0" fill="#0d0f0e" stroke="#2a312d" stroke-width="2"/><circle cx="380" cy="470" r="102.0" fill="none" stroke="#1b201d" stroke-width="6.0"/><g id="s08-cr-w0-rim" class=""><circle cx="380" cy="470" r="80.0" fill="#121413" stroke="#8A948E" stroke-width="2"/><path d="M375.2 441.8 L358.1 399.3 L401.9 399.3 L384.8 441.8Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><path d="M405.3 456.7 L440.5 427.4 L454.0 469.0 L408.3 465.9Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><path d="M400.5 490.0 L439.2 514.3 L403.9 540.0 L392.7 495.6Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><path d="M367.3 495.6 L356.1 540.0 L320.8 514.3 L359.5 490.0Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><path d="M351.7 465.9 L306.0 469.0 L319.5 427.4 L354.7 456.7Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><circle cx="380" cy="470" r="22.0" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/></g></g><g id="s08-cr-w1"><circle cx="1220" cy="470" r="112.0" fill="#0d0f0e" stroke="#2a312d" stroke-width="2"/><circle cx="1220" cy="470" r="102.0" fill="none" stroke="#1b201d" stroke-width="6.0"/><g id="s08-cr-w1-rim" class=""><circle cx="1220" cy="470" r="80.0" fill="#121413" stroke="#8A948E" stroke-width="2"/><path d="M1215.2 441.8 L1198.1 399.3 L1241.9 399.3 L1224.8 441.8Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><path d="M1245.3 456.7 L1280.5 427.4 L1294.0 469.0 L1248.3 465.9Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><path d="M1240.5 490.0 L1279.2 514.3 L1243.9 540.0 L1232.7 495.6Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><path d="M1207.3 495.6 L1196.1 540.0 L1160.8 514.3 L1199.5 490.0Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><path d="M1191.7 465.9 L1146.0 469.0 L1159.5 427.4 L1194.7 456.7Z" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><circle cx="1220" cy="470" r="22.0" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/></g></g></g></g></g>
+  <line x1="120" y1="571" x2="960" y2="571" stroke="#1F2421" stroke-width="2"/>
+  <path id="s08-k0" class="ld" pathLength="100" d="M305 516 L212 720"/><path id="s08-k1" class="ld" pathLength="100" d="M388 484 L340 720"/><path id="s08-k2" class="ld" pathLength="100" d="M691 539 L468 720"/><path id="s08-k3" class="ld" pathLength="100" d="M742 438 L596 720"/><path id="s08-k4" class="ld" pathLength="100" d="M783 452 L724 720"/><path id="s08-k5" class="ld" pathLength="100" d="M829 466 L852 720"/><g id="s08-i0"><rect x="160" y="720" width="104" height="104" rx="8" fill="#121413" stroke="#00A86B" stroke-width="1.5"/><g transform="translate(177 737) scale(0.7)"><circle fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="46" cy="54" r="36"/><circle fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="46" cy="54" r="14"/><path fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M64 16 C84 22 94 40 92 58 L80 58 C80 44 74 32 60 26 Z"/></g><text x="212" y="856" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="20" letter-spacing="0.5" fill="#FFFFFF">BRAKES</text></g><g id="s08-i1"><rect x="288" y="720" width="104" height="104" rx="8" fill="#121413" stroke="#00A86B" stroke-width="1.5"/><g transform="translate(305 737) scale(0.7)"><path fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 18 H80 M20 94 H80"/><path fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M30 26 L30 37 L70 44 L30 51 L70 58 L30 65 L70 72 L30 79 L70 86 L70 88"/><path fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M50 18 V94" stroke-dasharray="4 5"/></g><text x="340" y="856" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="20" letter-spacing="0.5" fill="#FFFFFF">SUSPENSION</text></g><g id="s08-i2"><rect x="416" y="720" width="104" height="104" rx="8" fill="#121413" stroke="#00A86B" stroke-width="1.5"/><g transform="translate(433 737) scale(0.7)"><circle fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="50" r="40"/><circle fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="50" r="22"/><circle fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="50" r="5"/><path fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M90.0 50.0 L96.0 50.0 M84.6 70.0 L89.8 73.0 M70.0 84.6 L73.0 89.8 M50.0 90.0 L50.0 96.0 M30.0 84.6 L27.0 89.8 M15.4 70.0 L10.2 73.0 M10.0 50.0 L4.0 50.0 M15.4 30.0 L10.2 27.0 M30.0 15.4 L27.0 10.2 M50.0 10.0 L50.0 4.0 M70.0 15.4 L73.0 10.2 M84.6 30.0 L89.8 27.0 "/></g><text x="468" y="856" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="20" letter-spacing="0.5" fill="#FFFFFF">TYRES</text></g><g id="s08-i3"><rect x="544" y="720" width="104" height="104" rx="8" fill="#121413" stroke="#00A86B" stroke-width="1.5"/><g transform="translate(561 737) scale(0.7)"><path fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M18 38 H72 V74 H18 Z M26 38 V28 H64 V38 M72 50 H84 V62 H72 M18 50 H10 V62 H18"/><circle fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="45" cy="58" r="9"/></g><text x="596" y="856" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="20" letter-spacing="0.5" fill="#FFFFFF">ENGINE</text></g><g id="s08-i4"><rect x="672" y="720" width="104" height="104" rx="8" fill="#121413" stroke="#00A86B" stroke-width="1.5"/><g transform="translate(689 737) scale(0.7)"><rect fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="12" y="30" width="76" height="50" rx="5"/><path fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 30 V22 H36 V30 M64 30 V22 H76 V30"/><path fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 55 H36 M30 49 V61 M64 55 H76"/></g><text x="724" y="856" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="20" letter-spacing="0.5" fill="#FFFFFF">ELECTRICAL</text></g><g id="s08-i5"><rect x="800" y="720" width="104" height="104" rx="8" fill="#121413" stroke="#00A86B" stroke-width="1.5"/><g transform="translate(817 737) scale(0.7)"><path fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M50 12 C50 12 22 46 22 62 A28 28 0 0 0 78 62 C78 46 50 12 50 12 Z"/><path fill="none" stroke="#00A86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M32 64 C40 58 46 70 54 64 S66 60 68 64"/></g><text x="852" y="856" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="20" letter-spacing="0.5" fill="#FFFFFF">FLUIDS</text></g>
+ </svg>
+</div>
+<div id="s08-kick" class="mono" style="position:absolute;left:1000px;top:240px;font-weight:600;font-size:28px;letter-spacing:.2em;color:#00A86B;opacity:0">BEFORE YOU LEAVE, ASK</div>
+<div id="s08-q0" class="q" style="top:330px"><svg width="52" height="52" viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="6" fill="none" stroke="#00A86B" stroke-width="2.5" class="bx" pathLength="100"/><path d="M14 27 l8 8 l16 -18" fill="none" stroke="#00C47F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="tk" pathLength="100"/></svg><span class="qt">WHAT WAS CHECKED?</span></div><div id="s08-q1" class="q" style="top:468px"><svg width="52" height="52" viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="6" fill="none" stroke="#00A86B" stroke-width="2.5" class="bx" pathLength="100"/><path d="M14 27 l8 8 l16 -18" fill="none" stroke="#00C47F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="tk" pathLength="100"/></svg><span class="qt">WHAT WAS REPLACED?</span></div><div id="s08-q2" class="q" style="top:606px"><svg width="52" height="52" viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="6" fill="none" stroke="#00A86B" stroke-width="2.5" class="bx" pathLength="100"/><path d="M14 27 l8 8 l16 -18" fill="none" stroke="#00C47F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="tk" pathLength="100"/></svg><span class="qt">WERE ANY ISSUES FOUND?</span></div><div id="s08-q3" class="q" style="top:744px"><svg width="52" height="52" viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="6" fill="none" stroke="#00A86B" stroke-width="2.5" class="bx" pathLength="100"/><path d="M14 27 l8 8 l16 -18" fill="none" stroke="#00C47F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="tk" pathLength="100"/></svg><span class="qt">WHAT NEEDS ATTENTION NEXT?</span></div>
+
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+const $ = (s) => document.querySelectorAll(s);
+function D(sel, t, d, e){ tl.to(sel, {strokeDashoffset: 0, duration: d || 0.6, ease: e || "power2.inOut"}, t); }
+function UND(sel, t, d){ tl.to(sel, {strokeDashoffset: 110, duration: d || 0.3, ease: "power2.in"}, t); }
+function IN(sel, t, d){ tl.fromTo(sel, {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: d || 0.25, ease: "power4.out"}, t); }
+function OUT(sel, t, d){ tl.to(sel, {opacity: 0, filter: "blur(6px)", duration: d || 0.2, ease: "power2.in"}, t); }
+function FADE(sel, t, o, d){ tl.to(sel, {opacity: o, duration: d || 0.4, ease: "power2.inOut"}, t); }
+function LB(id, t){
+  if (document.getElementById(id + "-ld")) {
+  D("#" + id + "-ld", t, 0.35, "power3.out");
+  tl.fromTo("#" + id + "-dot", {opacity: 0, scale: 0.2, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.2, ease: "expo.out"}, t);
+  }
+  if ($("#" + id + " .lt").length) tl.fromTo("#" + id + " .lt", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, t + 0.22);
+  if ($("#" + id + " .tg").length) tl.fromTo("#" + id + " .tg", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.35, ease: "expo.out"}, t + 0.42);
+}
+function LBOUT(id, t){
+  const parts = $("#" + id + " .lt, #" + id + " .tg");
+  if (parts.length) tl.to(parts, {opacity: 0, duration: 0.2, ease: "power2.in"}, t);
+  if (document.getElementById(id + "-ld")) {
+  tl.to("#" + id + "-dot", {opacity: 0, duration: 0.2, ease: "power2.in"}, t);
+  tl.to("#" + id + "-ld", {strokeDashoffset: -100, duration: 0.25, ease: "power2.in"}, t);
+  }
+}
+function SPIN(sel, ox, oy, deg, t0, dur, ease){
+  tl.fromTo(sel, {rotation: 0, svgOrigin: ox + " " + oy}, {rotation: deg, svgOrigin: ox + " " + oy, duration: dur, ease: ease || "none"}, t0);
+}
+function FLOW(sel, t0, dur, dist){ tl.fromTo(sel, {strokeDashoffset: 0}, {strokeDashoffset: -dist, duration: dur, ease: "none"}, t0); }
+function CHAP(p, t, hold){
+  tl.fromTo("#" + p + "-chap .k", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out"}, t);
+  tl.fromTo("#" + p + "-chap .t span", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.07, ease: "power4.out"}, t + 0.1);
+  tl.to(["#" + p + "-chap .k", "#" + p + "-chap .t span"], {opacity: 0, filter: "blur(6px)", duration: 0.22, stagger: 0.03, ease: "power2.in"}, t + hold);
+}
+
+
+tl.fromTo("#s08-cam", {opacity: 0, scale: 1.12, transformOrigin: "560px 470px"}, {opacity: 1, scale: 1, duration: 0.9, ease: "power3.out"}, 0);
+// six systems gather into one picture under the car
+tl.fromTo("#s08-i0", {x: -360, y: 180, opacity: 0}, {x: 0, y: 0, opacity: 1, duration: 0.9, ease: "expo.out"}, 0.40);
+D("#s08-k0", 1.10, 0.4, "power3.out");
+tl.fromTo("#s08-i1", {x: 12, y: 580, opacity: 0}, {x: 0, y: 0, opacity: 1, duration: 0.9, ease: "expo.out"}, 0.52);
+D("#s08-k1", 1.18, 0.4, "power3.out");
+tl.fromTo("#s08-i2", {x: 284, y: 580, opacity: 0}, {x: 0, y: 0, opacity: 1, duration: 0.9, ease: "expo.out"}, 0.64);
+D("#s08-k2", 1.26, 0.4, "power3.out");
+tl.fromTo("#s08-i3", {x: 456, y: -1020, opacity: 0}, {x: 0, y: 0, opacity: 1, duration: 0.9, ease: "expo.out"}, 0.76);
+D("#s08-k3", 1.34, 0.4, "power3.out");
+tl.fromTo("#s08-i4", {x: 728, y: -1020, opacity: 0}, {x: 0, y: 0, opacity: 1, duration: 0.9, ease: "expo.out"}, 0.88);
+D("#s08-k4", 1.42, 0.4, "power3.out");
+tl.fromTo("#s08-i5", {x: 800, y: 480, opacity: 0}, {x: 0, y: 0, opacity: 1, duration: 0.9, ease: "expo.out"}, 1.00);
+D("#s08-k5", 1.50, 0.4, "power3.out");
+
+tl.fromTo("#s08-kick", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.5, ease: "expo.out"}, 1.472);
+
+D("#s08-q0 .bx", 3.061, 0.35, "power2.out");
+tl.fromTo("#s08-q0 .qt", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 3.211);
+D("#s08-q0 .tk", 3.561, 0.3, "power2.out");
+
+D("#s08-q1 .bx", 4.084, 0.35, "power2.out");
+tl.fromTo("#s08-q1 .qt", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 4.234);
+D("#s08-q1 .tk", 4.584, 0.3, "power2.out");
+
+D("#s08-q2 .bx", 5.241, 0.35, "power2.out");
+tl.fromTo("#s08-q2 .qt", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 5.391);
+D("#s08-q2 .tk", 5.741, 0.3, "power2.out");
+
+D("#s08-q3 .bx", 6.549, 0.35, "power2.out");
+tl.fromTo("#s08-q3 .qt", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 6.699);
+D("#s08-q3 .tk", 7.049, 0.3, "power2.out");
+
+// a last sweep along the six systems while the questions are read
+tl.to("[id^='s08-i'] rect", {stroke: "#00C47F", strokeWidth: 3, duration: 0.2, stagger: 0.12}, 7.999);
+tl.to("[id^='s08-i'] rect", {stroke: "#00A86B", strokeWidth: 1.5, duration: 0.4, stagger: 0.12}, 8.299);
+tl.to(["#s08-cam", "#s08-kick", ".q"], {opacity: 0, duration: 0.45, ease: "power2.in"}, 10.9667);
+
+window.__timelines["s08"] = tl;
+</script>
+</template>

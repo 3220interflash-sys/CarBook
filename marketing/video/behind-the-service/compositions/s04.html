@@ -1,0 +1,178 @@
+<template>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#FFFFFF}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.ld{fill:none;stroke:#00A86B;stroke-width:1.5;stroke-dasharray:100 120;stroke-dashoffset:110}
+.ldot{fill:#00A86B;opacity:0}
+.drw{stroke-dasharray:100 120;stroke-dashoffset:110}
+.lb{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:10px;white-space:nowrap}
+.lb.r{align-items:flex-end}
+.lt{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:30px;letter-spacing:.08em;color:#FFFFFF;opacity:0}
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:23px;letter-spacing:.06em;padding:7px 12px 7px 10px;border-radius:6px;opacity:0;line-height:1}
+.tg svg{width:22px;height:22px;flex:none}
+.tg.chk{border:1.5px solid #00A86B;color:#34D38B}
+.tg.rep{background:#00A86B;color:#051B10;border:1.5px solid #00A86B}
+.tg.sep{border:1.5px dashed #8A948E;color:#C9D1CC}
+.chap{position:absolute;left:120px;top:96px;display:flex;flex-direction:column;gap:14px}
+.chap .k{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:22px;letter-spacing:.14em;color:#00A86B;opacity:0}
+.chap .t{font-weight:700;font-size:76px;letter-spacing:-.02em;line-height:1;display:flex;gap:20px}
+.chap .t span{opacity:0}
+.h{opacity:0}
+.mono{font-family:'JetBrains Mono',monospace}
+</style>
+<div id="root" data-composition-id="s04" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div id="s04-cam" class="cam">
+ <svg class="full" viewBox="0 0 1920 1080">
+  <defs><radialGradient id="s04-dg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#3a403c"/><stop offset=".7" stop-color="#232825"/><stop offset="1" stop-color="#161a18"/></radialGradient></defs>
+  <g id="s04-dw">
+   <g id="s04-disc"><circle cx="720" cy="520" r="330" fill="url(#s04-dg)" stroke="#8A948E" stroke-width="2"/>
+    <circle cx="720" cy="520" r="192" fill="none" stroke="#3a443e" stroke-width="2"/><circle cx="950.0" cy="520.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="942.2" cy="579.5" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="919.2" cy="635.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="882.6" cy="682.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="835.0" cy="719.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="779.5" cy="742.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="720.0" cy="750.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="660.5" cy="742.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="605.0" cy="719.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="557.4" cy="682.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="520.8" cy="635.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="497.8" cy="579.5" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="490.0" cy="520.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="497.8" cy="460.5" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="520.8" cy="405.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="557.4" cy="357.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="605.0" cy="320.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="660.5" cy="297.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="720.0" cy="290.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="779.5" cy="297.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="835.0" cy="320.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="882.6" cy="357.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="919.2" cy="405.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="942.2" cy="460.5" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="982.7" cy="554.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="964.8" cy="621.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="930.2" cy="681.3" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="881.3" cy="730.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="821.4" cy="764.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="754.6" cy="782.7" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="685.4" cy="782.7" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="618.6" cy="764.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="558.7" cy="730.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="509.8" cy="681.3" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="475.2" cy="621.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="457.3" cy="554.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="457.3" cy="485.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="475.2" cy="418.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="509.8" cy="358.7" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="558.7" cy="309.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="618.6" cy="275.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="685.4" cy="257.3" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="754.6" cy="257.3" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="821.4" cy="275.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="881.3" cy="309.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="930.2" cy="358.7" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="964.8" cy="418.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="982.7" cy="485.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1020.0" cy="520.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1009.8" cy="597.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="979.8" cy="670.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="932.1" cy="732.1" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="870.0" cy="779.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="797.6" cy="809.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="720.0" cy="820.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="642.4" cy="809.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="570.0" cy="779.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="507.9" cy="732.1" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="460.2" cy="670.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="430.2" cy="597.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="420.0" cy="520.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="430.2" cy="442.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="460.2" cy="370.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="507.9" cy="307.9" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="570.0" cy="260.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="642.4" cy="230.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="720.0" cy="220.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="797.6" cy="230.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="870.0" cy="260.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="932.1" cy="307.9" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="979.8" cy="370.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1009.8" cy="442.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/>
+    <circle cx="720" cy="520" r="160" fill="#121413" stroke="#8A948E" stroke-width="2"/><circle cx="720.0" cy="422.0" r="17" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/><circle cx="813.2" cy="489.7" r="17" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/><circle cx="777.6" cy="599.3" r="17" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/><circle cx="662.4" cy="599.3" r="17" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/><circle cx="626.8" cy="489.7" r="17" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/>
+    <circle cx="720" cy="520" r="52" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/></g>
+   <path id="s04-scan" d="M1002.3 357.0 A326 326 0 0 1 1041.0 576.6 L913.0 554.0 A196 196 0 0 0 889.7 422.0 Z" fill="#00C47F" opacity="0"/>
+   <g id="s04-cal"><path d="M797.3 156.1 A372 372 0 0 1 1081.0 430.0 L962.6 459.5 A250 250 0 0 0 772.0 275.5 Z" fill="#121413" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="836.3" cy="200.5" r="10" fill="#1b201d" stroke="#8A948E" stroke-width="2"/>
+    <circle cx="1035.2" cy="392.6" r="10" fill="#1b201d" stroke="#8A948E" stroke-width="2"/></g>
+  </g>
+  <g id="s04-tank" opacity="0">
+   <path d="M1150 170 L1260 170 L1254 280 L1156 280 Z" fill="#0f1513" stroke="#8A948E" stroke-width="2"/>
+   <rect x="1180" y="150" width="50" height="22" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/>
+   <rect id="s04-lvl" x="1158" y="205" width="94" height="73" fill="#00A86B" opacity=".35"/>
+   <line x1="1144" y1="198" x2="1156" y2="198" stroke="#FFFFFF" stroke-width="2"/><line x1="1144" y1="254" x2="1156" y2="254" stroke="#FFFFFF" stroke-width="2"/>
+   <text x="1138" y="204" text-anchor="end" font-family="JetBrains Mono" font-size="16" fill="#8A948E">MAX</text>
+   <text x="1138" y="260" text-anchor="end" font-family="JetBrains Mono" font-size="16" fill="#8A948E">MIN</text>
+  </g>
+  <path id="s04-line" d="M1205 280 C1205 260 1010 250 990 300" fill="none" stroke="#3a443e" stroke-width="5"/>
+  <path id="s04-lineh" d="M1205 280 C1205 260 1010 250 990 300" fill="none" stroke="#00A86B" stroke-width="2.5" pathLength="100" class="drw"/>
+  <path id="s04-pulse" d="M990 300 C1010 250 1205 260 1205 280 C1205 60 1600 40 2000 60" fill="none" stroke="#00C47F" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="4 200" stroke-dashoffset="4"/><g id="s04-sec" opacity="0">
+   <rect x="1260" y="290" width="340" height="440" rx="8" fill="#0e110f" stroke="#1F2421" stroke-width="1.5"/>
+   <text x="1280" y="324" font-family="JetBrains Mono" font-weight="500" font-size="18" letter-spacing="2.5" fill="#8A948E">SECTION</text>
+   <rect x="1416" y="360" width="28" height="330" fill="#2a2f2c" stroke="#8A948E" stroke-width="1.5"/>
+   <line id="s04-secf" x1="1430" y1="360" x2="1430" y2="690" stroke="#4a554e" stroke-width="20" stroke-dasharray="6 10"/>
+   <path id="s04-calL" d="M1390 400 L1280 400 L1280 610 L1390 610" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+   <path id="s04-calR" d="M1470 400 L1580 400 L1580 610 L1470 610" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+   <g id="s04-padL"><rect x="1330" y="430" width="40" height="150" rx="3" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><rect x="1368" y="436" width="18" height="138" rx="2" fill="#00A86B" id="s04-lin1"/></g>
+   <g id="s04-padR"><rect x="1490" y="430" width="40" height="150" rx="3" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><rect x="1474" y="436" width="18" height="138" rx="2" fill="#00A86B" id="s04-lin2"/></g>
+   <g id="s04-pist"><rect x="1290" y="460" width="36" height="90" rx="4" fill="#121413" stroke="#8A948E" stroke-width="1.5"/></g>
+  </g><rect x="1600" y="612" width="24" height="8" rx="2" fill="#00A86B" class="s04-wseg" opacity="0"/><rect x="1630" y="612" width="24" height="8" rx="2" fill="#00A86B" class="s04-wseg" opacity="0"/><rect x="1660" y="612" width="24" height="8" rx="2" fill="#00A86B" class="s04-wseg" opacity="0"/><rect x="1690" y="612" width="24" height="8" rx="2" fill="#00A86B" class="s04-wseg" opacity="0"/><rect x="1720" y="612" width="24" height="8" rx="2" fill="#1F2421" class="s04-wseg" opacity="0"/><rect x="1750" y="612" width="24" height="8" rx="2" fill="#1F2421" class="s04-wseg" opacity="0"/>
+  <path id="s04-l-pad-ld" class="ld" pathLength="100" d="M1510 460 L1600 400 L1600 350"/><circle id="s04-l-pad-dot" class="ldot" cx="1510" cy="460" r="5"/>
+  <path id="s04-l-disc-ld" class="ld" pathLength="100" d="M440 460 L350 330 L350 300"/><circle id="s04-l-disc-dot" class="ldot" cx="440" cy="460" r="5"/>
+  <path id="s04-l-fl-ld" class="ld" pathLength="100" d="M1260 210 L1300 210"/><circle id="s04-l-fl-dot" class="ldot" cx="1260" cy="210" r="5"/>
+ </svg>
+ <div id="s04-l-pad" class="lb" style="left:1600px;top:268px"><span class="lt">BRAKE PADS</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CHECKED FOR WEAR</span></div>
+ <div id="s04-l-disc" class="lb" style="left:150px;top:218px"><span class="lt">BRAKE DISCS</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CHECKED</span></div>
+ <div id="s04-l-fl" class="lb" style="left:1314px;top:172px"><span class="lt">FLUID &amp; VISIBLE PARTS</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CHECKED</span></div>
+</div>
+<div id="s04-trk" style="position:absolute;left:0;top:0;width:1920px;height:1080px">
+ <svg class="full" viewBox="0 0 1920 1080">
+  <line x1="300" y1="836" x2="1520" y2="836" stroke="#1F2421" stroke-width="2" id="s04-tb" opacity="0"/>
+  <line x1="300" y1="836" x2="1520" y2="836" stroke="#00A86B" stroke-width="2" pathLength="100" class="drw" id="s04-tf"/>
+  <circle cx="300" cy="836" r="9" fill="#00A86B" id="s04-n0" opacity="0"/>
+  <circle cx="910" cy="836" r="9" fill="#00A86B" id="s04-n1" opacity="0"/>
+  <circle cx="1520" cy="836" r="9" fill="#0A0A0A" stroke="#8A948E" stroke-width="2" stroke-dasharray="4 3" id="s04-n2" opacity="0"/>
+ </svg>
+ <div id="s04-st0" class="lb" style="left:270px;top:866px"><span class="lt">INSPECTION</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>COMMONLY DONE</span></div>
+ <div id="s04-st1" class="lb" style="left:880px;top:866px"><span class="lt">REPLACEMENT</span><span class="tg rep"><svg viewBox="0 0 18 18"><path d="M3 6h10l-3-3M15 12H5l3 3" fill="none" stroke="#051B10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ONLY WHEN WORN</span></div>
+ <div id="s04-st2" class="lb" style="left:1490px;top:866px"><span class="lt">DETAILED SERVICING</span><span class="tg sep"><svg viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" fill="none" stroke="#8A948E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2.2"/></svg>SEPARATE JOB</span></div>
+</div>
+<div id="s04-chap" class="chap"><div class="k">SYSTEM 03 / 06</div><div class="t"><span>Brakes</span></div></div>
+
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+const $ = (s) => document.querySelectorAll(s);
+function D(sel, t, d, e){ tl.to(sel, {strokeDashoffset: 0, duration: d || 0.6, ease: e || "power2.inOut"}, t); }
+function UND(sel, t, d){ tl.to(sel, {strokeDashoffset: 110, duration: d || 0.3, ease: "power2.in"}, t); }
+function IN(sel, t, d){ tl.fromTo(sel, {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: d || 0.25, ease: "power4.out"}, t); }
+function OUT(sel, t, d){ tl.to(sel, {opacity: 0, filter: "blur(6px)", duration: d || 0.2, ease: "power2.in"}, t); }
+function FADE(sel, t, o, d){ tl.to(sel, {opacity: o, duration: d || 0.4, ease: "power2.inOut"}, t); }
+function LB(id, t){
+  if (document.getElementById(id + "-ld")) {
+  D("#" + id + "-ld", t, 0.35, "power3.out");
+  tl.fromTo("#" + id + "-dot", {opacity: 0, scale: 0.2, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.2, ease: "expo.out"}, t);
+  }
+  if ($("#" + id + " .lt").length) tl.fromTo("#" + id + " .lt", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, t + 0.22);
+  if ($("#" + id + " .tg").length) tl.fromTo("#" + id + " .tg", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.35, ease: "expo.out"}, t + 0.42);
+}
+function LBOUT(id, t){
+  const parts = $("#" + id + " .lt, #" + id + " .tg");
+  if (parts.length) tl.to(parts, {opacity: 0, duration: 0.2, ease: "power2.in"}, t);
+  if (document.getElementById(id + "-ld")) {
+  tl.to("#" + id + "-dot", {opacity: 0, duration: 0.2, ease: "power2.in"}, t);
+  tl.to("#" + id + "-ld", {strokeDashoffset: -100, duration: 0.25, ease: "power2.in"}, t);
+  }
+}
+function SPIN(sel, ox, oy, deg, t0, dur, ease){
+  tl.fromTo(sel, {rotation: 0, svgOrigin: ox + " " + oy}, {rotation: deg, svgOrigin: ox + " " + oy, duration: dur, ease: ease || "none"}, t0);
+}
+function FLOW(sel, t0, dur, dist){ tl.fromTo(sel, {strokeDashoffset: 0}, {strokeDashoffset: -dist, duration: dur, ease: "none"}, t0); }
+function CHAP(p, t, hold){
+  tl.fromTo("#" + p + "-chap .k", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out"}, t);
+  tl.fromTo("#" + p + "-chap .t span", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.07, ease: "power4.out"}, t + 0.1);
+  tl.to(["#" + p + "-chap .k", "#" + p + "-chap .t span"], {opacity: 0, filter: "blur(6px)", duration: 0.22, stagger: 0.03, ease: "power2.in"}, t + hold);
+}
+
+
+// arrive behind the wheel: the disc is still turning fast
+tl.fromTo("#s04-cam", {scale: 1.9, filter: "blur(12px)", opacity: 0, transformOrigin: "720px 520px"}, {scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.8, ease: "expo.out"}, 0);
+SPIN("#s04-disc", 720, 520, 900, 0, 2.6, "power2.out");
+CHAP("s04", 0.3, 1.3);
+// the pads close on the disc and it slows to a stop
+tl.fromTo("#s04-sec", {opacity: 0, x: 40}, {opacity: 1, x: 0, duration: 0.6, ease: "expo.out"}, 0.5);
+FLOW("#s04-secf", 0.5, 2.2, 220);
+tl.fromTo("#s04-padL", {x: -30}, {x: 0, duration: 0.6, ease: "power2.inOut"}, 1.0);
+tl.fromTo("#s04-pist", {x: -30}, {x: 0, duration: 0.6, ease: "power2.inOut"}, 1.0);
+tl.fromTo("#s04-padR", {x: 30}, {x: 0, duration: 0.6, ease: "power2.inOut"}, 1.0);
+// pads: checked for wear
+LB("s04-l-pad", 2.144);
+tl.to(".s04-wseg", {opacity: 1, duration: 0.15, stagger: 0.06}, 2.694);
+// discs: a scan runs round the friction face
+tl.fromTo("#s04-scan", {opacity: 0}, {opacity: 0.35, duration: 0.2}, 2.482);
+tl.fromTo("#s04-scan", {rotation: 0, svgOrigin: "720 520"}, {rotation: 340, svgOrigin: "720 520", duration: 1.4, ease: "power2.inOut"}, 2.482);
+tl.to("#s04-scan", {opacity: 0, duration: 0.3}, 3.6820000000000004);
+LB("s04-l-disc", 2.482);
+// fluid and visible parts
+tl.fromTo("#s04-tank", {opacity: 0, y: -20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 2.844);
+D("#s04-lineh", 3.044, 0.6);
+LB("s04-l-fl", 3.144);
+// inspection is not replacement is not dismantling
+tl.to("#s04-cam", {scale: 0.78, y: -40, transformOrigin: "960px 120px", duration: 0.9, ease: "power3.inOut"}, 6.014);
+tl.fromTo("#s04-tb", {opacity: 0}, {opacity: 1, duration: 0.3}, 6.214);
+tl.to("#s04-tf", {strokeDashoffset: 80, duration: 0.5, ease: "power2.out"}, 6.314);
+tl.fromTo("#s04-n0", {opacity: 0}, {opacity: 1, duration: 0.2}, 6.214);
+LB("s04-st0", 6.214);
+tl.to("#s04-tf", {strokeDashoffset: 50, duration: 0.5, ease: "power2.out"}, 8.52);
+tl.fromTo("#s04-n1", {opacity: 0}, {opacity: 1, duration: 0.2}, 8.72);
+LB("s04-st1", 8.620000000000001);
+// the worn lining is swapped for a fresh one
+tl.to(["#s04-lin1", "#s04-lin2"], {fill: "#6b5a3a", duration: 0.2}, 8.620000000000001);
+tl.to(["#s04-lin1", "#s04-lin2"], {fill: "#00A86B", duration: 0.3}, 9.22);
+tl.fromTo("#s04-n2", {opacity: 0}, {opacity: 1, duration: 0.2}, 9.600999999999999);
+LB("s04-st2", 9.501);
+// dismantled: the caliper opens up in the section view
+tl.to("#s04-calL", {x: -36, strokeDasharray: "8 6", duration: 0.6, ease: "power3.out"}, 9.901);
+tl.to("#s04-calR", {x: 36, strokeDasharray: "8 6", duration: 0.6, ease: "power3.out"}, 9.901);
+tl.to("#s04-padL", {x: -46, duration: 0.6, ease: "power3.out"}, 9.951);
+tl.to("#s04-pist", {x: -70, duration: 0.6, ease: "power3.out"}, 9.951);
+tl.to("#s04-padR", {x: 46, duration: 0.6, ease: "power3.out"}, 9.951);
+tl.to("#s04-cal", {x: 26, y: -26, opacity: 0.55, duration: 0.6, ease: "power3.out"}, 9.951);
+// a pulse leaves along the brake line
+tl.to("#s04-pulse", {strokeDashoffset: -100, duration: 0.85, ease: "power2.in"}, 10.9667);
+tl.to(["#s04-trk", "#s04-dw", "#s04-sec"], {opacity: 0, duration: 0.35, ease: "power2.in"}, 11.3667);
+
+window.__timelines["s04"] = tl;
+</script>
+</template>

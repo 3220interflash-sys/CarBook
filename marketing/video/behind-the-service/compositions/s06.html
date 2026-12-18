@@ -1,0 +1,157 @@
+<template>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#FFFFFF}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.ld{fill:none;stroke:#00A86B;stroke-width:1.5;stroke-dasharray:100 120;stroke-dashoffset:110}
+.ldot{fill:#00A86B;opacity:0}
+.drw{stroke-dasharray:100 120;stroke-dashoffset:110}
+.lb{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:10px;white-space:nowrap}
+.lb.r{align-items:flex-end}
+.lt{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:30px;letter-spacing:.08em;color:#FFFFFF;opacity:0}
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:23px;letter-spacing:.06em;padding:7px 12px 7px 10px;border-radius:6px;opacity:0;line-height:1}
+.tg svg{width:22px;height:22px;flex:none}
+.tg.chk{border:1.5px solid #00A86B;color:#34D38B}
+.tg.rep{background:#00A86B;color:#051B10;border:1.5px solid #00A86B}
+.tg.sep{border:1.5px dashed #8A948E;color:#C9D1CC}
+.chap{position:absolute;left:120px;top:96px;display:flex;flex-direction:column;gap:14px}
+.chap .k{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:22px;letter-spacing:.14em;color:#00A86B;opacity:0}
+.chap .t{font-weight:700;font-size:76px;letter-spacing:-.02em;line-height:1;display:flex;gap:20px}
+.chap .t span{opacity:0}
+.h{opacity:0}
+.mono{font-family:'JetBrains Mono',monospace}
+</style>
+<div id="root" data-composition-id="s06" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div id="s06-cam" class="cam">
+ <svg class="full" viewBox="0 0 1920 1080">
+  <defs><linearGradient id="s06-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a201c" stop-opacity=".55"/><stop offset="1" stop-color="#0e110f" stop-opacity=".55"/></linearGradient></defs>
+  <!-- transparent engine and radiator -->
+  <g id="s06-eng" opacity="0">
+   <path d="M470 400 L930 400 L916 780 L484 780 Z" fill="url(#s06-m)" stroke="#8A948E" stroke-width="2" stroke-dasharray="10 6"/>
+   <rect x="450" y="330" width="500" height="72" rx="12" fill="none" stroke="#8A948E" stroke-width="2" stroke-dasharray="10 6"/>
+  </g>
+  <g id="s06-rad" opacity="0">
+   <rect x="1190" y="310" width="200" height="32" rx="6" fill="#141815" stroke="#8A948E" stroke-width="2"/>
+   <rect x="1200" y="342" width="180" height="456" fill="#0f1311" stroke="#8A948E" stroke-width="2"/><line x1="1204" y1="352" x2="1376" y2="352" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="365" x2="1376" y2="365" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="378" x2="1376" y2="378" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="391" x2="1376" y2="391" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="404" x2="1376" y2="404" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="417" x2="1376" y2="417" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="430" x2="1376" y2="430" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="443" x2="1376" y2="443" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="456" x2="1376" y2="456" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="469" x2="1376" y2="469" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="482" x2="1376" y2="482" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="495" x2="1376" y2="495" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="508" x2="1376" y2="508" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="521" x2="1376" y2="521" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="534" x2="1376" y2="534" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="547" x2="1376" y2="547" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="560" x2="1376" y2="560" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="573" x2="1376" y2="573" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="586" x2="1376" y2="586" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="599" x2="1376" y2="599" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="612" x2="1376" y2="612" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="625" x2="1376" y2="625" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="638" x2="1376" y2="638" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="651" x2="1376" y2="651" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="664" x2="1376" y2="664" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="677" x2="1376" y2="677" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="690" x2="1376" y2="690" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="703" x2="1376" y2="703" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="716" x2="1376" y2="716" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="729" x2="1376" y2="729" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="742" x2="1376" y2="742" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="755" x2="1376" y2="755" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="768" x2="1376" y2="768" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="781" x2="1376" y2="781" stroke="#1f2622" stroke-width="2"/>
+   <rect x="1190" y="796" width="200" height="32" rx="6" fill="#141815" stroke="#8A948E" stroke-width="2"/>
+   <line class="s06-rf" x1="1225" y1="345" x2="1225" y2="795" stroke="#00C47F" stroke-width="3" stroke-dasharray="10 22" opacity="0"/><line class="s06-rf" x1="1261" y1="345" x2="1261" y2="795" stroke="#00C47F" stroke-width="3" stroke-dasharray="10 22" opacity="0"/><line class="s06-rf" x1="1297" y1="345" x2="1297" y2="795" stroke="#00C47F" stroke-width="3" stroke-dasharray="10 22" opacity="0"/><line class="s06-rf" x1="1333" y1="345" x2="1333" y2="795" stroke="#00C47F" stroke-width="3" stroke-dasharray="10 22" opacity="0"/><line class="s06-rf" x1="1369" y1="345" x2="1369" y2="795" stroke="#00C47F" stroke-width="3" stroke-dasharray="10 22" opacity="0"/>
+  </g>
+  <path d="M900 440 C1000 440 1080 326 1190 326" fill="none" stroke="#1b201d" stroke-width="26" stroke-linecap="round" id="s06-hu" opacity="0"/>
+  <path d="M1190 812 C1080 812 1000 720 900 720" fill="none" stroke="#1b201d" stroke-width="26" stroke-linecap="round" id="s06-hl" opacity="0"/>
+  <path id="s06-fu" d="M900 440 C1000 440 1080 326 1190 326" fill="none" stroke="#00C47F" stroke-width="7" stroke-linecap="round" pathLength="100" class="drw"/>
+  <path id="s06-fl2" d="M1190 812 C1080 812 1000 720 900 720" fill="none" stroke="#00C47F" stroke-width="7" stroke-linecap="round" pathLength="100" class="drw"/>
+  <path id="s06-fj" d="M900 720 L540 720 L540 440 L900 440" fill="none" stroke="#00C47F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="drw"/>
+  <path id="s06-mu" d="M900 440 C1000 440 1080 326 1190 326" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-dasharray="3 22" opacity="0"/>
+  <path id="s06-ml" d="M1190 812 C1080 812 1000 720 900 720" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-dasharray="3 22" opacity="0"/>
+  <path id="s06-mj" d="M900 720 L540 720 L540 440 L900 440" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-dasharray="3 22" opacity="0"/>
+  <!-- reservoirs -->
+  <g id="s06-res0" opacity="0"><g id="s06-wash"><clipPath id="s06-wash-c"><rect x="200" y="260" width="120" height="170" rx="22"/></clipPath><rect x="200" y="260" width="120" height="170" rx="22" fill="#0f1513"/><g clip-path="url(#s06-wash-c)"><rect id="s06-wash-l" x="200" y="328" width="120" height="106" fill="#8A948E" opacity=".4"/></g><rect x="200" y="260" width="120" height="170" rx="22" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="242" y="244" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/><line x1="192" y1="294" x2="206" y2="294" stroke="#fff" stroke-width="2"/><line x1="192" y1="379" x2="206" y2="379" stroke="#fff" stroke-width="2"/><text x="186" y="300" text-anchor="end" font-family="JetBrains Mono" font-size="15" fill="#8A948E">MAX</text><text x="186" y="385" text-anchor="end" font-family="JetBrains Mono" font-size="15" fill="#8A948E">MIN</text></g></g>
+  <g id="s06-res1" opacity="0"><g id="s06-brk"><clipPath id="s06-brk-c"><rect x="640" y="200" width="110" height="110" rx="8"/></clipPath><rect x="640" y="200" width="110" height="110" rx="8" fill="#0f1513"/><g clip-path="url(#s06-brk-c)"><rect id="s06-brk-l" x="640" y="242" width="110" height="72" fill="#C9B37A" opacity=".4"/></g><rect x="640" y="200" width="110" height="110" rx="8" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="677" y="184" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/><line x1="632" y1="222" x2="646" y2="222" stroke="#fff" stroke-width="2"/><line x1="632" y1="277" x2="646" y2="277" stroke="#fff" stroke-width="2"/><text x="626" y="228" text-anchor="end" font-family="JetBrains Mono" font-size="15" fill="#8A948E">MAX</text><text x="626" y="283" text-anchor="end" font-family="JetBrains Mono" font-size="15" fill="#8A948E">MIN</text></g></g>
+  <g id="s06-res2" opacity="0"><g id="s06-cool"><clipPath id="s06-cool-c"><rect x="1520" y="250" width="120" height="170" rx="12"/></clipPath><rect x="1520" y="250" width="120" height="170" rx="12" fill="#0f1513"/><g clip-path="url(#s06-cool-c)"><rect id="s06-cool-l" x="1520" y="362" width="120" height="62" fill="#00C47F" opacity=".4"/></g><rect x="1520" y="250" width="120" height="170" rx="12" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="1562" y="234" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/><line x1="1512" y1="284" x2="1526" y2="284" stroke="#fff" stroke-width="2"/><line x1="1512" y1="369" x2="1526" y2="369" stroke="#fff" stroke-width="2"/><text x="1506" y="290" text-anchor="end" font-family="JetBrains Mono" font-size="15" fill="#8A948E">MAX</text><text x="1506" y="375" text-anchor="end" font-family="JetBrains Mono" font-size="15" fill="#8A948E">MIN</text></g>
+   <path d="M1520 360 C1470 360 1440 330 1390 326" fill="none" stroke="#3a443e" stroke-width="6"/></g>
+  <path id="s06-l-co-ld" class="ld" pathLength="100" d="M1640 300 L1700 300"/><circle id="s06-l-co-dot" class="ldot" cx="1640" cy="300" r="5"/>
+  <path id="s06-l-bf-ld" class="ld" pathLength="100" d="M750 240 L800 240"/><circle id="s06-l-bf-dot" class="ldot" cx="750" cy="240" r="5"/>
+  <path id="s06-l-wa-ld" class="ld" pathLength="100" d="M320 300 L380 300"/><circle id="s06-l-wa-dot" class="ldot" cx="320" cy="300" r="5"/>
+ </svg>
+ <div id="s06-l-co" class="lb" style="left:1660px;top:440px"><span class="lt">COOLANT</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CHECKED</span></div>
+ <div id="s06-l-bf" class="lb" style="left:812px;top:200px"><span class="lt">BRAKE FLUID</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CHECKED</span></div>
+ <div id="s06-l-wa" class="lb" style="left:392px;top:270px"><span class="lt">OTHER LEVELS</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CHECKED</span></div>
+</div>
+<div id="s06-low" style="position:absolute;left:0;top:0;width:1920px;height:1080px">
+ <svg class="full" viewBox="0 0 1920 1080"><g id="s06-si0" opacity="0"><g id="s06-sk0"><clipPath id="s06-sk0-c"><rect x="190" y="778" width="60" height="96" rx="8"/></clipPath><rect x="190" y="778" width="60" height="96" rx="8" fill="#0f1513"/><g clip-path="url(#s06-sk0-c)"><rect id="s06-sk0-l" x="190" y="821" width="60" height="57" fill="#00C47F" opacity=".4"/></g><rect x="190" y="778" width="60" height="96" rx="8" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="202" y="762" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/></g></g><g id="s06-si1" opacity="0"><g id="s06-sk1"><clipPath id="s06-sk1-c"><rect x="620" y="778" width="60" height="96" rx="8"/></clipPath><rect x="620" y="778" width="60" height="96" rx="8" fill="#0f1513"/><g clip-path="url(#s06-sk1-c)"><rect id="s06-sk1-l" x="620" y="845" width="60" height="33" fill="#00C47F" opacity=".4"/></g><rect x="620" y="778" width="60" height="96" rx="8" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="632" y="762" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/></g></g><g id="s06-si2" opacity="0"><g id="s06-sk2"><clipPath id="s06-sk2-c"><rect x="1050" y="778" width="60" height="96" rx="8"/></clipPath><rect x="1050" y="778" width="60" height="96" rx="8" fill="#0f1513"/><g clip-path="url(#s06-sk2-c)"><rect id="s06-sk2-l" x="1050" y="821" width="60" height="57" fill="#00C47F" opacity=".4"/></g><rect x="1050" y="778" width="60" height="96" rx="8" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="1062" y="762" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/></g></g><g id="s06-si3" opacity="0"><circle cx="1510" cy="826" r="44" fill="none" stroke="#3a443e" stroke-width="10"/><circle id="s06-fl" cx="1510" cy="826" r="44" fill="none" stroke="#00C47F" stroke-width="5" stroke-dasharray="12 14"/></g><line id="s06-ck" x1="184" y1="831" x2="256" y2="831" stroke="#fff" stroke-width="2.5" opacity="0"/></svg>
+ <div id="s06-st0" class="lb" style="left:282px;top:790px"><span class="lt">LEVEL CHECK</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>COMMONLY DONE</span></div><div id="s06-st1" class="lb" style="left:712px;top:790px"><span class="lt">TOP-UP</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>WHERE NEEDED</span></div><div id="s06-st2" class="lb" style="left:1142px;top:790px"><span class="lt">FLUID REPLACEMENT</span><span class="tg sep"><svg viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" fill="none" stroke="#8A948E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2.2"/></svg>SEPARATE JOB</span></div><div id="s06-st3" class="lb" style="left:1572px;top:790px"><span class="lt">SYSTEM FLUSH</span><span class="tg sep"><svg viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" fill="none" stroke="#8A948E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2.2"/></svg>SEPARATE JOB</span></div>
+ <div id="s06-note" class="mono" style="position:absolute;left:190px;top:704px;font-size:21px;letter-spacing:.08em;color:#8A948E;opacity:0">FLUID TYPES AND SERVICE INTERVALS VARY BY VEHICLE. CHECK YOUR OWNER'S MANUAL.</div>
+</div>
+<div id="s06-chap" class="chap"><div class="k">SYSTEM 05 / 06</div><div class="t"><span>Fluids</span><span>&amp;</span><span>cooling</span></div></div>
+
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+const $ = (s) => document.querySelectorAll(s);
+function D(sel, t, d, e){ tl.to(sel, {strokeDashoffset: 0, duration: d || 0.6, ease: e || "power2.inOut"}, t); }
+function UND(sel, t, d){ tl.to(sel, {strokeDashoffset: 110, duration: d || 0.3, ease: "power2.in"}, t); }
+function IN(sel, t, d){ tl.fromTo(sel, {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: d || 0.25, ease: "power4.out"}, t); }
+function OUT(sel, t, d){ tl.to(sel, {opacity: 0, filter: "blur(6px)", duration: d || 0.2, ease: "power2.in"}, t); }
+function FADE(sel, t, o, d){ tl.to(sel, {opacity: o, duration: d || 0.4, ease: "power2.inOut"}, t); }
+function LB(id, t){
+  if (document.getElementById(id + "-ld")) {
+  D("#" + id + "-ld", t, 0.35, "power3.out");
+  tl.fromTo("#" + id + "-dot", {opacity: 0, scale: 0.2, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.2, ease: "expo.out"}, t);
+  }
+  if ($("#" + id + " .lt").length) tl.fromTo("#" + id + " .lt", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, t + 0.22);
+  if ($("#" + id + " .tg").length) tl.fromTo("#" + id + " .tg", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.35, ease: "expo.out"}, t + 0.42);
+}
+function LBOUT(id, t){
+  const parts = $("#" + id + " .lt, #" + id + " .tg");
+  if (parts.length) tl.to(parts, {opacity: 0, duration: 0.2, ease: "power2.in"}, t);
+  if (document.getElementById(id + "-ld")) {
+  tl.to("#" + id + "-dot", {opacity: 0, duration: 0.2, ease: "power2.in"}, t);
+  tl.to("#" + id + "-ld", {strokeDashoffset: -100, duration: 0.25, ease: "power2.in"}, t);
+  }
+}
+function SPIN(sel, ox, oy, deg, t0, dur, ease){
+  tl.fromTo(sel, {rotation: 0, svgOrigin: ox + " " + oy}, {rotation: deg, svgOrigin: ox + " " + oy, duration: dur, ease: ease || "none"}, t0);
+}
+function FLOW(sel, t0, dur, dist){ tl.fromTo(sel, {strokeDashoffset: 0}, {strokeDashoffset: -dist, duration: dur, ease: "none"}, t0); }
+function CHAP(p, t, hold){
+  tl.fromTo("#" + p + "-chap .k", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out"}, t);
+  tl.fromTo("#" + p + "-chap .t span", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.07, ease: "power4.out"}, t + 0.1);
+  tl.to(["#" + p + "-chap .k", "#" + p + "-chap .t span"], {opacity: 0, filter: "blur(6px)", duration: 0.22, stagger: 0.03, ease: "power2.in"}, t + hold);
+}
+
+
+// the electric pulse arrives as liquid and becomes the cooling loop
+tl.fromTo("#s06-cam", {opacity: 0}, {opacity: 1, duration: 0.25}, 0);
+D("#s06-fj", 0.0, 0.7, "power2.out"); D("#s06-fu", 0.45, 0.5, "none"); D("#s06-fl2", 0.9, 0.5, "none");
+tl.fromTo(["#s06-eng", "#s06-rad", "#s06-hu", "#s06-hl"], {opacity: 0}, {opacity: 1, duration: 0.6, stagger: 0.1, ease: "power2.out"}, 0.2);
+CHAP("s06", 0.3, 1.3);
+// coolant circulates between engine and radiator
+tl.fromTo(["#s06-mu", "#s06-ml", "#s06-mj"], {opacity: 0}, {opacity: 1, duration: 0.3}, 1.057);
+FLOW("#s06-mu", 1.057, 10.1, 1212); FLOW("#s06-ml", 1.057, 10.1, 1212); FLOW("#s06-mj", 1.057, 10.1, 1212);
+tl.to(".s06-rf", {opacity: 0.8, duration: 0.3}, 1.2570000000000001);
+FLOW(".s06-rf", 1.2570000000000001, 10.1, -909);
+tl.fromTo("#s06-res2", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 1.357);
+LB("s06-l-co", 1.457);
+tl.fromTo("#s06-res1", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 1.795);
+LB("s06-l-bf", 1.895);
+tl.fromTo("#s06-res0", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 2.573);
+LB("s06-l-wa", 2.673);
+// topped up where needed: the coolant level rises from near MIN
+tl.fromTo("#s06-cool-l", {scaleY: 1, transformOrigin: "50% 100%"}, {scaleY: 1.95, transformOrigin: "50% 100%", duration: 1.0, ease: "power2.inOut"}, 4.278);
+// a level check is not a fluid change
+tl.to("#s06-cam", {scale: 0.74, transformOrigin: "960px 170px", duration: 0.9, ease: "power3.inOut"}, 5.446);
+tl.fromTo("#s06-si0", {opacity: 0}, {opacity: 1, duration: 0.3}, 5.696);
+tl.fromTo("#s06-ck", {opacity: 0, y: 14}, {opacity: 1, y: -14, duration: 0.8, ease: "power2.inOut"}, 5.846);
+LB("s06-st0", 5.696);
+tl.fromTo("#s06-si1", {opacity: 0}, {opacity: 1, duration: 0.3}, 6.295999999999999);
+tl.fromTo("#s06-sk1-l", {scaleY: 1, transformOrigin: "50% 100%"}, {scaleY: 1.9, transformOrigin: "50% 100%", duration: 0.7, ease: "power2.inOut"}, 6.596);
+LB("s06-st1", 6.295999999999999);
+tl.fromTo("#s06-si2", {opacity: 0}, {opacity: 1, duration: 0.3}, 7.34);
+tl.to("#s06-sk2-l", {fill: "#8a6d3b", duration: 0.01}, 7.34);
+tl.to("#s06-sk2-l", {scaleY: 0.02, transformOrigin: "50% 100%", duration: 0.5, ease: "power2.in"}, 7.64);
+tl.to("#s06-sk2-l", {fill: "#00C47F", duration: 0.01}, 8.16);
+tl.to("#s06-sk2-l", {scaleY: 1, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.out"}, 8.19);
+LB("s06-st2", 7.34);
+tl.fromTo("#s06-si3", {opacity: 0}, {opacity: 1, duration: 0.3}, 8.518);
+FLOW("#s06-fl", 8.518, 1.5819999999999996, 829);
+LB("s06-st3", 8.518);
+tl.fromTo("#s06-note", {opacity: 0}, {opacity: 1, duration: 0.5}, 7.096);
+// pull out: the whole cooling system shrinks into the front of the car
+tl.to(["#s06-low"], {opacity: 0, duration: 0.3, ease: "power2.in"}, 9.35);
+tl.to("#s06-cam", {scale: 0.18, x: 390, y: -40, opacity: 0, transformOrigin: "960px 540px", duration: 0.75, ease: "power3.in"}, 9.35);
+
+window.__timelines["s06"] = tl;
+</script>
+</template>

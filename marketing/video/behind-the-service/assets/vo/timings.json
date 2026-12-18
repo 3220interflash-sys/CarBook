@@ -1,0 +1,182 @@
+{
+ "s01": {
+  "duration": 4.051,
+  "sentences": [
+   {
+    "text": "When you hand over your keys for a vehicle service... do you really know what gets checked?",
+    "start": 0.0,
+    "end": 4.051
+   }
+  ]
+ },
+ "s02": {
+  "duration": 11.6,
+  "sentences": [
+   {
+    "text": "First, the engine.",
+    "start": 0.0,
+    "end": 0.9
+   },
+   {
+    "text": "Oil and filters may be replaced when due, while belts, hoses and visible leaks are checked.",
+    "start": 1.2,
+    "end": 5.963
+   },
+   {
+    "text": "But an engine flush, or a full internal inspection, isn't automatically part of every service.",
+    "start": 6.263,
+    "end": 11.6
+   }
+  ]
+ },
+ "s03": {
+  "duration": 10.07,
+  "sentences": [
+   {
+    "text": "Next, your tyres.",
+    "start": 0.0,
+    "end": 0.908
+   },
+   {
+    "text": "Pressure, tread and visible damage are commonly checked.",
+    "start": 1.208,
+    "end": 4.038
+   },
+   {
+    "text": "But alignment, balancing and rotation are separate jobs.",
+    "start": 4.338,
+    "end": 7.513
+   },
+   {
+    "text": "One doesn't automatically mean the others were done.",
+    "start": 7.813,
+    "end": 10.07
+   }
+  ]
+ },
+ "s04": {
+  "duration": 11.224,
+  "sentences": [
+   {
+    "text": "Your brakes matter just as much.",
+    "start": 0.0,
+    "end": 1.544
+   },
+   {
+    "text": "Pads, discs and visible parts may be inspected for wear and damage.",
+    "start": 1.844,
+    "end": 5.614
+   },
+   {
+    "text": "But checking them doesn't automatically mean they're replaced, or that the whole system has been dismantled.",
+    "start": 5.914,
+    "end": 11.224
+   }
+  ]
+ },
+ "s05": {
+  "duration": 10.447,
+  "sentences": [
+   {
+    "text": "Then there's the electrical system.",
+    "start": 0.0,
+    "end": 1.743
+   },
+   {
+    "text": "Battery condition, terminals, lights and basic functions may be checked.",
+    "start": 2.043,
+    "end": 5.878
+   },
+   {
+    "text": "But that doesn't mean every wire and component has had a detailed diagnosis.",
+    "start": 6.178,
+    "end": 10.447
+   }
+  ]
+ },
+ "s06": {
+  "duration": 9.442,
+  "sentences": [
+   {
+    "text": "Fluids matter too.",
+    "start": 0.0,
+    "end": 0.857
+   },
+   {
+    "text": "Coolant, brake fluid and other levels may be checked, and topped up where needed.",
+    "start": 1.157,
+    "end": 5.096
+   },
+   {
+    "text": "But a level check isn't the same as draining, replacing or flushing the system.",
+    "start": 5.396,
+    "end": 9.442
+   }
+  ]
+ },
+ "s07": {
+  "duration": 9.745,
+  "sentences": [
+   {
+    "text": "And underneath, suspension, steering and visible underbody parts may be inspected for leaks, wear or damage.",
+    "start": 0.0,
+    "end": 6.211
+   },
+   {
+    "text": "Potholes and rough roads make these checks worth understanding.",
+    "start": 6.511,
+    "end": 9.745
+   }
+  ]
+ },
+ "s08": {
+  "duration": 8.67,
+  "sentences": [
+   {
+    "text": "So, before you leave, ask a few simple questions.",
+    "start": 0.0,
+    "end": 2.611
+   },
+   {
+    "text": "What was checked?",
+    "start": 2.911,
+    "end": 3.634
+   },
+   {
+    "text": "What was replaced?",
+    "start": 3.934,
+    "end": 4.791
+   },
+   {
+    "text": "Were any issues found?",
+    "start": 5.091,
+    "end": 6.099
+   },
+   {
+    "text": "And what needs attention before your next service?",
+    "start": 6.399,
+    "end": 8.67
+   }
+  ]
+ },
+ "s09": {
+  "duration": 5.461,
+  "sentences": [
+   {
+    "text": "Because knowing your vehicle starts with asking the right questions.",
+    "start": 0.0,
+    "end": 3.209
+   },
+   {
+    "text": "MotorPal.",
+    "start": 3.509,
+    "end": 4.129
+   },
+   {
+    "text": "Stay one step ahead.",
+    "start": 4.429,
+    "end": 5.461
+   }
+  ]
+ }
+}
