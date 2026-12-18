@@ -6,7 +6,7 @@ Run: python3 tools/build.py [--captions]
 All times come from the voice-over (tools/timing.py)."""
 import os, re, sys, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from timing import SCHED, TOTAL, VO, at, G, P, fr
+from timing import SCHED, TOTAL, VO, at, G, P, fr, TK
 
 CAPTIONS = "--captions" in sys.argv
 os.makedirs(f"{P}/compositions", exist_ok=True)
@@ -273,8 +273,8 @@ js = f"""
 CHAP("o02", 0.3, 3.4);
 IN("#o02-list", {s("s02", 5, "engine flush") - 0.6:.3f}, 0.4);
 UP("#o02-r0", {s("s02", 5, "engine flush"):.3f}); UP("#o02-r1", {s("s02", 5, "full engine clean"):.3f}); UP("#o02-r2", {s("s02", 5, "dismantling"):.3f});
-OUT("#o02-list", {end("s02") - 1.6:.3f}, 0.35);
-TAKE("o02-take", {s("s02", 6) - 0.2:.3f}, {end("s02") - 0.5:.3f});
+OUT("#o02-list", {TK["s02"][1]:.3f}, 0.35);
+TAKE("o02-take", {TK["s02"][0]:.3f}, {TK["s02"][1]:.3f});
 """
 OV["s02"] = scene_html("s02", html, js)
 
@@ -294,7 +294,7 @@ UP("#o03-neq", {s("s03", 3):.3f}); OUT("#o03-neq", {s("s03", 4) - 0.25:.3f});
 UP("#o03-c0", {cards[0][3]:.3f}); OUT("#o03-c0", {cards[1][3] - 0.2:.3f});
 UP("#o03-c1", {cards[1][3]:.3f}); OUT("#o03-c1", {cards[2][3] - 0.2:.3f});
 UP("#o03-c2", {cards[2][3]:.3f}); OUT("#o03-c2", {s("s03", 7) - 0.2:.3f});
-TAKE("o03-take", {s("s03", 7):.3f}, {end("s03") - 0.9:.3f});
+TAKE("o03-take", {TK["s03"][0]:.3f}, {TK["s03"][1]:.3f});
 """
 OV["s03"] = scene_html("s03", html, js)
 
@@ -306,10 +306,10 @@ html = chap("o04", "03 — BRAKES", "Brakes") + f"""
 """ + take("o04-take", "INSPECTED DOESN'T MEAN REPLACED.", "TAKEAWAY", "PADS AND DISCS ARE COMMONLY INSPECTED — NOT AUTOMATICALLY REPLACED")
 js = f"""
 CHAP("o04", 0.3, 3.0);
-TAKE("o04-take", {s("s04", 4):.3f}, {end("s04") - 0.9:.3f});
+TAKE("o04-take", {TK["s04"][0]:.3f}, {TK["s04"][1]:.3f});
 IN("#o04-list", {s("s04", 5) - 0.1:.3f}, 0.4);
 UP("#o04-r0", {s("s04", 5, "discs"):.3f}); UP("#o04-r1", {s("s04", 5, "calipers"):.3f}); UP("#o04-r2", {s("s04", 5, "flushing"):.3f});
-OUT("#o04-list", {end("s04") - 0.9:.3f}, 0.35);
+OUT("#o04-list", {TK["s04"][1]:.3f}, 0.35);
 """
 OV["s04"] = scene_html("s04", html, js)
 
@@ -322,7 +322,7 @@ js = f"""
 CHAP("o05", 0.3, 3.0);
 UP("#o05-a", {s("s05", 2) + 0.1:.3f}); UP("#o05-b", {s("s05", 2, "but it isn't") + 0.2:.3f});
 OUT(["#o05-a", "#o05-b"], {s("s05", 3) + 0.4:.3f});
-TAKE("o05-take", {s("s05", 2, "but it isn't") + 1.4:.3f}, {s("s05", 3) + 0.4:.3f});
+TAKE("o05-take", {TK["s05"][0]:.3f}, {TK["s05"][1]:.3f});
 """
 OV["s05"] = scene_html("s05", html, js)
 
@@ -334,14 +334,15 @@ html = chap("o06", "05 — FLUIDS", "Fluids and cooling") + f"""
 <div id="o06-stages" style="position:absolute;left:50%;top:800px;transform:translateX(-50%);display:flex;gap:14px">{st_html}</div>
 """ + take("o06-take", "CHECKING A LEVEL ISN'T THE SAME AS CHANGING THE FLUID.", "TAKEAWAY", "THE CORRECT FLUID AND ITS SCHEDULE DEPEND ON THE VEHICLE")
 css = f""".stg{{width:390px;background:rgba(10,10,10,.88);border:1px solid {HAIR};border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;opacity:0}}
-.stg .n{{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;letter-spacing:.08em}}"""
+.stg .n{{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;letter-spacing:.08em}}
+.stg .tg{{font-size:22px}}"""
 st_t = [s("s06", 4, "checking"), s("s06", 4, "topping"), s("s06", 4, "replacing"), s("s06", 4, "flushing")]
 js = f"""
 CHAP("o06", 0.3, 3.0);
 UP("#o06-note", {s("s06", 1) + 0.3:.3f}); OUT("#o06-note", {s("s06", 2) - 0.3:.3f});
 """ + "".join(f'UP("#o06-s{i}", {t0:.3f}); tl.to("#o06-s{i}", {{borderColor: "{MINT}", duration: 0.3}}, {t0 + 0.1:.3f}); tl.to("#o06-s{i}", {{borderColor: "{HAIR}", duration: 0.4}}, {t0 + 1.4:.3f});\n' for i, t0 in enumerate(st_t)) + f"""
-OUT("#o06-stages", {end("s06") - 0.9:.3f}, 0.35);
-TAKE("o06-take", {s("s06", 5) - 0.2:.3f}, {end("s06") - 0.9:.3f});
+OUT("#o06-stages", {TK["s06"][1]:.3f}, 0.35);
+TAKE("o06-take", {TK["s06"][0]:.3f}, {TK["s06"][1]:.3f});
 """
 OV["s06"] = scene_html("s06", html, js, css)
 
@@ -357,7 +358,7 @@ IN("#o07-p1", {s("s07", 1, "wear") - 0.6:.3f}); """ + "".join(f'UP("#o07-a{i}", 
 OUT("#o07-p1", {s("s07", 2) - 0.3:.3f});
 IN("#o07-p2", {s("s07", 3):.3f}); """ + "".join(f'UP("#o07-b{i}", {s("s07", 3, w):.3f}, 0.35);' for i, w in enumerate(["potholes", "uneven", "speed bumps"])) + f"""
 OUT("#o07-p2", {s("s07", 4) - 0.3:.3f});
-TAKE("o07-take", {s("s07", 4, "but some") - 0.3:.3f}, {end("s07") - 0.8:.3f});
+TAKE("o07-take", {TK["s07"][0]:.3f}, {TK["s07"][1]:.3f});
 """
 OV["s07"] = scene_html("s07", html, js)
 
@@ -415,14 +416,14 @@ for i in range(6):
 html = chap("o08", "07 — FREQUENCY", "How often?") + f"""
 <div id="o08-dim" style="position:absolute;inset:0;background:{OBS};opacity:0"></div>
 <div id="o08-q" class="h" style="position:absolute;left:120px;top:300px"><div class="big">No single interval<br>suits every vehicle.</div></div>
-<div id="o08-sched" style="position:absolute;left:50%;top:250px;transform:translateX(-50%);display:flex;gap:28px">
+<div id="o08-sched" style="position:absolute;left:50%;top:170px;transform:translateX(-50%);display:flex;gap:28px">
  <div class="sc" id="o08-s0"><div class="k">TIME</div><div class="n">CALENDAR</div><div class="cal">{''.join(f'<div id="o08-m{i}"></div>' for i in range(12))}</div></div>
  <div class="sc" id="o08-s1"><div class="k">MILEAGE</div><div class="n">ODOMETER</div><div class="odo">{''.join(digits)}</div><div class="mono" style="color:{GREY};font-size:26px;letter-spacing:.1em">KM</div></div>
  <div class="sc" id="o08-s2"><div class="k">THE SOURCE</div><div class="n">MANUFACTURER'S<br>SCHEDULE</div>
   <svg viewBox="0 0 160 110" width="160" height="110"><path d="M20 14 h52 q8 0 8 8 v80 q0-8-8-8 h-52z M140 14 h-52 q-8 0-8 8 v80 q0-8 8-8 h52z" fill="none" stroke="{WHITE}" stroke-width="3" stroke-linejoin="round"/><path d="M32 36 h34 M32 52 h34 M32 68 h24 M94 36 h34 M94 52 h34 M94 68 h24" stroke="{BRIGHT}" stroke-width="3" stroke-linecap="round"/></svg></div>
 </div>
-<div id="o08-first" class="h" style="position:absolute;left:50%;top:620px;transform:translateX(-50%)">{tag("chk", "MILEAGE OR TIME — WHICHEVER COMES FIRST")}</div>
-<div id="o08-also" class="h" style="position:absolute;left:50%;top:690px;transform:translateX(-50%);display:flex;gap:14px">{tag("inf", "DRIVING CONDITIONS")}{tag("inf", "THE VEHICLE'S AGE")}</div>
+<div id="o08-first" class="h" style="position:absolute;left:50%;top:540px;transform:translateX(-50%)">{tag("chk", "MILEAGE OR TIME — WHICHEVER COMES FIRST")}</div>
+<div id="o08-also" class="h" style="position:absolute;left:50%;top:608px;transform:translateX(-50%);display:flex;gap:14px">{tag("inf", "DRIVING CONDITIONS")}{tag("inf", "THE VEHICLE'S AGE")}</div>
 <div id="o08-sl" class="h mono" style="position:absolute;left:120px;top:96px;font-weight:500;font-size:26px;letter-spacing:.18em;color:{MINT}">DRIVING IN SRI LANKA</div>
 <div id="o08-grid" style="position:absolute;left:50%;top:150px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,360px);gap:18px">{tiles}</div>
 """ + take("o08-take", "YOUR DRIVING CONDITIONS MATTER.", "TAKEAWAY", "CHECK WHETHER YOUR SCHEDULE RECOMMENDS MORE FREQUENT ATTENTION")
@@ -447,7 +448,7 @@ tl.fromTo(".i-rise", {{scaleY: 0.3, transformOrigin: "50% 100%"}}, {{scaleY: 1, 
 tl.to(".i-wave", {{x: -30, duration: 1.6, repeat: 6, ease: "none"}}, {s("s08", 5):.3f});
 tl.fromTo(".i-dash", {{strokeDashoffset: 0}}, {{strokeDashoffset: -140, duration: 10, ease: "none"}}, {c_times[1]:.3f});
 OUT(["#o08-grid", "#o08-sl"], {s("s08", 6) - 0.4:.3f}, 0.4);
-TAKE("o08-take", {s("s08", 6):.3f}, {end("s08") - 0.8:.3f});
+TAKE("o08-take", {TK["s08"][0]:.3f}, {TK["s08"][1]:.3f});
 tl.to("#o08-dim", {{opacity: 0, duration: 1.0, ease: "power2.inOut"}}, {end("s08") - 1.2:.3f});
 """
 OV["s08"] = scene_html("s08", html, js, css)
@@ -472,16 +473,37 @@ OUT(["#o09-k", "#o09-list", "#o09-end"], {end("s09") - 0.6:.3f}, 0.4);
 """
 OV["s09"] = scene_html("s09", html, js, css)
 
-# ---------------- s10 logo
-logo = open(f"{P}/assets/logo/motorpal-logo-dark.svg").read()
+# ---------------- s10 logo: the dial builds, the needle sweeps, the name lands, a pulse, then the tagline
+SEG = re.findall(r'<path id="segment-[^"]+" d="([^"]+)"', open(f"{P}/assets/logo/motorpal-logo-dark.svg").read())
+segs = "".join(f'<path class="seg" id="o10-s{i}" d="{d}" fill="{MINT}"/>' for i, d in enumerate(SEG))
+t_name, t_tag = s("s10", 0), s("s10", 1)
+TW = ["Know", "your", "vehicle", "better."]
+tag_spans = "".join(f'<span id="o10-w{i}" style="display:inline-block;margin-right:{0 if i == 3 else 16}px;{"color:" + BRIGHT if i == 3 else ""}">{w}</span>' for i, w in enumerate(TW))
 html = f"""
 <div id="o10-bg" style="position:absolute;inset:0;background:{OBS};opacity:0"></div>
-<div id="o10-logo" class="h" style="position:absolute;left:50%;top:400px;transform:translateX(-50%);width:640px"><img src="assets/logo/motorpal-logo-dark.svg" style="width:640px;display:block" alt="MotorPal"/></div>
-<div id="o10-tag" class="h" style="position:absolute;left:50%;top:640px;transform:translateX(-50%);font-weight:600;font-size:44px;letter-spacing:-.01em;white-space:nowrap">Know your vehicle better.</div>"""
+<div id="o10-logo" style="position:absolute;left:512px;top:318px;width:960px;height:282px">
+<svg viewBox="0 0 1360 400" width="960" height="282" style="overflow:visible">
+<defs><clipPath id="o10-clip"><rect id="o10-cr" x="380" y="0" width="0" height="400"/></clipPath></defs>
+<g transform="translate(40 40) scale(0.625)">
+<g id="o10-dial">{segs}</g>
+<path id="o10-needle" d="M256 282 L352 232" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none" opacity="0"/>
+<circle id="o10-hub" cx="256" cy="282" r="30" fill="#FFFFFF" opacity="0"/>
+</g>
+<g clip-path="url(#o10-clip)"><text id="o10-name" x="410" y="262" font-family="Plus Jakarta Sans" font-weight="700" font-size="190" letter-spacing="-7.6"><tspan fill="#FFFFFF">Motor</tspan><tspan fill="{MINT}">Pal</tspan></text></g>
+</svg></div>
+<svg id="o10-pulse" viewBox="0 0 1200 80" width="1200" height="80" style="position:absolute;left:360px;top:612px;overflow:visible">
+<path id="o10-pl" d="M0 40 H520 L548 40 L566 6 L590 74 L612 22 L630 40 H1200" fill="none" stroke="{MINT}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+</svg>
+<div id="o10-tag" style="position:absolute;left:0;width:1920px;top:712px;text-align:center;font-weight:600;font-size:66px;letter-spacing:-.015em;white-space:nowrap">{tag_spans}</div>"""
+ws = [t_tag + 0.05, t_tag + 0.30, t_tag + 0.55, t_tag + 0.95]
 js = f"""tl.to("#o10-bg", {{opacity: 1, duration: 1.0, ease: "power2.inOut"}}, 0.0);
-tl.fromTo("#o10-logo", {{opacity: 0, scale: 0.96}}, {{opacity: 1, scale: 1, duration: 0.9, ease: "expo.out"}}, 0.4);
-UP("#o10-tag", 1.5, 0.7);
-"""
+tl.fromTo(".seg", {{opacity: 0, scale: 0.7, rotation: -24}}, {{opacity: 1, scale: 1, rotation: 0, svgOrigin: "256 282", duration: 0.7, stagger: 0.22, ease: "expo.out"}}, 0.6);
+tl.fromTo("#o10-needle", {{opacity: 0, rotation: -150}}, {{opacity: 1, rotation: 0, svgOrigin: "256 282", duration: 1.3, ease: "back.out(1.6)"}}, 1.05);
+tl.fromTo("#o10-hub", {{opacity: 0, scale: 0}}, {{opacity: 1, scale: 1, svgOrigin: "256 282", duration: 0.5, ease: "back.out(2.4)"}}, 1.0);
+tl.to("#o10-cr", {{attr: {{width: 1000}}, duration: 1.1, ease: "expo.out"}}, {t_name - 0.25:.3f});
+tl.to("#o10-logo", {{y: -46, duration: 1.4, ease: "power3.inOut"}}, {t_name + 1.3:.3f});
+tl.to("#o10-pl", {{strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut"}}, {t_name + 1.6:.3f});
+""" + "".join(f'tl.fromTo("#o10-w{i}", {{opacity: 0, y: 22}}, {{opacity: 1, y: 0, duration: 0.6, ease: "expo.out"}}, {w:.3f});\n' for i, w in enumerate(ws))
 OV["s10"] = scene_html("s10", html, js)
 
 for sid, h in OV.items():

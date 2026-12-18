@@ -1,326 +1,331 @@
 {
  "s01": {
-  "duration": 12.85,
+  "duration": 13.885,
   "sentences": [
    {
     "text": "When you take your vehicle for a service, you probably expect the important things to be taken care of.",
     "start": 0.0,
-    "end": 5.018
+    "end": 5.169
    },
    {
     "text": "But what does a service actually include?",
-    "start": 5.438,
-    "end": 7.298
+    "start": 5.789,
+    "end": 7.757
    },
    {
     "text": "What gets checked, what gets replaced, and what might need a separate job?",
-    "start": 7.718,
-    "end": 11.261
+    "start": 8.377,
+    "end": 12.07
    },
    {
     "text": "Let's take a closer look.",
-    "start": 11.681,
-    "end": 12.85
+    "start": 12.69,
+    "end": 13.885
    }
   ]
  },
  "s02": {
-  "duration": 29.946,
+  "duration": 32.506,
   "sentences": [
    {
     "text": "Let's start under the bonnet.",
     "start": 0.0,
-    "end": 1.219
+    "end": 1.271
    },
    {
     "text": "Engine oil lubricates moving parts, and helps reduce friction and heat.",
-    "start": 1.639,
-    "end": 5.554
+    "start": 1.891,
+    "end": 5.989
    },
    {
     "text": "During a service, the oil is commonly replaced when due, along with the oil filter.",
-    "start": 5.974,
-    "end": 10.47
+    "start": 6.609,
+    "end": 11.321
    },
    {
     "text": "The air filter may be inspected for dirt and blockage, and replaced when necessary.",
-    "start": 10.89,
-    "end": 15.293
+    "start": 11.941,
+    "end": 16.62
    },
    {
     "text": "Belts, hoses and visible leaks are also commonly checked.",
-    "start": 15.713,
-    "end": 19.07
+    "start": 17.24,
+    "end": 20.7
    },
    {
     "text": "But an oil change doesn't automatically include an engine flush, a full engine clean, or dismantling the engine for an internal inspection.",
-    "start": 20.02,
-    "end": 28.311
+    "start": 21.95,
+    "end": 30.622
    },
    {
     "text": "Those are different jobs.",
-    "start": 28.731,
-    "end": 29.946
+    "start": 31.242,
+    "end": 32.506
    }
   ]
  },
  "s03": {
-  "duration": 30.856,
+  "duration": 33.443,
   "sentences": [
    {
     "text": "Next, the tyres.",
     "start": 0.0,
-    "end": 0.914
+    "end": 0.965
    },
    {
     "text": "They're your vehicle's only contact with the road, so their condition matters.",
-    "start": 1.334,
-    "end": 5.2
+    "start": 1.585,
+    "end": 5.637
    },
    {
     "text": "A routine service commonly includes checking tyre pressure, tread wear, sidewalls and visible damage.",
-    "start": 5.62,
-    "end": 11.412
+    "start": 6.257,
+    "end": 12.293
    },
    {
     "text": "But a pressure check is not wheel alignment.",
-    "start": 12.362,
-    "end": 14.492
+    "start": 13.543,
+    "end": 15.754
    },
    {
     "text": "Alignment adjusts the angles of the wheels.",
-    "start": 14.912,
-    "end": 17.056
+    "start": 16.374,
+    "end": 18.699
    },
    {
     "text": "Balancing corrects uneven weight in the wheel and tyre assembly.",
-    "start": 17.476,
-    "end": 21.048
+    "start": 19.319,
+    "end": 23.013
    },
    {
     "text": "Rotation moves tyres between positions, according to the vehicle's requirements.",
-    "start": 21.468,
-    "end": 26.159
+    "start": 23.633,
+    "end": 28.396
    },
    {
     "text": "These are separate jobs, and they're not automatically included in every service.",
-    "start": 26.579,
-    "end": 30.856
+    "start": 29.016,
+    "end": 33.443
    }
   ]
  },
  "s04": {
-  "duration": 30.228,
+  "duration": 32.428,
   "sentences": [
    {
     "text": "Now, one of the most important systems: your brakes.",
     "start": 0.0,
-    "end": 2.774
+    "end": 2.893
    },
    {
     "text": "When you press the brake pedal, the braking system pushes the brake pads against the rotating discs, to slow the vehicle down.",
-    "start": 3.194,
-    "end": 9.878
+    "start": 3.513,
+    "end": 10.353
    },
    {
     "text": "During a service, brake pads and discs are commonly inspected for wear and visible damage.",
-    "start": 10.828,
-    "end": 16.087
+    "start": 11.603,
+    "end": 17.073
    },
    {
     "text": "The brake fluid level and visible components may also be checked.",
-    "start": 16.507,
-    "end": 20.035
+    "start": 17.693,
+    "end": 21.397
    },
    {
     "text": "But inspecting the brake pads doesn't mean they're replaced.",
-    "start": 20.985,
-    "end": 23.801
+    "start": 22.647,
+    "end": 25.569
    },
    {
     "text": "Replacing discs, servicing calipers, or flushing the brake fluid are separate jobs, when they're required.",
-    "start": 24.221,
-    "end": 30.228
+    "start": 26.189,
+    "end": 32.428
    }
   ]
  },
  "s05": {
-  "duration": 25.121,
+  "duration": 26.758,
   "sentences": [
    {
     "text": "Your battery and electrical systems need attention too.",
     "start": 0.0,
-    "end": 3.052
+    "end": 3.245
    },
    {
     "text": "The battery's condition, terminals and connections may be checked, along with basic functions, such as the lights, indicators, horn and wipers.",
-    "start": 3.472,
-    "end": 11.845
+    "start": 3.865,
+    "end": 12.526
    },
    {
     "text": "A battery test can tell you about the battery's condition, but it isn't the same as testing the entire electrical system.",
-    "start": 12.795,
-    "end": 19.399
+    "start": 13.776,
+    "end": 20.721
    },
    {
     "text": "A more detailed diagnosis may be needed if there are electrical faults, or warning lights.",
-    "start": 19.819,
-    "end": 25.121
+    "start": 21.341,
+    "end": 26.758
    }
   ]
  },
  "s06": {
-  "duration": 33.351,
+  "duration": 35.894,
   "sentences": [
    {
     "text": "Then there are the fluids.",
     "start": 0.0,
-    "end": 1.15
+    "end": 1.17
    },
    {
     "text": "Depending on the vehicle, a service may include checking the coolant, brake fluid, transmission fluid, power steering fluid and washer fluid levels, where applicable.",
-    "start": 1.57,
-    "end": 10.983
+    "start": 1.79,
+    "end": 11.622
    },
    {
     "text": "The cooling system is particularly important.",
-    "start": 11.933,
-    "end": 14.339
+    "start": 12.872,
+    "end": 15.402
    },
    {
     "text": "Coolant circulates through the engine and the radiator, helping to control the operating temperature, while also protecting against corrosion.",
-    "start": 14.759,
-    "end": 22.805
+    "start": 16.022,
+    "end": 24.376
    },
    {
     "text": "But checking a fluid level, topping it up, replacing it, and flushing the system are four different things.",
-    "start": 23.755,
-    "end": 29.35
+    "start": 25.626,
+    "end": 31.51
    },
    {
     "text": "The correct fluid, and its replacement schedule, depend on the vehicle.",
-    "start": 29.77,
-    "end": 33.351
+    "start": 32.13,
+    "end": 35.894
    }
   ]
  },
  "s07": {
-  "duration": 27.107,
+  "duration": 29.027,
   "sentences": [
    {
     "text": "Finally, underneath the vehicle.",
     "start": 0.0,
-    "end": 1.615
+    "end": 1.657
    },
    {
     "text": "Suspension, steering and visible underbody parts may be inspected for wear, damage, leaks and corrosion.",
-    "start": 2.035,
-    "end": 8.382
+    "start": 2.277,
+    "end": 8.835
    },
    {
     "text": "Shock absorbers, suspension joints, bushes and steering components all play a role in how the vehicle handles.",
-    "start": 9.332,
-    "end": 15.381
+    "start": 10.085,
+    "end": 16.372
    },
    {
     "text": "Potholes, uneven surfaces and speed bumps can put repeated stress on these parts.",
-    "start": 15.801,
-    "end": 20.729
+    "start": 16.992,
+    "end": 22.078
    },
    {
     "text": "A visual inspection can identify warning signs, but some problems need further diagnosis.",
-    "start": 21.679,
-    "end": 27.107
+    "start": 23.328,
+    "end": 29.027
    }
   ]
  },
  "s08": {
-  "duration": 37.915,
+  "duration": 40.744,
   "sentences": [
    {
     "text": "So, how often should you service your vehicle?",
     "start": 0.0,
-    "end": 2.132
+    "end": 2.291
    },
    {
     "text": "There's no single interval that suits every vehicle.",
-    "start": 2.552,
-    "end": 5.305
+    "start": 2.911,
+    "end": 5.701
    },
    {
     "text": "Follow the manufacturer's recommended schedule, based on mileage or time, whichever comes first.",
-    "start": 5.725,
-    "end": 11.32
+    "start": 6.321,
+    "end": 12.214
    },
    {
     "text": "Your driving conditions, and the vehicle's age, also matter.",
-    "start": 11.74,
-    "end": 14.87
+    "start": 12.834,
+    "end": 16.131
    },
    {
     "text": "In Sri Lanka, stop-start traffic, frequent short journeys, high temperatures, humidity, heavy rain, dust and uneven roads can all influence maintenance needs.",
-    "start": 15.82,
-    "end": 25.357
+    "start": 17.381,
+    "end": 27.333
    },
    {
     "text": "Coastal air can also contribute to corrosion.",
-    "start": 25.777,
-    "end": 28.317
+    "start": 27.953,
+    "end": 30.578
    },
    {
     "text": "If your vehicle regularly operates in demanding conditions, check whether the manufacturer's schedule recommends more frequent attention to certain items.",
-    "start": 29.267,
-    "end": 37.915
+    "start": 31.828,
+    "end": 40.744
    }
   ]
  },
  "s09": {
-  "duration": 14.132,
+  "duration": 15.957,
   "sentences": [
    {
     "text": "Before you leave the garage, ask:",
     "start": 0.0,
-    "end": 1.564
+    "end": 1.595
    },
    {
     "text": "What was checked?",
-    "start": 1.984,
-    "end": 2.716
+    "start": 2.215,
+    "end": 2.976
    },
    {
     "text": "What was replaced?",
-    "start": 3.136,
-    "end": 4.014
+    "start": 3.596,
+    "end": 4.537
    },
    {
     "text": "Were any issues found?",
-    "start": 4.434,
-    "end": 5.479
+    "start": 5.157,
+    "end": 6.256
    },
    {
     "text": "Which jobs were not included?",
-    "start": 5.899,
-    "end": 7.284
+    "start": 6.876,
+    "end": 8.316
    },
    {
     "text": "And what should I plan for before my next service?",
-    "start": 7.704,
-    "end": 9.859
+    "start": 8.936,
+    "end": 11.176
    },
    {
     "text": "A little clarity today can help you look after your vehicle tomorrow.",
-    "start": 10.809,
-    "end": 14.132
+    "start": 12.426,
+    "end": 15.957
    }
   ]
  },
  "s10": {
-  "duration": 0.681,
+  "duration": 3.362,
   "sentences": [
    {
     "text": "MotorPal.",
     "start": 0.0,
-    "end": 0.681
+    "end": 0.724
+   },
+   {
+    "text": "Know your vehicle better.",
+    "start": 2.224,
+    "end": 3.362
    }
   ]
  }

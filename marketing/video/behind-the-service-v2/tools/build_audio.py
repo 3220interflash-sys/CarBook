@@ -371,10 +371,14 @@ for i in (1, 2, 3, 4, 5):
     C(A("s09", i) + 0.25, L["pop"], 0.15, -0.4 + 0.2 * i)
 C(A("s09", 6), L["sparkle"], 0.08)
 
-# s10: the logo lands, then the line
-C(T("s10", 0.1), L["impact-bass-2"], 0.26)
-C(T("s10", 0.25), L["sparkle"], 0.10)
-C(T("s10", 1.6), L["chime"], 0.11)
+# s10: the dial builds, the needle sweeps, the name lands, a pulse, then the tagline
+for i in range(4):
+    C(T("s10", 0.6 + 0.22 * i), L["click-soft"], 0.12, -0.45 + 0.3 * i)
+C(T("s10", 1.05), whoosh_syn(1.1, 500, 4000), 0.09)
+C(A("s10", 0) - 0.12, L["impact-bass-2"], 0.24)
+C(A("s10", 0) + 0.05, L["sparkle"], 0.08)
+C(A("s10", 0) + 1.6 + 0.66, beep(1320, 0.09), 0.07)   # the blip in the pulse line
+C(A("s10", 1, "better"), L["chime"], 0.11)
 
 for t0, sig, g, p in cues:
     place(fx, sig, t0, g, p)

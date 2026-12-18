@@ -33,7 +33,7 @@
 .mono{font-family:'JetBrains Mono',monospace}
 </style>
 <div id="root" data-composition-id="d04" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
-
+<div id="s04-room" style="position:absolute;inset:0">
 <div id="s04-cam" class="cam">
  <svg class="full" viewBox="0 0 1920 1080">
   <defs><radialGradient id="s04-dg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#3a403c"/><stop offset=".7" stop-color="#232825"/><stop offset="1" stop-color="#161a18"/></radialGradient></defs>
@@ -97,7 +97,7 @@
  <div id="s04-l-fl" class="lb" style="left:1394px;top:146px"><span class="lt">BRAKE FLUID LEVEL</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CHECKED</span></div>
  <div id="s04-l-vc" class="lb" style="left:150px;top:110px"><span class="lt">VISIBLE COMPONENTS</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>MAY BE CHECKED</span></div>
 </div>
-
+</div>
 </div>
 <script>
 
@@ -137,72 +137,75 @@ function CHAP(p, t, hold){
 
 // arrive behind the wheel: the disc is turning
 tl.fromTo("#s04-cam", {scale: 1.9, filter: "blur(12px)", opacity: 0, transformOrigin: "820px 540px"}, {scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.8, ease: "expo.out"}, 0);
-SPIN("#s04-disc", 820, 540, 3065.6, 0, 7.299);
-tl.to("#s04-disc", {rotation: 3824.1, svgOrigin: "820 540", duration: 3.612, ease: "power1.out"}, 7.299);
+SPIN("#s04-disc", 820, 540, 3478.4, 0, 8.282);
+tl.to("#s04-disc", {rotation: 4250.6, svgOrigin: "820 540", duration: 3.677, ease: "power1.out"}, 8.282);
 // press the pedal: pressure runs down the brake line
-tl.fromTo("#s04-ped", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.6, ease: "expo.out"}, 4.271);
-FADE("#s04-line", 4.271, 1, 0.6);
-tl.fromTo("#s04-arm", {rotation: 0, svgOrigin: "250 330"}, {rotation: -9, svgOrigin: "250 330", duration: 0.5, ease: "power2.inOut"}, 5.071);
-LB("s04-l-ped", 5.071);
-tl.to("#s04-pulse", {strokeDashoffset: -100, duration: 1.0, ease: "power1.in"}, 6.304);
+tl.fromTo("#s04-ped", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.6, ease: "expo.out"}, 5.202);
+FADE("#s04-line", 5.202, 1, 0.6);
+tl.fromTo("#s04-arm", {rotation: 0, svgOrigin: "250 330"}, {rotation: -9, svgOrigin: "250 330", duration: 0.5, ease: "power2.inOut"}, 6.002);
+LB("s04-l-ped", 6.002);
+tl.to("#s04-pulse", {strokeDashoffset: -100, duration: 1.0, ease: "power1.in"}, 7.267);
 // the pads clamp the rotating disc, and it slows to a stop
-tl.fromTo("#s04-sec", {opacity: 0, x: 40}, {opacity: 1, x: 0, duration: 0.6, ease: "expo.out"}, 6.699);
-FLOW("#s04-secf", 6.699, 4.212, 421);
-tl.fromTo(["#s04-padL", "#s04-pist"], {x: -30}, {x: 0, duration: 0.5, ease: "power2.inOut"}, 7.299);
-tl.fromTo("#s04-padR", {x: 30}, {x: 0, duration: 0.5, ease: "power2.inOut"}, 7.299);
-tl.fromTo("#s04-press", {opacity: 0}, {opacity: 1, duration: 0.2, yoyo: true, repeat: 1, repeatDelay: 0.8}, 7.299);
-tl.to("#s04-calp", {stroke: "#00C47F", duration: 0.3}, 7.299);
-tl.to("#s04-calp", {stroke: "#FFFFFF", duration: 0.5}, 10.911);
-LB("s04-l-sq", 8.903);
+tl.fromTo("#s04-sec", {opacity: 0, x: 40}, {opacity: 1, x: 0, duration: 0.6, ease: "expo.out"}, 7.682);
+FLOW("#s04-secf", 7.682, 4.277, 428);
+tl.fromTo(["#s04-padL", "#s04-pist"], {x: -30}, {x: 0, duration: 0.5, ease: "power2.inOut"}, 8.282);
+tl.fromTo("#s04-padR", {x: 30}, {x: 0, duration: 0.5, ease: "power2.inOut"}, 8.282);
+tl.fromTo("#s04-press", {opacity: 0}, {opacity: 1, duration: 0.2, yoyo: true, repeat: 1, repeatDelay: 0.8}, 8.282);
+tl.to("#s04-calp", {stroke: "#00C47F", duration: 0.3}, 8.282);
+tl.to("#s04-calp", {stroke: "#FFFFFF", duration: 0.5}, 11.959);
+LB("s04-l-sq", 9.927);
 // release
-tl.to("#s04-arm", {rotation: 0, svgOrigin: "250 330", duration: 0.6, ease: "power2.inOut"}, 11.111);
-LBOUT("s04-l-ped", 11.828); LBOUT("s04-l-sq", 11.828);
-tl.to("#s04-ped", {opacity: 0, x: -30, duration: 0.5, ease: "power2.in"}, 11.828);
+tl.to("#s04-arm", {rotation: 0, svgOrigin: "250 330", duration: 0.6, ease: "power2.inOut"}, 12.159);
+LBOUT("s04-l-ped", 13.203); LBOUT("s04-l-sq", 13.203);
+tl.to("#s04-ped", {opacity: 0, x: -30, duration: 0.5, ease: "power2.in"}, 13.203);
 // inspected for wear and visible damage
-LB("s04-l-pad", 13.280);
-tl.to(".s04-wseg", {opacity: 1, duration: 0.15, stagger: 0.07}, 13.780);
-tl.fromTo("#s04-scan", {opacity: 0}, {opacity: 0.35, duration: 0.2}, 14.156);
-tl.fromTo("#s04-scan", {rotation: 0, svgOrigin: "820 540"}, {rotation: 340, svgOrigin: "820 540", duration: 1.5, ease: "power2.inOut"}, 14.156);
-tl.to("#s04-scan", {opacity: 0, duration: 0.3}, 15.456);
-LB("s04-l-disc", 14.156);
-tl.fromTo("#s04-mark", {opacity: 0}, {opacity: 1, duration: 0.3}, 16.611);
+LB("s04-l-pad", 14.697);
+tl.to(".s04-wseg", {opacity: 1, duration: 0.15, stagger: 0.07}, 15.197);
+tl.fromTo("#s04-scan", {opacity: 0}, {opacity: 0.35, duration: 0.2}, 15.609);
+tl.fromTo("#s04-scan", {rotation: 0, svgOrigin: "820 540"}, {rotation: 340, svgOrigin: "820 540", duration: 1.5, ease: "power2.inOut"}, 15.609);
+tl.to("#s04-scan", {opacity: 0, duration: 0.3}, 16.909);
+LB("s04-l-disc", 15.609);
+tl.fromTo("#s04-mark", {opacity: 0}, {opacity: 1, duration: 0.3}, 18.161);
 // brake fluid level, then the visible components along the line
-tl.fromTo("#s04-tank", {opacity: 0, y: -20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 17.624);
-tl.fromTo("#s04-lvlscan", {opacity: 0, y: 60}, {opacity: 1, y: 0, duration: 0.8, ease: "power2.inOut"}, 18.124);
-tl.to("#s04-lvlscan", {opacity: 0, duration: 0.3}, 19.324);
-LB("s04-l-fl", 18.124);
-D("#s04-lineh", 19.218, 1.0);
-tl.to("#s04-calp", {stroke: "#00A86B", duration: 0.3}, 19.718);
-LB("s04-l-vc", 19.218);
+tl.fromTo("#s04-tank", {opacity: 0, y: -20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 19.421);
+tl.fromTo("#s04-lvlscan", {opacity: 0, y: 60}, {opacity: 1, y: 0, duration: 0.8, ease: "power2.inOut"}, 19.921);
+tl.to("#s04-lvlscan", {opacity: 0, duration: 0.3}, 21.121);
+LB("s04-l-fl", 19.921);
+D("#s04-lineh", 21.075, 1.0);
+tl.to("#s04-calp", {stroke: "#00A86B", duration: 0.3}, 21.575);
+LB("s04-l-vc", 21.075);
 // inspecting the pads doesn't mean they're replaced (the takeaway rises at the top)
-LBOUT("s04-l-vc", 21.985); LBOUT("s04-l-fl", 21.985); LBOUT("s04-l-disc", 21.985);
-tl.to("#s04-tank", {opacity: 0, y: -20, duration: 0.4, ease: "power2.in"}, 21.985);
-tl.to("#s04-calp", {stroke: "#FFFFFF", duration: 0.3}, 21.985);
-tl.to("#s04-mark", {opacity: 0, duration: 0.3}, 21.985);
-tl.to("#s04-cam", {y: 80, duration: 1.0, ease: "power2.inOut"}, 21.985);
-tl.to(["#s04-lin1", "#s04-lin2"], {fill: "#00C47F", duration: 0.25, yoyo: true, repeat: 3}, 24.479);
-LBOUT("s04-l-pad", 21.985);
-LB("s04-l-pad2", 24.179);
+LBOUT("s04-l-vc", 24.247); LBOUT("s04-l-fl", 24.247); LBOUT("s04-l-disc", 24.247);
+tl.to("#s04-tank", {opacity: 0, y: -20, duration: 0.4, ease: "power2.in"}, 24.247);
+tl.to("#s04-calp", {stroke: "#FFFFFF", duration: 0.3}, 24.247);
+tl.to("#s04-mark", {opacity: 0, duration: 0.3}, 24.247);
+tl.to("#s04-cam", {y: 80, duration: 1.0, ease: "power2.inOut"}, 24.247);
+tl.to(["#s04-lin1", "#s04-lin2"], {fill: "#00C47F", duration: 0.25, yoyo: true, repeat: 3}, 26.831);
+LBOUT("s04-l-pad", 19.421);
+LB("s04-l-pad2", 26.531);
 // separate jobs, when required: the camera makes room for the list
-LBOUT("s04-l-pad2", 26.121);
-tl.to(["#s04-sec", ".s04-wseg"], {opacity: 0, duration: 0.4, ease: "power2.in"}, 25.221);
-tl.to("#s04-cam", {x: 330, y: 70, scale: 0.86, transformOrigin: "960px 540px", duration: 1.1, ease: "power2.inOut"}, 25.321);
+LBOUT("s04-l-pad2", 28.689);
+tl.to(["#s04-sec", ".s04-wseg"], {opacity: 0, duration: 0.4, ease: "power2.in"}, 27.789);
+tl.to("#s04-cam", {x: 330, y: 70, scale: 0.86, transformOrigin: "960px 540px", duration: 1.1, ease: "power2.inOut"}, 27.889);
 // replacing discs: a new disc outline waits beside the old one
-tl.fromTo("#s04-newdisc", {opacity: 0, x: 0}, {opacity: 1, x: 70, duration: 0.6, ease: "power3.out"}, 26.188);
+tl.fromTo("#s04-newdisc", {opacity: 0, x: 0}, {opacity: 1, x: 70, duration: 0.6, ease: "power3.out"}, 28.778);
 // servicing calipers: the caliper comes away
-tl.to("#s04-cal", {x: 50, y: -50, opacity: 0.6, duration: 0.6, ease: "power3.out"}, 27.151);
-tl.to("#s04-calp", {strokeDasharray: "8 6", duration: 0.3}, 27.151);
+tl.to("#s04-cal", {x: 50, y: -50, opacity: 0.6, duration: 0.6, ease: "power3.out"}, 29.778);
+tl.to("#s04-calp", {strokeDasharray: "8 6", duration: 0.3}, 29.778);
 // flushing the brake fluid: something different runs the length of the line
-tl.fromTo("#s04-flush", {opacity: 0}, {opacity: 1, duration: 0.3}, 27.888);
-FLOW("#s04-flush", 27.888, 5.745, 919);
+tl.fromTo("#s04-flush", {opacity: 0}, {opacity: 1, duration: 0.3}, 30.543);
+FLOW("#s04-flush", 30.543, 6.690, 1070);
 // everything settles back, then a pulse leaves along the line toward the battery
-tl.to("#s04-newdisc", {opacity: 0, duration: 0.4}, 31.633);
-tl.to("#s04-cal", {x: 0, y: 0, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 31.633);
-tl.set("#s04-calp", {strokeDasharray: "none"}, 32.233);
-tl.to("#s04-flush", {opacity: 0, duration: 0.3}, 32.233);
-tl.to("#s04-cam", {x: 0, y: 0, scale: 1, duration: 0.9, ease: "power2.inOut"}, 31.633);
-tl.to("#s04-out", {strokeDashoffset: -100, duration: 0.85, ease: "power2.in"}, 32.683);
-tl.to(["#s04-dw", "#s04-line", "#s04-lineh"], {opacity: 0, duration: 0.35, ease: "power2.in"}, 33.133);
+tl.to("#s04-newdisc", {opacity: 0, duration: 0.4}, 35.233);
+tl.to("#s04-cal", {x: 0, y: 0, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 35.233);
+tl.set("#s04-calp", {strokeDasharray: "none"}, 35.833);
+tl.to("#s04-flush", {opacity: 0, duration: 0.3}, 35.833);
+tl.to("#s04-cam", {x: 0, y: 0, scale: 1, duration: 0.9, ease: "power2.inOut"}, 35.233);
+tl.to("#s04-out", {strokeDashoffset: -100, duration: 0.85, ease: "power2.in"}, 36.283);
+tl.to(["#s04-dw", "#s04-line", "#s04-lineh"], {opacity: 0, duration: 0.35, ease: "power2.in"}, 36.733);
+
+tl.to("#s04-room", {y: 70, scale: 0.86, transformOrigin: "50% 92%", duration: 0.9, ease: "power2.inOut"}, 24.247);
+tl.to("#s04-room", {y: 0, scale: 1, duration: 0.8, ease: "power2.inOut"}, 35.133);
 
 window.__timelines["d04"] = tl;
 </script>

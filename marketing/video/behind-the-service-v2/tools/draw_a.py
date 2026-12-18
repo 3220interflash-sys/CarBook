@@ -101,9 +101,9 @@ def s02():
 <div id="{sid}-cam" class="cam">
  <svg class="full" viewBox="0 0 1920 1080"><defs>{metal}</defs>
   <path id="{sid}-hose1" d="M1004 478 C1120 430 1250 360 1420 340 S1700 330 1800 300" fill="none" stroke="#1b201d" stroke-width="22" stroke-linecap="round"/>
-  <path id="{sid}-hose2" d="M905 560 C820 640 640 700 470 720 S240 760 130 780" fill="none" stroke="#1b201d" stroke-width="22" stroke-linecap="round"/>
+  <path id="{sid}-hose2" d="M905 560 C840 700 760 830 600 890 S320 950 130 960" fill="none" stroke="#1b201d" stroke-width="22" stroke-linecap="round"/>
   <path id="{sid}-hose1h" d="M1004 478 C1120 430 1250 360 1420 340 S1700 330 1800 300" fill="none" stroke="{MINT}" stroke-width="3" pathLength="100" class="drw"/>
-  <path id="{sid}-hose2h" d="M905 560 C820 640 640 700 470 720 S240 760 130 780" fill="none" stroke="{MINT}" stroke-width="3" pathLength="100" class="drw"/>
+  <path id="{sid}-hose2h" d="M905 560 C840 700 760 830 600 890 S320 950 130 960" fill="none" stroke="{MINT}" stroke-width="3" pathLength="100" class="drw"/>
   <g id="{sid}-air">
    <path d="M520 410 C600 410 640 392 712 388" fill="none" stroke="#1b201d" stroke-width="44" stroke-linecap="round"/>
    <rect x="250" y="330" width="280" height="150" rx="14" fill="url(#{sid}-metal)" stroke="#3a443e" stroke-width="2"/>

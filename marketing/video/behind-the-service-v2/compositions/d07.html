@@ -33,7 +33,7 @@
 .mono{font-family:'JetBrains Mono',monospace}
 #s07-car-body{stroke-dasharray:none}</style>
 <div id="root" data-composition-id="d07" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
-
+<div id="s07-room" style="position:absolute;inset:0">
 <div id="s07-cam" class="cam">
  <svg class="full" viewBox="0 0 1920 1080">
   <g id="s07-side">
@@ -99,15 +99,15 @@
  </svg>
  <div id="s07-l-sus" class="lb" style="left:1570px;top:360px"><span class="lt">SUSPENSION</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>MAY BE INSPECTED</span></div>
  <div id="s07-l-st" class="lb" style="left:1570px;top:720px"><span class="lt">STEERING</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>MAY BE INSPECTED</span></div>
- <div id="s07-l-ub" class="lb r" style="right:1390px;top:820px"><span class="lt">VISIBLE UNDERBODY</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>MAY BE INSPECTED</span></div>
+ <div id="s07-l-ub" class="lb r" style="right:1425px;top:820px"><span class="lt">VISIBLE UNDERBODY</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>MAY BE INSPECTED</span></div>
  <div id="s07-l-sh" class="lb" style="left:1130px;top:399.0px"><span class="lt">SHOCK ABSORBERS</span></div>
  <div id="s07-l-bj" class="lb r" style="right:1250px;top:784px"><span class="lt">SUSPENSION JOINTS</span></div>
  <div id="s07-l-bu" class="lb r" style="right:1510px;top:504.0px"><span class="lt">BUSHES</span></div>
  <div id="s07-l-tr" class="lb" style="left:1381.25px;top:229.0px"><span class="lt">STEERING COMPONENTS</span></div>
- <div id="s07-l-ws" class="lb" style="left:1130px;top:380px"><span class="lt">WARNING SIGNS</span><span class="tg inf">A VISUAL INSPECTION CAN SPOT THEM</span></div>
- <div id="s07-l-fd" class="lb" style="left:1130px;top:480px"><span class="tg sep"><svg viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" fill="none" stroke="#8A948E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2.2"/></svg>SOME NEED FURTHER DIAGNOSIS</span></div>
+ <div id="s07-l-ws" class="lb" style="left:1420px;top:230px"><span class="lt">WARNING SIGNS</span><span class="tg inf">SPOTTED IN A VISUAL CHECK</span></div>
+ <div id="s07-l-fd" class="lb" style="left:1420px;top:340px"><span class="tg sep"><svg viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" fill="none" stroke="#8A948E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2.2"/></svg>SOME NEED FURTHER DIAGNOSIS</span></div>
 </div>
-
+</div>
 </div>
 <script>
 
@@ -147,66 +147,69 @@ function CHAP(p, t, hold){
 
 // the car drives over a rough road
 tl.fromTo("#s07-cam", {scale: 2.6, opacity: 0, transformOrigin: "1358px 497px"}, {scale: 1, opacity: 1, duration: 1.1, ease: "power3.out"}, 0);
-tl.fromTo("#s07-roadg", {x: 0}, {x: -3600, duration: 3.835, ease: "none"}, 0);
-SPIN("#s07-w0", 380, 470, 1500, 0, 3.835);
-SPIN("#s07-w1", 1220, 470, 1500, 0, 3.835);
-tl.fromTo("#s07-bob", {y: 0}, {y: -7, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 13}, 0.1);
+tl.fromTo("#s07-roadg", {x: 0}, {x: -3600, duration: 4.677, ease: "none"}, 0);
+SPIN("#s07-w0", 380, 470, 1500, 0, 4.677);
+SPIN("#s07-w1", 1220, 470, 1500, 0, 4.677);
+tl.fromTo("#s07-bob", {y: 0}, {y: -7, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 17}, 0.1);
 // the camera drops underneath
-tl.to("#s07-side", {y: -980, duration: 0.9, ease: "power3.inOut"}, 2.935);
-tl.fromTo("#s07-plan", {y: 980, opacity: 1}, {y: 0, opacity: 1, duration: 0.9, ease: "power3.inOut"}, 2.935);
-tl.fromTo("#s07-sus *", {stroke: "#FFFFFF"}, {stroke: "#00A86B", duration: 0.3}, 3.435);
-LB("s07-l-sus", 3.435);
-tl.fromTo("#s07-str *", {stroke: "#FFFFFF"}, {stroke: "#00A86B", duration: 0.3}, 4.167);
-LB("s07-l-st", 4.167);
-tl.fromTo("#s07-scan", {x: 1500, opacity: 0}, {x: 500, opacity: 0.9, duration: 1.6, ease: "power2.inOut"}, 4.761);
-tl.to("#s07-scan", {opacity: 0, duration: 0.2}, 6.361);
-LB("s07-l-ub", 4.961);
-tl.fromTo("#s07-mk-wear", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "expo.out"}, 7.707);
-tl.fromTo("#s07-mk-dmg", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "expo.out"}, 8.073);
-tl.fromTo("#s07-mk-leak", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "expo.out"}, 8.561);
-tl.fromTo("#s07-mk-cor", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "expo.out"}, 9.172);
+tl.to("#s07-side", {y: -980, duration: 0.9, ease: "power3.inOut"}, 3.777);
+tl.fromTo("#s07-plan", {y: 980, opacity: 1}, {y: 0, opacity: 1, duration: 0.9, ease: "power3.inOut"}, 3.777);
+tl.fromTo("#s07-sus *", {stroke: "#FFFFFF"}, {stroke: "#00A86B", duration: 0.3}, 4.277);
+LB("s07-l-sus", 4.277);
+tl.fromTo("#s07-str *", {stroke: "#FFFFFF"}, {stroke: "#00A86B", duration: 0.3}, 5.034);
+LB("s07-l-st", 5.034);
+tl.fromTo("#s07-scan", {x: 1500, opacity: 0}, {x: 500, opacity: 0.9, duration: 1.6, ease: "power2.inOut"}, 5.653);
+tl.to("#s07-scan", {opacity: 0, duration: 0.2}, 7.253);
+LB("s07-l-ub", 5.853);
+tl.fromTo("#s07-mk-wear", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "expo.out"}, 8.691);
+tl.fromTo("#s07-mk-dmg", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "expo.out"}, 9.069);
+tl.fromTo("#s07-mk-leak", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "expo.out"}, 9.574);
+tl.fromTo("#s07-mk-cor", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "expo.out"}, 10.204);
 
 // a side cut-away of the front corner: the parts that shape how the car handles
-LBOUT("s07-l-sus", 10.032); LBOUT("s07-l-st", 10.032); LBOUT("s07-l-ub", 10.032);
-tl.to(["#s07-plan", "[id^='s07-mk-']"], {opacity: 0, duration: 0.4, ease: "power2.in"}, 10.032);
-tl.fromTo("#s07-cut", {opacity: 0}, {opacity: 1, duration: 0.5, ease: "power2.out"}, 10.332);
-tl.to("#s07-shock", {stroke: "#00C47F", duration: 0.3}, 10.732); LB("s07-l-sh", 10.732);
-tl.to(["#s07-arm", "#s07-bj"], {stroke: "#00C47F", duration: 0.3}, 12.272); LB("s07-l-bj", 12.272);
-tl.to("#s07-bush circle", {stroke: "#00C47F", duration: 0.3}, 12.712); LB("s07-l-bu", 12.712);
-tl.to(["#s07-tie", "#s07-rack"], {stroke: "#00C47F", duration: 0.3}, 13.317); LB("s07-l-tr", 13.317);
+LBOUT("s07-l-sus", 11.385); LBOUT("s07-l-st", 11.385); LBOUT("s07-l-ub", 11.385);
+tl.to(["#s07-plan", "[id^='s07-mk-']"], {opacity: 0, duration: 0.4, ease: "power2.in"}, 11.385);
+tl.fromTo("#s07-cut", {opacity: 0}, {opacity: 1, duration: 0.5, ease: "power2.out"}, 11.685);
+tl.to("#s07-shock", {stroke: "#00C47F", duration: 0.3}, 12.085); LB("s07-l-sh", 12.085);
+tl.to(["#s07-arm", "#s07-bj"], {stroke: "#00C47F", duration: 0.3}, 13.685); LB("s07-l-bj", 13.685);
+tl.to("#s07-bush circle", {stroke: "#00C47F", duration: 0.3}, 14.143); LB("s07-l-bu", 14.143);
+tl.to(["#s07-tie", "#s07-rack"], {stroke: "#00C47F", duration: 0.3}, 14.771); LB("s07-l-tr", 14.771);
 // potholes, uneven surfaces and speed bumps: the road rolls under the wheel and each one hits
-LBOUT("s07-l-sh", 16.401); LBOUT("s07-l-bj", 16.401); LBOUT("s07-l-bu", 16.401); LBOUT("s07-l-tr", 16.401);
-tl.to(["#s07-shock", "#s07-arm", "#s07-bj", "#s07-bush circle", "#s07-tie", "#s07-rack"], {stroke: "#FFFFFF", duration: 0.4}, 16.401);
-tl.to("#s07-cutw", {x: 200, scale: 0.85, svgOrigin: "900 874", duration: 1.0, ease: "power2.inOut"}, 16.301);
-tl.fromTo("#s07-rd", {x: 0}, {x: -600, duration: 1.0, ease: "none"}, 16.201);
-tl.to("#s07-rd", {x: -1400, duration: 0.608, ease: "none"}, 17.201);
-tl.to("#s07-rd", {x: -2200, duration: 1.217, ease: "none"}, 17.809);
-tl.to("#s07-rd", {x: -3000, duration: 11.474, ease: "none"}, 19.026);
-SPIN("#s07-cw", 900, 640, 4290, 16.201, 14.299);
+LBOUT("s07-l-sh", 18.192); LBOUT("s07-l-bj", 18.192); LBOUT("s07-l-bu", 18.192); LBOUT("s07-l-tr", 18.192);
+tl.to(["#s07-shock", "#s07-arm", "#s07-bj", "#s07-bush circle", "#s07-tie", "#s07-rack"], {stroke: "#FFFFFF", duration: 0.4}, 18.192);
+tl.to("#s07-cutw", {x: 200, scale: 0.85, svgOrigin: "900 874", duration: 1.0, ease: "power2.inOut"}, 18.092);
+tl.fromTo("#s07-rd", {x: 0}, {x: -600, duration: 1.0, ease: "none"}, 17.992);
+tl.to("#s07-rd", {x: -1400, duration: 0.628, ease: "none"}, 18.992);
+tl.to("#s07-rd", {x: -2200, duration: 1.256, ease: "none"}, 19.620);
+tl.to("#s07-rd", {x: -3000, duration: 12.957, ease: "none"}, 20.876);
+SPIN("#s07-cw", 900, 640, 4752, 17.992, 15.841);
 // pothole: the wheel drops in, the spring takes the hit
-tl.to("#s07-low", {y: 30, duration: 0.18, ease: "power2.in"}, 17.251);
-tl.to("#s07-spr", {scaleY: 1.18, svgOrigin: "900 300", duration: 0.18, ease: "power2.in"}, 17.251);
-tl.to("#s07-low", {y: -30, duration: 0.12, ease: "power2.out"}, 17.431);
-tl.to("#s07-spr", {scaleY: 0.8, svgOrigin: "900 300", duration: 0.12, ease: "power2.out"}, 17.431);
-tl.to("#s07-low", {y: 0, duration: 0.7, ease: "power3.out"}, 17.551);
-tl.to("#s07-spr", {scaleY: 1, svgOrigin: "900 300", duration: 0.7, ease: "power3.out"}, 17.551);
+tl.to("#s07-low", {y: 30, duration: 0.18, ease: "power2.in"}, 19.042);
+tl.to("#s07-spr", {scaleY: 1.18, svgOrigin: "900 300", duration: 0.18, ease: "power2.in"}, 19.042);
+tl.to("#s07-low", {y: -30, duration: 0.12, ease: "power2.out"}, 19.222);
+tl.to("#s07-spr", {scaleY: 0.8, svgOrigin: "900 300", duration: 0.12, ease: "power2.out"}, 19.222);
+tl.to("#s07-low", {y: 0, duration: 0.7, ease: "power3.out"}, 19.342);
+tl.to("#s07-spr", {scaleY: 1, svgOrigin: "900 300", duration: 0.7, ease: "power3.out"}, 19.342);
 // uneven surface: a run of small knocks
-tl.to("#s07-low", {y: -7, duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 5}, 18.301);
-tl.to("#s07-spr", {scaleY: 0.95, svgOrigin: "900 300", duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 5}, 18.301);
+tl.to("#s07-low", {y: -7, duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 5}, 20.092);
+tl.to("#s07-spr", {scaleY: 0.95, svgOrigin: "900 300", duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 5}, 20.092);
 // speed bump: up and over
-tl.to("#s07-low", {y: -48, duration: 0.3, ease: "power2.out"}, 18.876);
-tl.to("#s07-spr", {scaleY: 0.72, svgOrigin: "900 300", duration: 0.3, ease: "power2.out"}, 18.876);
-tl.to("#s07-low", {y: 0, duration: 0.6, ease: "power3.inOut"}, 19.226);
-tl.to("#s07-spr", {scaleY: 1, svgOrigin: "900 300", duration: 0.6, ease: "power3.inOut"}, 19.226);
+tl.to("#s07-low", {y: -48, duration: 0.3, ease: "power2.out"}, 20.726);
+tl.to("#s07-spr", {scaleY: 0.72, svgOrigin: "900 300", duration: 0.3, ease: "power2.out"}, 20.726);
+tl.to("#s07-low", {y: 0, duration: 0.6, ease: "power3.inOut"}, 21.076);
+tl.to("#s07-spr", {scaleY: 1, svgOrigin: "900 300", duration: 0.6, ease: "power3.inOut"}, 21.076);
 // warning signs a visual inspection can spot, and problems that need further diagnosis
-tl.to("#s07-cutw", {x: 140, y: 30, scale: 0.8, svgOrigin: "900 874", duration: 0.9, ease: "power2.inOut"}, 24.292);
-tl.fromTo("#s07-drip", {opacity: 0, y: -6}, {opacity: 1, y: 6, duration: 0.6, ease: "power2.in"}, 24.892);
-tl.fromTo("#s07-crack", {opacity: 0}, {opacity: 1, duration: 0.3}, 25.292);
-LB("s07-l-ws", 25.092);
-LB("s07-l-fd", 27.209);
+tl.to("#s07-cutw", {x: 140, y: 30, scale: 0.8, svgOrigin: "900 874", duration: 0.9, ease: "power2.inOut"}, 26.641);
+tl.fromTo("#s07-drip", {opacity: 0, y: -6}, {opacity: 1, y: 6, duration: 0.6, ease: "power2.in"}, 27.241);
+tl.fromTo("#s07-crack", {opacity: 0}, {opacity: 1, duration: 0.3}, 27.641);
+LB("s07-l-ws", 27.441);
+LB("s07-l-fd", 29.674);
 // pull back to the whole car
-LBOUT("s07-l-ws", 29.800); LBOUT("s07-l-fd", 29.800);
-tl.to("#s07-cut", {scale: 0.4, opacity: 0, svgOrigin: "900 560", duration: 0.6, ease: "power3.in"}, 29.850);
+LBOUT("s07-l-ws", 33.133); LBOUT("s07-l-fd", 33.133);
+tl.to("#s07-cut", {scale: 0.4, opacity: 0, svgOrigin: "900 560", duration: 0.6, ease: "power3.in"}, 33.183);
+
+tl.to("#s07-room", {y: 70, scale: 0.86, transformOrigin: "50% 92%", duration: 0.9, ease: "power2.inOut"}, 27.702);
+tl.to("#s07-room", {y: 0, scale: 1, duration: 0.8, ease: "power2.inOut"}, 32.333);
 
 window.__timelines["d07"] = tl;
 </script>

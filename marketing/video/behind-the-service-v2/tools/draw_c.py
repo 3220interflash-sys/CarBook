@@ -103,13 +103,13 @@ def s07():
  </svg>
  {lab(f"{sid}-l-sus", 1570, 360, "SUSPENSION", [("chk", "MAY BE INSPECTED")])}
  {lab(f"{sid}-l-st", 1570, 720, "STEERING", [("chk", "MAY BE INSPECTED")])}
- {lab(f"{sid}-l-ub", 530, 820, "VISIBLE UNDERBODY", [("chk", "MAY BE INSPECTED")], right=True)}
+ {lab(f"{sid}-l-ub", 495, 820, "VISIBLE UNDERBODY", [("chk", "MAY BE INSPECTED")], right=True)}
  {lab(f"{sid}-l-sh", 1130, shy - 76, "SHOCK ABSORBERS", [])}
  {lab(f"{sid}-l-bj", 670, 784, "SUSPENSION JOINTS", [], right=True)}
  {lab(f"{sid}-l-bu", 410, buy - 96, "BUSHES", [], right=True)}
  {lab(f"{sid}-l-tr", trx + 150, try_ - 126, "STEERING COMPONENTS", [])}
- {lab(f"{sid}-l-ws", 1130, 380, "WARNING SIGNS", [("inf", "A VISUAL INSPECTION CAN SPOT THEM")])}
- {lab(f"{sid}-l-fd", 1130, 480, "", [("sep", "SOME NEED FURTHER DIAGNOSIS")])}
+ {lab(f"{sid}-l-ws", 1420, 230, "WARNING SIGNS", [("inf", "SPOTTED IN A VISUAL CHECK")])}
+ {lab(f"{sid}-l-fd", 1420, 340, "", [("sep", "SOME NEED FURTHER DIAGNOSIS")])}
 </div>
 """
     dur = SCHED[sid]["dur"]

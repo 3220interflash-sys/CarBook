@@ -159,7 +159,7 @@ tl.to("#{sid}-calp", {{stroke: "{WHITE}", duration: 0.3}}, {t_but - 0.4:.3f});
 tl.to("#{sid}-mark", {{opacity: 0, duration: 0.3}}, {t_but - 0.4:.3f});
 tl.to("#{sid}-cam", {{y: 80, duration: 1.0, ease: "power2.inOut"}}, {t_but - 0.4:.3f});
 tl.to(["#{sid}-lin1", "#{sid}-lin2"], {{fill: "{BRIGHT}", duration: 0.25, yoyo: true, repeat: 3}}, {t_rep - 0.3:.3f});
-LBOUT("{sid}-l-pad", {t_but - 0.4:.3f});
+LBOUT("{sid}-l-pad", {t_fl - 0.5:.3f});
 LB("{sid}-l-pad2", {t_rep - 0.6:.3f});
 // separate jobs, when required: the camera makes room for the list
 LBOUT("{sid}-l-pad2", {t_sep + 0.5:.3f});
@@ -391,7 +391,7 @@ def s06():
  {lab(f"{sid}-l-en", 150, 540, "ENGINE", [("inf", "COOLANT TAKES UP HEAT")])}
  {lab(f"{sid}-l-ra", 1490, 600, "RADIATOR", [("inf", "RELEASES HEAT")])}
  {lab(f"{sid}-l-te", 1150, 96, "OPERATING TEMPERATURE", [("inf", "HELPS CONTROL IT")])}
- {lab(f"{sid}-l-co", 1490, 726, "", [("inf", "ALSO PROTECTS AGAINST CORROSION")])}
+ {lab(f"{sid}-l-co", 1490, 716, "ALSO PROTECTS", [("inf", "AGAINST CORROSION")])}
 </div>
 """
     dur = SCHED[sid]["dur"]

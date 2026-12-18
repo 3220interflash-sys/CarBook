@@ -41,8 +41,20 @@
 <div id="root" data-composition-id="o10" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
 
 <div id="o10-bg" style="position:absolute;inset:0;background:#0A0A0A;opacity:0"></div>
-<div id="o10-logo" class="h" style="position:absolute;left:50%;top:400px;transform:translateX(-50%);width:640px"><img src="assets/logo/motorpal-logo-dark.svg" style="width:640px;display:block" alt="MotorPal"/></div>
-<div id="o10-tag" class="h" style="position:absolute;left:50%;top:640px;transform:translateX(-50%);font-weight:600;font-size:44px;letter-spacing:-.01em;white-space:nowrap">Know your vehicle better.</div>
+<div id="o10-logo" style="position:absolute;left:512px;top:318px;width:960px;height:282px">
+<svg viewBox="0 0 1360 400" width="960" height="282" style="overflow:visible">
+<defs><clipPath id="o10-clip"><rect id="o10-cr" x="380" y="0" width="0" height="400"/></clipPath></defs>
+<g transform="translate(40 40) scale(0.625)">
+<g id="o10-dial"><path class="seg" id="o10-s0" d="M134.38 403.62 A172.0 172.0 0 0 1 90.76 234.26 L133.03 246.47 A128.0 128.0 0 0 0 165.49 372.51 Z" fill="#00A86B"/><path class="seg" id="o10-s1" d="M99.51 210.62 A172.0 172.0 0 0 1 242.91 110.50 L246.26 154.37 A128.0 128.0 0 0 0 139.54 228.88 Z" fill="#00A86B"/><path class="seg" id="o10-s2" d="M268.11 110.43 A172.0 172.0 0 0 1 412.08 209.73 L372.15 228.22 A128.0 128.0 0 0 0 265.01 154.32 Z" fill="#00A86B"/><path class="seg" id="o10-s3" d="M420.97 233.31 A172.0 172.0 0 0 1 378.32 402.92 L347.03 371.99 A128.0 128.0 0 0 0 378.76 245.77 Z" fill="#00A86B"/></g>
+<path id="o10-needle" d="M256 282 L352 232" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none" opacity="0"/>
+<circle id="o10-hub" cx="256" cy="282" r="30" fill="#FFFFFF" opacity="0"/>
+</g>
+<g clip-path="url(#o10-clip)"><text id="o10-name" x="410" y="262" font-family="Plus Jakarta Sans" font-weight="700" font-size="190" letter-spacing="-7.6"><tspan fill="#FFFFFF">Motor</tspan><tspan fill="#00A86B">Pal</tspan></text></g>
+</svg></div>
+<svg id="o10-pulse" viewBox="0 0 1200 80" width="1200" height="80" style="position:absolute;left:360px;top:612px;overflow:visible">
+<path id="o10-pl" d="M0 40 H520 L548 40 L566 6 L590 74 L612 22 L630 40 H1200" fill="none" stroke="#00A86B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+</svg>
+<div id="o10-tag" style="position:absolute;left:0;width:1920px;top:712px;text-align:center;font-weight:600;font-size:66px;letter-spacing:-.015em;white-space:nowrap"><span id="o10-w0" style="display:inline-block;margin-right:16px;">Know</span><span id="o10-w1" style="display:inline-block;margin-right:16px;">your</span><span id="o10-w2" style="display:inline-block;margin-right:16px;">vehicle</span><span id="o10-w3" style="display:inline-block;margin-right:0px;color:#00C47F">better.</span></div>
 </div>
 <script>
 
@@ -63,8 +75,16 @@ function TAKE(id, t, t2){
 }
 
 tl.to("#o10-bg", {opacity: 1, duration: 1.0, ease: "power2.inOut"}, 0.0);
-tl.fromTo("#o10-logo", {opacity: 0, scale: 0.96}, {opacity: 1, scale: 1, duration: 0.9, ease: "expo.out"}, 0.4);
-UP("#o10-tag", 1.5, 0.7);
+tl.fromTo(".seg", {opacity: 0, scale: 0.7, rotation: -24}, {opacity: 1, scale: 1, rotation: 0, svgOrigin: "256 282", duration: 0.7, stagger: 0.22, ease: "expo.out"}, 0.6);
+tl.fromTo("#o10-needle", {opacity: 0, rotation: -150}, {opacity: 1, rotation: 0, svgOrigin: "256 282", duration: 1.3, ease: "back.out(1.6)"}, 1.05);
+tl.fromTo("#o10-hub", {opacity: 0, scale: 0}, {opacity: 1, scale: 1, svgOrigin: "256 282", duration: 0.5, ease: "back.out(2.4)"}, 1.0);
+tl.to("#o10-cr", {attr: {width: 1000}, duration: 1.1, ease: "expo.out"}, 2.150);
+tl.to("#o10-logo", {y: -46, duration: 1.4, ease: "power3.inOut"}, 3.700);
+tl.to("#o10-pl", {strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut"}, 4.000);
+tl.fromTo("#o10-w0", {opacity: 0, y: 22}, {opacity: 1, y: 0, duration: 0.6, ease: "expo.out"}, 4.674);
+tl.fromTo("#o10-w1", {opacity: 0, y: 22}, {opacity: 1, y: 0, duration: 0.6, ease: "expo.out"}, 4.924);
+tl.fromTo("#o10-w2", {opacity: 0, y: 22}, {opacity: 1, y: 0, duration: 0.6, ease: "expo.out"}, 5.174);
+tl.fromTo("#o10-w3", {opacity: 0, y: 22}, {opacity: 1, y: 0, duration: 0.6, ease: "expo.out"}, 5.574);
 
 window.__timelines["o10"] = tl;
 </script>

@@ -160,6 +160,12 @@ function CHAP(p, t, hold){
 
 def scene(sid, css, html, js):
     cid = "d" + sid[1:]
+    from timing import TK, ROOM
+    if sid in ROOM:  # make room for the takeaway card at the top, then come back for the exit move
+        a, b = TK[sid]; ry, rs, ro = ROOM[sid]
+        html = f'<div id="{sid}-room" style="position:absolute;inset:0">{html}</div>'
+        js += (f'\ntl.to("#{sid}-room", {{y: {ry}, scale: {rs}, transformOrigin: "{ro}", duration: 0.9, ease: "power2.inOut"}}, {a - 0.4:.3f});'
+               f'\ntl.to("#{sid}-room", {{y: 0, scale: 1, duration: 0.8, ease: "power2.inOut"}}, {b:.3f});\n')
     return f"""<template>
 <style>{FONTS}{BASE_CSS}{css}</style>
 <div id="root" data-composition-id="{cid}" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>

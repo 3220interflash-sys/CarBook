@@ -33,7 +33,7 @@
 .mono{font-family:'JetBrains Mono',monospace}
 .tw .tg{opacity:1}.tw{opacity:0;display:inline-flex}</style>
 <div id="root" data-composition-id="d06" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
-
+<div id="s06-room" style="position:absolute;inset:0">
 <div id="s06-cam" class="cam">
  <svg class="full" viewBox="0 0 1920 1080">
   <defs><linearGradient id="s06-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a201c" stop-opacity=".55"/><stop offset="1" stop-color="#0e110f" stop-opacity=".55"/></linearGradient></defs>
@@ -68,9 +68,9 @@
  <div id="s06-l-en" class="lb" style="left:150px;top:540px"><span class="lt">ENGINE</span><span class="tg inf">COOLANT TAKES UP HEAT</span></div>
  <div id="s06-l-ra" class="lb" style="left:1490px;top:600px"><span class="lt">RADIATOR</span><span class="tg inf">RELEASES HEAT</span></div>
  <div id="s06-l-te" class="lb" style="left:1150px;top:96px"><span class="lt">OPERATING TEMPERATURE</span><span class="tg inf">HELPS CONTROL IT</span></div>
- <div id="s06-l-co" class="lb" style="left:1490px;top:726px"><span class="tg inf">ALSO PROTECTS AGAINST CORROSION</span></div>
+ <div id="s06-l-co" class="lb" style="left:1490px;top:716px"><span class="lt">ALSO PROTECTS</span><span class="tg inf">AGAINST CORROSION</span></div>
 </div>
-
+</div>
 </div>
 <script>
 
@@ -124,60 +124,63 @@ tl.fromTo("#s06-t3", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5, eas
 tl.fromTo("#s06-tk3-l", {scaleY: 0, transformOrigin: "50% 100%"}, {scaleY: 1, transformOrigin: "50% 100%", duration: 0.9, ease: "power2.out"}, 0.76);
 tl.fromTo("#s06-t4", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 0.78);
 tl.fromTo("#s06-tk4-l", {scaleY: 0, transformOrigin: "50% 100%"}, {scaleY: 1, transformOrigin: "50% 100%", duration: 0.9, ease: "power2.out"}, 0.88);
-tl.fromTo("#s06-ts0", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 6.329); tl.to("#s06-ts0", {opacity: 0, duration: 0.4}, 7.429);
-RTEXT("s06-tl0", 6.329); RT("s06-tl0", 0, 6.629); tl.to("#s06-tk0-o", {stroke: "#00A86B", duration: 0.3}, 6.429);
-tl.fromTo("#s06-ts1", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 6.839); tl.to("#s06-ts1", {opacity: 0, duration: 0.4}, 7.939);
-RTEXT("s06-tl1", 6.839); RT("s06-tl1", 0, 7.139); tl.to("#s06-tk1-o", {stroke: "#00A86B", duration: 0.3}, 6.939);
-tl.fromTo("#s06-ts2", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 7.576); tl.to("#s06-ts2", {opacity: 0, duration: 0.4}, 8.676);
-RTEXT("s06-tl2", 7.576); RT("s06-tl2", 0, 7.876); tl.to("#s06-tk2-o", {stroke: "#00A86B", duration: 0.3}, 7.676);
-tl.fromTo("#s06-ts3", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 8.711); tl.to("#s06-ts3", {opacity: 0, duration: 0.4}, 9.811);
-RTEXT("s06-tl3", 8.711); RT("s06-tl3", 0, 9.011); tl.to("#s06-tk3-o", {stroke: "#00A86B", duration: 0.3}, 8.811);
-tl.fromTo("#s06-ts4", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 10.128); tl.to("#s06-ts4", {opacity: 0, duration: 0.4}, 11.228);
-RTEXT("s06-tl4", 10.128); RT("s06-tl4", 0, 10.428); tl.to("#s06-tk4-o", {stroke: "#00A86B", duration: 0.3}, 10.228);
+tl.fromTo("#s06-ts0", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 7.303); tl.to("#s06-ts0", {opacity: 0, duration: 0.4}, 8.403);
+RTEXT("s06-tl0", 7.303); RT("s06-tl0", 0, 7.603); tl.to("#s06-tk0-o", {stroke: "#00A86B", duration: 0.3}, 7.403);
+tl.fromTo("#s06-ts1", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 7.836); tl.to("#s06-ts1", {opacity: 0, duration: 0.4}, 8.936);
+RTEXT("s06-tl1", 7.836); RT("s06-tl1", 0, 8.136); tl.to("#s06-tk1-o", {stroke: "#00A86B", duration: 0.3}, 7.936);
+tl.fromTo("#s06-ts2", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 8.606); tl.to("#s06-ts2", {opacity: 0, duration: 0.4}, 9.706);
+RTEXT("s06-tl2", 8.606); RT("s06-tl2", 0, 8.906); tl.to("#s06-tk2-o", {stroke: "#00A86B", duration: 0.3}, 8.706);
+tl.fromTo("#s06-ts3", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 9.791); tl.to("#s06-ts3", {opacity: 0, duration: 0.4}, 10.891);
+RTEXT("s06-tl3", 9.791); RT("s06-tl3", 0, 10.091); tl.to("#s06-tk3-o", {stroke: "#00A86B", duration: 0.3}, 9.891);
+tl.fromTo("#s06-ts4", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 11.271); tl.to("#s06-ts4", {opacity: 0, duration: 0.4}, 12.371);
+RTEXT("s06-tl4", 11.271); RT("s06-tl4", 0, 11.571); tl.to("#s06-tk4-o", {stroke: "#00A86B", duration: 0.3}, 11.371);
 
 // where applicable: not every vehicle has every one
-tl.to(["#s06-tk2-o", "#s06-tk3-o"], {strokeDasharray: "9 7", stroke: "#8A948E", duration: 0.3}, 11.419);
+tl.to(["#s06-tk2-o", "#s06-tk3-o"], {strokeDasharray: "9 7", stroke: "#8A948E", duration: 0.3}, 12.615);
 // the cooling system: the other reservoirs clear and the coolant moves to its place on the loop
-tl.to("#s06-t1", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 12.983); ROUT("s06-tl1", 12.933);
-tl.to("#s06-t2", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 13.033); ROUT("s06-tl2", 12.933);
-tl.to("#s06-t3", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 13.083); ROUT("s06-tl3", 12.933);
-tl.to("#s06-t4", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 13.133); ROUT("s06-tl4", 12.933);
+tl.to("#s06-t1", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 14.522); ROUT("s06-tl1", 14.472);
+tl.to("#s06-t2", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 14.572); ROUT("s06-tl2", 14.472);
+tl.to("#s06-t3", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 14.622); ROUT("s06-tl3", 14.472);
+tl.to("#s06-t4", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 14.672); ROUT("s06-tl4", 14.472);
 
-ROUT("s06-tl0", 12.933);
-tl.to("#s06-t0", {x: 1260, y: -150, duration: 1.2, ease: "power3.inOut"}, 13.133);
-D("#s06-fj", 13.533, 0.7, "power2.out"); D("#s06-fu", 13.983, 0.5, "none"); D("#s06-fl2", 14.433, 0.5, "none");
-tl.fromTo(["#s06-eng", "#s06-rad", "#s06-hu", "#s06-hl", "#s06-ctube"], {opacity: 0}, {opacity: 1, duration: 0.6, stagger: 0.1, ease: "power2.out"}, 13.533);
+ROUT("s06-tl0", 14.472);
+tl.to("#s06-t0", {x: 1260, y: -150, duration: 1.2, ease: "power3.inOut"}, 14.672);
+D("#s06-fj", 15.072, 0.7, "power2.out"); D("#s06-fu", 15.522, 0.5, "none"); D("#s06-fl2", 15.972, 0.5, "none");
+tl.fromTo(["#s06-eng", "#s06-rad", "#s06-hu", "#s06-hl", "#s06-ctube"], {opacity: 0}, {opacity: 1, duration: 0.6, stagger: 0.1, ease: "power2.out"}, 15.072);
 // coolant circulates through the engine and the radiator
-tl.fromTo(["#s06-mu", "#s06-ml", "#s06-mj"], {opacity: 0}, {opacity: 1, duration: 0.3}, 16.312);
-FLOW("#s06-mu", 16.312, 20.155, 2419); FLOW("#s06-ml", 16.312, 20.155, 2419); FLOW("#s06-mj", 16.312, 20.155, 2419);
-tl.to(".s06-rf", {opacity: 0.8, duration: 0.3}, 18.565);
-FLOW(".s06-rf", 18.565, 18.002, -1620);
-LB("s06-l-en", 17.916); LB("s06-l-ra", 18.765);
+tl.fromTo(["#s06-mu", "#s06-ml", "#s06-mj"], {opacity: 0}, {opacity: 1, duration: 0.3}, 18.193);
+FLOW("#s06-mu", 18.193, 22.207, 2665); FLOW("#s06-ml", 18.193, 22.207, 2665); FLOW("#s06-mj", 18.193, 22.207, 2665);
+tl.to(".s06-rf", {opacity: 0.8, duration: 0.3}, 20.528);
+FLOW(".s06-rf", 20.528, 19.972, -1797);
+LB("s06-l-en", 19.846); LB("s06-l-ra", 20.728);
 // operating temperature: the needle settles mid-scale
-tl.fromTo("#s06-gg", {opacity: 0}, {opacity: 1, duration: 0.4}, 20.335);
-tl.fromTo("#s06-gn", {rotation: 0, svgOrigin: "1060 210"}, {rotation: 90, svgOrigin: "1060 210", duration: 1.6, ease: "power3.out"}, 20.635);
-LB("s06-l-te", 20.635);
-LB("s06-l-co", 23.338);
+tl.fromTo("#s06-gg", {opacity: 0}, {opacity: 1, duration: 0.4}, 22.370);
+tl.fromTo("#s06-gn", {rotation: 0, svgOrigin: "1060 210"}, {rotation: 90, svgOrigin: "1060 210", duration: 1.6, ease: "power3.out"}, 22.670);
+LB("s06-l-te", 22.670);
+LB("s06-l-co", 25.488);
 // four different things: the camera rises to make room for the four stages
-LBOUT("s06-l-en", 24.755); LBOUT("s06-l-ra", 24.755); LBOUT("s06-l-te", 24.755); LBOUT("s06-l-co", 25.655);
-tl.to("#s06-gg", {opacity: 0, duration: 0.4}, 24.755);
-tl.to("#s06-cam", {scale: 0.8, y: -30, transformOrigin: "960px 540px", duration: 1.0, ease: "power2.inOut"}, 24.855);
+LBOUT("s06-l-en", 27.226); LBOUT("s06-l-ra", 27.226); LBOUT("s06-l-te", 27.226); LBOUT("s06-l-co", 28.126);
+tl.to("#s06-gg", {opacity: 0, duration: 0.4}, 27.226);
+tl.to("#s06-cam", {scale: 0.8, y: -30, transformOrigin: "960px 540px", duration: 1.0, ease: "power2.inOut"}, 27.326);
 // level check
-tl.fromTo("#s06-ts0", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut", immediateRender: false}, 25.364); tl.to("#s06-ts0", {opacity: 0, duration: 0.3}, 26.264);
+tl.fromTo("#s06-ts0", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut", immediateRender: false}, 27.846); tl.to("#s06-ts0", {opacity: 0, duration: 0.3}, 28.746);
 // top-up
-tl.to("#s06-tk0-l", {scaleY: 1.4, transformOrigin: "50% 100%", duration: 0.8, ease: "power2.inOut"}, 26.619);
+tl.to("#s06-tk0-l", {scaleY: 1.4, transformOrigin: "50% 100%", duration: 0.8, ease: "power2.inOut"}, 29.166);
 // replacement: drained and refilled with fresh fluid
-tl.to("#s06-tk0-l", {fill: "#8a6d3b", duration: 0.2}, 27.303);
-tl.to("#s06-tk0-l", {scaleY: 0.03, transformOrigin: "50% 100%", duration: 0.5, ease: "power2.in"}, 27.603);
-tl.set("#s06-tk0-l", {fill: "#00C47F"}, 28.123);
-tl.to("#s06-tk0-l", {scaleY: 1.4, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.out"}, 28.153);
+tl.to("#s06-tk0-l", {fill: "#8a6d3b", duration: 0.2}, 29.891);
+tl.to("#s06-tk0-l", {scaleY: 0.03, transformOrigin: "50% 100%", duration: 0.5, ease: "power2.in"}, 30.191);
+tl.set("#s06-tk0-l", {fill: "#00C47F"}, 30.711);
+tl.to("#s06-tk0-l", {scaleY: 1.4, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.out"}, 30.741);
 // system flush: the whole loop runs clear and fast
-tl.to(["#s06-fu", "#s06-fl2", "#s06-fj"], {stroke: "#C9D1CC", duration: 0.3}, 28.345);
-tl.to(["#s06-mu", "#s06-ml", "#s06-mj"], {strokeDasharray: "6 10", duration: 0.2}, 28.345);
-tl.to(["#s06-fu", "#s06-fl2", "#s06-fj"], {stroke: "#00C47F", duration: 0.6}, 30.345);
-tl.to(["#s06-mu", "#s06-ml", "#s06-mj"], {strokeDasharray: "3 22", duration: 0.2}, 30.345);
+tl.to(["#s06-fu", "#s06-fl2", "#s06-fj"], {stroke: "#C9D1CC", duration: 0.3}, 30.980);
+tl.to(["#s06-mu", "#s06-ml", "#s06-mj"], {strokeDasharray: "6 10", duration: 0.2}, 30.980);
+tl.to(["#s06-fu", "#s06-fl2", "#s06-fj"], {stroke: "#00C47F", duration: 0.6}, 32.980);
+tl.to(["#s06-mu", "#s06-ml", "#s06-mj"], {strokeDasharray: "3 22", duration: 0.2}, 32.980);
 // pull out: the whole cooling system shrinks into the front of the car
-tl.to("#s06-cam", {scale: 0.18, x: 390, y: -40, opacity: 0, transformOrigin: "960px 540px", duration: 0.75, ease: "power3.in"}, 36.017);
+tl.to("#s06-cam", {scale: 0.18, x: 390, y: -40, opacity: 0, transformOrigin: "960px 540px", duration: 0.75, ease: "power3.in"}, 39.950);
+
+tl.to("#s06-room", {y: 30, scale: 0.9, transformOrigin: "50% 100%", duration: 0.9, ease: "power2.inOut"}, 33.530);
+tl.to("#s06-room", {y: 0, scale: 1, duration: 0.8, ease: "power2.inOut"}, 39.200);
 
 window.__timelines["d06"] = tl;
 </script>

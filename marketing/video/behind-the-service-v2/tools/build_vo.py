@@ -4,12 +4,14 @@ sentence starts. Writes assets/vo/sNN.wav and assets/vo/timings.json."""
 import json, re, subprocess, os, sys, wave
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HF = ["node", "/root/.claude/skills/hyperframes/scripts/plugin-cli.mjs"]
-VOICE, SPEED, GAP, PARA = "af_heart", 1.05, 0.42, 0.95
+VOICE, SPEED, GAP, PARA = "af_heart", 0.98, 0.62, 1.25
+PARA_AT = {"s10": 1.5}  # the pause between the name and the tagline
 script = json.load(open(f"{P}/vo-script.json"))
 out = {}
 def dur(f):
     with wave.open(f) as w: return w.getnframes() / w.getframerate()
 for key, text in script:
+    para = PARA_AT.get(key, PARA)
     sents, paras = [], []
     for pi, ptxt in enumerate(text.split("|")):
         for s in re.split(r"(?<=[.?!:])\s+(?=[A-Z])", ptxt.strip()):
@@ -25,16 +27,16 @@ for key, text in script:
         d = dur(clean)
         info.append({"text": s, "start": round(t, 3), "end": round(t + d, 3)})
         parts.append(clean)
-        nxt = PARA if i + 1 < len(sents) and paras[i + 1] != paras[i] else GAP
+        nxt = para if i + 1 < len(sents) and paras[i + 1] != paras[i] else GAP
         t += d + nxt
     # join with GAP seconds of silence between sentences
-    for g in (GAP, PARA):
+    for g in (GAP, para):
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(g), f"/tmp/vo_gap_{g}.wav"], check=True)
     seq = []
     for i, p in enumerate(parts):
         seq.append(p)
         if i < len(parts) - 1:
-            seq.append(f"/tmp/vo_gap_{PARA if paras[i + 1] != paras[i] else GAP}.wav")
+            seq.append(f"/tmp/vo_gap_{para if paras[i + 1] != paras[i] else GAP}.wav")
     lst = f"/tmp/vo_{key}.txt"
     open(lst, "w").write("".join(f"file '{p}'\n" for p in seq))
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-ar", "44100", "-ac", "1", f"{P}/assets/vo/{key}.wav"], check=True)

@@ -104,74 +104,74 @@ function CHAP(p, t, hold){
 
 // arrive: the crank pulley's circle becomes the tyre
 tl.fromTo("#s03-cam", {scale: 2.5, x: 60, y: 170, filter: "blur(12px)", transformOrigin: "900px 540px"}, {scale: 1, x: 0, y: 0, filter: "blur(0px)", duration: 1.0, ease: "expo.out"}, 0);
-SPIN("#s03-tyre", 900, 540, 2620.1, 0, 16.012);
+SPIN("#s03-tyre", 900, 540, 2957.6, 0, 18.074);
 // the only contact with the road
-FADE("#s03-road", 3.822, 1, 0.5);
-FLOW("#s03-roadf", 3.822, 9.940, 6170);
-tl.fromTo("#s03-patch", {opacity: 0, scaleX: 0.2, svgOrigin: "900 865"}, {opacity: 1, scaleX: 1, svgOrigin: "900 865", duration: 0.6, ease: "expo.out"}, 4.122);
-LB("s03-l-cp", 4.222);
-LBOUT("s03-l-cp", 9.387);
-tl.to("#s03-patch", {opacity: 0, duration: 0.3}, 9.387);
+FADE("#s03-road", 4.740, 1, 0.5);
+FLOW("#s03-roadf", 4.740, 10.803, 6722);
+tl.fromTo("#s03-patch", {opacity: 0, scaleX: 0.2, svgOrigin: "900 865"}, {opacity: 1, scaleX: 1, svgOrigin: "900 865", duration: 0.6, ease: "expo.out"}, 5.040);
+LB("s03-l-cp", 5.140);
+LBOUT("s03-l-cp", 10.745);
+tl.to("#s03-patch", {opacity: 0, duration: 0.3}, 10.745);
 // pressure
-tl.fromTo("#s03-gauge", {opacity: 0, scale: 0.85, svgOrigin: "1540 270"}, {opacity: 1, scale: 1, svgOrigin: "1540 270", duration: 0.5, ease: "expo.out"}, 9.687);
-tl.fromTo("#s03-needle", {rotation: -100, svgOrigin: "1540 270"}, {rotation: -20, svgOrigin: "1540 270", duration: 1.0, ease: "power3.out"}, 9.987);
-LB("s03-l-pr", 9.887);
+tl.fromTo("#s03-gauge", {opacity: 0, scale: 0.85, svgOrigin: "1540 270"}, {opacity: 1, scale: 1, svgOrigin: "1540 270", duration: 0.5, ease: "expo.out"}, 11.045);
+tl.fromTo("#s03-needle", {rotation: -100, svgOrigin: "1540 270"}, {rotation: -20, svgOrigin: "1540 270", duration: 1.0, ease: "power3.out"}, 11.345);
+LB("s03-l-pr", 11.245);
 // tread wear
-tl.fromTo("#s03-inset", {opacity: 0, scale: 0.8, svgOrigin: "1540 650"}, {opacity: 1, scale: 1, svgOrigin: "1540 650", duration: 0.5, ease: "expo.out"}, 10.361);
-tl.fromTo("#s03-probe", {y: -40}, {y: 34, duration: 0.6, ease: "power2.inOut"}, 10.761);
-LB("s03-l-td", 10.461);
+tl.fromTo("#s03-inset", {opacity: 0, scale: 0.8, svgOrigin: "1540 650"}, {opacity: 1, scale: 1, svgOrigin: "1540 650", duration: 0.5, ease: "expo.out"}, 11.743);
+tl.fromTo("#s03-probe", {y: -40}, {y: 34, duration: 0.6, ease: "power2.inOut"}, 12.143);
+LB("s03-l-td", 11.843);
 // sidewalls and visible damage
-tl.fromTo("#s03-side", {opacity: 0}, {opacity: 1, duration: 0.2}, 11.149);
-tl.fromTo("#s03-side", {rotation: 0, svgOrigin: "900 540"}, {rotation: 300, svgOrigin: "900 540", duration: 1.4, ease: "power2.inOut"}, 11.149);
-tl.to("#s03-side", {opacity: 0, duration: 0.25}, 12.449);
-tl.fromTo("#s03-dmg", {opacity: 0, scale: 0.5, svgOrigin: "664 428"}, {opacity: 1, scale: 1, svgOrigin: "664 428", duration: 0.4, ease: "expo.out"}, 11.952);
-LB("s03-l-sd", 11.349);
+tl.fromTo("#s03-side", {opacity: 0}, {opacity: 1, duration: 0.2}, 12.560);
+tl.fromTo("#s03-side", {rotation: 0, svgOrigin: "900 540"}, {rotation: 300, svgOrigin: "900 540", duration: 1.4, ease: "power2.inOut"}, 12.560);
+tl.to("#s03-side", {opacity: 0, duration: 0.25}, 13.860);
+tl.fromTo("#s03-dmg", {opacity: 0, scale: 0.5, svgOrigin: "664 428"}, {opacity: 1, scale: 1, svgOrigin: "664 428", duration: 0.4, ease: "expo.out"}, 13.397);
+LB("s03-l-sd", 12.760);
 // a pressure check is not wheel alignment: the tyre moves right to make room
-LBOUT("s03-l-pr", 13.362); LBOUT("s03-l-td", 13.362); LBOUT("s03-l-sd", 13.362);
-tl.to(["#s03-gauge", "#s03-inset", "#s03-dmg"], {opacity: 0, duration: 0.35, ease: "power2.in"}, 13.362);
-tl.to("#s03-road", {opacity: 0, duration: 0.4}, 13.462);
-tl.to("#s03-tw", {x: 340, y: 20, scale: 0.86, svgOrigin: "900 540", duration: 1.0, ease: "power3.inOut"}, 13.462);
+LBOUT("s03-l-pr", 15.143); LBOUT("s03-l-td", 15.143); LBOUT("s03-l-sd", 15.143);
+tl.to(["#s03-gauge", "#s03-inset", "#s03-dmg"], {opacity: 0, duration: 0.35, ease: "power2.in"}, 15.143);
+tl.to("#s03-road", {opacity: 0, duration: 0.4}, 15.243);
+tl.to("#s03-tw", {x: 340, y: 20, scale: 0.86, svgOrigin: "900 540", duration: 1.0, ease: "power3.inOut"}, 15.243);
 // alignment: the wheels toe in, then straighten
-tl.to("#s03-tw", {opacity: 0, scale: 0.7, svgOrigin: "900 540", duration: 0.4, ease: "power2.in"}, 15.912);
-tl.fromTo("#s03-al", {opacity: 0, scale: 0.92, svgOrigin: "1240 560"}, {opacity: 1, scale: 1, svgOrigin: "1240 560", duration: 0.5, ease: "expo.out"}, 16.212);
-tl.fromTo("#s03-alL", {rotation: 7, svgOrigin: "940 560"}, {rotation: 0, svgOrigin: "940 560", duration: 1.2, ease: "power3.inOut"}, 16.912);
-tl.fromTo("#s03-alR", {rotation: -7, svgOrigin: "1540 560"}, {rotation: 0, svgOrigin: "1540 560", duration: 1.2, ease: "power3.inOut"}, 16.912);
-tl.to(["#s03-alA", "#s03-alB"], {opacity: 0, duration: 0.5}, 17.612);
-tl.to("#s03-al", {opacity: 0, duration: 0.3, ease: "power2.in"}, 18.576);
+tl.to("#s03-tw", {opacity: 0, scale: 0.7, svgOrigin: "900 540", duration: 0.4, ease: "power2.in"}, 17.974);
+tl.fromTo("#s03-al", {opacity: 0, scale: 0.92, svgOrigin: "1240 560"}, {opacity: 1, scale: 1, svgOrigin: "1240 560", duration: 0.5, ease: "expo.out"}, 18.274);
+tl.fromTo("#s03-alL", {rotation: 7, svgOrigin: "940 560"}, {rotation: 0, svgOrigin: "940 560", duration: 1.2, ease: "power3.inOut"}, 18.974);
+tl.fromTo("#s03-alR", {rotation: -7, svgOrigin: "1540 560"}, {rotation: 0, svgOrigin: "1540 560", duration: 1.2, ease: "power3.inOut"}, 18.974);
+tl.to(["#s03-alA", "#s03-alB"], {opacity: 0, duration: 0.5}, 19.674);
+tl.to("#s03-al", {opacity: 0, duration: 0.3, ease: "power2.in"}, 21.019);
 // balancing: a weight goes on and the wobble flattens
-tl.fromTo("#s03-bal", {opacity: 0}, {opacity: 1, duration: 0.35}, 18.776);
-SPIN("#s03-balw", 1240, 470, 1440, 18.776, 3.992);
-tl.fromTo("#s03-wave", {x: 0}, {x: -60, duration: 3.992, ease: "none"}, 18.776);
-tl.fromTo("#s03-wt", {opacity: 0}, {opacity: 1, duration: 0.2}, 20.176);
-tl.fromTo("#s03-wave", {scaleY: 1, svgOrigin: "1240 770"}, {scaleY: 0.05, svgOrigin: "1240 770", duration: 1.0, ease: "power3.inOut"}, 20.376);
-tl.to("#s03-bal", {opacity: 0, duration: 0.3, ease: "power2.in"}, 22.568);
+tl.fromTo("#s03-bal", {opacity: 0}, {opacity: 1, duration: 0.35}, 21.219);
+SPIN("#s03-balw", 1240, 470, 1440, 21.219, 4.314);
+tl.fromTo("#s03-wave", {x: 0}, {x: -60, duration: 4.314, ease: "none"}, 21.219);
+tl.fromTo("#s03-wt", {opacity: 0}, {opacity: 1, duration: 0.2}, 22.619);
+tl.fromTo("#s03-wave", {scaleY: 1, svgOrigin: "1240 770"}, {scaleY: 0.05, svgOrigin: "1240 770", duration: 1.0, ease: "power3.inOut"}, 22.819);
+tl.to("#s03-bal", {opacity: 0, duration: 0.3, ease: "power2.in"}, 25.333);
 // rotation: tyres move between positions; one pattern, then another, because it depends on the vehicle
-tl.fromTo("#s03-rot", {opacity: 0}, {opacity: 1, duration: 0.35}, 22.768);
-D("#s03-pa1", 23.268, 0.6);
-tl.to("#s03-rt0", {x: -370, duration: 0.8, ease: "power3.inOut"}, 23.768);
-tl.to("#s03-rt2", {x: 370, duration: 0.8, ease: "power3.inOut"}, 23.768);
-tl.to("#s03-rt1", {x: -370, duration: 0.8, ease: "power3.inOut"}, 23.868);
-tl.to("#s03-rt3", {x: 370, duration: 0.8, ease: "power3.inOut"}, 23.868);
-tl.to("#s03-pa1", {opacity: 0, duration: 0.3}, 25.013);
-tl.to(["#s03-rt0", "#s03-rt1", "#s03-rt2", "#s03-rt3"], {x: 0, duration: 0.01}, 25.063);
-tl.fromTo("#s03-pa2", {opacity: 0}, {opacity: 1, duration: 0.3}, 25.213);
-tl.to("#s03-rt0", {x: -370, y: 300, duration: 0.9, ease: "power3.inOut"}, 25.513);
-tl.to("#s03-rt1", {x: -370, y: -300, duration: 0.9, ease: "power3.inOut"}, 25.513);
-tl.to("#s03-rt2", {x: 370, duration: 0.9, ease: "power3.inOut"}, 25.613);
-tl.to("#s03-rt3", {x: 370, duration: 0.9, ease: "power3.inOut"}, 25.613);
-tl.to("#s03-rot", {opacity: 0, duration: 0.3, ease: "power2.in"}, 27.679);
+tl.fromTo("#s03-rot", {opacity: 0}, {opacity: 1, duration: 0.35}, 25.533);
+D("#s03-pa1", 26.033, 0.6);
+tl.to("#s03-rt0", {x: -370, duration: 0.8, ease: "power3.inOut"}, 26.533);
+tl.to("#s03-rt2", {x: 370, duration: 0.8, ease: "power3.inOut"}, 26.533);
+tl.to("#s03-rt1", {x: -370, duration: 0.8, ease: "power3.inOut"}, 26.633);
+tl.to("#s03-rt3", {x: 370, duration: 0.8, ease: "power3.inOut"}, 26.633);
+tl.to("#s03-pa1", {opacity: 0, duration: 0.3}, 27.814);
+tl.to(["#s03-rt0", "#s03-rt1", "#s03-rt2", "#s03-rt3"], {x: 0, duration: 0.01}, 27.864);
+tl.fromTo("#s03-pa2", {opacity: 0}, {opacity: 1, duration: 0.3}, 28.014);
+tl.to("#s03-rt0", {x: -370, y: 300, duration: 0.9, ease: "power3.inOut"}, 28.314);
+tl.to("#s03-rt1", {x: -370, y: -300, duration: 0.9, ease: "power3.inOut"}, 28.314);
+tl.to("#s03-rt2", {x: 370, duration: 0.9, ease: "power3.inOut"}, 28.414);
+tl.to("#s03-rt3", {x: 370, duration: 0.9, ease: "power3.inOut"}, 28.414);
+tl.to("#s03-rot", {opacity: 0, duration: 0.3, ease: "power2.in"}, 30.716);
 // three separate jobs, side by side
-tl.fromTo("#s03-mn0", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 28.079); LB("s03-mt0", 28.179);
-tl.fromTo("#s03-mn1", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 28.329); LB("s03-mt1", 28.429);
-tl.fromTo("#s03-mn2", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 28.579); LB("s03-mt2", 28.679);
+tl.fromTo("#s03-mn0", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 31.116); LB("s03-mt0", 31.216);
+tl.fromTo("#s03-mn1", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 31.366); LB("s03-mt1", 31.466);
+tl.fromTo("#s03-mn2", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 31.616); LB("s03-mt2", 31.716);
 
 // back to the wheel, then through the rim to the brake behind it
-tl.to(["#s03-mn0", "#s03-mn1", "#s03-mn2"], {opacity: 0, duration: 0.3, ease: "power2.in"}, 32.667);
-LBOUT("s03-mt0", 32.667); LBOUT("s03-mt1", 32.667); LBOUT("s03-mt2", 32.667);
-tl.to("#s03-tw", {x: 0, y: 0, scale: 1, opacity: 1, svgOrigin: "900 540", duration: 0.8, ease: "power3.out"}, 32.867);
-tl.to("#s03-tyre", {rotation: "+=540", svgOrigin: "900 540", duration: 1.4, ease: "power2.in"}, 32.867);
-tl.to("#s03-cam", {scale: 4.5, transformOrigin: "900px 540px", duration: 0.45, ease: "power3.in"}, 33.797);
-tl.to("#s03-cam", {opacity: 0, duration: 0.15}, 34.097);
+tl.to(["#s03-mn0", "#s03-mn1", "#s03-mn2"], {opacity: 0, duration: 0.3, ease: "power2.in"}, 36.633);
+LBOUT("s03-mt0", 36.633); LBOUT("s03-mt1", 36.633); LBOUT("s03-mt2", 36.633);
+tl.to("#s03-tw", {x: 0, y: 0, scale: 1, opacity: 1, svgOrigin: "900 540", duration: 0.8, ease: "power3.out"}, 36.833);
+tl.to("#s03-tyre", {rotation: "+=540", svgOrigin: "900 540", duration: 1.4, ease: "power2.in"}, 36.833);
+tl.to("#s03-cam", {scale: 4.5, transformOrigin: "900px 540px", duration: 0.45, ease: "power3.in"}, 37.763);
+tl.to("#s03-cam", {opacity: 0, duration: 0.15}, 38.063);
 
 window.__timelines["d03"] = tl;
 </script>

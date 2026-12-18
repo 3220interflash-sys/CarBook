@@ -122,52 +122,52 @@ tl.fromTo("#s05-cam", {opacity: 0}, {opacity: 1, duration: 0.3}, 0);
 tl.to("#s05-in", {strokeDashoffset: -100, duration: 0.7, ease: "power2.out"}, 0.0);
 tl.fromTo("#s05-bat", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.8, ease: "expo.out"}, 0.2);
 // the battery's condition
-tl.fromTo("#s05-test", {opacity: 0, x: 30}, {opacity: 1, x: 0, duration: 0.5, ease: "expo.out"}, 5.292);
-tl.to(".s05-ts", {opacity: 1, duration: 0.1, stagger: 0.14}, 5.892);
-LB("s05-l-bat", 5.692);
+tl.fromTo("#s05-test", {opacity: 0, x: 30}, {opacity: 1, x: 0, duration: 0.5, ease: "expo.out"}, 6.313);
+tl.to(".s05-ts", {opacity: 1, duration: 0.1, stagger: 0.14}, 6.913);
+LB("s05-l-bat", 6.713);
 // terminals and connections
-tl.fromTo(["#s05-ring1", "#s05-ring2"], {opacity: 1, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 0.0, scale: 1.0, transformOrigin: "50% 50%", duration: 0.8, stagger: 0.12, ease: "power2.out"}, 6.336);
-tl.to(["#s05-tp ellipse", "#s05-tn ellipse"], {stroke: "#00C47F", duration: 0.2}, 6.336);
-LB("s05-l-term", 6.236);
+tl.fromTo(["#s05-ring1", "#s05-ring2"], {opacity: 1, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 0.0, scale: 1.0, transformOrigin: "50% 50%", duration: 0.8, stagger: 0.12, ease: "power2.out"}, 7.379);
+tl.to(["#s05-tp ellipse", "#s05-tn ellipse"], {stroke: "#00C47F", duration: 0.2}, 7.379);
+LB("s05-l-term", 7.279);
 // basic functions: the pulse runs out to the car
-tl.fromTo("#s05-car", {opacity: 0, x: 30}, {opacity: 1, x: 0, duration: 0.6, ease: "expo.out"}, 6.736);
-D("#s05-cr-body", 6.736, 1.0);
-tl.fromTo("#s05-wip", {opacity: 0}, {opacity: 1, duration: 0.5}, 7.236);
-tl.fromTo("#s05-wires", {opacity: 0}, {opacity: 1, duration: 0.3}, 9.039);
-tl.to("#s05-w0", {strokeDashoffset: -100, duration: 0.6, ease: "power1.in"}, 9.039);
-RTEXT("s05-l-bf", 9.439);
+tl.fromTo("#s05-car", {opacity: 0, x: 30}, {opacity: 1, x: 0, duration: 0.6, ease: "expo.out"}, 7.779);
+D("#s05-cr-body", 7.779, 1.0);
+tl.fromTo("#s05-wip", {opacity: 0}, {opacity: 1, duration: 0.5}, 8.279);
+tl.fromTo("#s05-wires", {opacity: 0}, {opacity: 1, duration: 0.3}, 10.189);
+tl.to("#s05-w0", {strokeDashoffset: -100, duration: 0.6, ease: "power1.in"}, 10.189);
+RTEXT("s05-l-bf", 10.589);
 // lights
-tl.to("#s05-w1", {strokeDashoffset: -100, duration: 0.4, ease: "none"}, 10.837);
-tl.fromTo("#s05-beam", {opacity: 0}, {opacity: 1, duration: 0.25}, 11.137);
-tl.to("#s05-cr-lf", {fill: "#ffffff", duration: 0.2}, 11.137);
-RT("s05-l-bf", 0, 11.137);
+tl.to("#s05-w1", {strokeDashoffset: -100, duration: 0.4, ease: "none"}, 12.046);
+tl.fromTo("#s05-beam", {opacity: 0}, {opacity: 1, duration: 0.25}, 12.346);
+tl.to("#s05-cr-lf", {fill: "#ffffff", duration: 0.2}, 12.346);
+RT("s05-l-bf", 0, 12.346);
 // indicators
-tl.to(["#s05-w2", "#s05-w4"], {strokeDashoffset: -100, duration: 0.4, ease: "none"}, 11.306);
-tl.fromTo(["#s05-ind1", "#s05-ind2"], {opacity: 0}, {opacity: 1, duration: 0.05, yoyo: true, repeat: 7, repeatDelay: 0.3}, 11.606);
-RT("s05-l-bf", 1, 11.606);
+tl.to(["#s05-w2", "#s05-w4"], {strokeDashoffset: -100, duration: 0.4, ease: "none"}, 12.530);
+tl.fromTo(["#s05-ind1", "#s05-ind2"], {opacity: 0}, {opacity: 1, duration: 0.05, yoyo: true, repeat: 7, repeatDelay: 0.3}, 12.830);
+RT("s05-l-bf", 1, 12.830);
 // horn
-tl.fromTo(".s05-hw", {opacity: 0, x: -6}, {opacity: 1, x: 8, duration: 0.25, stagger: 0.08, yoyo: true, repeat: 3}, 12.308);
-RT("s05-l-bf", 2, 12.308);
+tl.fromTo(".s05-hw", {opacity: 0, x: -6}, {opacity: 1, x: 8, duration: 0.25, stagger: 0.08, yoyo: true, repeat: 3}, 13.557);
+RT("s05-l-bf", 2, 13.557);
 // wipers
-tl.to("#s05-w3", {strokeDashoffset: -100, duration: 0.4, ease: "none"}, 12.535);
-tl.fromTo("#s05-wip", {rotation: 0, svgOrigin: "1575 506"}, {rotation: 55, svgOrigin: "1575 506", duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 3}, 12.835);
-RT("s05-l-bf", 3, 12.835);
+tl.to("#s05-w3", {strokeDashoffset: -100, duration: 0.4, ease: "none"}, 13.802);
+tl.fromTo("#s05-wip", {rotation: 0, svgOrigin: "1575 506"}, {rotation: 55, svgOrigin: "1575 506", duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 3}, 14.102);
+RT("s05-l-bf", 3, 14.102);
 // a battery test is not a full electrical diagnosis: the drawing steps back while the two cards are read
-LBOUT("s05-l-bat", 13.895); LBOUT("s05-l-term", 13.895); ROUT("s05-l-bf", 13.895);
-tl.to("#s05-beam", {opacity: 0.25, duration: 0.4}, 13.895);
-tl.to("#s05-cam", {opacity: 0.22, duration: 0.6, ease: "power2.inOut"}, 14.095);
-tl.to("#s05-cam", {opacity: 1, duration: 0.6, ease: "power2.inOut"}, 21.619);
+LBOUT("s05-l-bat", 15.476); LBOUT("s05-l-term", 15.476); ROUT("s05-l-bf", 15.476);
+tl.to("#s05-beam", {opacity: 0.25, duration: 0.4}, 15.476);
+tl.to("#s05-cam", {opacity: 0.22, duration: 0.6, ease: "power2.inOut"}, 15.676);
+tl.to("#s05-cam", {opacity: 1, duration: 0.6, ease: "power2.inOut"}, 23.741);
 // a more detailed diagnosis: every wire appears, a fault, and the warning lights
-tl.fromTo("#s05-har", {opacity: 0}, {opacity: 0.65, duration: 0.6, ease: "power2.out"}, 21.431);
-FLOW("#s05-har", 21.431, 6.902, 80);
-LB("s05-l-diag", 21.631);
-tl.fromTo("#s05-fault", {opacity: 0}, {opacity: 1, duration: 0.08, yoyo: true, repeat: 5, repeatDelay: 0.12}, 24.341);
-tl.fromTo("#s05-cl", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 25.137);
-tl.to("#s05-gl0, #s05-gl2", {stroke: "#F87171", duration: 0.1}, 25.637);
-tl.to("#s05-gl1, #s05-gl3, #s05-gl4", {stroke: "#FACC15", duration: 0.1}, 25.737);
-LB("s05-l-cl", 25.637);
+tl.fromTo("#s05-har", {opacity: 0}, {opacity: 0.65, duration: 0.6, ease: "power2.out"}, 23.562);
+FLOW("#s05-har", 23.562, 7.805, 80);
+LB("s05-l-diag", 23.762);
+tl.fromTo("#s05-fault", {opacity: 0}, {opacity: 1, duration: 0.08, yoyo: true, repeat: 5, repeatDelay: 0.12}, 26.531);
+tl.fromTo("#s05-cl", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 27.355);
+tl.to("#s05-gl0, #s05-gl2", {stroke: "#F87171", duration: 0.1}, 27.855);
+tl.to("#s05-gl1, #s05-gl3, #s05-gl4", {stroke: "#FACC15", duration: 0.1}, 27.955);
+LB("s05-l-cl", 27.855);
 // the pulse turns into liquid
-tl.to("#s05-cam", {opacity: 0, duration: 0.45, ease: "power2.in"}, 28.033);
+tl.to("#s05-cam", {opacity: 0, duration: 0.45, ease: "power2.in"}, 31.067);
 
 window.__timelines["d05"] = tl;
 </script>

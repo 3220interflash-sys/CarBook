@@ -2,6 +2,18 @@
 
 Checked before the delivery render, with `npx hyperframes check` and snapshots across all ten scenes: the drawings, labels, titles, takeaways, panels, progress rail and logo.
 
+## Second pass (owner's notes: ending, pace, labels over the drawings)
+
+- **Ending:** the voice now says "MotorPal", pauses, then the tagline "Know your vehicle better." The logo builds piece by piece (dial, needle, name), a pulse line draws, and the tagline lands with "better." in mint.
+- **Pace:** the voice is a little slower with longer pauses, and every scene has more picture before and after the voice. The film is now 5 min 13 s.
+- **Takeaways over the drawings (scenes 2, 4, 6, 7):** while a takeaway headline shows, the drawing eases down and slightly smaller to make room, then returns for the move into the next scene.
+- **Scene 2:** the lower hose was re-routed so it no longer runs through the "Engine oil" label.
+- **Scene 4:** "Brake fluid level" ran into "Brake pads"; the pads label now leaves first.
+- **Scene 6:** "Also protects against corrosion" ran off the right edge; it is now two lines. "Drained and refilled" was cut off in its stage card; the tag text is a size smaller.
+- **Scene 7:** the warning-sign labels sat on the shock absorber and body line; they moved up and right, with shorter wording ("Spotted in a visual check").
+- **Scene 8:** the schedule cards and the "whichever comes first" tags sat on the car's roof; they moved up.
+- Checked by looking at a frame every 1.5 s across the whole film, then again at each fixed moment.
+
 ## Check
 
 - Lint, runtime, layout, motion, contrast and audio: no errors.
