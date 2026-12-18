@@ -1,0 +1,73 @@
+<template>
+<style>@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#FFFFFF}
+.h{opacity:0}
+.mono{font-family:'JetBrains Mono',monospace}
+.chap{position:absolute;left:120px;top:92px;display:flex;flex-direction:column;gap:14px}
+.chap .k{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:26px;letter-spacing:.16em;color:#00A86B;opacity:0}
+.chap .t{font-weight:700;font-size:72px;letter-spacing:-.02em;line-height:1;display:flex;gap:18px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.chap .t span{opacity:0}
+.take{position:absolute;left:50%;top:96px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;white-space:nowrap}
+.take .bar{background:rgba(10,10,10,.86);border:1px solid #1F2421;border-radius:8px;padding:22px 34px 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.take .k{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:26px;letter-spacing:.18em;color:#00A86B}
+.take .t{font-weight:800;font-size:50px;letter-spacing:-.015em;line-height:1.08;text-align:center}
+.take .s{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:26px;letter-spacing:.1em;color:#8A948E}
+.take .rule{height:3px;width:0;background:#00A86B;border-radius:2px}
+.panel{position:absolute;background:rgba(10,10,10,.86);border:1px solid #1F2421;border-radius:8px;padding:22px 26px;display:flex;flex-direction:column;gap:14px;opacity:0}
+.panel .k{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:26px;letter-spacing:.16em;color:#8A948E}
+.row{display:flex;align-items:center;gap:16px;opacity:0;white-space:nowrap}
+.row .n{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:28px;letter-spacing:.06em}
+.card{position:absolute;width:520px;background:rgba(10,10,10,.88);border:1px solid #1F2421;border-radius:8px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;opacity:0}
+.card .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:30px;letter-spacing:.08em}
+.card .d{font-size:28px;color:#C9D1CC;line-height:1.3}
+.card .note{font-family:'JetBrains Mono',monospace;font-size:26px;letter-spacing:.08em;color:#8A948E}
+
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:26px;letter-spacing:.06em;padding:7px 12px 7px 10px;border-radius:6px;line-height:1;white-space:nowrap}
+.tg svg{width:21px;height:21px;flex:none}
+.tg.chk{border:1.5px solid #00A86B;color:#34D38B;background:rgba(10,10,10,.72)}
+.tg.rep{background:#00A86B;color:#051B10;border:1.5px solid #00A86B}
+.tg.sep{border:1.5px dashed #8A948E;color:#C9D1CC;background:rgba(10,10,10,.72)}
+.tg.inf{border:1.5px solid #3a443e;color:#C9D1CC;background:rgba(10,10,10,.72)}
+</style>
+<div id="root" data-composition-id="o02" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="o02-chap" class="chap"><div class="k">01 — ENGINE</div><div class="t"><span>Under</span><span>the</span><span>bonnet</span></div></div>
+<div id="o02-list" class="panel" style="left:120px;top:330px"><div class="k">AN OIL CHANGE DOESN'T AUTOMATICALLY INCLUDE</div><div class="row" id="o02-r0"><span class="tg sep"><svg viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" fill="none" stroke="#8A948E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2.2"/></svg>NOT AUTOMATICALLY INCLUDED</span><span class="n">ENGINE FLUSH</span></div><div class="row" id="o02-r1"><span class="tg sep"><svg viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" fill="none" stroke="#8A948E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2.2"/></svg>NOT AUTOMATICALLY INCLUDED</span><span class="n">FULL ENGINE CLEAN</span></div><div class="row" id="o02-r2"><span class="tg sep"><svg viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" fill="none" stroke="#8A948E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2.2"/></svg>NOT AUTOMATICALLY INCLUDED</span><span class="n">INTERNAL INSPECTION</span></div></div>
+<div id="o02-take" class="take"><div class="bar"><div class="k">TAKEAWAY</div><div class="t">OIL CHANGE ≠ COMPLETE ENGINE OVERHAUL</div><div class="rule"></div><div class="s">OIL AND FILTERS — WHEN DUE UNDER THE SERVICE SCHEDULE</div></div></div>
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+const $ = (s) => document.querySelectorAll(s);
+function IN(sel, t, d){ tl.fromTo(sel, {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: d || 0.3, ease: "power4.out"}, t); }
+function UP(sel, t, d){ tl.fromTo(sel, {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: d || 0.45, ease: "expo.out"}, t); }
+function OUT(sel, t, d){ tl.to(sel, {opacity: 0, filter: "blur(6px)", duration: d || 0.25, ease: "power2.in"}, t); }
+function CHAP(p, t, hold){
+  tl.fromTo("#" + p + "-chap .k", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out"}, t);
+  tl.fromTo("#" + p + "-chap .t span", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.07, ease: "power4.out"}, t + 0.1);
+  tl.to(["#" + p + "-chap .k", "#" + p + "-chap .t span"], {opacity: 0, filter: "blur(6px)", duration: 0.22, stagger: 0.03, ease: "power2.in"}, t + hold);
+}
+function TAKE(id, t, t2){
+  tl.fromTo("#" + id, {opacity: 0, y: -14}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, t);
+  tl.fromTo("#" + id + " .rule", {width: 0}, {width: 220, duration: 0.6, ease: "power3.inOut"}, t + 0.15);
+  tl.to("#" + id, {opacity: 0, y: -10, duration: 0.3, ease: "power2.in"}, t2);
+}
+
+
+CHAP("o02", 0.3, 3.4);
+IN("#o02-list", 23.862, 0.4);
+UP("#o02-r0", 24.462); UP("#o02-r1", 25.416); UP("#o02-r2", 26.729);
+OUT("#o02-list", 31.733, 0.35);
+TAKE("o02-take", 29.931, 32.833);
+
+window.__timelines["o02"] = tl;
+</script>
+</template>

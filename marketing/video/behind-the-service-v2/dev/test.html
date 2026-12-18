@@ -1,0 +1,19 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="c" style="width:1920px;height:1080px"></canvas>
+<script type="module">
+import * as THREE from "../assets/js/three.module.min.js";
+import { buildWorld, setXray } from "../assets/world/world.js";
+import { setLook } from "../assets/world/fx.js";
+const W = buildWorld(document.getElementById("c"));
+window.W = W; window.setXray = setXray; window.setLook = setLook; window.THREE = THREE;
+const cam = W.camera;
+window.shot = (az, el, dist, tx=0, ty=0.6, tz=0, fov=32) => {
+  cam.fov = fov; cam.updateProjectionMatrix();
+  cam.position.set(tx + Math.cos(el)*Math.cos(az)*dist, ty + Math.sin(el)*dist, tz + Math.cos(el)*Math.sin(az)*dist);
+  cam.lookAt(tx, ty, tz);
+  for (const o of [W.R.oilFlow, [W.R.coolantFlow]].flat()) o.material.uniforms.uOpacity.value = window.flowOn || 0;
+  const t0 = performance.now(); W.renderer.render(W.scene, cam); const g = W.renderer.getContext(); g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));
+  return performance.now() - t0;
+};
+window.ready = true;
+</script></body></html>

@@ -1,0 +1,467 @@
+1
+00:00:02,600 --> 00:00:04,190
+When you take your vehicle for a
+
+2
+00:00:04,190 --> 00:00:06,624
+service, you probably expect the important things
+
+3
+00:00:06,624 --> 00:00:07,618
+to be taken care of.
+
+4
+00:00:08,038 --> 00:00:09,898
+But what does a service actually include?
+
+5
+00:00:10,318 --> 00:00:11,204
+What gets checked,
+
+6
+00:00:11,204 --> 00:00:12,139
+what gets replaced,
+
+7
+00:00:12,139 --> 00:00:13,861
+and what might need a separate job?
+
+8
+00:00:14,281 --> 00:00:15,450
+Let's take a closer look.
+
+9
+00:00:17,733 --> 00:00:18,952
+Let's start under the bonnet.
+
+10
+00:00:19,372 --> 00:00:21,330
+Engine oil lubricates moving parts,
+
+11
+00:00:21,330 --> 00:00:23,287
+and helps reduce friction and heat.
+
+12
+00:00:23,707 --> 00:00:24,651
+During a service,
+
+13
+00:00:24,651 --> 00:00:26,760
+the oil is commonly replaced when due,
+
+14
+00:00:26,760 --> 00:00:28,203
+along with the oil filter.
+
+15
+00:00:28,623 --> 00:00:30,526
+The air filter may be inspected for
+
+16
+00:00:30,526 --> 00:00:31,504
+dirt and blockage,
+
+17
+00:00:31,504 --> 00:00:33,026
+and replaced when necessary.
+
+18
+00:00:33,446 --> 00:00:36,803
+Belts, hoses and visible leaks are also commonly checked.
+
+19
+00:00:37,753 --> 00:00:40,619
+But an oil change doesn't automatically include
+
+20
+00:00:40,619 --> 00:00:41,594
+an engine flush,
+
+21
+00:00:41,594 --> 00:00:42,813
+a full engine clean,
+
+22
+00:00:42,813 --> 00:00:46,044
+or dismantling the engine for an internal inspection.
+
+23
+00:00:46,464 --> 00:00:47,679
+Those are different jobs.
+
+24
+00:00:51,067 --> 00:00:51,981
+Next, the tyres.
+
+25
+00:00:52,401 --> 00:00:54,610
+They're your vehicle's only contact with the
+
+26
+00:00:54,610 --> 00:00:56,267
+road, so their condition matters.
+
+27
+00:00:56,687 --> 00:00:59,553
+A routine service commonly includes checking tyre
+
+28
+00:00:59,553 --> 00:01:00,782
+pressure, tread wear,
+
+29
+00:01:00,782 --> 00:01:02,479
+sidewalls and visible damage.
+
+30
+00:01:03,429 --> 00:01:05,559
+But a pressure check is not wheel alignment.
+
+31
+00:01:05,979 --> 00:01:08,123
+Alignment adjusts the angles of the wheels.
+
+32
+00:01:08,543 --> 00:01:11,094
+Balancing corrects uneven weight in the wheel
+
+33
+00:01:11,094 --> 00:01:12,115
+and tyre assembly.
+
+34
+00:01:12,535 --> 00:01:14,851
+Rotation moves tyres between positions,
+
+35
+00:01:14,851 --> 00:01:17,226
+according to the vehicle's requirements.
+
+36
+00:01:17,646 --> 00:01:18,929
+These are separate jobs,
+
+37
+00:01:18,929 --> 00:01:21,923
+and they're not automatically included in every service.
+
+38
+00:01:25,333 --> 00:01:28,107
+Now, one of the most important systems: your brakes.
+
+39
+00:01:28,527 --> 00:01:30,212
+When you press the brake pedal,
+
+40
+00:01:30,212 --> 00:01:32,386
+the braking system pushes the brake pads
+
+41
+00:01:32,386 --> 00:01:33,853
+against the rotating discs,
+
+42
+00:01:33,853 --> 00:01:35,211
+to slow the vehicle down.
+
+43
+00:01:36,161 --> 00:01:37,177
+During a service,
+
+44
+00:01:37,177 --> 00:01:39,747
+brake pads and discs are commonly inspected
+
+45
+00:01:39,747 --> 00:01:41,420
+for wear and visible damage.
+
+46
+00:01:41,840 --> 00:01:44,266
+The brake fluid level and visible components
+
+47
+00:01:44,266 --> 00:01:45,368
+may also be checked.
+
+48
+00:01:46,318 --> 00:01:49,134
+But inspecting the brake pads doesn't mean they're replaced.
+
+49
+00:01:49,554 --> 00:01:51,634
+Replacing discs, servicing calipers,
+
+50
+00:01:51,634 --> 00:01:53,944
+or flushing the brake fluid are separate
+
+51
+00:01:53,944 --> 00:01:55,561
+jobs, when they're required.
+
+52
+00:01:58,967 --> 00:02:02,019
+Your battery and electrical systems need attention too.
+
+53
+00:02:02,439 --> 00:02:03,884
+The battery's condition,
+
+54
+00:02:03,884 --> 00:02:06,354
+terminals and connections may be checked,
+
+55
+00:02:06,354 --> 00:02:07,981
+along with basic functions,
+
+56
+00:02:07,981 --> 00:02:09,125
+such as the lights,
+
+57
+00:02:09,125 --> 00:02:10,812
+indicators, horn and wipers.
+
+58
+00:02:11,762 --> 00:02:13,609
+A battery test can tell you about
+
+59
+00:02:13,609 --> 00:02:14,952
+the battery's condition,
+
+60
+00:02:14,952 --> 00:02:16,743
+but it isn't the same as testing
+
+61
+00:02:16,743 --> 00:02:18,366
+the entire electrical system.
+
+62
+00:02:18,786 --> 00:02:21,135
+A more detailed diagnosis may be needed
+
+63
+00:02:21,135 --> 00:02:23,003
+if there are electrical faults,
+
+64
+00:02:23,003 --> 00:02:24,088
+or warning lights.
+
+65
+00:02:27,500 --> 00:02:28,650
+Then there are the fluids.
+
+66
+00:02:29,070 --> 00:02:30,514
+Depending on the vehicle,
+
+67
+00:02:30,514 --> 00:02:32,997
+a service may include checking the coolant,
+
+68
+00:02:32,997 --> 00:02:34,845
+brake fluid, transmission fluid,
+
+69
+00:02:34,845 --> 00:02:38,483
+power steering fluid and washer fluid levels, where applicable.
+
+70
+00:02:39,433 --> 00:02:41,839
+The cooling system is particularly important.
+
+71
+00:02:42,259 --> 00:02:44,845
+Coolant circulates through the engine and the
+
+72
+00:02:44,845 --> 00:02:48,006
+radiator, helping to control the operating temperature,
+
+73
+00:02:48,006 --> 00:02:50,305
+while also protecting against corrosion.
+
+74
+00:02:51,255 --> 00:02:52,708
+But checking a fluid level,
+
+75
+00:02:52,708 --> 00:02:53,461
+topping it up,
+
+76
+00:02:53,461 --> 00:02:55,666
+replacing it, and flushing the system are
+
+77
+00:02:55,666 --> 00:02:56,850
+four different things.
+
+78
+00:02:57,270 --> 00:02:58,204
+The correct fluid,
+
+79
+00:02:58,204 --> 00:02:59,709
+and its replacement schedule,
+
+80
+00:02:59,709 --> 00:03:00,851
+depend on the vehicle.
+
+81
+00:03:04,267 --> 00:03:05,882
+Finally, underneath the vehicle.
+
+82
+00:03:06,302 --> 00:03:09,537
+Suspension, steering and visible underbody parts may
+
+83
+00:03:09,537 --> 00:03:10,906
+be inspected for wear,
+
+84
+00:03:10,906 --> 00:03:12,649
+damage, leaks and corrosion.
+
+85
+00:03:13,599 --> 00:03:15,559
+Shock absorbers, suspension joints,
+
+86
+00:03:15,559 --> 00:03:17,855
+bushes and steering components all play a
+
+87
+00:03:17,855 --> 00:03:19,648
+role in how the vehicle handles.
+
+88
+00:03:20,068 --> 00:03:22,840
+Potholes, uneven surfaces and speed bumps can
+
+89
+00:03:22,840 --> 00:03:24,996
+put repeated stress on these parts.
+
+90
+00:03:25,946 --> 00:03:28,845
+A visual inspection can identify warning signs,
+
+91
+00:03:28,845 --> 00:03:31,374
+but some problems need further diagnosis.
+
+92
+00:03:34,767 --> 00:03:36,899
+So, how often should you service your vehicle?
+
+93
+00:03:37,319 --> 00:03:40,072
+There's no single interval that suits every vehicle.
+
+94
+00:03:40,492 --> 00:03:43,289
+Follow the manufacturer's recommended schedule,
+
+95
+00:03:43,289 --> 00:03:44,777
+based on mileage or time,
+
+96
+00:03:44,777 --> 00:03:46,087
+whichever comes first.
+
+97
+00:03:46,507 --> 00:03:47,780
+Your driving conditions,
+
+98
+00:03:47,780 --> 00:03:49,637
+and the vehicle's age, also matter.
+
+99
+00:03:50,587 --> 00:03:51,392
+In Sri Lanka,
+
+100
+00:03:51,392 --> 00:03:54,117
+stop-start traffic, frequent short journeys,
+
+101
+00:03:54,117 --> 00:03:55,851
+high temperatures, humidity,
+
+102
+00:03:55,851 --> 00:03:58,142
+heavy rain, dust and uneven roads can
+
+103
+00:03:58,142 --> 00:04:00,124
+all influence maintenance needs.
+
+104
+00:04:00,544 --> 00:04:03,084
+Coastal air can also contribute to corrosion.
+
+105
+00:04:04,034 --> 00:04:06,708
+If your vehicle regularly operates in demanding
+
+106
+00:04:06,708 --> 00:04:10,349
+conditions, check whether the manufacturer's schedule recommends
+
+107
+00:04:10,349 --> 00:04:12,682
+more frequent attention to certain items.
+
+108
+00:04:15,667 --> 00:04:17,231
+Before you leave the garage, ask:
+
+109
+00:04:17,651 --> 00:04:18,383
+What was checked?
+
+110
+00:04:18,803 --> 00:04:19,681
+What was replaced?
+
+111
+00:04:20,101 --> 00:04:21,146
+Were any issues found?
+
+112
+00:04:21,566 --> 00:04:22,951
+Which jobs were not included?
+
+113
+00:04:23,371 --> 00:04:24,822
+And what should I plan for before
+
+114
+00:04:24,822 --> 00:04:25,526
+my next service?
+
+115
+00:04:26,476 --> 00:04:28,186
+A little clarity today can help you
+
+116
+00:04:28,186 --> 00:04:29,799
+look after your vehicle tomorrow.
+
+117
+00:04:31,600 --> 00:04:32,281
+MotorPal.
