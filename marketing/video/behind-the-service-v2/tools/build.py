@@ -163,7 +163,19 @@ def world_html():
 </script>
 </template>
 """
-open(f"{P}/compositions/world.html", "w").write(world_html())
+# The 3D world was set aside in favour of v1's 2D look (the owner's choice, Dec 2026); its code stays for reference.
+if os.path.exists(f"{P}/compositions/world.html"): os.remove(f"{P}/compositions/world.html")
+
+# ================================================================ 2D drawings (one per scene, v1's look)
+import importlib
+DRAW = {}
+for m in ("draw_a", "draw_b", "draw_c"):
+    if os.path.exists(f"{P}/tools/{m}.py"):
+        mod = importlib.import_module(m)
+        for sid in SCHED:
+            if hasattr(mod, sid): DRAW[sid] = getattr(mod, sid)
+for sid, fn in DRAW.items():
+    open(f"{P}/compositions/d{sid[1:]}.html", "w").write(fn())
 
 # ================================================================ overlays (one per scene)
 BASE_CSS = f"""
@@ -321,7 +333,7 @@ html = chap("o06", "05 — FLUIDS", "Fluids and cooling") + f"""
 <div id="o06-note" class="h" style="position:absolute;left:120px;top:240px">{tag("inf", "WHERE APPLICABLE · DEPENDS ON THE VEHICLE")}</div>
 <div id="o06-stages" style="position:absolute;left:50%;top:800px;transform:translateX(-50%);display:flex;gap:14px">{st_html}</div>
 """ + take("o06-take", "CHECKING A LEVEL ISN'T THE SAME AS CHANGING THE FLUID.", "TAKEAWAY", "THE CORRECT FLUID AND ITS SCHEDULE DEPEND ON THE VEHICLE")
-css = f""".stg{{width:330px;background:rgba(10,10,10,.88);border:1px solid {HAIR};border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;opacity:0}}
+css = f""".stg{{width:390px;background:rgba(10,10,10,.88);border:1px solid {HAIR};border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;opacity:0}}
 .stg .n{{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;letter-spacing:.08em}}"""
 st_t = [s("s06", 4, "checking"), s("s06", 4, "topping"), s("s06", 4, "replacing"), s("s06", 4, "flushing")]
 js = f"""
@@ -537,6 +549,10 @@ os.makedirs(f"{P}/out", exist_ok=True)
 open(f"{P}/out/behind-the-service-v2.en.srt", "w").write("\n".join(srt))
 
 # ================================================================ root
+GRAIN = ("data:image/svg+xml;utf8," +
+         "<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/>"
+         "<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>")
+dhosts = "\n".join(f'<div id="d{sid[1:]}" data-composition-id="d{sid[1:]}" data-composition-src="compositions/d{sid[1:]}.html" data-start="{v["start"]}" data-duration="{v["dur"]}" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>' for sid, v in SCHED.items() if sid in DRAW)
 hosts = "\n".join(f'<div id="o{sid[1:]}" data-composition-id="o{sid[1:]}" data-composition-src="compositions/o{sid[1:]}.html" data-start="{v["start"]}" data-duration="{v["dur"]}" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>' for sid, v in SCHED.items())
 open(f"{P}/index.html", "w").write(f"""<!doctype html>
 <html lang="en" data-composition-variables='[]'>
@@ -548,16 +564,22 @@ open(f"{P}/index.html", "w").write(f"""<!doctype html>
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{margin:0;width:1920px;height:1080px;overflow:hidden;background:{OBS}}}
-#vig{{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse 78% 72% at 50% 50%,rgba(10,10,10,0) 58%,rgba(10,10,10,.6) 100%)}}
+#bg{{position:absolute;inset:0;background-color:{OBS};
+  background-image:linear-gradient(#121413 1px,transparent 1px),linear-gradient(90deg,#121413 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px;z-index:0}}
+#vig{{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(10,10,10,0) 55%,rgba(10,10,10,.72) 100%)}}
+#grain{{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.035;background-image:url("{GRAIN}");background-size:320px 320px}}
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1920" data-height="1080">
-<div id="world" data-composition-id="world" data-composition-src="compositions/world.html" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+<div id="bg" data-layout-ignore></div>
+{dhosts}
 {hosts}
 <div id="rail" data-composition-id="rail" data-composition-src="compositions/rail.html" data-start="{r0}" data-duration="{fr(r1 - r0)}" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
 <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{TOTAL}" data-track-index="4" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index:7"{'' if CAPTIONS else ' data-hidden'}></div>
 <div id="vig" data-layout-ignore></div>
+<div id="grain" data-layout-ignore></div>
 <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="{TOTAL}" data-track-index="5" data-volume="1"></audio>
 </div>
 <script>
@@ -567,4 +589,4 @@ window.__timelines["main"] = gsap.timeline({{ paused: true }});
 </body>
 </html>
 """)
-print("built: world (", len(L), "labels ), overlays", sorted(OV), "captions", n, "total", TOTAL, "captions on" if CAPTIONS else "clean")
+print("built: drawings", sorted(DRAW), "overlays", sorted(OV), "captions", n, "total", TOTAL, "captions on" if CAPTIONS else "clean")

@@ -1,29 +1,29 @@
-# Review — Behind the Service v2
+# Review — Behind the Service v2 (2D, extended)
 
-Checked before the delivery render, with `npx hyperframes check` and snapshots across all ten scenes (the 3D world, tracked labels, overlays, progress rail and logo all render inside HyperFrames).
+Checked before the delivery render, with `npx hyperframes check` and snapshots across all ten scenes: the drawings, labels, titles, takeaways, panels, progress rail and logo.
 
 ## Check
 
 - Lint, runtime, layout, motion, contrast and audio: no errors.
-- Runtime warning `KHR_parallel_shader_compile not supported`: a harmless message from software WebGL on this machine.
-- Type size: reading text raised to 28 px. Left at 26 px on purpose: letter-spaced capital kickers, chapter numbers and 3D tags (wide tracking makes them read larger than their size).
-- Two info notes where a label's leader line crosses its own text edge for a moment: accepted.
+- Rolling odometer digits in scene 8 are on screen for under half a second each: they are meant to roll, not to be read.
+- Type size: labels are 30 px and tags 26 px, as in version 1. Smaller text is left on purpose in the drawings themselves (MAX/MIN marks, the tester and cluster markings, the plan view's FRONT): those are part of the drawing, not reading text.
 
 ## Fixed in this pass
 
-- **Scene 8:** the calendar, odometer and schedule panels stayed on screen under the Sri Lanka tiles. They now leave as "In Sri Lanka…" begins.
-- **Scenes 2 and 7:** panels appeared empty for several seconds before their first item. Each panel now arrives just before its first item.
-- **Scene 5:** the animation ran 3–5 s ahead of the voice. The tester, terminals, lights, indicators, horn and wipers are now timed to the words, and the labels follow.
-- **Scene 5:** the battery was hidden behind the inner wing and strut top, and the tester covered it. The camera now looks down into the bay, the tester sits higher, and the battery glows softly while it is tested.
-- **Text size:** small list and label text raised (18–24 px to 26–28 px).
+- **Scene 2:** the oil, air filter and belt labels were placed so the chapter title, list panel and takeaway never sit on them; the engine moves aside while the "doesn't automatically include" list is read.
+- **Scene 3:** the tyre was lowered clear of the chapter title; the separate-job drawings sit on the right while their cards are read on the left.
+- **Scene 4:** "Visible components" overlapped "Brake pads"; it moved to the top left. The pad label leaves before the takeaway arrives. Short-lived labels ("Brake fluid level", "Not automatically replaced") now stay long enough to read.
+- **Scene 5:** a wiper blade showed before the car arrived; it now appears with the car.
+- **Scene 6:** the stage cards were widened so "Drained and refilled" is not cut off; the corrosion note stays long enough to read.
+- **Scene 7:** a handling note collided with the warning-sign labels and was removed (the voice says it). The pothole, uneven-surface and speed-bump hits no longer overlap.
+- **Root:** the old caption-only page was moved into `dev/` so the project has a single entry point.
 
 ## Sound
 
 - Voice at about -25 dBFS while speaking; music about 12.6 dB under it, sound effects about 15.6 dB under. The mix is normalised to -16 LUFS with a true peak of -1.5 dB, YouTube's range.
-- Sound effects follow the words they illustrate (filter clunk, pressure hiss, tread ping, pad clamp, tester beeps, indicator clicks, coolant gurgles, road bumps, question ticks, logo).
+- Sound effects follow the 2D animation: the oil drain and filter clunk, the head lifting and settling, the pad clamp and squeal when the pedal is pressed, tester beeps, indicator clicks, coolant gurgles, and a thump for the pothole, small knocks for the uneven surface and a rise and drop for the speed bump.
 
 ## Known limits
 
-- Real-time, code-built 3D: clean and accurate in shape, not photoreal.
-- Sri Lankan conditions are drawn panels; photo sites refused downloads here.
-- The transition reference video has not arrived yet; transitions are camera moves for now.
+- Sri Lankan conditions are drawn tiles; photo sites refused downloads here.
+- The transition reference video has not arrived yet; transitions are object-led camera moves for now.

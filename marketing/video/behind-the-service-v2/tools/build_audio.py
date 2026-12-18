@@ -283,7 +283,6 @@ for i in range(5):
     C(T("s01", 3.4 + i * 0.6), L["click-soft"], 0.10, -0.6 + i * 0.3)
 
 # s02 engine: bonnet up, idle, oil, filters, belts, leak, bonnet down
-C(T("s02", 0.6), clunk(), 0.30)
 C(T("s02", 0.8), whoosh_syn(1.8, 300, 1800), 0.08)
 C(T("s02", 1.0), hum(29.0, 46) * 0.6 + lowpass(rng.standard_normal(int(29.0 * SR)), 220) * 0.3, 0.08)
 C(A("s02", 1, "lubricates"), gurgle(1.4), 0.10)
@@ -295,7 +294,9 @@ C(A("s02", 4, "Belts"), whoosh_syn(1.0, 2500, 9000), 0.07)
 C(A("s02", 4, "leaks"), drip(), 0.26, 0.2)
 C(A("s02", 4, "leaks") + 0.7, drip(), 0.18, 0.2)
 C(A("s02", 5, "engine flush"), L["glitch-3"], 0.08)
-C(T("s02", 31.0), clunk(), 0.26)
+C(A("s02", 2, "oil is commonly") + 0.4, gurgle(1.0), 0.10)
+C(A("s02", 5, "dismantling") + 0.1, clunk(), 0.22)
+C(T("s02", SCHED["s02"]["dur"] - 1.1), clunk(), 0.20)
 
 # s03 tyres: wet road, pressure, tread, alignment, balancing, rotation
 C(T("s03", 0.2), bed(5.0, 1500, 7000), 0.06)
@@ -313,8 +314,8 @@ for k in range(4):
 # s04 brakes: pedal, flow, pads clamp, the disc slows, pulse to the battery
 C(A("s04", 1, "press"), clunk(), 0.24)
 C(A("s04", 1, "pushes"), whoosh_syn(1.2, 300, 1500), 0.10)
-C(T("s04", 6.8), screech(1.0), 0.04)
-C(T("s04", 7.0), clunk(), 0.30)
+C(A("s04", 1, "pushes") - 0.1, screech(1.0), 0.04)
+C(A("s04", 1, "pushes"), clunk(), 0.30)
 C(A("s04", 2, "inspected"), L["click-soft"], 0.14)
 C(A("s04", 3, "brake fluid"), drip(), 0.18)
 C(A("s04", 4, "replaced"), L["pop"], 0.14, 0.2)
@@ -348,8 +349,12 @@ C(A("s06", 4, "flushing"), gurgle(2.0), 0.12)
 # s07 underneath: the road, the bumps, the leak
 C(T("s07", 0.0), rumble(SCHED["s07"]["dur"] - 1.0), 0.22)
 C(T("s07", 2.6), thump(), 0.40)
-C(T("s07", 18.0), thump(), 0.45)
-C(T("s07", 18.05), clunk(), 0.18)
+C(A("s07", 3, "potholes") + 0.23, thump(), 0.45)
+C(A("s07", 3, "potholes") + 0.28, clunk(), 0.18)
+for k in range(4):
+    C(A("s07", 3, "uneven") - 0.1 + k * 0.18, thump(), 0.14)
+C(A("s07", 3, "speed bumps") - 0.15, thump(), 0.30)
+C(A("s07", 3, "speed bumps") + 0.5, thump(), 0.22)
 for w in ("Suspension", "steering", "underbody"):
     C(A("s07", 1, w), L["click-soft"], 0.12)
 C(A("s07", 4, "warning signs"), drip(), 0.20, 0.2)

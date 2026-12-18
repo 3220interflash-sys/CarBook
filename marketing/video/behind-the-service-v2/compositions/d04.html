@@ -1,0 +1,209 @@
+<template>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#FFFFFF}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.ld{fill:none;stroke:#00A86B;stroke-width:1.5;stroke-dasharray:100 120;stroke-dashoffset:110}
+.ldot{fill:#00A86B;opacity:0}
+.drw{stroke-dasharray:100 120;stroke-dashoffset:110}
+.lb{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:10px;white-space:nowrap}
+.lb.r{align-items:flex-end}
+.lt{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:30px;letter-spacing:.08em;color:#FFFFFF;opacity:0}
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:26px;letter-spacing:.06em;padding:7px 12px 7px 10px;border-radius:6px;opacity:0;line-height:1}
+.tg svg{width:22px;height:22px;flex:none}
+.tg.chk{border:1.5px solid #00A86B;color:#34D38B}
+.tg.rep{background:#00A86B;color:#051B10;border:1.5px solid #00A86B}
+.tg.sep{border:1.5px dashed #8A948E;color:#C9D1CC}
+.tg.inf{border:1.5px solid #3a443e;color:#C9D1CC}
+.chap{position:absolute;left:120px;top:96px;display:flex;flex-direction:column;gap:14px}
+.chap .k{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:22px;letter-spacing:.14em;color:#00A86B;opacity:0}
+.chap .t{font-weight:700;font-size:76px;letter-spacing:-.02em;line-height:1;display:flex;gap:20px}
+.chap .t span{opacity:0}
+.h{opacity:0}
+.mono{font-family:'JetBrains Mono',monospace}
+</style>
+<div id="root" data-composition-id="d04" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div id="s04-cam" class="cam">
+ <svg class="full" viewBox="0 0 1920 1080">
+  <defs><radialGradient id="s04-dg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#3a403c"/><stop offset=".7" stop-color="#232825"/><stop offset="1" stop-color="#161a18"/></radialGradient></defs>
+  <path id="s04-line" d="M480 388 C630 370 670 140 820 140 S1084 187 1084 267" fill="none" stroke="#3a443e" stroke-width="5" opacity="0"/>
+  <path id="s04-lineh" d="M480 388 C630 370 670 140 820 140 S1084 187 1084 267" fill="none" stroke="#00A86B" stroke-width="2.5" pathLength="100" class="drw"/>
+  <path id="s04-pulse" d="M480 388 C630 370 670 140 820 140 S1084 187 1084 267" fill="none" stroke="#00C47F" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="6 200" stroke-dashoffset="6"/>
+  <path id="s04-flush" d="M480 388 C630 370 670 140 820 140 S1084 187 1084 267" fill="none" stroke="#C9D1CC" stroke-width="3" stroke-dasharray="4 12" opacity="0"/>
+  <g id="s04-ped" opacity="0">
+   <rect x="360" y="360" width="120" height="56" rx="8" fill="#121413" stroke="#8A948E" stroke-width="2"/>
+   <text x="420" y="396" text-anchor="middle" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MC</text>
+   <g id="s04-arm"><path d="M250 330 L280 630" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    <rect x="240" y="620" width="90" height="26" rx="6" fill="#1b201d" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(-6 285 633)"/>
+    <path d="M262 440 L360 388" stroke="#8A948E" stroke-width="4"/></g>
+   <circle cx="250" cy="330" r="11" fill="#121413" stroke="#FFFFFF" stroke-width="2.5"/>
+  </g>
+  <g id="s04-dw">
+   <g id="s04-newdisc" opacity="0"><circle cx="820" cy="540" r="330" fill="none" stroke="#8A948E" stroke-width="2.5" stroke-dasharray="12 9"/></g>
+   <g id="s04-disc"><circle cx="820" cy="540" r="330" fill="url(#s04-dg)" stroke="#8A948E" stroke-width="2"/>
+    <circle cx="820" cy="540" r="192" fill="none" stroke="#3a443e" stroke-width="2"/><circle cx="1050.0" cy="540.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1042.2" cy="599.5" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1019.2" cy="655.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="982.6" cy="702.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="935.0" cy="739.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="879.5" cy="762.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="820.0" cy="770.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="760.5" cy="762.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="705.0" cy="739.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="657.4" cy="702.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="620.8" cy="655.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="597.8" cy="599.5" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="590.0" cy="540.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="597.8" cy="480.5" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="620.8" cy="425.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="657.4" cy="377.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="705.0" cy="340.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="760.5" cy="317.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="820.0" cy="310.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="879.5" cy="317.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="935.0" cy="340.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="982.6" cy="377.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1019.2" cy="425.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1042.2" cy="480.5" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1082.7" cy="574.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1064.8" cy="641.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1030.2" cy="701.3" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="981.3" cy="750.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="921.4" cy="784.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="854.6" cy="802.7" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="785.4" cy="802.7" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="718.6" cy="784.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="658.7" cy="750.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="609.8" cy="701.3" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="575.2" cy="641.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="557.3" cy="574.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="557.3" cy="505.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="575.2" cy="438.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="609.8" cy="378.7" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="658.7" cy="329.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="718.6" cy="295.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="785.4" cy="277.3" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="854.6" cy="277.3" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="921.4" cy="295.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="981.3" cy="329.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1030.2" cy="378.7" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1064.8" cy="438.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1082.7" cy="505.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1120.0" cy="540.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1109.8" cy="617.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1079.8" cy="690.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1032.1" cy="752.1" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="970.0" cy="799.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="897.6" cy="829.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="820.0" cy="840.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="742.4" cy="829.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="670.0" cy="799.8" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="607.9" cy="752.1" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="560.2" cy="690.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="530.2" cy="617.6" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="520.0" cy="540.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="530.2" cy="462.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="560.2" cy="390.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="607.9" cy="327.9" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="670.0" cy="280.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="742.4" cy="250.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="820.0" cy="240.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="897.6" cy="250.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="970.0" cy="280.2" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1032.1" cy="327.9" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1079.8" cy="390.0" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/><circle cx="1109.8" cy="462.4" r="7" fill="#0b0d0c" stroke="#3a443e" stroke-width="1"/>
+    <circle cx="820" cy="540" r="160" fill="#121413" stroke="#8A948E" stroke-width="2"/><circle cx="820.0" cy="442.0" r="17" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/><circle cx="913.2" cy="509.7" r="17" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/><circle cx="877.6" cy="619.3" r="17" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/><circle cx="762.4" cy="619.3" r="17" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/><circle cx="726.8" cy="509.7" r="17" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/>
+    <circle cx="820" cy="540" r="52" fill="#0b0d0c" stroke="#8A948E" stroke-width="2"/>
+    <path id="s04-mark" d="M570 660 l16 -6 l10 10 l16 -8" fill="none" stroke="#FACC15" stroke-width="3.5" stroke-linecap="round" opacity="0"/></g>
+   <path id="s04-scan" d="M1102.3 377.0 A326 326 0 0 1 1141.0 596.6 L1013.0 574.0 A196 196 0 0 0 989.7 442.0 Z" fill="#00C47F" opacity="0"/>
+   <g id="s04-cal"><path id="s04-calp" d="M897.3 176.1 A372 372 0 0 1 1181.0 450.0 L1062.6 479.5 A250 250 0 0 0 872.0 295.5 Z" fill="#121413" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="936.3" cy="220.5" r="10" fill="#1b201d" stroke="#8A948E" stroke-width="2"/>
+    <circle cx="1135.2" cy="412.6" r="10" fill="#1b201d" stroke="#8A948E" stroke-width="2"/></g>
+  </g>
+  <path id="s04-out" d="M1084 267 C1144 147 1384 120 1960 60" fill="none" stroke="#00C47F" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="5 200" stroke-dashoffset="5"/>
+  <g id="s04-tank" opacity="0">
+   <path d="M1230 140 L1340 140 L1334 250 L1236 250 Z" fill="#0f1513" stroke="#8A948E" stroke-width="2"/>
+   <rect x="1260" y="120" width="50" height="22" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/>
+   <rect id="s04-lvl" x="1238" y="175" width="94" height="73" fill="#00A86B" opacity=".35"/>
+   <line id="s04-lvlscan" x1="1220" y1="175" x2="1350" y2="175" stroke="#00C47F" stroke-width="3" opacity="0"/>
+   <line x1="1224" y1="168" x2="1236" y2="168" stroke="#FFFFFF" stroke-width="2"/><line x1="1224" y1="224" x2="1236" y2="224" stroke="#FFFFFF" stroke-width="2"/>
+   <text x="1218" y="175" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MAX</text>
+   <text x="1218" y="231" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MIN</text>
+   <path d="M1285 250 C1285 300 1144 207 1084 267" fill="none" stroke="#3a443e" stroke-width="4"/>
+  </g><g id="s04-sec" opacity="0">
+   <rect x="1390" y="310" width="340" height="440" rx="8" fill="#0e110f" stroke="#1F2421" stroke-width="1.5"/>
+   <text x="1410" y="346" font-family="JetBrains Mono" font-weight="500" font-size="22" letter-spacing="2.5" fill="#8A948E">SECTION</text>
+   <rect x="1546" y="380" width="28" height="330" fill="#2a2f2c" stroke="#8A948E" stroke-width="1.5"/>
+   <line id="s04-secf" x1="1560" y1="380" x2="1560" y2="710" stroke="#4a554e" stroke-width="20" stroke-dasharray="6 10"/>
+   <path id="s04-calL" d="M1520 420 L1410 420 L1410 630 L1520 630" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+   <path id="s04-calR" d="M1600 420 L1710 420 L1710 630 L1600 630" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+   <g id="s04-padL"><rect x="1460" y="450" width="40" height="150" rx="3" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><rect x="1498" y="456" width="18" height="138" rx="2" fill="#00A86B" id="s04-lin1"/></g>
+   <g id="s04-padR"><rect x="1620" y="450" width="40" height="150" rx="3" fill="#1b201d" stroke="#8A948E" stroke-width="1.5"/><rect x="1604" y="456" width="18" height="138" rx="2" fill="#00A86B" id="s04-lin2"/></g>
+   <g id="s04-pist"><rect x="1420" y="480" width="36" height="90" rx="4" fill="#121413" stroke="#8A948E" stroke-width="1.5"/></g>
+   <path id="s04-press" d="M1350 525 L1410 525" stroke="#00C47F" stroke-width="5" stroke-linecap="round" opacity="0"/>
+  </g><rect x="1400" y="780" width="48" height="10" rx="2" fill="#00A86B" class="s04-wseg" opacity="0"/><rect x="1456" y="780" width="48" height="10" rx="2" fill="#00A86B" class="s04-wseg" opacity="0"/><rect x="1512" y="780" width="48" height="10" rx="2" fill="#00A86B" class="s04-wseg" opacity="0"/><rect x="1568" y="780" width="48" height="10" rx="2" fill="#00A86B" class="s04-wseg" opacity="0"/><rect x="1624" y="780" width="48" height="10" rx="2" fill="#1F2421" class="s04-wseg" opacity="0"/><rect x="1680" y="780" width="48" height="10" rx="2" fill="#1F2421" class="s04-wseg" opacity="0"/>
+  <path id="s04-l-ped-ld" class="ld" pathLength="100" d="M310 650 L310 730 L290 750"/><circle id="s04-l-ped-dot" class="ldot" cx="310" cy="650" r="5"/>
+  <path id="s04-l-sq-ld" class="ld" pathLength="100" d="M1560 380 L1560 290 L1540 278"/><circle id="s04-l-sq-dot" class="ldot" cx="1560" cy="380" r="5"/>
+  <path id="s04-l-pad-ld" class="ld" pathLength="100" d="M1640 480 L1640 290 L1620 278"/><circle id="s04-l-pad-dot" class="ldot" cx="1640" cy="480" r="5"/>
+  <path id="s04-l-disc-ld" class="ld" pathLength="100" d="M570 700 L430 800 L400 800"/><circle id="s04-l-disc-dot" class="ldot" cx="570" cy="700" r="5"/>
+  <path id="s04-l-fl-ld" class="ld" pathLength="100" d="M1340 180 L1380 180"/><circle id="s04-l-fl-dot" class="ldot" cx="1340" cy="180" r="5"/>
+ </svg>
+ <div id="s04-l-ped" class="lb" style="left:150px;top:750px"><span class="lt">BRAKE PEDAL</span><span class="tg inf">PRESSED</span></div>
+ <div id="s04-l-sq" class="lb r" style="right:200px;top:200px"><span class="lt">PADS CLAMP THE DISC</span><span class="tg inf">THE WHEEL SLOWS</span></div>
+ <div id="s04-l-pad" class="lb r" style="right:200px;top:200px"><span class="lt">BRAKE PADS</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>INSPECTED FOR WEAR</span></div>
+ <div id="s04-l-pad2" class="lb r" style="right:200px;top:814px"><span class="tg inf">NOT AUTOMATICALLY REPLACED</span></div>
+ <div id="s04-l-disc" class="lb" style="left:150px;top:770px"><span class="lt">BRAKE DISCS</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>WEAR &amp; VISIBLE DAMAGE</span></div>
+ <div id="s04-l-fl" class="lb" style="left:1394px;top:146px"><span class="lt">BRAKE FLUID LEVEL</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CHECKED</span></div>
+ <div id="s04-l-vc" class="lb" style="left:150px;top:110px"><span class="lt">VISIBLE COMPONENTS</span><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>MAY BE CHECKED</span></div>
+</div>
+
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+const $ = (s) => document.querySelectorAll(s);
+function D(sel, t, d, e){ tl.to(sel, {strokeDashoffset: 0, duration: d || 0.6, ease: e || "power2.inOut"}, t); }
+function UND(sel, t, d){ tl.to(sel, {strokeDashoffset: 110, duration: d || 0.3, ease: "power2.in"}, t); }
+function IN(sel, t, d){ tl.fromTo(sel, {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: d || 0.25, ease: "power4.out"}, t); }
+function OUT(sel, t, d){ tl.to(sel, {opacity: 0, filter: "blur(6px)", duration: d || 0.2, ease: "power2.in"}, t); }
+function FADE(sel, t, o, d){ tl.to(sel, {opacity: o, duration: d || 0.4, ease: "power2.inOut"}, t); }
+function LB(id, t){
+  if (document.getElementById(id + "-ld")) {
+  D("#" + id + "-ld", t, 0.35, "power3.out");
+  tl.fromTo("#" + id + "-dot", {opacity: 0, scale: 0.2, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.2, ease: "expo.out"}, t);
+  }
+  if ($("#" + id + " .lt").length) tl.fromTo("#" + id + " .lt", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, t + 0.22);
+  if ($("#" + id + " .tg").length) tl.fromTo("#" + id + " .tg", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.35, ease: "expo.out"}, t + 0.42);
+}
+function LBOUT(id, t){
+  const parts = $("#" + id + " .lt, #" + id + " .tg");
+  if (parts.length) tl.to(parts, {opacity: 0, duration: 0.2, ease: "power2.in"}, t);
+  if (document.getElementById(id + "-ld")) {
+  tl.to("#" + id + "-dot", {opacity: 0, duration: 0.2, ease: "power2.in"}, t);
+  tl.to("#" + id + "-ld", {strokeDashoffset: -100, duration: 0.25, ease: "power2.in"}, t);
+  }
+}
+function SPIN(sel, ox, oy, deg, t0, dur, ease){
+  tl.fromTo(sel, {rotation: 0, svgOrigin: ox + " " + oy}, {rotation: deg, svgOrigin: ox + " " + oy, duration: dur, ease: ease || "none"}, t0);
+}
+function FLOW(sel, t0, dur, dist){ tl.fromTo(sel, {strokeDashoffset: 0}, {strokeDashoffset: -dist, duration: dur, ease: "none"}, t0); }
+function CHAP(p, t, hold){
+  tl.fromTo("#" + p + "-chap .k", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out"}, t);
+  tl.fromTo("#" + p + "-chap .t span", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.07, ease: "power4.out"}, t + 0.1);
+  tl.to(["#" + p + "-chap .k", "#" + p + "-chap .t span"], {opacity: 0, filter: "blur(6px)", duration: 0.22, stagger: 0.03, ease: "power2.in"}, t + hold);
+}
+
+
+// arrive behind the wheel: the disc is turning
+tl.fromTo("#s04-cam", {scale: 1.9, filter: "blur(12px)", opacity: 0, transformOrigin: "820px 540px"}, {scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.8, ease: "expo.out"}, 0);
+SPIN("#s04-disc", 820, 540, 3065.6, 0, 7.299);
+tl.to("#s04-disc", {rotation: 3824.1, svgOrigin: "820 540", duration: 3.612, ease: "power1.out"}, 7.299);
+// press the pedal: pressure runs down the brake line
+tl.fromTo("#s04-ped", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.6, ease: "expo.out"}, 4.271);
+FADE("#s04-line", 4.271, 1, 0.6);
+tl.fromTo("#s04-arm", {rotation: 0, svgOrigin: "250 330"}, {rotation: -9, svgOrigin: "250 330", duration: 0.5, ease: "power2.inOut"}, 5.071);
+LB("s04-l-ped", 5.071);
+tl.to("#s04-pulse", {strokeDashoffset: -100, duration: 1.0, ease: "power1.in"}, 6.304);
+// the pads clamp the rotating disc, and it slows to a stop
+tl.fromTo("#s04-sec", {opacity: 0, x: 40}, {opacity: 1, x: 0, duration: 0.6, ease: "expo.out"}, 6.699);
+FLOW("#s04-secf", 6.699, 4.212, 421);
+tl.fromTo(["#s04-padL", "#s04-pist"], {x: -30}, {x: 0, duration: 0.5, ease: "power2.inOut"}, 7.299);
+tl.fromTo("#s04-padR", {x: 30}, {x: 0, duration: 0.5, ease: "power2.inOut"}, 7.299);
+tl.fromTo("#s04-press", {opacity: 0}, {opacity: 1, duration: 0.2, yoyo: true, repeat: 1, repeatDelay: 0.8}, 7.299);
+tl.to("#s04-calp", {stroke: "#00C47F", duration: 0.3}, 7.299);
+tl.to("#s04-calp", {stroke: "#FFFFFF", duration: 0.5}, 10.911);
+LB("s04-l-sq", 8.903);
+// release
+tl.to("#s04-arm", {rotation: 0, svgOrigin: "250 330", duration: 0.6, ease: "power2.inOut"}, 11.111);
+LBOUT("s04-l-ped", 11.828); LBOUT("s04-l-sq", 11.828);
+tl.to("#s04-ped", {opacity: 0, x: -30, duration: 0.5, ease: "power2.in"}, 11.828);
+// inspected for wear and visible damage
+LB("s04-l-pad", 13.280);
+tl.to(".s04-wseg", {opacity: 1, duration: 0.15, stagger: 0.07}, 13.780);
+tl.fromTo("#s04-scan", {opacity: 0}, {opacity: 0.35, duration: 0.2}, 14.156);
+tl.fromTo("#s04-scan", {rotation: 0, svgOrigin: "820 540"}, {rotation: 340, svgOrigin: "820 540", duration: 1.5, ease: "power2.inOut"}, 14.156);
+tl.to("#s04-scan", {opacity: 0, duration: 0.3}, 15.456);
+LB("s04-l-disc", 14.156);
+tl.fromTo("#s04-mark", {opacity: 0}, {opacity: 1, duration: 0.3}, 16.611);
+// brake fluid level, then the visible components along the line
+tl.fromTo("#s04-tank", {opacity: 0, y: -20}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 17.624);
+tl.fromTo("#s04-lvlscan", {opacity: 0, y: 60}, {opacity: 1, y: 0, duration: 0.8, ease: "power2.inOut"}, 18.124);
+tl.to("#s04-lvlscan", {opacity: 0, duration: 0.3}, 19.324);
+LB("s04-l-fl", 18.124);
+D("#s04-lineh", 19.218, 1.0);
+tl.to("#s04-calp", {stroke: "#00A86B", duration: 0.3}, 19.718);
+LB("s04-l-vc", 19.218);
+// inspecting the pads doesn't mean they're replaced (the takeaway rises at the top)
+LBOUT("s04-l-vc", 21.985); LBOUT("s04-l-fl", 21.985); LBOUT("s04-l-disc", 21.985);
+tl.to("#s04-tank", {opacity: 0, y: -20, duration: 0.4, ease: "power2.in"}, 21.985);
+tl.to("#s04-calp", {stroke: "#FFFFFF", duration: 0.3}, 21.985);
+tl.to("#s04-mark", {opacity: 0, duration: 0.3}, 21.985);
+tl.to("#s04-cam", {y: 80, duration: 1.0, ease: "power2.inOut"}, 21.985);
+tl.to(["#s04-lin1", "#s04-lin2"], {fill: "#00C47F", duration: 0.25, yoyo: true, repeat: 3}, 24.479);
+LBOUT("s04-l-pad", 21.985);
+LB("s04-l-pad2", 24.179);
+// separate jobs, when required: the camera makes room for the list
+LBOUT("s04-l-pad2", 26.121);
+tl.to(["#s04-sec", ".s04-wseg"], {opacity: 0, duration: 0.4, ease: "power2.in"}, 25.221);
+tl.to("#s04-cam", {x: 330, y: 70, scale: 0.86, transformOrigin: "960px 540px", duration: 1.1, ease: "power2.inOut"}, 25.321);
+// replacing discs: a new disc outline waits beside the old one
+tl.fromTo("#s04-newdisc", {opacity: 0, x: 0}, {opacity: 1, x: 70, duration: 0.6, ease: "power3.out"}, 26.188);
+// servicing calipers: the caliper comes away
+tl.to("#s04-cal", {x: 50, y: -50, opacity: 0.6, duration: 0.6, ease: "power3.out"}, 27.151);
+tl.to("#s04-calp", {strokeDasharray: "8 6", duration: 0.3}, 27.151);
+// flushing the brake fluid: something different runs the length of the line
+tl.fromTo("#s04-flush", {opacity: 0}, {opacity: 1, duration: 0.3}, 27.888);
+FLOW("#s04-flush", 27.888, 5.745, 919);
+// everything settles back, then a pulse leaves along the line toward the battery
+tl.to("#s04-newdisc", {opacity: 0, duration: 0.4}, 31.633);
+tl.to("#s04-cal", {x: 0, y: 0, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 31.633);
+tl.set("#s04-calp", {strokeDasharray: "none"}, 32.233);
+tl.to("#s04-flush", {opacity: 0, duration: 0.3}, 32.233);
+tl.to("#s04-cam", {x: 0, y: 0, scale: 1, duration: 0.9, ease: "power2.inOut"}, 31.633);
+tl.to("#s04-out", {strokeDashoffset: -100, duration: 0.85, ease: "power2.in"}, 32.683);
+tl.to(["#s04-dw", "#s04-line", "#s04-lineh"], {opacity: 0, duration: 0.35, ease: "power2.in"}, 33.133);
+
+window.__timelines["d04"] = tl;
+</script>
+</template>

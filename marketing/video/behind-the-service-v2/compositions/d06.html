@@ -1,0 +1,184 @@
+<template>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#FFFFFF}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.ld{fill:none;stroke:#00A86B;stroke-width:1.5;stroke-dasharray:100 120;stroke-dashoffset:110}
+.ldot{fill:#00A86B;opacity:0}
+.drw{stroke-dasharray:100 120;stroke-dashoffset:110}
+.lb{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:10px;white-space:nowrap}
+.lb.r{align-items:flex-end}
+.lt{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:30px;letter-spacing:.08em;color:#FFFFFF;opacity:0}
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:26px;letter-spacing:.06em;padding:7px 12px 7px 10px;border-radius:6px;opacity:0;line-height:1}
+.tg svg{width:22px;height:22px;flex:none}
+.tg.chk{border:1.5px solid #00A86B;color:#34D38B}
+.tg.rep{background:#00A86B;color:#051B10;border:1.5px solid #00A86B}
+.tg.sep{border:1.5px dashed #8A948E;color:#C9D1CC}
+.tg.inf{border:1.5px solid #3a443e;color:#C9D1CC}
+.chap{position:absolute;left:120px;top:96px;display:flex;flex-direction:column;gap:14px}
+.chap .k{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:22px;letter-spacing:.14em;color:#00A86B;opacity:0}
+.chap .t{font-weight:700;font-size:76px;letter-spacing:-.02em;line-height:1;display:flex;gap:20px}
+.chap .t span{opacity:0}
+.h{opacity:0}
+.mono{font-family:'JetBrains Mono',monospace}
+.tw .tg{opacity:1}.tw{opacity:0;display:inline-flex}</style>
+<div id="root" data-composition-id="d06" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div id="s06-cam" class="cam">
+ <svg class="full" viewBox="0 0 1920 1080">
+  <defs><linearGradient id="s06-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a201c" stop-opacity=".55"/><stop offset="1" stop-color="#0e110f" stop-opacity=".55"/></linearGradient></defs>
+  <g id="s06-loop">
+  <g id="s06-eng" opacity="0">
+   <path d="M470 400 L930 400 L916 780 L484 780 Z" fill="url(#s06-m)" stroke="#8A948E" stroke-width="2" stroke-dasharray="10 6"/>
+   <rect x="450" y="330" width="500" height="72" rx="12" fill="none" stroke="#8A948E" stroke-width="2" stroke-dasharray="10 6"/>
+  </g>
+  <g id="s06-rad" opacity="0">
+   <rect x="1190" y="310" width="200" height="32" rx="6" fill="#141815" stroke="#8A948E" stroke-width="2"/>
+   <rect x="1200" y="342" width="180" height="456" fill="#0f1311" stroke="#8A948E" stroke-width="2"/><line x1="1204" y1="352" x2="1376" y2="352" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="365" x2="1376" y2="365" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="378" x2="1376" y2="378" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="391" x2="1376" y2="391" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="404" x2="1376" y2="404" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="417" x2="1376" y2="417" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="430" x2="1376" y2="430" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="443" x2="1376" y2="443" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="456" x2="1376" y2="456" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="469" x2="1376" y2="469" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="482" x2="1376" y2="482" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="495" x2="1376" y2="495" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="508" x2="1376" y2="508" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="521" x2="1376" y2="521" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="534" x2="1376" y2="534" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="547" x2="1376" y2="547" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="560" x2="1376" y2="560" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="573" x2="1376" y2="573" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="586" x2="1376" y2="586" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="599" x2="1376" y2="599" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="612" x2="1376" y2="612" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="625" x2="1376" y2="625" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="638" x2="1376" y2="638" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="651" x2="1376" y2="651" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="664" x2="1376" y2="664" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="677" x2="1376" y2="677" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="690" x2="1376" y2="690" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="703" x2="1376" y2="703" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="716" x2="1376" y2="716" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="729" x2="1376" y2="729" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="742" x2="1376" y2="742" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="755" x2="1376" y2="755" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="768" x2="1376" y2="768" stroke="#1f2622" stroke-width="2"/><line x1="1204" y1="781" x2="1376" y2="781" stroke="#1f2622" stroke-width="2"/>
+   <rect x="1190" y="796" width="200" height="32" rx="6" fill="#141815" stroke="#8A948E" stroke-width="2"/>
+   <line class="s06-rf" x1="1225" y1="345" x2="1225" y2="795" stroke="#00C47F" stroke-width="3" stroke-dasharray="10 22" opacity="0"/><line class="s06-rf" x1="1261" y1="345" x2="1261" y2="795" stroke="#00C47F" stroke-width="3" stroke-dasharray="10 22" opacity="0"/><line class="s06-rf" x1="1297" y1="345" x2="1297" y2="795" stroke="#00C47F" stroke-width="3" stroke-dasharray="10 22" opacity="0"/><line class="s06-rf" x1="1333" y1="345" x2="1333" y2="795" stroke="#00C47F" stroke-width="3" stroke-dasharray="10 22" opacity="0"/><line class="s06-rf" x1="1369" y1="345" x2="1369" y2="795" stroke="#00C47F" stroke-width="3" stroke-dasharray="10 22" opacity="0"/>
+  </g>
+  <path d="M1520 360 C1470 360 1440 330 1390 326" fill="none" stroke="#3a443e" stroke-width="6" id="s06-ctube" opacity="0"/>
+  <path d="M900 440 C1000 440 1080 326 1190 326" fill="none" stroke="#1b201d" stroke-width="26" stroke-linecap="round" id="s06-hu" opacity="0"/>
+  <path d="M1190 812 C1080 812 1000 720 900 720" fill="none" stroke="#1b201d" stroke-width="26" stroke-linecap="round" id="s06-hl" opacity="0"/>
+  <path id="s06-fu" d="M900 440 C1000 440 1080 326 1190 326" fill="none" stroke="#00C47F" stroke-width="7" stroke-linecap="round" pathLength="100" class="drw"/>
+  <path id="s06-fl2" d="M1190 812 C1080 812 1000 720 900 720" fill="none" stroke="#00C47F" stroke-width="7" stroke-linecap="round" pathLength="100" class="drw"/>
+  <path id="s06-fj" d="M900 720 L540 720 L540 440 L900 440" fill="none" stroke="#00C47F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="drw"/>
+  <path id="s06-mu" d="M900 440 C1000 440 1080 326 1190 326" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-dasharray="3 22" opacity="0"/>
+  <path id="s06-ml" d="M1190 812 C1080 812 1000 720 900 720" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-dasharray="3 22" opacity="0"/>
+  <path id="s06-mj" d="M900 720 L540 720 L540 440 L900 440" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-dasharray="3 22" opacity="0"/>
+  <g id="s06-gg" opacity="0"><path d="M976 210 A84 84 0 0 1 1144 210" fill="none" stroke="#3a443e" stroke-width="2"/><line x1="998.0" y1="210.0" x2="986.0" y2="210.0" stroke="#8A948E" stroke-width="2"/><line x1="1001.7" y1="188.8" x2="990.5" y2="184.7" stroke="#8A948E" stroke-width="2"/><line x1="1012.5" y1="170.1" x2="1003.3" y2="162.4" stroke="#8A948E" stroke-width="2"/><line x1="1029.0" y1="156.3" x2="1023.0" y2="145.9" stroke="#8A948E" stroke-width="2"/><line x1="1049.2" y1="148.9" x2="1047.2" y2="137.1" stroke="#8A948E" stroke-width="2"/><line x1="1070.8" y1="148.9" x2="1072.8" y2="137.1" stroke="#8A948E" stroke-width="2"/><line x1="1091.0" y1="156.3" x2="1097.0" y2="145.9" stroke="#8A948E" stroke-width="2"/><line x1="1107.5" y1="170.1" x2="1116.7" y2="162.4" stroke="#8A948E" stroke-width="2"/><line x1="1118.3" y1="188.8" x2="1129.5" y2="184.7" stroke="#8A948E" stroke-width="2"/><line x1="1122.0" y1="210.0" x2="1134.0" y2="210.0" stroke="#8A948E" stroke-width="2"/><text x="970" y="240" font-family="JetBrains Mono" font-size="22" fill="#8A948E">C</text><text x="1136" y="240" font-family="JetBrains Mono" font-size="22" fill="#8A948E">H</text><g id="s06-gn"><path d="M1060 210 L1004 210" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></g><circle cx="1060" cy="210" r="8" fill="#FFFFFF"/></g>
+  </g>
+  <g id="s06-t0"><g id="s06-tk0"><clipPath id="s06-tk0-c"><rect x="260" y="400" width="120" height="170" rx="14"/></clipPath><rect x="260" y="400" width="120" height="170" rx="14" fill="#0f1513"/><g clip-path="url(#s06-tk0-c)"><rect id="s06-tk0-l" x="260" y="485" width="120" height="89" fill="#00C47F" opacity=".4"/></g><rect id="s06-tk0-o" x="260" y="400" width="120" height="170" rx="14" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="302" y="384" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/><line x1="252" y1="434" x2="266" y2="434" stroke="#fff" stroke-width="2"/><line x1="252" y1="519" x2="266" y2="519" stroke="#fff" stroke-width="2"/><text x="246" y="441" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MAX</text><text x="246" y="526" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MIN</text></g><line id="s06-ts0" x1="244" y1="485" x2="396" y2="485" stroke="#00C47F" stroke-width="3" opacity="0"/></g><g id="s06-t1"><g id="s06-tk1"><clipPath id="s06-tk1-c"><rect x="600" y="400" width="120" height="170" rx="14"/></clipPath><rect x="600" y="400" width="120" height="170" rx="14" fill="#0f1513"/><g clip-path="url(#s06-tk1-c)"><rect id="s06-tk1-l" x="600" y="465" width="120" height="109" fill="#C9B37A" opacity=".4"/></g><rect id="s06-tk1-o" x="600" y="400" width="120" height="170" rx="14" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="642" y="384" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/><line x1="592" y1="434" x2="606" y2="434" stroke="#fff" stroke-width="2"/><line x1="592" y1="519" x2="606" y2="519" stroke="#fff" stroke-width="2"/><text x="586" y="441" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MAX</text><text x="586" y="526" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MIN</text></g><line id="s06-ts1" x1="584" y1="465" x2="736" y2="465" stroke="#00C47F" stroke-width="3" opacity="0"/></g><g id="s06-t2"><g id="s06-tk2"><clipPath id="s06-tk2-c"><rect x="940" y="400" width="120" height="170" rx="14"/></clipPath><rect x="940" y="400" width="120" height="170" rx="14" fill="#0f1513"/><g clip-path="url(#s06-tk2-c)"><rect id="s06-tk2-l" x="940" y="476" width="120" height="98" fill="#b0594a" opacity=".4"/></g><rect id="s06-tk2-o" x="940" y="400" width="120" height="170" rx="14" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="982" y="384" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/><line x1="932" y1="434" x2="946" y2="434" stroke="#fff" stroke-width="2"/><line x1="932" y1="519" x2="946" y2="519" stroke="#fff" stroke-width="2"/><text x="926" y="441" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MAX</text><text x="926" y="526" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MIN</text></g><line id="s06-ts2" x1="924" y1="476" x2="1076" y2="476" stroke="#00C47F" stroke-width="3" opacity="0"/></g><g id="s06-t3"><g id="s06-tk3"><clipPath id="s06-tk3-c"><rect x="1280" y="400" width="120" height="170" rx="14"/></clipPath><rect x="1280" y="400" width="120" height="170" rx="14" fill="#0f1513"/><g clip-path="url(#s06-tk3-c)"><rect id="s06-tk3-l" x="1280" y="471" width="120" height="103" fill="#9a8a5a" opacity=".4"/></g><rect id="s06-tk3-o" x="1280" y="400" width="120" height="170" rx="14" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="1322" y="384" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/><line x1="1272" y1="434" x2="1286" y2="434" stroke="#fff" stroke-width="2"/><line x1="1272" y1="519" x2="1286" y2="519" stroke="#fff" stroke-width="2"/><text x="1266" y="441" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MAX</text><text x="1266" y="526" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MIN</text></g><line id="s06-ts3" x1="1264" y1="471" x2="1416" y2="471" stroke="#00C47F" stroke-width="3" opacity="0"/></g><g id="s06-t4"><g id="s06-tk4"><clipPath id="s06-tk4-c"><rect x="1620" y="400" width="120" height="170" rx="14"/></clipPath><rect x="1620" y="400" width="120" height="170" rx="14" fill="#0f1513"/><g clip-path="url(#s06-tk4-c)"><rect id="s06-tk4-l" x="1620" y="499" width="120" height="75" fill="#8A948E" opacity=".4"/></g><rect id="s06-tk4-o" x="1620" y="400" width="120" height="170" rx="14" fill="none" stroke="#8A948E" stroke-width="2"/><rect x="1662" y="384" width="36" height="18" rx="4" fill="#1b201d" stroke="#8A948E" stroke-width="2"/><line x1="1612" y1="434" x2="1626" y2="434" stroke="#fff" stroke-width="2"/><line x1="1612" y1="519" x2="1626" y2="519" stroke="#fff" stroke-width="2"/><text x="1606" y="441" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MAX</text><text x="1606" y="526" text-anchor="end" font-family="JetBrains Mono" font-size="20" fill="#8A948E">MIN</text></g><line id="s06-ts4" x1="1604" y1="499" x2="1756" y2="499" stroke="#00C47F" stroke-width="3" opacity="0"/></g>
+  <path id="s06-l-en-ld" class="ld" pathLength="100" d="M540 580 L420 580 L400 580"/><circle id="s06-l-en-dot" class="ldot" cx="540" cy="580" r="5"/>
+  <path id="s06-l-ra-ld" class="ld" pathLength="100" d="M1380 600 L1460 600 L1480 600"/><circle id="s06-l-ra-dot" class="ldot" cx="1380" cy="600" r="5"/>
+  <path id="s06-l-co-ld" class="ld" pathLength="100" d="M1580 420 L1580 560 L1600 580"/><circle id="s06-l-co-dot" class="ldot" cx="1580" cy="420" r="5"/>
+ </svg>
+ <div id="s06-tl0" class="lb" style="left:320px;top:610px;transform:translateX(-50%);align-items:center;"><span class="lt">COOLANT</span><div style="display:flex;gap:10px"><span id="s06-tl0-t0" class="tw"><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>LEVEL</span></span></div></div><div id="s06-tl1" class="lb" style="left:660px;top:610px;transform:translateX(-50%);align-items:center;"><span class="lt">BRAKE FLUID</span><div style="display:flex;gap:10px"><span id="s06-tl1-t0" class="tw"><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>LEVEL</span></span></div></div><div id="s06-tl2" class="lb" style="left:1000px;top:610px;transform:translateX(-50%);align-items:center;"><span class="lt">TRANSMISSION</span><div style="display:flex;gap:10px"><span id="s06-tl2-t0" class="tw"><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>LEVEL</span></span></div></div><div id="s06-tl3" class="lb" style="left:1340px;top:610px;transform:translateX(-50%);align-items:center;"><span class="lt">POWER STEERING</span><div style="display:flex;gap:10px"><span id="s06-tl3-t0" class="tw"><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>LEVEL</span></span></div></div><div id="s06-tl4" class="lb" style="left:1680px;top:610px;transform:translateX(-50%);align-items:center;"><span class="lt">WASHER FLUID</span><div style="display:flex;gap:10px"><span id="s06-tl4-t0" class="tw"><span class="tg chk"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#34D38B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>LEVEL</span></span></div></div>
+ <div id="s06-l-en" class="lb" style="left:150px;top:540px"><span class="lt">ENGINE</span><span class="tg inf">COOLANT TAKES UP HEAT</span></div>
+ <div id="s06-l-ra" class="lb" style="left:1490px;top:600px"><span class="lt">RADIATOR</span><span class="tg inf">RELEASES HEAT</span></div>
+ <div id="s06-l-te" class="lb" style="left:1150px;top:96px"><span class="lt">OPERATING TEMPERATURE</span><span class="tg inf">HELPS CONTROL IT</span></div>
+ <div id="s06-l-co" class="lb" style="left:1490px;top:726px"><span class="tg inf">ALSO PROTECTS AGAINST CORROSION</span></div>
+</div>
+
+</div>
+<script>
+
+const tl = gsap.timeline({ paused: true });
+const $ = (s) => document.querySelectorAll(s);
+function D(sel, t, d, e){ tl.to(sel, {strokeDashoffset: 0, duration: d || 0.6, ease: e || "power2.inOut"}, t); }
+function UND(sel, t, d){ tl.to(sel, {strokeDashoffset: 110, duration: d || 0.3, ease: "power2.in"}, t); }
+function IN(sel, t, d){ tl.fromTo(sel, {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: d || 0.25, ease: "power4.out"}, t); }
+function OUT(sel, t, d){ tl.to(sel, {opacity: 0, filter: "blur(6px)", duration: d || 0.2, ease: "power2.in"}, t); }
+function FADE(sel, t, o, d){ tl.to(sel, {opacity: o, duration: d || 0.4, ease: "power2.inOut"}, t); }
+function LB(id, t){
+  if (document.getElementById(id + "-ld")) {
+  D("#" + id + "-ld", t, 0.35, "power3.out");
+  tl.fromTo("#" + id + "-dot", {opacity: 0, scale: 0.2, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.2, ease: "expo.out"}, t);
+  }
+  if ($("#" + id + " .lt").length) tl.fromTo("#" + id + " .lt", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, t + 0.22);
+  if ($("#" + id + " .tg").length) tl.fromTo("#" + id + " .tg", {opacity: 0, x: -12}, {opacity: 1, x: 0, duration: 0.35, ease: "expo.out"}, t + 0.42);
+}
+function LBOUT(id, t){
+  const parts = $("#" + id + " .lt, #" + id + " .tg");
+  if (parts.length) tl.to(parts, {opacity: 0, duration: 0.2, ease: "power2.in"}, t);
+  if (document.getElementById(id + "-ld")) {
+  tl.to("#" + id + "-dot", {opacity: 0, duration: 0.2, ease: "power2.in"}, t);
+  tl.to("#" + id + "-ld", {strokeDashoffset: -100, duration: 0.25, ease: "power2.in"}, t);
+  }
+}
+function SPIN(sel, ox, oy, deg, t0, dur, ease){
+  tl.fromTo(sel, {rotation: 0, svgOrigin: ox + " " + oy}, {rotation: deg, svgOrigin: ox + " " + oy, duration: dur, ease: ease || "none"}, t0);
+}
+function FLOW(sel, t0, dur, dist){ tl.fromTo(sel, {strokeDashoffset: 0}, {strokeDashoffset: -dist, duration: dur, ease: "none"}, t0); }
+function CHAP(p, t, hold){
+  tl.fromTo("#" + p + "-chap .k", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out"}, t);
+  tl.fromTo("#" + p + "-chap .t span", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.07, ease: "power4.out"}, t + 0.1);
+  tl.to(["#" + p + "-chap .k", "#" + p + "-chap .t span"], {opacity: 0, filter: "blur(6px)", duration: 0.22, stagger: 0.03, ease: "power2.in"}, t + hold);
+}
+
+
+function RT(id, i, t){ tl.fromTo("#" + id + "-t" + i, {opacity: 0, x: -10}, {opacity: 1, x: 0, duration: 0.35, ease: "expo.out"}, t); }
+function RTEXT(id, t){ tl.fromTo("#" + id + " .lt", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, t); }
+function ROUT(id, t){ tl.to(["#" + id + " .lt", "#" + id + " .tw"], {opacity: 0, duration: 0.25, ease: "power2.in"}, t); }
+
+tl.fromTo("#s06-cam", {opacity: 0}, {opacity: 1, duration: 0.3}, 0);
+// the electric pulse arrives as liquid: five reservoirs fill in
+tl.fromTo("#s06-t0", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 0.30);
+tl.fromTo("#s06-tk0-l", {scaleY: 0, transformOrigin: "50% 100%"}, {scaleY: 1, transformOrigin: "50% 100%", duration: 0.9, ease: "power2.out"}, 0.40);
+tl.fromTo("#s06-t1", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 0.42);
+tl.fromTo("#s06-tk1-l", {scaleY: 0, transformOrigin: "50% 100%"}, {scaleY: 1, transformOrigin: "50% 100%", duration: 0.9, ease: "power2.out"}, 0.52);
+tl.fromTo("#s06-t2", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 0.54);
+tl.fromTo("#s06-tk2-l", {scaleY: 0, transformOrigin: "50% 100%"}, {scaleY: 1, transformOrigin: "50% 100%", duration: 0.9, ease: "power2.out"}, 0.64);
+tl.fromTo("#s06-t3", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 0.66);
+tl.fromTo("#s06-tk3-l", {scaleY: 0, transformOrigin: "50% 100%"}, {scaleY: 1, transformOrigin: "50% 100%", duration: 0.9, ease: "power2.out"}, 0.76);
+tl.fromTo("#s06-t4", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.5, ease: "expo.out"}, 0.78);
+tl.fromTo("#s06-tk4-l", {scaleY: 0, transformOrigin: "50% 100%"}, {scaleY: 1, transformOrigin: "50% 100%", duration: 0.9, ease: "power2.out"}, 0.88);
+tl.fromTo("#s06-ts0", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 6.329); tl.to("#s06-ts0", {opacity: 0, duration: 0.4}, 7.429);
+RTEXT("s06-tl0", 6.329); RT("s06-tl0", 0, 6.629); tl.to("#s06-tk0-o", {stroke: "#00A86B", duration: 0.3}, 6.429);
+tl.fromTo("#s06-ts1", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 6.839); tl.to("#s06-ts1", {opacity: 0, duration: 0.4}, 7.939);
+RTEXT("s06-tl1", 6.839); RT("s06-tl1", 0, 7.139); tl.to("#s06-tk1-o", {stroke: "#00A86B", duration: 0.3}, 6.939);
+tl.fromTo("#s06-ts2", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 7.576); tl.to("#s06-ts2", {opacity: 0, duration: 0.4}, 8.676);
+RTEXT("s06-tl2", 7.576); RT("s06-tl2", 0, 7.876); tl.to("#s06-tk2-o", {stroke: "#00A86B", duration: 0.3}, 7.676);
+tl.fromTo("#s06-ts3", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 8.711); tl.to("#s06-ts3", {opacity: 0, duration: 0.4}, 9.811);
+RTEXT("s06-tl3", 8.711); RT("s06-tl3", 0, 9.011); tl.to("#s06-tk3-o", {stroke: "#00A86B", duration: 0.3}, 8.811);
+tl.fromTo("#s06-ts4", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut"}, 10.128); tl.to("#s06-ts4", {opacity: 0, duration: 0.4}, 11.228);
+RTEXT("s06-tl4", 10.128); RT("s06-tl4", 0, 10.428); tl.to("#s06-tk4-o", {stroke: "#00A86B", duration: 0.3}, 10.228);
+
+// where applicable: not every vehicle has every one
+tl.to(["#s06-tk2-o", "#s06-tk3-o"], {strokeDasharray: "9 7", stroke: "#8A948E", duration: 0.3}, 11.419);
+// the cooling system: the other reservoirs clear and the coolant moves to its place on the loop
+tl.to("#s06-t1", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 12.983); ROUT("s06-tl1", 12.933);
+tl.to("#s06-t2", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 13.033); ROUT("s06-tl2", 12.933);
+tl.to("#s06-t3", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 13.083); ROUT("s06-tl3", 12.933);
+tl.to("#s06-t4", {opacity: 0, y: 30, duration: 0.45, ease: "power2.in"}, 13.133); ROUT("s06-tl4", 12.933);
+
+ROUT("s06-tl0", 12.933);
+tl.to("#s06-t0", {x: 1260, y: -150, duration: 1.2, ease: "power3.inOut"}, 13.133);
+D("#s06-fj", 13.533, 0.7, "power2.out"); D("#s06-fu", 13.983, 0.5, "none"); D("#s06-fl2", 14.433, 0.5, "none");
+tl.fromTo(["#s06-eng", "#s06-rad", "#s06-hu", "#s06-hl", "#s06-ctube"], {opacity: 0}, {opacity: 1, duration: 0.6, stagger: 0.1, ease: "power2.out"}, 13.533);
+// coolant circulates through the engine and the radiator
+tl.fromTo(["#s06-mu", "#s06-ml", "#s06-mj"], {opacity: 0}, {opacity: 1, duration: 0.3}, 16.312);
+FLOW("#s06-mu", 16.312, 20.155, 2419); FLOW("#s06-ml", 16.312, 20.155, 2419); FLOW("#s06-mj", 16.312, 20.155, 2419);
+tl.to(".s06-rf", {opacity: 0.8, duration: 0.3}, 18.565);
+FLOW(".s06-rf", 18.565, 18.002, -1620);
+LB("s06-l-en", 17.916); LB("s06-l-ra", 18.765);
+// operating temperature: the needle settles mid-scale
+tl.fromTo("#s06-gg", {opacity: 0}, {opacity: 1, duration: 0.4}, 20.335);
+tl.fromTo("#s06-gn", {rotation: 0, svgOrigin: "1060 210"}, {rotation: 90, svgOrigin: "1060 210", duration: 1.6, ease: "power3.out"}, 20.635);
+LB("s06-l-te", 20.635);
+LB("s06-l-co", 23.338);
+// four different things: the camera rises to make room for the four stages
+LBOUT("s06-l-en", 24.755); LBOUT("s06-l-ra", 24.755); LBOUT("s06-l-te", 24.755); LBOUT("s06-l-co", 25.655);
+tl.to("#s06-gg", {opacity: 0, duration: 0.4}, 24.755);
+tl.to("#s06-cam", {scale: 0.8, y: -30, transformOrigin: "960px 540px", duration: 1.0, ease: "power2.inOut"}, 24.855);
+// level check
+tl.fromTo("#s06-ts0", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.inOut", immediateRender: false}, 25.364); tl.to("#s06-ts0", {opacity: 0, duration: 0.3}, 26.264);
+// top-up
+tl.to("#s06-tk0-l", {scaleY: 1.4, transformOrigin: "50% 100%", duration: 0.8, ease: "power2.inOut"}, 26.619);
+// replacement: drained and refilled with fresh fluid
+tl.to("#s06-tk0-l", {fill: "#8a6d3b", duration: 0.2}, 27.303);
+tl.to("#s06-tk0-l", {scaleY: 0.03, transformOrigin: "50% 100%", duration: 0.5, ease: "power2.in"}, 27.603);
+tl.set("#s06-tk0-l", {fill: "#00C47F"}, 28.123);
+tl.to("#s06-tk0-l", {scaleY: 1.4, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.out"}, 28.153);
+// system flush: the whole loop runs clear and fast
+tl.to(["#s06-fu", "#s06-fl2", "#s06-fj"], {stroke: "#C9D1CC", duration: 0.3}, 28.345);
+tl.to(["#s06-mu", "#s06-ml", "#s06-mj"], {strokeDasharray: "6 10", duration: 0.2}, 28.345);
+tl.to(["#s06-fu", "#s06-fl2", "#s06-fj"], {stroke: "#00C47F", duration: 0.6}, 30.345);
+tl.to(["#s06-mu", "#s06-ml", "#s06-mj"], {strokeDasharray: "3 22", duration: 0.2}, 30.345);
+// pull out: the whole cooling system shrinks into the front of the car
+tl.to("#s06-cam", {scale: 0.18, x: 390, y: -40, opacity: 0, transformOrigin: "960px 540px", duration: 0.75, ease: "power3.in"}, 36.017);
+
+window.__timelines["d06"] = tl;
+</script>
+</template>

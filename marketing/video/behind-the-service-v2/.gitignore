@@ -6,3 +6,4 @@ out/.*-transaction-*/
 out/preview/
 .hyperframes/
 node_modules/
+__pycache__/
