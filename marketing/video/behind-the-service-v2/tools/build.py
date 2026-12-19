@@ -485,9 +485,10 @@ html = f"""
 <svg viewBox="0 0 1360 400" width="960" height="282" style="overflow:visible">
 <defs><clipPath id="o10-clip"><rect id="o10-cr" x="380" y="0" width="0" height="400"/></clipPath></defs>
 <g transform="translate(40 40) scale(0.625)">
-<g id="o10-dial">{segs}</g>
-<path id="o10-needle" d="M256 282 L352 232" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none" opacity="0"/>
-<circle id="o10-hub" cx="256" cy="282" r="30" fill="#FFFFFF" opacity="0"/>
+<mask id="o10-m" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="520"><path id="o10-wedge" d="M256 282 Z" fill="#fff"/></mask>
+<g id="o10-dial" mask="url(#o10-m)">{segs}</g>
+<path id="o10-needle" d="M256 282 L172 345" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none" opacity="0"/>
+<circle id="o10-hub" cx="256" cy="282" r="0" fill="#FFFFFF"/>
 </g>
 <g clip-path="url(#o10-clip)"><text id="o10-name" x="410" y="262" font-family="Plus Jakarta Sans" font-weight="700" font-size="190" letter-spacing="-7.6"><tspan fill="#FFFFFF">Motor</tspan><tspan fill="{MINT}">Pal</tspan></text></g>
 </svg></div>
@@ -496,11 +497,25 @@ html = f"""
 </svg>
 <div id="o10-tag" style="position:absolute;left:0;width:1920px;top:712px;text-align:center;font-weight:600;font-size:66px;letter-spacing:-.015em;white-space:nowrap">{tag_spans}</div>"""
 ws = [t_tag + 0.05, t_tag + 0.30, t_tag + 0.55, t_tag + 0.95]
+LOGO_JS = r"""// the dial is revealed by a sweep from its low end, over the top, to its high end (pieces never move)
+const DC = [256, 282], DR = 200, NL = Math.hypot(96, 50), NEND = Math.atan2(-50, 96) * 180 / Math.PI + 360;
+function wedge(a) {
+  const r = Math.PI / 180, x0 = DC[0] + DR * Math.cos(135 * r), y0 = DC[1] + DR * Math.sin(135 * r);
+  const x1 = DC[0] + DR * Math.cos(a * r), y1 = DC[1] + DR * Math.sin(a * r);
+  return a <= 135.01 ? "M256 282 Z" : `M256 282 L${x0.toFixed(2)} ${y0.toFixed(2)} A${DR} ${DR} 0 ${a - 135 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+}
+function needle(a) {
+  const r = a * Math.PI / 180;
+  return `M256 282 L${(256 + NL * Math.cos(r)).toFixed(2)} ${(282 + NL * Math.sin(r)).toFixed(2)}`;
+}
+const sw = {a: 135}, nd = {a: 135};
+tl.to(sw, {a: 406, duration: 1.1, ease: "power2.inOut", onUpdate: () => document.querySelector("#o10-wedge").setAttribute("d", wedge(sw.a))}, 0.55);
+tl.to("#o10-hub", {attr: {r: 30}, duration: 0.45, ease: "back.out(2.4)"}, 1.0);
+tl.to("#o10-needle", {opacity: 1, duration: 0.2}, 1.1);
+tl.fromTo(nd, {a: 135}, {a: NEND, duration: 1.3, ease: "back.out(1.4)", immediateRender: true, onUpdate: () => document.querySelector("#o10-needle").setAttribute("d", needle(nd.a))}, 1.1);
+"""
 js = f"""tl.to("#o10-bg", {{opacity: 1, duration: 1.0, ease: "power2.inOut"}}, 0.0);
-tl.fromTo(".seg", {{opacity: 0, scale: 0.7, rotation: -24}}, {{opacity: 1, scale: 1, rotation: 0, svgOrigin: "256 282", duration: 0.7, stagger: 0.22, ease: "expo.out"}}, 0.6);
-tl.fromTo("#o10-needle", {{opacity: 0, rotation: -150}}, {{opacity: 1, rotation: 0, svgOrigin: "256 282", duration: 1.3, ease: "back.out(1.6)"}}, 1.05);
-tl.fromTo("#o10-hub", {{opacity: 0, scale: 0}}, {{opacity: 1, scale: 1, svgOrigin: "256 282", duration: 0.5, ease: "back.out(2.4)"}}, 1.0);
-tl.to("#o10-cr", {{attr: {{width: 1000}}, duration: 1.1, ease: "expo.out"}}, {t_name - 0.25:.3f});
+""" + LOGO_JS + f"""tl.to("#o10-cr", {{attr: {{width: 1000}}, duration: 1.1, ease: "expo.out"}}, {t_name - 0.25:.3f});
 tl.to("#o10-logo", {{y: -46, duration: 1.4, ease: "power3.inOut"}}, {t_name + 1.3:.3f});
 tl.to("#o10-pl", {{strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut"}}, {t_name + 1.6:.3f});
 """ + "".join(f'tl.fromTo("#o10-w{i}", {{opacity: 0, y: 22}}, {{opacity: 1, y: 0, duration: 0.6, ease: "expo.out"}}, {w:.3f});\n' for i, w in enumerate(ws))

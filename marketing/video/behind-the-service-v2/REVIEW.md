@@ -12,6 +12,7 @@ Checked before the delivery render, with `npx hyperframes check` and snapshots a
 - **Scene 6:** "Also protects against corrosion" ran off the right edge; it is now two lines. "Drained and refilled" was cut off in its stage card; the tag text is a size smaller.
 - **Scene 7:** the warning-sign labels sat on the shock absorber and body line; they moved up and right, with shorter wording ("Spotted in a visual check").
 - **Scene 8:** the schedule cards and the "whichever comes first" tags sat on the car's roof; they moved up.
+- **Logo (third pass):** the dial segments, needle and centre dot were turned and scaled into place, which left each piece slightly out of position, so the logo never came together. Now nothing in the logo is moved: the dial is revealed by a sweep from its low end over the top, the needle is redrawn at each angle as it rises and settles, and the dot grows in place. The final frame matches the logo file exactly.
 - Checked by looking at a frame every 1.5 s across the whole film, then again at each fixed moment.
 
 ## Check
