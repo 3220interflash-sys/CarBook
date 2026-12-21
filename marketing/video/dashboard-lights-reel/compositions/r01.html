@@ -1,0 +1,104 @@
+<template>
+<style>@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Bold.ttf');font-weight:700}
+@font-face{font-family:'IPA Gothic';src:url('assets/fonts/ipa-gothic/ipag.ttf');font-weight:400}
+
+#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#FFFFFF}
+.fit{position:absolute;inset:0;transform:scale(.86);transform-origin:540px 270px}
+.all,.cam,.push{position:absolute;inset:0;width:1080px;height:1920px}
+.art{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ln{fill:none;stroke:#C9D1CC;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ln2{fill:none;stroke:#3A443E;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lnm{fill:none;stroke:#00A86B;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fillo{fill:#0A0A0A}
+.lamp{position:absolute}
+.lamp svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 7px currentColor)}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-weight:600;
+  font-size:28px;letter-spacing:.1em;color:#C9D1CC;padding:12px 18px;border:1.5px solid #2C3530;border-radius:8px;background:rgba(10,10,10,.72);white-space:nowrap}
+.chip i{width:12px;height:12px;border-radius:2px;flex:none}
+.ttl{position:absolute;left:70px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.card{position:absolute;background:#121413;border:1.5px solid #1F2421;border-radius:8px}
+.mono{font-family:'JetBrains Mono',monospace}
+.tlamp{position:absolute;width:76px;height:76px;border-radius:50%;background:#171B19;border:2px solid #2A302C}
+#r01-wash{position:absolute;inset:-600px;background:radial-gradient(circle at 50% 50%,#FF6A50 0%,#FF4B3E 45%,#B3261C 100%);opacity:0}</style>
+<div id="root" data-composition-id="r01" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="r01-all" class="all"><div class="fit"><div id="r01-push" class="push"><div id="r01-cam" class="cam">
+
+<div style="position:absolute;left:-300px;top:-400px;width:1680px;height:1300px;background:linear-gradient(180deg,#0A0A0A 0%,#0C1612 62%,#122019 100%)"></div>
+<svg class="art" viewBox="0 0 1080 1920">
+<rect x="-160" y="750" width="70" height="150" class="ln2" style="fill:#0A0A0A"/><rect x="-84" y="690" width="60" height="210" class="ln2" style="fill:#0A0A0A"/><rect x="-18" y="780" width="80" height="120" class="ln2" style="fill:#0A0A0A"/><rect x="68" y="640" width="54" height="260" class="ln2" style="fill:#0A0A0A"/><rect x="128" y="720" width="74" height="180" class="ln2" style="fill:#0A0A0A"/><rect x="352" y="600" width="58" height="300" class="ln2" style="fill:#0A0A0A"/><rect x="416" y="760" width="66" height="140" class="ln2" style="fill:#0A0A0A"/><rect x="488" y="670" width="70" height="230" class="ln2" style="fill:#0A0A0A"/><rect x="564" y="730" width="60" height="170" class="ln2" style="fill:#0A0A0A"/><rect x="630" y="780" width="78" height="120" class="ln2" style="fill:#0A0A0A"/><rect x="714" y="620" width="56" height="280" class="ln2" style="fill:#0A0A0A"/><rect x="776" y="740" width="72" height="160" class="ln2" style="fill:#0A0A0A"/><rect x="854" y="690" width="64" height="210" class="ln2" style="fill:#0A0A0A"/><rect x="924" y="770" width="80" height="130" class="ln2" style="fill:#0A0A0A"/><rect x="1010" y="750" width="70" height="150" class="ln2" style="fill:#0A0A0A"/><rect x="1086" y="690" width="60" height="210" class="ln2" style="fill:#0A0A0A"/><rect x="1152" y="780" width="80" height="120" class="ln2" style="fill:#0A0A0A"/><rect x="1238" y="640" width="54" height="260" class="ln2" style="fill:#0A0A0A"/><rect x="-148" y="774" width="10" height="14" fill="#C9D1CC" opacity=".55"/><rect x="97" y="702" width="10" height="14" fill="#FFB21A" opacity=".55"/><rect x="140" y="744" width="10" height="14" fill="#FFB21A" opacity=".55"/><rect x="462" y="860" width="10" height="14" fill="#FFB21A" opacity=".55"/><rect x="517" y="732" width="10" height="14" fill="#FFB21A" opacity=".55"/><rect x="576" y="754" width="10" height="14" fill="#FFB21A" opacity=".55"/><rect x="728" y="720" width="10" height="14" fill="#C9D1CC" opacity=".55"/><rect x="805" y="802" width="10" height="14" fill="#C9D1CC" opacity=".55"/><rect x="866" y="714" width="10" height="14" fill="#C9D1CC" opacity=".55"/><rect x="1056" y="850" width="10" height="14" fill="#FFB21A" opacity=".55"/><rect x="1115" y="752" width="10" height="14" fill="#FFB21A" opacity=".55"/><rect x="1164" y="804" width="10" height="14" fill="#FFB21A" opacity=".55"/><path class="ln" d="M291 900 L297 568 M309 900 L303 568"/>
+<path class="lnm" d="M300 572 C276 556 272 520 300 486 C328 520 324 556 300 572 Z"/>
+<path class="lnm" d="M300 572 C290 548 290 516 300 486 M300 572 C310 548 310 516 300 486" style="stroke-width:2"/>
+<path class="ln" d="M300 486 L300 370"/>
+<path class="ln2" d="M286 640 H314 M288 720 H312 M290 800 H310"/>
+<path d="M470 900 L-700 2400 L1780 2400 L610 900 Z" fill="#0D100E"/>
+<path class="ln" d="M470 900 L-700 2400 M610 900 L1780 2400" style="stroke:#59625C"/>
+<path class="ln2" d="M-300 900 H470 M610 900 H1380"/>
+<path class="ln" d="M540 910 L540 920" style="stroke-width:2.0;stroke:#59625C"/><path class="ln" d="M540 932 L540 945" style="stroke-width:2.1;stroke:#59625C"/><path class="ln" d="M540 961 L540 978" style="stroke-width:2.2;stroke:#59625C"/><path class="ln" d="M540 999 L540 1022" style="stroke-width:2.4;stroke:#59625C"/><path class="ln" d="M540 1050 L540 1080" style="stroke-width:2.6;stroke:#59625C"/><path class="ln" d="M540 1117 L540 1157" style="stroke-width:2.8;stroke:#59625C"/><path class="ln" d="M540 1205 L540 1258" style="stroke-width:3.2;stroke:#59625C"/><path class="ln" d="M540 1321 L540 1391" style="stroke-width:3.6;stroke:#59625C"/><path class="ln" d="M540 1475 L540 1567" style="stroke-width:4.2;stroke:#59625C"/><path class="ln" d="M540 1678 L540 1799" style="stroke-width:5.0;stroke:#59625C"/><path class="ln" d="M540 1945 L540 2106" style="stroke-width:6.0;stroke:#59625C"/><path class="ln" d="M540 2299 L540 2511" style="stroke-width:7.4;stroke:#59625C"/><path d="M416 998 L434 998 L420 1026 L401 1026 Z" fill="#3A443E"/><path d="M445 998 L462 998 L452 1026 L432 1026 Z" fill="#3A443E"/><path d="M473 998 L490 998 L484 1026 L464 1026 Z" fill="#3A443E"/><path d="M501 998 L518 998 L516 1026 L496 1026 Z" fill="#3A443E"/><path d="M529 998 L546 998 L547 1026 L528 1026 Z" fill="#3A443E"/><path d="M557 998 L575 998 L579 1026 L559 1026 Z" fill="#3A443E"/><path d="M585 998 L603 998 L611 1026 L591 1026 Z" fill="#3A443E"/><path d="M613 998 L631 998 L643 1026 L623 1026 Z" fill="#3A443E"/><path d="M642 998 L659 998 L674 1026 L655 1026 Z" fill="#3A443E"/><g><rect class="ln2" x="505" y="906" width="70" height="62" rx="6" style="fill:#0A0A0A"/><path class="ln2" d="M512 920 H568 M512 944 H568"/>
+<rect x="510" y="956" width="9" height="6" fill="#7A2A22"/><rect x="561" y="956" width="9" height="6" fill="#7A2A22"/></g><g id="r01-tuk">
+<path class="ln fillo" d="M305 1226 L310 1080 C312 1045 330 1035 390 1035 C450 1035 468 1045 470 1080 L475 1226 Z"/>
+<rect class="ln2" x="326" y="1064" width="128" height="66" rx="10"/>
+<path class="ln2" d="M314 1160 H466"/>
+<rect id="r01-tl1" x="318" y="1172" width="24" height="15" rx="3" fill="#3A1512"/>
+<rect id="r01-tl2" x="438" y="1172" width="24" height="15" rx="3" fill="#3A1512"/>
+<rect class="ln2" x="362" y="1180" width="56" height="22" rx="3"/>
+<rect x="300" y="1222" width="24" height="30" rx="5" fill="#2A302C"/><rect x="456" y="1222" width="24" height="30" rx="5" fill="#2A302C"/>
+</g><g id="r01-car">
+<path class="ln fillo" d="M592 1230 L596 1150 C598 1125 610 1112 632 1108 L652 1052 C656 1042 668 1036 684 1036 L706 1036 C722 1036 734 1042 738 1052 L758 1108 C780 1112 792 1125 794 1150 L798 1230 Z"/>
+<path class="ln2" d="M662 1058 L728 1058 L744 1100 L646 1100 Z"/>
+<path id="r01-tl3" d="M600 1130 L640 1124 L640 1146 L598 1150 Z" fill="#3A1512"/>
+<path id="r01-tl4" d="M790 1130 L750 1124 L750 1146 L792 1150 Z" fill="#3A1512"/>
+<path class="ln2" d="M600 1196 H790"/><rect class="ln2" x="668" y="1160" width="54" height="22" rx="3"/>
+<rect x="600" y="1226" width="28" height="26" rx="5" fill="#2A302C"/><rect x="762" y="1226" width="28" height="26" rx="5" fill="#2A302C"/>
+</g>
+<path class="ln" d="M930 1250 L930 690" style="stroke-width:10;stroke:#3A443E"/>
+<rect class="ln fillo" x="876" y="378" width="108" height="306" rx="18" style="stroke:#59625C"/>
+</svg>
+<div id="r01-L0" class="tlamp" style="left:892px;top:394px"></div>
+<div id="r01-L1" class="tlamp" style="left:892px;top:492px"></div>
+<div id="r01-L2" class="tlamp" style="left:892px;top:590px"></div>
+
+</div></div></div><div id="r01-chip" class="chip" style="top:300px;left:70px"><i style="background:#00A86B"></i>COLOMBO · 6:40 PM</div>
+<div id="r01-t1" class="ttl" style="top:372px;font-size:104px">THE JUNCTION</div>
+<div id="r01-t2" class="ttl" style="top:480px;font-size:104px;color:#00A86B">CODE</div><div id="r01-wash"></div></div>
+</div>
+<script>
+(function () {
+const tl = gsap.timeline({paused: true});
+
+const OFFC = "#232925";
+const ON = (s, c, t, d) => tl.to(s, {color: c, duration: d || 0.12, ease: "none"}, t);
+const OFF = (s, t, d) => tl.to(s, {color: OFFC, duration: d || 0.18, ease: "none"}, t);
+const UP = (s, t, d, y) => tl.fromTo(s, {opacity: 0, y: (y === undefined ? 36 : y)}, {opacity: 1, y: 0, duration: d || 0.55, ease: "expo.out"}, t);
+const POP = (s, t, d) => tl.fromTo(s, {opacity: 0, scale: 0.55}, {opacity: 1, scale: 1, duration: d || 0.5, ease: "back.out(2.2)"}, t);
+const IN = (s, t, d) => tl.fromTo(s, {opacity: 0}, {opacity: 1, duration: d || 0.4, ease: "power2.out"}, t);
+const OUT = (s, t, d) => tl.to(s, {opacity: 0, duration: d || 0.35, ease: "power2.in"}, t);
+const DRAW = (s, t, d, st) => tl.fromTo(s, {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: d || 1, ease: "power2.inOut", stagger: st || 0}, t);
+const TO = (s, v, t) => tl.to(s, v, t);
+const FT = (s, a, b, t) => tl.fromTo(s, a, b, t);
+
+FT("#r01-cam", {scale: 1}, {scale: 1.06, duration: 6.700, ease: "none", transformOrigin: "930px 432px"}, 0);
+
+tl.set("#r01-L2", {backgroundColor: "#2FD27A", boxShadow: "0 0 46px 14px #2FD27A88, 0 0 120px 40px #2FD27A33"}, 0);
+IN("#r01-chip", 0.1, 0.4); UP("#r01-t1", 0.2, 0.6, 50); UP("#r01-t2", 0.42, 0.6, 50);
+tl.to("#r01-L2", {backgroundColor: "#171B19", boxShadow: "0 0 0 0 #0000", duration: 0.12}, 1.05);
+tl.to("#r01-L1", {backgroundColor: "#FFB21A", boxShadow: "0 0 46px 14px #FFB21A88, 0 0 120px 40px #FFB21A33", duration: 0.12}, 1.08);
+tl.to("#r01-L1", {backgroundColor: "#171B19", boxShadow: "0 0 0 0 #0000", duration: 0.12}, 1.9);
+tl.to("#r01-L0", {backgroundColor: "#FF4B3E", boxShadow: "0 0 46px 14px #FF4B3E88, 0 0 120px 40px #FF4B3E33", duration: 0.12}, 1.93);
+tl.to(["#r01-tl1", "#r01-tl2", "#r01-tl3", "#r01-tl4"], {fill: "#FF4B3E", duration: 0.15, stagger: 0.06}, 2.05);
+tl.to("#r01-tuk", {y: 1.6, duration: 0.07, ease: "none", yoyo: true, repeat: 93}, 0);
+OUT(["#r01-t1", "#r01-t2", "#r01-chip"], 5.450, 0.3);
+tl.to("#r01-push", {scale: 15, transformOrigin: "930px 432px", duration: 1.05, ease: "power3.in"}, 5.650);
+tl.to("#r01-wash", {opacity: 1, duration: 0.45, ease: "power2.in"}, 6.250);
+
+
+window.__timelines["r01"] = tl;
+})();
+</script>
+</template>

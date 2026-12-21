@@ -1,0 +1,88 @@
+<template>
+<style>@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Bold.ttf');font-weight:700}
+@font-face{font-family:'IPA Gothic';src:url('assets/fonts/ipa-gothic/ipag.ttf');font-weight:400}
+
+#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#FFFFFF}
+.fit{position:absolute;inset:0;transform:scale(.86);transform-origin:540px 270px}
+.all,.cam,.push{position:absolute;inset:0;width:1080px;height:1920px}
+.art{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ln{fill:none;stroke:#C9D1CC;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ln2{fill:none;stroke:#3A443E;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lnm{fill:none;stroke:#00A86B;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fillo{fill:#0A0A0A}
+.lamp{position:absolute}
+.lamp svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 7px currentColor)}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-weight:600;
+  font-size:28px;letter-spacing:.1em;color:#C9D1CC;padding:12px 18px;border:1.5px solid #2C3530;border-radius:8px;background:rgba(10,10,10,.72);white-space:nowrap}
+.chip i{width:12px;height:12px;border-radius:2px;flex:none}
+.ttl{position:absolute;left:70px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.card{position:absolute;background:#121413;border:1.5px solid #1F2421;border-radius:8px}
+.mono{font-family:'JetBrains Mono',monospace}
+</style>
+<div id="root" data-composition-id="r11" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="r11-all" class="all"><div class="fit"><div id="r11-push" class="push"><div id="r11-cam" class="cam">
+<div id="r11-ph" style="position:absolute;left:290px;top:300px;width:500px;height:930px;border-radius:56px;border:3px solid #3A443E;background:#0A0A0A">
+<div style="position:absolute;left:200px;top:18px;width:100px;height:26px;border-radius:13px;background:#1A1F1C"></div></div>
+<div id="r11-ui">
+<div style="position:absolute;left:326px;top:372px;font-size:38px;font-weight:700;letter-spacing:-.02em">Dashboard lights</div>
+<div style="position:absolute;left:326px;top:424px;width:430px;font-size:18px;line-height:1.35;color:#8A948E">Tap the light you see to find out what it means and what to do.</div>
+<div style="position:absolute;left:326px;top:492px;width:428px;height:56px;border-radius:6px;background:#121413;border:1.5px solid #1F2421;display:flex;align-items:center;padding:0 16px;gap:10px">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8A948E" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+<span id="r11-q" style="font-size:20px;color:#8A948E">Search, e.g. oil, battery, tyre</span></div>
+<div style="position:absolute;left:326px;top:568px;display:flex;gap:8px"><span class="mono" style="font-size:15px;font-weight:600;padding:7px 12px;border-radius:6px;background:rgba(0,168,107,.12);color:#34D38B;border:1.5px solid #00A86B">All</span><span class="mono" style="font-size:15px;font-weight:600;padding:7px 12px;border-radius:6px;color:#8A948E;border:1.5px solid #1F2421">Red</span><span class="mono" style="font-size:15px;font-weight:600;padding:7px 12px;border-radius:6px;color:#8A948E;border:1.5px solid #1F2421">Amber</span><span class="mono" style="font-size:15px;font-weight:600;padding:7px 12px;border-radius:6px;color:#8A948E;border:1.5px solid #1F2421">Info</span></div>
+<div id="r11-t0" style="position:absolute;left:326px;top:640px;width:136px;height:146px;border-radius:8px;background:#121413;border:1.5px solid #1F2421">
+<div class="lamp" style="left:34px;top:22px;width:68px;height:68px;color:#FF4B3E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5h8.5l2.5 2.5h3.5l3-3v6.5a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3z"/><path d="M7 10.5V8h4M8 8V6.5h2M20.5 5.5c0 1.2.9 1.7.9 2.6a.9.9 0 0 1-1.8 0c0-.9.9-1.4.9-2.6z"/></svg></div>
+<div class="mono" style="position:absolute;left:0;width:136px;top:104px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:#8A948E">Stop safely</div></div><div id="r11-t1" style="position:absolute;left:472px;top:640px;width:136px;height:146px;border-radius:8px;background:#121413;border:1.5px solid #1F2421">
+<div class="lamp" style="left:34px;top:22px;width:68px;height:68px;color:#FF4B3E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9.5"/><circle cx="12" cy="15" r="2.4"/><path d="M12 5.5h3M12 8.5h3"/><path d="M3 20c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0"/></svg></div>
+<div class="mono" style="position:absolute;left:0;width:136px;top:104px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:#8A948E">Stop safely</div></div><div id="r11-t2" style="position:absolute;left:618px;top:640px;width:136px;height:146px;border-radius:8px;background:#121413;border:1.5px solid #1F2421">
+<div class="lamp" style="left:34px;top:22px;width:68px;height:68px;color:#FF4B3E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="11" rx="1.5"/><path d="M6.5 7.5V5.5h2.5v2M15 7.5V5.5h2.5v2M6.5 13h3.5M14 13h3.5M15.75 11.25v3.5"/></svg></div>
+<div class="mono" style="position:absolute;left:0;width:136px;top:104px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:#8A948E">Stop safely</div></div><div id="r11-t3" style="position:absolute;left:326px;top:798px;width:136px;height:146px;border-radius:8px;background:#121413;border:1.5px solid #1F2421">
+<div class="lamp" style="left:34px;top:22px;width:68px;height:68px;color:#FFB21A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5h2.5V7.5h4V6h3v1.5h2.5l2 2h2.5v6H19l-2 2.5H8.5l-2-2.5H5z"/><path d="M2.5 10.5v4.5M5 12.5H2.5"/></svg></div>
+<div class="mono" style="position:absolute;left:0;width:136px;top:104px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:#8A948E">Check soon</div></div><div id="r11-t4" style="position:absolute;left:472px;top:798px;width:136px;height:146px;border-radius:8px;background:#121413;border:1.5px solid #1F2421">
+<div class="lamp" style="left:34px;top:22px;width:68px;height:68px;color:#FFB21A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.5"/><text x="12" y="14.3" text-anchor="middle" font-size="6" font-weight="800" fill="currentColor" stroke="none" font-family="Plus Jakarta Sans">ABS</text><path d="M3.8 7.2a9.5 9.5 0 0 0 0 9.6M20.2 7.2a9.5 9.5 0 0 1 0 9.6"/></svg></div>
+<div class="mono" style="position:absolute;left:0;width:136px;top:104px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:#8A948E">Check soon</div></div><div id="r11-t5" style="position:absolute;left:618px;top:798px;width:136px;height:146px;border-radius:8px;background:#121413;border:1.5px solid #1F2421">
+<div class="lamp" style="left:34px;top:22px;width:68px;height:68px;color:#FFB21A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5.5c-2.6 3.6-2.6 9.4 0 13h11c2.6-3.6 2.6-9.4 0-13"/><path d="M12 8.5v4.5M12 15.6v.1"/><path d="M5 21h2.5M9.5 21H12M14 21h2.5M18.5 21H20"/></svg></div>
+<div class="mono" style="position:absolute;left:0;width:136px;top:104px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:#8A948E">Check soon</div></div><div id="r11-t6" style="position:absolute;left:326px;top:956px;width:136px;height:146px;border-radius:8px;background:#121413;border:1.5px solid #1F2421">
+<div class="lamp" style="left:34px;top:22px;width:68px;height:68px;color:#3D8BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6c-3.5 0-3.5 12 0 12 3.5 0 7-2.7 7-6s-3.5-6-7-6z"/><path d="M3 8.5h6M3 12h6M3 15.5h6"/></svg></div>
+<div class="mono" style="position:absolute;left:0;width:136px;top:104px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:#8A948E">Information</div></div><div id="r11-t7" style="position:absolute;left:472px;top:956px;width:136px;height:146px;border-radius:8px;background:#121413;border:1.5px solid #1F2421">
+<div class="lamp" style="left:34px;top:22px;width:68px;height:68px;color:#2FD27A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7.5" width="19" height="9" rx="2.5"/><text x="12" y="14.6" text-anchor="middle" font-size="5.1" font-weight="800" fill="currentColor" stroke="none" font-family="Plus Jakarta Sans">READY</text></svg></div>
+<div class="mono" style="position:absolute;left:0;width:136px;top:104px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:#8A948E">Information</div></div><div id="r11-t8" style="position:absolute;left:618px;top:956px;width:136px;height:146px;border-radius:8px;background:#121413;border:1.5px solid #1F2421">
+<div class="lamp" style="left:34px;top:22px;width:68px;height:68px;color:#2FD27A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12l4.5-4.5V10h3v4H7v2.5z"/><path d="M21.5 12L17 7.5V10h-3v4h3v2.5z"/></svg></div>
+<div class="mono" style="position:absolute;left:0;width:136px;top:104px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:#8A948E">Information</div></div>
+<div id="r11-sel" style="position:absolute;left:468px;top:636px;width:144px;height:154px;border-radius:10px;border:3px solid #00A86B;opacity:0"></div>
+</div>
+</div></div></div></div>
+</div>
+<script>
+(function () {
+const tl = gsap.timeline({paused: true});
+
+const OFFC = "#232925";
+const ON = (s, c, t, d) => tl.to(s, {color: c, duration: d || 0.12, ease: "none"}, t);
+const OFF = (s, t, d) => tl.to(s, {color: OFFC, duration: d || 0.18, ease: "none"}, t);
+const UP = (s, t, d, y) => tl.fromTo(s, {opacity: 0, y: (y === undefined ? 36 : y)}, {opacity: 1, y: 0, duration: d || 0.55, ease: "expo.out"}, t);
+const POP = (s, t, d) => tl.fromTo(s, {opacity: 0, scale: 0.55}, {opacity: 1, scale: 1, duration: d || 0.5, ease: "back.out(2.2)"}, t);
+const IN = (s, t, d) => tl.fromTo(s, {opacity: 0}, {opacity: 1, duration: d || 0.4, ease: "power2.out"}, t);
+const OUT = (s, t, d) => tl.to(s, {opacity: 0, duration: d || 0.35, ease: "power2.in"}, t);
+const DRAW = (s, t, d, st) => tl.fromTo(s, {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: d || 1, ease: "power2.inOut", stagger: st || 0}, t);
+const TO = (s, v, t) => tl.to(s, v, t);
+const FT = (s, a, b, t) => tl.fromTo(s, a, b, t);
+
+FT("#r11-ph", {y: 260, opacity: 0}, {y: 0, opacity: 1, duration: 0.7, ease: "expo.out"}, 0);
+FT("#r11-ui", {y: 260, opacity: 0}, {y: 0, opacity: 1, duration: 0.7, ease: "expo.out"}, 0);
+tl.fromTo("#r11-ui [id^=r11-t]", {opacity: 0, scale: 0.85}, {opacity: 1, scale: 1, duration: 0.35, stagger: 0.05, ease: "back.out(2)"}, 0.35);
+POP("#r11-sel", 1.501, 0.4);
+tl.to(["#r11-ph", "#r11-ui"], {scale: 0.82, opacity: 0, y: -60, duration: 0.5, ease: "power2.in", transformOrigin: "540px 760px"}, 2.300);
+
+
+window.__timelines["r11"] = tl;
+})();
+</script>
+</template>
