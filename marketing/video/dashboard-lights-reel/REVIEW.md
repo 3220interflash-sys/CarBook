@@ -25,3 +25,8 @@ the empty bottom of each dial), red tail-light reflections read as solid bars (s
 behind the buildings (moved over the end of the road), phone tiles were clipped at the screen edge, and caption
 phrases briefly overlapped at handovers. Accepted: `check` flags the needle resting on "0" and the unlit symbols'
 low contrast; both are how a real cluster looks.
+
+## Third design, "Five lights" (December 2026)
+The owner found the second version's opening random, the voice flat, graphics overlapping, and wanted specific signs explained. New script, voice direction, pictures and score (see SPEC.md).
+Checked: every half-second of the finished file, brightness of every frame, text width of every line, -14.1 LUFS and -1.3 dBTP. Fixed on review: pulley spokes drawn across the screen, two lines too wide, words overlapping at handovers, logo off centre.
+Accepted: words sit slightly below the tool's strict Reels zone but above Instagram's own caption area.

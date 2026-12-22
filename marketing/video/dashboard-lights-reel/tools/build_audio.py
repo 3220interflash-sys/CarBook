@@ -1,10 +1,8 @@
-"""Soundtrack for the MotorPal dashboard-lights reel, made with free, local tools only.
-- Music: a short electronic bed composed here in numpy (A minor, 112 BPM): street ambience under the hook,
-  the beat drops when the dashboard appears, it thins out for the logo.
-- Sound design: synthesised street, engine, gauge and UI sounds, plus bundled royalty-free UI sounds
-  from the media-use skill (Pixabay licence, no attribution needed).
-- Voice: the local Kokoro voice-over (British English, bf_emma) in assets/vo.
-Writes assets/audio/{music,sfx,vo,mix}.wav, the mix normalised to -16 LUFS, -1.5 dBTP. No paid services."""
+"""Soundtrack for the "Five lights" reel. Free, local tools only (owner's rule: no paid services).
+- Score: felt piano and warm pads composed here in numpy, one harmony per scene, D minor turning to F major at the end.
+- Sound design: every visible action has a sound, synthesised here or from the media-use skill's royalty-free set.
+- Voice: assets/vo (Kokoro, af_bella, directed line by line in build_vo.py).
+Writes assets/audio/{music,sfx,vo,mix}.wav; the mix is -14 LUFS, true peak -1.5 dBTP."""
 import json, os, subprocess, sys
 import numpy as np
 import soundfile as sf
@@ -12,7 +10,7 @@ import soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from timing import SCHED, TOTAL, at, end, dur  # noqa: E402
+from timing import SCHED, TOTAL, S, L as LN, E  # noqa: E402
 
 SR = 44100
 N = int(round(TOTAL * SR)) + SR // 2
@@ -20,10 +18,6 @@ OUT = os.path.join(ROOT, "assets", "audio")
 SFXLIB = "/root/.claude/skills/media-use/audio/assets/sfx"
 rng = np.random.default_rng(11)
 os.makedirs(OUT, exist_ok=True)
-
-
-def T(sid, local):
-    return SCHED[sid]["start"] + local
 
 
 def t_arr(d):
@@ -73,15 +67,8 @@ def hz(n):  # midi note to Hz
     return 440.0 * 2 ** ((n - 69) / 12)
 
 
-# ================================================================ music
-BPM = 112
-BEAT = 60 / BPM
-BAR = 4 * BEAT
-music = np.zeros((N, 2))
-CHORDS = [(57, [57, 60, 64, 69]), (53, [53, 57, 60, 65]), (48, [52, 55, 60, 64]), (55, [55, 59, 62, 67])]
-END = TOTAL
-DROP = SCHED["r02"]["start"]
-LOGO = SCHED["r12"]["start"]
+# ================================================================ score
+music = np.zeros((N, 2)); END = TOTAL
 
 
 def pad_note(f, d):
@@ -94,72 +81,47 @@ def pad_note(f, d):
     return s * np.clip(a, 0, 1) / 6
 
 
-def pluck(f, d=0.4):
-    t = t_arr(d)
-    s = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t) + 0.1 * np.sin(2 * np.pi * 3 * f * t)
-    return s * env(len(t), 0.004, d, 7)
+def felt(f, d=3.2):
+    t = t_arr(d); s = np.zeros_like(t)
+    for k, a in ((1, 1), (2, .42), (3, .16), (4, .07), (5, .03)):
+        s += a * np.sin(2 * np.pi * f * k * (1 + .0003 * k * k) * t) * np.exp(-t * (1.1 + .75 * k))
+    n = lowpass(rng.standard_normal(len(t)), 700) * np.exp(-t * 60) * .25
+    return (s + n) * np.minimum(1, t / .006) * np.minimum(1, (d - t) / .3)
 
 
-def kick():
-    t = t_arr(0.4)
-    f = 50 * (1 + 2.2 * np.exp(-t * 35))
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.002, 0.35, 5)
-
-
-def hat(d=0.06):
-    n = rng.standard_normal(int(d * SR))
-    return bandpass(n, 7000, 14000) * env(len(n), 0.001, d, 7)
-
-
-# bars run on a fixed grid from the drop, so the beat lands on the dashboard reveal
-t = DROP - 2 * BAR
-bar_i = 0
-while t < END:
-    root, notes = CHORDS[bar_i % 4]
-    if t >= LOGO - 0.1:
-        root, notes = CHORDS[0]
-    for n in notes:
-        place(music, pad_note(hz(n), BAR + 0.4), t, 0.2, pan=rng.uniform(-0.4, 0.4))
-    full = DROP - 0.01 <= t < LOGO - 0.3
-    for b in range(4):
-        tb = t + b * BEAT
-        if tb >= END - 1.0:
-            break
-        if full:
-            place(music, kick(), tb, 0.5 if b in (0, 2) else 0.34)
-            place(music, hat(), tb + BEAT / 2, 0.09, pan=0.3)
-            if b % 2:
-                place(music, hat(0.12), tb, 0.05, pan=-0.3)
-        for s16 in range(4):
-            ts = tb + s16 * BEAT / 4
-            if ts >= END - 1.5 or ts < 0:
-                continue
-            seq = [notes[0] + 12, notes[2] + 12, notes[1] + 12, notes[3] + 12]
-            g = 0.07 if full else 0.04
-            if not full and s16 % 2:
-                continue
-            place(music, pluck(hz(seq[(b * 4 + s16) % 4])), ts, g, pan=0.35 * (-1) ** s16)
-    t += BAR
-    bar_i += 1
-music[: int(max(DROP - 2 * BAR, 0) * SR)] *= 0
-music = lowpass(music.T, 9000).T
-fade = np.ones(N)
-fe = int((END - 2.2) * SR)
-fade[fe:] = np.clip(1 - np.arange(N - fe) / (2.1 * SR), 0, 1)
-music *= fade[:, None]
+# scene: chords (bass, notes), piano density in beats, pad level
+DM, BB, F, CM, GM, AM = (38, [57, 62, 65]), (34, [58, 62, 65]), (41, [57, 60, 65]), (36, [55, 60, 64]), (43, [58, 62, 67]), (45, [57, 60, 64])
+SCORE = {"hook": ([DM, BB], 4, .16), "oil": ([DM, GM, BB, AM], 2, .17), "temp": ([BB, F, DM, AM], 2, .17), "brake": ([GM, DM, BB, F], 4, .15),
+         "batt": ([DM, BB, GM, AM], 2, .17), "eng": ([BB, F, CM], 2, .16), "close": ([BB, CM], 1, .24), "tag": ([F, F], 1, .28)}
+ks = list(SCHED)
+for n_, k in enumerate(ks):
+    a = S(k); b = S(ks[n_ + 1]) if n_ + 1 < len(ks) else END
+    ch, dens, lev = SCORE[k]; d = (b - a) / len(ch)
+    for i, (bass, notes) in enumerate(ch):
+        t0 = a + i * d
+        for q in notes: place(music, pad_note(hz(q), d + .7), t0 - .15, lev, rng.uniform(-.5, .5))
+        place(music, pad_note(hz(bass), d + .5), t0 - .1, lev * 1.1)
+        beats = max(2, round(d / .833)); bt = d / beats; arp = [notes[0], notes[2], notes[1] + 12, notes[2], notes[0] + 12, notes[1]]
+        for j in range(0, beats * 2, dens):
+            if t0 + j * bt / 2 < END - 1.2: place(music, felt(hz(arp[(j // dens) % 6])), t0 + j * bt / 2, .15 if j else .2, .25 * (-1) ** j)
+# room around the piano
+ir = rng.standard_normal((int(2.2 * SR), 2)) * np.exp(-np.arange(int(2.2 * SR)) / SR * 3.2)[:, None]
+for c_ in (0, 1):
+    m_ = np.fft.irfft(np.fft.rfft(music[:, c_], N + len(ir)) * np.fft.rfft(lowpass(ir[:, c_], 3500), N + len(ir)))[:N]
+    music[:, c_] += m_ / (np.abs(m_).max() + 1e-9) * np.abs(music[:, c_]).max() * .35
+music = lowpass(music.T, 6500).T
 
 # ================================================================ voice
 vo = np.zeros((N, 2))
 for sid, s in SCHED.items():
     x, sr = sf.read(os.path.join(ROOT, "assets", "vo", f"{sid}.wav"))
-    if x.ndim > 1:
-        x = x.mean(axis=1)
-    place(vo, x, s["start"] + s["lead"], 0.7071)
+    x = bandpass(x, 75, 15000) + .12 * bandpass(x, 110, 260)          # a little chest warmth
+    place(vo, x, s["vo"], .7071)
 
 # ================================================================ sound design
 fx = np.zeros((N, 2))
-L = {n: load(n) for n in ["whoosh", "whoosh-short", "whoosh-cinematic", "impact-bass-1", "impact-bass-2", "riser",
-                          "click", "click-soft", "pop", "glitch-3", "sparkle", "ping", "chime", "key-press"]}
+L = {n: load(n) for n in ["whoosh", "whoosh-short", "whoosh-cinematic", "impact-bass-1", "impact-bass-2", "click", "click-soft", "sparkle", "ping", "chime"]}
+
 
 def whoosh_syn(d=0.7, lo=300, hi=3000):
     t = t_arr(d)
@@ -236,10 +198,6 @@ def C(t, sig, g, pan=0.0):
     cues.append((t, sig, g, pan))
 
 
-def A(sid, si, w=None):
-    return T(sid, at(sid, si, w))
-
-
 def putter(d):  # a three-wheeler idling
     t = t_arr(d)
     pulses = (np.sin(2 * np.pi * 22 * t) > 0.55).astype(float)
@@ -253,71 +211,57 @@ def horn(f=420, d=0.35):
     return lowpass(s, 2500) * np.minimum(1, t / 0.01) * np.minimum(1, (d - t) / 0.04)
 
 
-# r01: an evening junction in Colombo
-d1 = dur("r01")
-C(0.0, rumble(d1 - 0.6), 0.35)
-C(0.0, putter(d1 - 0.8), 0.12, -0.3)
-C(0.0, bandpass(rng.standard_normal(int((d1 - 0.5) * SR)), 300, 2500) * 0.25, 0.25)
-C(0.7, horn(440, 0.25), 0.03, 0.6)
-C(2.9, horn(380, 0.18), 0.025, -0.7); C(3.1, horn(380, 0.3), 0.025, -0.7)
-C(1.05, L["click-soft"], 0.16, 0.6); C(1.93, L["click-soft"], 0.18, 0.6)
-C(1.95, beep(660, 0.1), 0.03, 0.6)
-C(d1 - 2.2, L["riser"], 0.16)
-C(d1 - 1.0, L["whoosh-cinematic"], 0.22)
-C(T("r02", 0) - 0.02, L["impact-bass-2"], 0.42)
-# r02: the dashboard lights up
-for j in range(6):
-    C(A("r02", 0, "same") + 0.07 * j, L["click-soft"], 0.08, -0.4 + 0.16 * j)
-# r03: three colour cards
-for i in range(3):
-    C(A("r03", i) - 0.2, L["whoosh-short"], 0.12)
-    C(A("r03", i) + 0.08, L["pop"], 0.14)
-# r04: the start-up check
-C(A("r04", 0) + 0.05, L["click"], 0.22); C(A("r04", 0) + 0.08, thump(), 0.25)
-t_on = A("r04", 0, "almost")
-C(t_on, zap(0.25), 0.05); C(t_on, L["glitch-3"], 0.05)
-C(A("r04", 1), whoosh_syn(1.2, 800, 5000), 0.12)
-t_go = A("r04", 2, "go")
-C(t_go - 0.1, hum(T("r04", dur("r04")) - t_go + 0.1, 32), 0.1)
-for j in range(11):
-    C(t_go + 0.07 * j, L["click-soft"], 0.06, 0.5 - 0.1 * j)
-C(A("r04", 3) - 0.3, whoosh_syn(1.0, 200, 2000), 0.12)
-C(A("r04", 3) + 0.5, L["ping"], 0.1)
-# r05: READY, silent
-C(A("r05", 1, "READY") - 0.05, L["ping"], 0.13)
-C(A("r05", 1, "silent") - 0.1, L["whoosh-short"], 0.08)
-# r06: a cold morning
-C(T("r06", 0), whoosh_syn(3.0, 200, 1200), 0.1)
-C(A("r06", 0, "blue") - 0.1, L["sparkle"], 0.08)
-# r07: overheating on the climb
-C(T("r07", 0), rumble(dur("r07") - 0.5), 0.2)
-C(A("r07", 0) + 0.1, whoosh_syn(2.2, 300, 3000) * np.linspace(0.2, 1, int(2.2 * SR)), 0.08)
-C(A("r07", 0, "red") - 0.05, beep(880, 0.1), 0.06); C(A("r07", 0, "red") + 0.15, beep(880, 0.1), 0.06)
-for w in ("Pull", "switch", "never"):
-    C(A("r07", 1, w) - 0.15, L["pop"], 0.13)
-# r08: petrol shed
-C(A("r08", 0, "amber") - 0.1, L["ping"], 0.12)
-for (si, w) in ((1, "Don't"), (2, "Book"), (2, "ask"), (2, "not")):
-    C(A("r08", si, w) - 0.12, L["click-soft"], 0.12)
-# r09: from Japan
-C(T("r09", 0) + 0.4, whoosh_syn(2.4, 150, 1500), 0.12)
-C(A("r09", 0, "screens") - 0.3, L["key-press"], 0.12)
-C(A("r09", 1, "colours") - 0.1, L["pop"], 0.1)
-# r10: the manual
-C(T("r10", 0), L["whoosh-short"], 0.12)
-# r11: the app
-C(T("r11", 0), L["whoosh"], 0.14)
-C(A("r11", 0, "MotorPal") - 0.2, L["click"], 0.14)
-# r12: the logo builds
-T0 = T("r12", at("r12", 0) - 0.95 - 1.6)
-for i in range(4):
-    C(T0 + 0.22 * i, L["click-soft"], 0.1)
-C(T0 + 0.5, whoosh_syn(0.9, 400, 4000), 0.12)
-t_name = T("r12", at("r12", 0) - 0.95)
-C(t_name - 0.12, L["impact-bass-2"], 0.35)
-C(t_name, L["sparkle"], 0.08)
-C(t_name + 0.7 + 0.6, beep(1320, 0.09), 0.06)
-C(A("r12", 0, "better"), L["chime"], 0.12)
+def dash(n=2):   # the car's own warning chime: two soft notes
+    d = np.zeros(int(1.3 * SR))
+    for i in range(n):
+        t = t_arr(.8); x = (np.sin(2 * np.pi * 988 * t) + .35 * np.sin(2 * np.pi * 1976 * t)) * np.exp(-t * 7) * np.minimum(1, t / .004)
+        k = int(i * .3 * SR); d[k:k + len(x)] += x
+    return d
+
+
+def motor(d, f0=26, f1=None):   # an engine idling, optionally spinning down
+    t = t_arr(d); f = np.full_like(t, f0) if f1 is None else np.interp(t, [0, d], [f0, f1])
+    ph = np.cumsum(f) / SR; s = sum(a * np.sin(2 * np.pi * ph * k) for k, a in ((1, 1), (2, .7), (3, .4), (4, .3), (6, .15)))
+    return (s + lowpass(rng.standard_normal(len(t)), 500) * (.4 + .4 * np.sin(2 * np.pi * ph))) * np.minimum(1, t / .15) * np.minimum(1, (d - t) / .2)
+
+
+truckw = lambda t: C(t + .1, whoosh_syn(.95, 180, 1600), .2)
+sign_on = lambda t, n=2: (C(t, L["click"], .14), C(t + .08, dash(n), .1))
+# hook
+C(.07, dash(2), .13); C(.05, thump(), .4); C(0, hum(4.2, 55), .06)
+h = LN("hook", 2) - .35
+C(h, L["whoosh-cinematic"], .16); C(h + .3, rumble(S("oil") - h), .3)
+# oil
+o = S("oil"); C(o + .62, drip(), .22); r1 = LN("oil", 4)
+C(o + .3, motor(r1 - o - .3), .1); C(r1, motor(1.4, 26, 4) * np.linspace(1, .2, int(1.4 * SR)), .11)
+g = LN("oil", 1, 3)
+for i in range(5): C(g + .1 + .62 * i, screech(.45), .018, .3 * (-1) ** i)
+C(r1 + 1.35, clunk(), .16)
+# temperature
+t = S("temp"); truckw(t); C(t + .5, rumble(LN("temp", 6) - t - .5), .2); C(t + .6, putter(4.5), .06, -.4); C(LN("temp", 2) + .2, horn(400, .18), .018, .6)
+sign_on(LN("temp", 3, 3))
+for q in range(4): C(LN("temp", 5, 1) + .62 * q, L["click-soft"], .12); C(LN("temp", 5, 1) + .62 * q + .31, L["click-soft"], .08)
+C(LN("temp", 6) + .15, whoosh_syn(.6), .1); st = LN("temp", 6, 2)
+C(st - .1, bandpass(rng.standard_normal(int(3.4 * SR)), 2500, 8000) * np.interp(np.arange(int(3.4 * SR)) / SR, [0, .4, 2.6, 3.4], [0, 1, .8, 0]), .05)
+# brakes
+t = S("brake"); truckw(t); sign_on(LN("brake", 0) - .1, 1); a = LN("brake", 1, 3) + .05
+for i in range(7): C(a + .07 * i, L["click-soft"], .13, .2)
+C(a + .55, clunk(), .2); C(LN("brake", 3) - .1, dash(1), .08); C(LN("brake", 5) - .2, gurgle(1.5), .07); C(LN("brake", 6), whoosh_syn(.8, 150, 1200), .1)
+# battery
+t = S("batt"); truckw(t); sign_on(LN("batt", 0, 1), 1); sp_ = LN("batt", 2, 4)
+C(t + .4, motor(sp_ - t - .4, 58), .035); C(sp_, motor(1.2, 58, 8) * np.linspace(1, .1, int(1.2 * SR)), .045)
+for n in range(4): C(sp_ + .55 + .62 * n, beep(520 - 60 * n, .12), .035)
+C(LN("batt", 4, 3), L["click"], .14)
+# check engine
+t = S("eng"); truckw(t); sign_on(LN("eng", 0, 2), 1); C(LN("eng", 2, 2) - .1, L["click-soft"], .14)
+for f in json.load(open(os.path.join(ROOT, "assets", "vo", "cues.json")))["flash"]: C(f, L["click-soft"], .13); C(f + .36, L["click-soft"], .17)
+# close and logo
+t = S("close"); C(t, L["whoosh-cinematic"], .14)
+for i in range(5): C(LN("close", 2) + .16 * i, beep([523, 587, 698, 784, 1047][i], .16), .02, -.6 + .3 * i)
+g0 = S("tag") + .1; C(g0, whoosh_syn(.9, 300, 3500), .14)
+for i in range(5): C(g0 + .6 + .06 * i, L["click-soft"], .12, -.4 + .2 * i)
+C(g0 + 1.38, whoosh_syn(.5, 500, 4000), .1); nm = LN("tag", 0)
+C(nm - .06, L["impact-bass-2"], .4); C(nm + 1.0, beep(1320, .08), .03); C(LN("tag", 1, 3) + .45, thump(), .45); C(LN("tag", 1, 3) + .3, L["chime"], .12)
 
 for t0, sig, g, p in cues:
     place(fx, sig, t0, g, p)
@@ -344,7 +288,7 @@ mix = mix[: int(round(TOTAL * SR))]
 sf.write(os.path.join(OUT, "mix-raw.wav"), mix / max(1.0, np.abs(mix).max()), SR, subtype="PCM_24")
 
 
-def loudnorm(src, dst, target=-16.0):
+def loudnorm(src, dst, target=-14.0):
     r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", src, "-af",
                         f"loudnorm=I={target}:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True)

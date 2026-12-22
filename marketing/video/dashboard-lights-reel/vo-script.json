@@ -1,50 +1,10 @@
 [
- [
-  "r01",
-  "You already know this code. Every junction in Colombo taught it to you."
- ],
- [
-  "r02",
-  "And your dashboard speaks the same language."
- ],
- [
-  "r03",
-  "Red: stop as soon as it's safe, and get help. Amber: get it checked soon. Green or blue: it's just telling you something is on."
- ],
- [
-  "r04",
-  "Start the car and almost every light comes on for a second. That's the car checking itself. They should go out once it's running. The one that stays on is the one to read."
- ],
- [
-  "r05",
-  "Driving a hybrid? A green READY light means the car is on and ready to move, even when it's completely silent."
- ],
- [
-  "r06",
-  "A blue thermometer on a cold morning means the engine hasn't warmed up yet. Go easy until it goes out."
- ],
- [
-  "r07",
-  "But a red thermometer means it's running too hot. Pull over safely, switch off, and never open the radiator cap while it's hot."
- ],
- [
-  "r08",
-  "An amber engine light? Don't panic. Book a check, and ask your mechanic what it means, not just to switch it off."
- ],
- [
-  "r09",
-  "Many of our cars came from Japan, so some screens may even show Japanese. The warning colours still mean the same thing."
- ],
- [
-  "r10",
-  "Symbols differ between models, so keep your owner's manual handy."
- ],
- [
-  "r11",
-  "Look up any light in MotorPal."
- ],
- [
-  "r12",
-  "Know your vehicle better."
- ]
+["hook", "If this light comes on, don't try to make it home. | Most of us do. We think, it's only ten more minutes."],
+["oil", "This is your oil pressure. Without it, metal grinds on metal, and an engine can be ruined in minutes. | So pull over, somewhere safe. Switch off. And call for help."],
+["temp", "Now picture the climb to Kandy. Hot afternoon. Bumper to bumper. And this one turns red. | Your engine is overheating. Stop. Switch off. Let it cool. | And please, never open the radiator cap while it's hot."],
+["brake", "This one is your brakes. First, check the handbrake. We've all done it. | Still on? Then don't drive. | Your brake fluid could be low, and that's not a chance you take with your family in the car."],
+["batt", "The battery light fools everyone. It doesn't always mean you need a new battery. | It means your battery isn't being charged. You're running on what's left. | Turn off the AC, and go straight to the nearest garage."],
+["eng", "And the amber one, the one we all learn to ignore. | If it's steady, book a check soon. | If it's flashing, slow down, and get it checked straight away."],
+["close", "You don't need to be a mechanic. | You just need to know what your car is telling you."],
+["tag", "MotorPal. | Know your vehicle better."]
 ]
