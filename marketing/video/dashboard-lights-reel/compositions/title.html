@@ -1,0 +1,36 @@
+<template>
+<style>@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/jetbrains-mono/JetBrainsMono-Bold.ttf');font-weight:700}
+@font-face{font-family:'IPA Gothic';src:url('assets/fonts/ipa-gothic/ipag.ttf');font-weight:400}
+
+#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#FFFFFF}
+.cam{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.art{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.mono{font-family:'JetBrains Mono',monospace}
+#tt1,#tt2{text-shadow:0 2px 18px rgba(0,0,0,.6)}</style>
+<div id="root" data-composition-id="title" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="tt1" style="position:absolute;left:90px;top:300px;font-size:92px;font-weight:800;letter-spacing:-.035em;line-height:1">The junction code</div>
+<div id="tt2" style="position:absolute;left:94px;top:410px;font-size:32px;font-weight:500;color:#C9D1CC;letter-spacing:-.005em">Dashboard lights, for Sri Lankan roads</div>
+</div>
+<script>
+(function () {
+const tl = gsap.timeline({paused: true});
+
+const ON = (s, c, t, d) => tl.to(s, {color: c, duration: d || 0.1, ease: "none"}, t);
+const OFF = (s, t, d) => tl.to(s, {color: "#141816", duration: d || 0.18, ease: "none"}, t);
+const SHOW = (s, t, d) => tl.to(s, {opacity: 1, duration: d || 0.3, ease: "power2.out"}, t);
+const HIDE = (s, t, d) => tl.to(s, {opacity: 0, duration: d || 0.25, ease: "power2.in"}, t);
+
+tl.fromTo("#tt1", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.8, ease: "expo.out"}, 0.15);
+tl.fromTo("#tt2", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.8, ease: "expo.out"}, 0.45);
+tl.to(["#tt1", "#tt2"], {opacity: 0, y: -12, duration: 0.5, ease: "power2.in"}, 3.3);
+window.__timelines["title"] = tl;
+})();
+</script>
+</template>

@@ -1,16 +1,22 @@
 # The junction code — MotorPal dashboard-lights reel
 
-An Instagram Reel (1080 x 1920, 30 fps, 85 s) for Sri Lankan drivers, in answer to a reference reel the owner
+An Instagram Reel (1080 x 1920, 30 fps, 87 s) for Sri Lankan drivers, in answer to a reference reel the owner
 shared ("Dashboard lights part 1"). Ours starts from something every Sri Lankan driver already knows, the
 traffic light at a Colombo junction, and teaches the same colour code on the dashboard.
 
 - **Output:** `out/motorpal-junction-code-reel.mp4`, captions burned in (Instagram takes no subtitle files).
-- **Look:** MotorPal's 2D line drawings on obsidian, the brand mint, and the app's own light symbols
-  (taken from `LIGHTS` in `app.js`, so the reel matches the lights guide in the app).
-- **Voice:** local Kokoro text-to-speech, British female voice `bf_emma` (chosen by the owner from five samples in
-  `voice-samples/`). No paid tools were used: no Higgsfield credits (owner's rule).
+- **Look (second design, December 2026):** the whole reel is seen from the driver's seat. Sri Lankan roads pass
+  through the windscreen as layered, lit illustrations: a Colombo junction at dusk, a home lane at night, Nuwara Eliya
+  in the morning mist, the Kandy road in afternoon traffic, and a petrol shed at night. Below is a detailed
+  instrument cluster that the camera moves in on. The lessons appear on the cluster's own screen, the way a real car
+  shows them, and the warning symbols are the app's own (`LIGHTS` in `app.js`), so the reel matches the app.
+  The first design (flat line drawings, chips and cards on every scene, word-by-word captions) read as template-made,
+  so the owner asked for this; its builder is kept as `tools/build_v1.py`.
+- **Captions:** plain subtitles, a phrase at a time, centred just above the dashboard. No word-by-word highlight.
+- **Voice:** local Kokoro text-to-speech, `af_heart`, the same voice as the two "Behind the Service" films (the
+  owner preferred it to the British voice). No paid tools were used: no Higgsfield credits (owner's rule).
 - **Safe area:** everything that matters sits inside Instagram's clear band (269 to 1248 px down, 65 to 1015 px
-  across), so the app's buttons, username and caption never cover the words. Captions sit at 1112 px.
+  across), so the app's buttons, username and caption never cover the words. Captions sit at 846 px.
 
 ## Script and scenes
 

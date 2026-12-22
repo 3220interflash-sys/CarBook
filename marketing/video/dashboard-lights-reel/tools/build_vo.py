@@ -4,7 +4,7 @@ sentence starts. Writes assets/vo/sNN.wav and assets/vo/timings.json."""
 import json, re, subprocess, os, sys, wave
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HF = ["node", "/root/.claude/skills/hyperframes/scripts/plugin-cli.mjs"]
-VOICE, SPEED, GAP, PARA = "bf_emma", 1.0, 0.42, 0.9
+VOICE, SPEED, GAP, PARA = "af_heart", 0.98, 0.5, 0.9
 PARA_AT = {}
 script = json.load(open(f"{P}/vo-script.json"))
 ONLY = sys.argv[1:]

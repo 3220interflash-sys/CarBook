@@ -16,3 +16,12 @@ Known and accepted:
 - Small gauge numbers and the phone screen's tiny labels sit under the 28 px reading floor: they are scenery, not reading text.
 - Word timing in captions is estimated from sentence length (the transcriber can't be downloaded here), so a highlighted
   word can lead or trail the voice slightly.
+
+## Second design (December 2026)
+The owner found the first version looked AI-made: the synthetic British voice, karaoke captions, the same chip,
+title and card on every scene, and basic line drawings. Rebuilt as a driver's-seat film (see PRODUCTION.md).
+Checked with snapshots across every scene. Fixed during review: warning symbols sat on the gauge numbers (moved into
+the empty bottom of each dial), red tail-light reflections read as solid bars (softened), the Lotus Tower was hidden
+behind the buildings (moved over the end of the road), phone tiles were clipped at the screen edge, and caption
+phrases briefly overlapped at handovers. Accepted: `check` flags the needle resting on "0" and the unlit symbols'
+low contrast; both are how a real cluster looks.

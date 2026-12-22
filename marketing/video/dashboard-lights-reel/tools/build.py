@@ -1,21 +1,22 @@
-"""Builds the HyperFrames compositions for the MotorPal dashboard-lights reel (1080 x 1920).
+"""Builds the HyperFrames compositions for the MotorPal dashboard-lights reel (1080 x 1920), second design.
+The whole reel is seen from the driver's seat: Sri Lankan roads through the windscreen, and a detailed
+instrument cluster the camera moves in on. Lessons appear on the cluster's own screen, as a real car shows them.
+
 Run: python3 tools/build.py [--no-captions]
-- compositions/rNN.html : one scene each (line drawings, the app's own light symbols)
-- compositions/captions.html : burned-in word-by-word captions (Instagram takes no SRT files)
-- index.html
+- compositions/w1..w5.html : the world outside the windscreen (junction, home lane, hill country, Kandy road, petrol shed)
+- compositions/car.html    : the car interior: windscreen frame, mirror, dash, cluster, steering wheel, phone
+- compositions/title.html, captions.html, endcard.html, index.html
 All times come from the voice-over (tools/timing.py)."""
-import os, re, sys, json, math
+import os, re, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from timing import SCHED, TOTAL, VO, WORDS, at, end, dur, P, fr
+from timing import SCHED, TOTAL, VO, WORDS, at, end, dur, P
 
 CAPTIONS = "--no-captions" not in sys.argv
 W, H = 1080, 1920
-MINT, DEEP, BRIGHT = "#00A86B", "#006E47", "#00C47F"
-OBS, CARBON, HAIR, GREY, WHITE, SOFT = "#0A0A0A", "#121413", "#1F2421", "#8A948E", "#FFFFFF", "#C9D1CC"
-# lamp colours: what the symbols really glow on a dashboard
-RED, AMBER, GREEN, BLUE = "#FF4B3E", "#FFB21A", "#2FD27A", "#3D8BFF"
-RED_T, AMBER_T, GREEN_T = "#F87171", "#FACC15", "#34D38B"
-OFFC = "#232925"
+MINT, BRIGHT, OBS, CARBON, HAIR, GREY, WHITE, SOFT = "#00A86B", "#00C47F", "#0A0A0A", "#121413", "#1F2421", "#8A948E", "#FFFFFF", "#C9D1CC"
+RED, AMBER, GREEN, BLUE = "#FF4636", "#FFB21A", "#2FD27A", "#3D8BFF"
+LOFF = "#141816"          # an unlit symbol is almost invisible, as on a real cluster
+NEEDLE = "#FF6A3D"
 
 FONTS = "".join(
     f"@font-face{{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-{n}.ttf');font-weight:{w}}}\n"
@@ -24,622 +25,657 @@ FONTS = "".join(
     for n, w in [("Medium", 500), ("SemiBold", 600), ("Bold", 700)]) + \
     "@font-face{font-family:'IPA Gothic';src:url('assets/fonts/ipa-gothic/ipag.ttf');font-weight:400}\n"
 
-# ---------------------------------------------------------------- the app's own light symbols (app.js LIGHTS)
 APP = open(os.path.join(P, "..", "..", "..", "app.js")).read()
 ICONS = {m.group(1): m.group(2).replace('font-family="sans-serif"', 'font-family="Plus Jakarta Sans"')
          for m in re.finditer(r"\{ code: '(\w+)'.*?icon: '([^']*)' \}", APP)}
 ICONS["ready"] = ICONS["ready"].replace('font-size="6"', 'font-size="5.1"')
-for c in ["oil", "temp", "battery", "brake", "seatbelt", "engine", "abs", "airbag", "tpms", "steering",
-          "highbeam", "indicators", "lowbeam", "cruise", "ready"]:
-    assert c in ICONS, c
+ICONS["book"] = '<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>'
 
 def svgicon(code, sw=1.8):
     return (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" '
             f'stroke-linecap="round" stroke-linejoin="round">{ICONS[code]}</svg>')
 
-def lamp(id_, code, x, y, size, color=OFFC, cls=""):
-    return (f'<div id="{id_}" class="lamp {cls}" style="left:{x - size / 2:.0f}px;top:{y - size / 2:.0f}px;'
-            f'width:{size}px;height:{size}px;color:{color}">{svgicon(code)}</div>')
-
-def dr(d, cls="ln", extra=""):
-    """A path that draws itself on (DRAW)."""
-    return f'<path class="{cls} dr" d="{d}" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" {extra}/>'
-
-def ln(d, cls="ln", extra=""):
-    return f'<path class="{cls}" d="{d}" {extra}/>'
-
-def chip(id_, text, top=300, left=70, dot=MINT):
-    return (f'<div id="{id_}" class="chip" style="top:{top}px;left:{left}px"><i style="background:{dot}"></i>{text}</div>')
-
-BASE_CSS = f"""
-#root{{position:absolute;inset:0;width:{W}px;height:{H}px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:{WHITE}}}
-.fit{{position:absolute;inset:0;transform:scale(.86);transform-origin:540px 270px}}
-.all,.cam,.push{{position:absolute;inset:0;width:{W}px;height:{H}px}}
-.art{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;overflow:visible}}
-.ln{{fill:none;stroke:{SOFT};stroke-width:3;stroke-linecap:round;stroke-linejoin:round}}
-.ln2{{fill:none;stroke:#3A443E;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}}
-.lnm{{fill:none;stroke:{MINT};stroke-width:3;stroke-linecap:round;stroke-linejoin:round}}
-.fillo{{fill:{OBS}}}
-.lamp{{position:absolute}}
-.lamp svg{{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 7px currentColor)}}
-.chip{{position:absolute;display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-weight:600;
-  font-size:28px;letter-spacing:.1em;color:{SOFT};padding:12px 18px;border:1.5px solid #2C3530;border-radius:8px;background:rgba(10,10,10,.72);white-space:nowrap}}
-.chip i{{width:12px;height:12px;border-radius:2px;flex:none}}
-.ttl{{position:absolute;left:70px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}}
-.card{{position:absolute;background:{CARBON};border:1.5px solid {HAIR};border-radius:8px}}
-.mono{{font-family:'JetBrains Mono',monospace}}
-"""
+def T(sid, local=0.0): return SCHED[sid]["start"] + local
+def A(sid, si, w=None): return T(sid, at(sid, si, w))
 
 HELPERS = r"""
-const OFFC = "#232925";
-const ON = (s, c, t, d) => tl.to(s, {color: c, duration: d || 0.12, ease: "none"}, t);
-const OFF = (s, t, d) => tl.to(s, {color: OFFC, duration: d || 0.18, ease: "none"}, t);
-const UP = (s, t, d, y) => tl.fromTo(s, {opacity: 0, y: (y === undefined ? 36 : y)}, {opacity: 1, y: 0, duration: d || 0.55, ease: "expo.out"}, t);
-const POP = (s, t, d) => tl.fromTo(s, {opacity: 0, scale: 0.55}, {opacity: 1, scale: 1, duration: d || 0.5, ease: "back.out(2.2)"}, t);
-const IN = (s, t, d) => tl.fromTo(s, {opacity: 0}, {opacity: 1, duration: d || 0.4, ease: "power2.out"}, t);
-const OUT = (s, t, d) => tl.to(s, {opacity: 0, duration: d || 0.35, ease: "power2.in"}, t);
-const DRAW = (s, t, d, st) => tl.fromTo(s, {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: d || 1, ease: "power2.inOut", stagger: st || 0}, t);
-const TO = (s, v, t) => tl.to(s, v, t);
-const FT = (s, a, b, t) => tl.fromTo(s, a, b, t);
+const ON = (s, c, t, d) => tl.to(s, {color: c, duration: d || 0.1, ease: "none"}, t);
+const OFF = (s, t, d) => tl.to(s, {color: "#141816", duration: d || 0.18, ease: "none"}, t);
+const SHOW = (s, t, d) => tl.to(s, {opacity: 1, duration: d || 0.3, ease: "power2.out"}, t);
+const HIDE = (s, t, d) => tl.to(s, {opacity: 0, duration: d || 0.25, ease: "power2.in"}, t);
 """
 
-def scene(sid, html, js, css="", ending=True):
-    d = dur(sid)
-    tail = f'OUT("#{sid}-all", {d - 0.32:.3f}, 0.3);\n' if ending else ""
+def comp(cid, html, js, css="", dur_=None):
     return f"""<template>
-<style>{FONTS}{BASE_CSS}{css}</style>
-<div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}" data-layout-allow-overflow data-layout-allow-overlap>
-<div id="{sid}-all" class="all"><div class="fit"><div id="{sid}-push" class="push"><div id="{sid}-cam" class="cam">
+<style>{FONTS}
+#root{{position:absolute;inset:0;width:{W}px;height:{H}px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:{WHITE}}}
+.cam{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}
+.art{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;overflow:visible}}
+.mono{{font-family:'JetBrains Mono',monospace}}
+{css}</style>
+<div id="root" data-composition-id="{cid}" data-width="{W}" data-height="{H}" data-layout-allow-overflow data-layout-allow-overlap>
 {html}
-</div></div></div></div>
 </div>
 <script>
 (function () {{
 const tl = gsap.timeline({{paused: true}});
 {HELPERS}
 {js}
-{tail}
-window.__timelines["{sid}"] = tl;
+window.__timelines["{cid}"] = tl;
 }})();
 </script>
 </template>
 """
 
-def js_t(x): return f"{x:.3f}"
-def kb(sid, origin="540px 960px", s=1.05):
-    """A slow camera drift through the whole scene, so nothing ever sits still."""
-    return f'FT("#{sid}-cam", {{scale: 1}}, {{scale: {s}, duration: {dur(sid):.3f}, ease: "none", transformOrigin: "{origin}"}}, 0);\n'
+# ================================================================ the camera: one move shared by the car and the world
+WIDE, CLOSE = (1.0, 0, 0), (1.4, 0, -570)
+PHONE = (2.1, -714, 330)
+MOVES = [  # (global start, duration, framing)
+    (T("r01", dur("r01") - 1.15), 1.1, CLOSE),
+    (T("r06", 0.0), 1.2, WIDE),
+    (A("r07", 1) - 0.45, 0.9, CLOSE),
+    (T("r08", 0.0), 1.0, WIDE),
+    (A("r08", 1) - 0.4, 0.9, CLOSE),
+    (T("r11", 0.0), 1.0, PHONE),
+]
+def frame_at(t):
+    f = WIDE
+    for t0, d, fr_ in MOVES:
+        if t0 + d <= t + 1e-6: f = fr_
+    return f
+def cam_js(sel, c0, c1):
+    """Camera moves for one composition that plays from global c0 to c1."""
+    s, x, y = frame_at(c0)
+    js = f'tl.set("{sel}", {{scale: {s}, x: {x}, y: {y}, transformOrigin: "540px 1110px"}}, 0);\n'
+    for t0, d, (s, x, y) in MOVES:
+        if c0 - 1e-6 <= t0 < c1:
+            js += f'tl.to("{sel}", {{scale: {s}, x: {x}, y: {y}, duration: {d}, ease: "power2.inOut"}}, {t0 - c0:.3f});\n'
+    return js
 
-OV = {}
+def glow(id_, cx, cy, r, color, op=0.0, blur=14, extra=""):
+    return f'<circle id="{id_}" cx="{cx}" cy="{cy}" r="{r}" fill="{color}" opacity="{op}" filter="url(#bl{blur})" {extra}/>'
+def blur_defs(*ns):
+    return "".join(f'<filter id="bl{n}" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="{n}"/></filter>' for n in ns)
+def lg(id_, stops, x2=0, y2=1):
+    return f'<linearGradient id="{id_}" x1="0" y1="0" x2="{x2}" y2="{y2}">' + "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in stops) + "</linearGradient>"
 
-# ================================================================ shared: the instrument cluster
-CL_LAMPS = [("engine", AMBER), ("oil", RED), ("battery", RED), ("temp", RED), ("brake", RED), ("seatbelt", RED),
-            ("airbag", RED), ("abs", AMBER), ("tpms", AMBER), ("steering", AMBER), ("highbeam", BLUE), ("indicators", GREEN)]
-def cl_pos(i): return 150 + (i % 6) * 156, 1010 + (i // 6) * 84
+def quad(q, u0, u1, v0, v1):
+    """A patch of a perspective facade. q = near-bottom, far-bottom, far-top, near-top."""
+    (nbx, nby), (fbx, fby), (ftx, fty), (ntx, nty) = q
+    def pt(u, v):
+        bx, by = nbx + (fbx - nbx) * u, nby + (fby - nby) * u
+        tx, ty = ntx + (ftx - ntx) * u, nty + (fty - nty) * u
+        return bx + (tx - bx) * v, by + (ty - by) * v
+    p = [pt(u0, v0), pt(u1, v0), pt(u1, v1), pt(u0, v1)]
+    return "M" + " L".join(f"{a:.1f} {b:.1f}" for a, b in p) + " Z"
 
-def gauge(cx, cy, r, labels, unit, pre):
-    out = [f'<circle class="ln2" cx="{cx}" cy="{cy}" r="{r}"/>', f'<circle class="ln2" cx="{cx}" cy="{cy}" r="{r - 58}" style="stroke:#262D29"/>']
-    n = len(labels)
-    for k in range(n * 2 - 1):
-        a = math.radians(135 + 270 * k / (2 * (n - 1)))
-        r0 = r - (24 if k % 2 == 0 else 14)
-        out.append(f'<line x1="{cx + r0 * math.cos(a):.1f}" y1="{cy + r0 * math.sin(a):.1f}" x2="{cx + (r - 6) * math.cos(a):.1f}" y2="{cy + (r - 6) * math.sin(a):.1f}" class="{"ln" if k % 2 == 0 else "ln2"}" style="stroke-width:{3 if k % 2 == 0 else 2}"/>')
-    for k, lab in enumerate(labels):
-        a = math.radians(135 + 270 * k / (n - 1))
-        out.append(f'<text x="{cx + (r - 46) * math.cos(a):.1f}" y="{cy + (r - 46) * math.sin(a) + 8:.1f}" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="21" fill="{GREY}">{lab}</text>')
-    out.append(f'<text x="{cx}" y="{cy + 92}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="20" letter-spacing="2" fill="#56605A">{unit}</text>')
+# ---------------------------------------------------------------- vehicles seen from behind
+def tuk(x, y, s, pre):
+    return f"""<g transform="translate({x} {y}) scale({s})"><g id="{pre}-tuk">
+<path d="M8 186 L12 52 C14 20 40 8 85 8 C130 8 156 20 158 52 L162 186 Z" fill="#0B0D0C" stroke="#26302B" stroke-width="2"/>
+<path d="M20 30 C40 14 130 14 150 30" fill="none" stroke="#4A5650" stroke-width="3" stroke-linecap="round"/>
+<rect x="28" y="44" width="114" height="62" rx="10" fill="#161D1A"/>
+<path d="M34 98 C60 90 110 90 136 98" stroke="#2A3530" stroke-width="2" fill="none"/>
+<rect x="18" y="130" width="134" height="40" rx="6" fill="#101412"/>
+{glow(pre + "-tg1", 30, 146, 22, RED, 0.15, 8)}{glow(pre + "-tg2", 140, 146, 22, RED, 0.15, 8)}
+<rect id="{pre}-tl1" x="20" y="140" width="20" height="12" rx="3" fill="#5A1812"/>
+<rect id="{pre}-tl2" x="130" y="140" width="20" height="12" rx="3" fill="#5A1812"/>
+<rect x="62" y="146" width="46" height="18" rx="2" fill="#C9C2A6" opacity=".55"/>
+<rect x="2" y="180" width="20" height="26" rx="4" fill="#050605"/><rect x="148" y="180" width="20" height="26" rx="4" fill="#050605"/>
+</g></g>"""
+
+def car_rear(x, y, s, pre, body="#0E1110"):
+    return f"""<g transform="translate({x} {y}) scale({s})">
+<path d="M0 194 L4 114 C6 89 18 76 40 72 L60 16 C64 6 76 0 92 0 L114 0 C130 0 142 6 146 16 L166 72 C188 76 200 89 202 114 L206 194 Z" fill="{body}" stroke="#2A332E" stroke-width="2"/>
+<path d="M70 22 L136 22 L152 64 L54 64 Z" fill="#1A2420"/>
+<path d="M62 26 C90 22 116 22 132 26" stroke="#3A4741" stroke-width="2" fill="none"/>
+{glow(pre + "-cg1", 26, 102, 30, RED, 0.15, 10)}{glow(pre + "-cg2", 180, 102, 30, RED, 0.15, 10)}
+<path id="{pre}-cl1" d="M8 94 L48 88 L48 110 L6 114 Z" fill="#5A1812"/>
+<path id="{pre}-cl2" d="M198 94 L158 88 L158 110 L200 114 Z" fill="#5A1812"/>
+<path d="M10 160 H196" stroke="#222A26" stroke-width="3"/>
+<rect x="76" y="124" width="54" height="22" rx="3" fill="#C9C2A6" opacity=".5"/>
+<rect x="8" y="190" width="28" height="24" rx="5" fill="#050605"/><rect x="170" y="190" width="28" height="24" rx="5" fill="#050605"/>
+</g>"""
+
+def bike(x, y, s, pre):
+    return f"""<g transform="translate({x} {y}) scale({s})">
+<rect x="-7" y="80" width="14" height="70" rx="6" fill="#050605"/>
+<path d="M-26 30 C-26 10 26 10 26 30 L20 92 L-20 92 Z" fill="#0F1311" stroke="#26302B" stroke-width="2"/>
+<circle cx="0" cy="0" r="20" fill="#121715" stroke="#33403A" stroke-width="2"/>
+<path d="M-15 -6 C-8 -14 8 -14 15 -6" stroke="#4E5C55" stroke-width="3" fill="none"/>
+{glow(pre + "-bg", 0, 100, 16, RED, 0.2, 6)}<rect id="{pre}-bl" x="-8" y="96" width="16" height="9" rx="3" fill="#5A1812"/>
+</g>"""
+
+def bus_rear(x, y, s, body, stripe, pre):
+    return f"""<g transform="translate({x} {y}) scale({s})">
+<rect x="0" y="0" width="240" height="250" rx="16" fill="{body}"/>
+<rect x="0" y="150" width="240" height="22" fill="{stripe}"/>
+<rect x="20" y="20" width="200" height="104" rx="8" fill="#151A18"/>
+<rect x="30" y="28" width="90" height="20" rx="4" fill="#2A322E"/>
+{glow(pre + "-bg1", 24, 205, 26, RED, 0.2, 10)}{glow(pre + "-bg2", 216, 205, 26, RED, 0.2, 10)}
+<rect id="{pre}-bl1" x="10" y="190" width="28" height="30" rx="5" fill="#6A1C14"/>
+<rect id="{pre}-bl2" x="202" y="190" width="28" height="30" rx="5" fill="#6A1C14"/>
+<rect x="90" y="196" width="60" height="26" rx="3" fill="#E8E2CC" opacity=".7"/>
+<rect x="10" y="244" width="40" height="22" rx="4" fill="#0A0B0A"/><rect x="190" y="244" width="40" height="22" rx="4" fill="#0A0B0A"/>
+</g>"""
+
+WORLDS = {}
+
+# ================================================================ w1: a Colombo junction at dusk (r01 to r03)
+def facade(side, top_near, top_far, lit_cols):
+    if side < 0: q = [(0, 830), (450, 572), (450, 470), (0, top_near)]
+    else: q = [(1080, 830), (630, 572), (630, 470), (1080, top_near)]
+    q[2] = (q[2][0], top_far)
+    out = [f'<path d="{quad(q, 0, 1, 0, 1)}" fill="#0C100E"/>']
+    # shopfronts along the pavement, warm and cool, plus upper windows
+    us = [0.0, 0.16, 0.3, 0.42, 0.52, 0.61, 0.69, 0.76, 0.82, 0.87, 0.91, 0.95]
+    for i in range(len(us) - 1):
+        u0, u1 = us[i] + 0.008, us[i + 1] - 0.008
+        c = lit_cols[i % len(lit_cols)]
+        out.append(f'<path d="{quad(q, u0, u1, 0.02, 0.2)}" fill="{c}" opacity="{0.55 if i % 3 else 0.8}"/>')
+        out.append(f'<path d="{quad(q, u0, u1, 0.2, 0.235)}" fill="#050706"/>')
+        for j, v in enumerate((0.36, 0.56, 0.76)):
+            if (i * 3 + j) % 4 != 1:
+                out.append(f'<path d="{quad(q, u0 + 0.02, u1 - 0.02, v, v + 0.1)}" fill="{"#E9B36E" if (i + j) % 3 else "#9DB7AA"}" opacity="{0.16 + 0.1 * ((i + j) % 3)}"/>')
     return "".join(out)
 
-def cluster(pre):
-    svg = f"""<svg class="art" viewBox="0 0 {W} {H}">
-<path class="ln" d="M70 1150 L70 720 C70 590 250 545 540 545 C830 545 1010 590 1010 720 L1010 1150 Q1010 1172 988 1172 L92 1172 Q70 1172 70 1150 Z" style="stroke:#3A443E"/>
-{gauge(300, 770, 175, [0, 40, 80, 120, 160, 200], "KM/H", pre)}
-{gauge(780, 770, 175, [0, 2, 4, 6, 8], "X1000 R/MIN", pre)}
-<line x1="110" y1="962" x2="970" y2="962" class="ln2" style="stroke:#1F2421"/>
-<text x="540" y="640" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="22" fill="#56605A">64,210 km</text>
-</svg>"""
-    nd = "".join(f'<div id="{pre}-n{i}" style="position:absolute;left:{cx - 4}px;top:{770 - 138}px;width:8px;height:138px;border-radius:4px;background:{WHITE};transform-origin:50% 100%;transform:rotate(-135deg)"></div>'
-                 f'<div style="position:absolute;left:{cx - 16}px;top:{770 - 16}px;width:32px;height:32px;border-radius:50%;background:{WHITE}"></div>'
-                 for i, cx in enumerate([300, 780]))
-    lamps = "".join(lamp(f"{pre}-l{i}", c, *cl_pos(i), 58) for i, (c, _) in enumerate(CL_LAMPS))
-    return svg + nd + lamps
-
-# ================================================================ r01 the Colombo junction at dusk (the hook)
-sid = "r01"
-bld, x = [], -160
-heights = [150, 210, 120, 260, 180, 300, 140, 230, 170, 120, 280, 160, 210, 130]
-ws_ = [70, 60, 80, 54, 74, 58, 66, 70, 60, 78, 56, 72, 64, 80]
-k = 0
-while x < 1240:
-    w_, h_ = ws_[k % len(ws_)], heights[k % len(heights)]
-    if 250 < x + w_ and x < 350: x = 352; continue
-    bld.append((x, w_, h_)); x += w_ + 6; k += 1
-sky = "".join(f'<rect x="{bx}" y="{900 - bh}" width="{bw}" height="{bh}" class="ln2" style="fill:{OBS}"/>' for bx, bw, bh in bld)
-wins = []
-for j, (bx, bw, bh) in enumerate(bld):
-    for q in range(3):
-        if (j * 7 + q * 3) % 4 == 0:
-            wx, wy = bx + 12 + (q * 17) % max(bw - 24, 1), 900 - bh + 24 + q * 38
-            if wy < 880:
-                wins.append(f'<rect x="{wx}" y="{wy}" width="10" height="14" fill="{AMBER if (j + q) % 3 else SOFT}" opacity=".55"/>')
-tower = """<path class="ln" d="M291 900 L297 568 M309 900 L303 568"/>
-<path class="lnm" d="M300 572 C276 556 272 520 300 486 C328 520 324 556 300 572 Z"/>
-<path class="lnm" d="M300 572 C290 548 290 516 300 486 M300 572 C310 548 310 516 300 486" style="stroke-width:2"/>
-<path class="ln" d="M300 486 L300 370"/>
-<path class="ln2" d="M286 640 H314 M288 720 H312 M290 800 H310"/>"""
-dash = []
-yy, L_ = 910.0, 10.0
-while yy < 2400:
-    dash.append(f'<path class="ln" d="M540 {yy:.0f} L540 {yy + L_:.0f}" style="stroke-width:{2 + (yy - 900) / 260:.1f};stroke:#59625C"/>')
-    yy += L_ * 2.2; L_ *= 1.32
-def road_x(y, side): return (470 - (y - 900) * 590 / 1020) if side < 0 else (610 + (y - 900) * 590 / 1020)
+sky = []
+bx, k = -10, 0
+while bx < 1090:
+    w_ = 46 + (k * 37) % 50; h_ = 50 + (k * 53) % 120
+    if not (520 < bx < 610):
+        sky.append(f'<rect x="{bx}" y="{560 - h_}" width="{w_}" height="{h_ + 4}" fill="#17201C"/>')
+        for q_ in range(2):
+            if (k + q_) % 3 == 0:
+                sky.append(f'<rect x="{bx + 10 + 14 * q_}" y="{560 - h_ + 14 + 20 * q_}" width="6" height="8" fill="#E9B36E" opacity=".5"/>')
+    bx += w_ + 4; k += 1
+LOTUS = f"""<g>
+<g transform="translate(-380 0)"><path d="M934 560 L946 560 L942 292 L938 292 Z" fill="#26332D"/>
+<path d="M940 300 C916 286 914 250 940 222 C966 250 964 286 940 300 Z" fill="#2C3A33"/>
+{glow("w1-lot", 940, 262, 40, "#F2A86B", 0.75, 12)}
+<path d="M928 270 C932 252 936 240 940 230 C944 240 948 252 952 270" stroke="#F6C28F" stroke-width="2" fill="none" opacity=".8"/>
+<path d="M940 222 L940 128" stroke="#26332D" stroke-width="4"/>
+<circle cx="940" cy="126" r="4" fill="{RED}"/>{glow("w1-lotr", 940, 126, 10, RED, 0.7, 4)}</g></g>"""
+CRANE = """<g stroke="#17201C" stroke-width="3" fill="none"><path d="M160 560 V378 M176 560 V378"/>
+<path d="M160 540 L176 520 L160 500 L176 480 L160 460 L176 440 L160 420 L176 400 L160 380"/>
+<path d="M90 380 H330 M120 380 L168 340 L300 380 M168 340 V378"/><path d="M300 380 V420"/></g>"""
+dashes, yy, L_ = [], 572.0, 6.0
+while yy < 960:
+    dashes.append(f'<path d="M540 {yy:.0f} L540 {yy + L_:.0f}" stroke="#58615C" stroke-width="{1.5 + (yy - 560) / 90:.1f}" stroke-linecap="butt"/>')
+    yy += L_ * 2.3; L_ *= 1.3
+def rx_(y, s): return 500 - (y - 560) * 500 / 340 if s < 0 else 580 + (y - 560) * 500 / 340
 zebra = []
-for i in range(9):
-    for y0, y1 in [(998, 1026)]:
-        f0, f1 = i / 9 + 0.012, (i + 1) / 9 - 0.03
-        xa0, xb0 = road_x(y0, -1), road_x(y0, 1)
-        xa1, xb1 = road_x(y1, -1), road_x(y1, 1)
-        p = [(xa0 + (xb0 - xa0) * f0, y0), (xa0 + (xb0 - xa0) * f1, y0), (xa1 + (xb1 - xa1) * f1, y1), (xa1 + (xb1 - xa1) * f0, y1)]
-        zebra.append('<path d="M' + " L".join(f"{a:.0f} {b:.0f}" for a, b in p) + f' Z" fill="#3A443E"/>')
-tuk = f"""<g id="r01-tuk">
-<path class="ln fillo" d="M305 1226 L310 1080 C312 1045 330 1035 390 1035 C450 1035 468 1045 470 1080 L475 1226 Z"/>
-<rect class="ln2" x="326" y="1064" width="128" height="66" rx="10"/>
-<path class="ln2" d="M314 1160 H466"/>
-<rect id="r01-tl1" x="318" y="1172" width="24" height="15" rx="3" fill="#3A1512"/>
-<rect id="r01-tl2" x="438" y="1172" width="24" height="15" rx="3" fill="#3A1512"/>
-<rect class="ln2" x="362" y="1180" width="56" height="22" rx="3"/>
-<rect x="300" y="1222" width="24" height="30" rx="5" fill="#2A302C"/><rect x="456" y="1222" width="24" height="30" rx="5" fill="#2A302C"/>
-</g>"""
-car = f"""<g id="r01-car">
-<path class="ln fillo" d="M592 1230 L596 1150 C598 1125 610 1112 632 1108 L652 1052 C656 1042 668 1036 684 1036 L706 1036 C722 1036 734 1042 738 1052 L758 1108 C780 1112 792 1125 794 1150 L798 1230 Z"/>
-<path class="ln2" d="M662 1058 L728 1058 L744 1100 L646 1100 Z"/>
-<path id="r01-tl3" d="M600 1130 L640 1124 L640 1146 L598 1150 Z" fill="#3A1512"/>
-<path id="r01-tl4" d="M790 1130 L750 1124 L750 1146 L792 1150 Z" fill="#3A1512"/>
-<path class="ln2" d="M600 1196 H790"/><rect class="ln2" x="668" y="1160" width="54" height="22" rx="3"/>
-<rect x="600" y="1226" width="28" height="26" rx="5" fill="#2A302C"/><rect x="762" y="1226" width="28" height="26" rx="5" fill="#2A302C"/>
-</g>"""
-bus = """<g><rect class="ln2" x="505" y="906" width="70" height="62" rx="6" style="fill:#0A0A0A"/><path class="ln2" d="M512 920 H568 M512 944 H568"/>
-<rect x="510" y="956" width="9" height="6" fill="#7A2A22"/><rect x="561" y="956" width="9" height="6" fill="#7A2A22"/></g>"""
-html = f"""
-<div style="position:absolute;left:-300px;top:-400px;width:1680px;height:1300px;background:linear-gradient(180deg,{OBS} 0%,#0C1612 62%,#122019 100%)"></div>
-<svg class="art" viewBox="0 0 {W} {H}">
-{sky}{''.join(wins)}{tower}
-<path d="M470 900 L-700 2400 L1780 2400 L610 900 Z" fill="#0D100E"/>
-<path class="ln" d="M470 900 L-700 2400 M610 900 L1780 2400" style="stroke:#59625C"/>
-<path class="ln2" d="M-300 900 H470 M610 900 H1380"/>
-{''.join(dash)}{''.join(zebra)}{bus}{tuk}{car}
-<path class="ln" d="M930 1250 L930 690" style="stroke-width:10;stroke:#3A443E"/>
-<rect class="ln fillo" x="876" y="378" width="108" height="306" rx="18" style="stroke:#59625C"/>
-</svg>
-<div id="r01-L0" class="tlamp" style="left:892px;top:394px"></div>
-<div id="r01-L1" class="tlamp" style="left:892px;top:492px"></div>
-<div id="r01-L2" class="tlamp" style="left:892px;top:590px"></div>
-"""
-css = f""".tlamp{{position:absolute;width:76px;height:76px;border-radius:50%;background:#171B19;border:2px solid #2A302C}}
-#r01-wash{{position:absolute;inset:-600px;background:radial-gradient(circle at 50% 50%,#FF6A50 0%,{RED} 45%,#B3261C 100%);opacity:0}}"""
-over = f"""{chip("r01-chip", "COLOMBO · 6:40 PM")}
-<div id="r01-t1" class="ttl" style="top:372px;font-size:104px">THE JUNCTION</div>
-<div id="r01-t2" class="ttl" style="top:480px;font-size:104px;color:{MINT}">CODE</div>"""
-d = dur(sid)
-glow = lambda c: f'0 0 46px 14px {c}88, 0 0 120px 40px {c}33'
-js = kb(sid, "930px 432px", 1.06) + f"""
-tl.set("#r01-L2", {{backgroundColor: "{GREEN}", boxShadow: "{glow(GREEN)}"}}, 0);
-IN("#r01-chip", 0.1, 0.4); UP("#r01-t1", 0.2, 0.6, 50); UP("#r01-t2", 0.42, 0.6, 50);
-tl.to("#r01-L2", {{backgroundColor: "#171B19", boxShadow: "0 0 0 0 #0000", duration: 0.12}}, 1.05);
-tl.to("#r01-L1", {{backgroundColor: "{AMBER}", boxShadow: "{glow(AMBER)}", duration: 0.12}}, 1.08);
-tl.to("#r01-L1", {{backgroundColor: "#171B19", boxShadow: "0 0 0 0 #0000", duration: 0.12}}, 1.9);
-tl.to("#r01-L0", {{backgroundColor: "{RED}", boxShadow: "{glow(RED)}", duration: 0.12}}, 1.93);
-tl.to(["#r01-tl1", "#r01-tl2", "#r01-tl3", "#r01-tl4"], {{fill: "{RED}", duration: 0.15, stagger: 0.06}}, 2.05);
-tl.to("#r01-tuk", {{y: 1.6, duration: 0.07, ease: "none", yoyo: true, repeat: {int(d / 0.07) - 2}}}, 0);
-OUT(["#r01-t1", "#r01-t2", "#r01-chip"], {d - 1.25:.3f}, 0.3);
-tl.to("#r01-push", {{scale: 15, transformOrigin: "930px 432px", duration: 1.05, ease: "power3.in"}}, {d - 1.05:.3f});
-tl.to("#r01-wash", {{opacity: 1, duration: 0.45, ease: "power2.in"}}, {d - 0.45:.3f});
-"""
-OV[sid] = scene(sid, html, js, css, ending=False).replace("</div></div></div>\n</div>", f"</div></div>{over}<div id=\"r01-wash\"></div></div>\n</div>")
+for i in range(10):
+    y0, y1 = 612, 632
+    f0, f1 = i / 10 + 0.015, (i + 1) / 10 - 0.03
+    a0, b0, a1, b1 = rx_(y0, -1), rx_(y0, 1), rx_(y1, -1), rx_(y1, 1)
+    zebra.append(f'<path d="M{a0 + (b0 - a0) * f0:.0f} {y0} L{a0 + (b0 - a0) * f1:.0f} {y0} L{a1 + (b1 - a1) * f1:.0f} {y1} L{a1 + (b1 - a1) * f0:.0f} {y1} Z" fill="#8E9590" opacity=".35"/>')
+lamps_ = ""
+for side in (-1, 1):
+    for u, hgt in ((0.05, 300), (0.45, 170), (0.72, 110)):
+        bxl = (0 + 450 * u) if side < 0 else (1080 - 450 * u)
+        byl = 830 - (830 - 572) * u
+        hx = bxl + side * -40 * (1 - u)
+        lamps_ += f'<path d="M{bxl:.0f} {byl:.0f} L{bxl:.0f} {byl - hgt:.0f} L{hx:.0f} {byl - hgt:.0f}" stroke="#121815" stroke-width="{6 - 4 * u:.1f}" fill="none"/>'
+        lamps_ += glow("", f"{hx:.0f}", f"{byl - hgt + 6:.0f}", f"{34 - 22 * u:.0f}", "#FFB067", 0.55, 10)
+        lamps_ += f'<circle cx="{hx:.0f}" cy="{byl - hgt + 4:.0f}" r="{5 - 3 * u:.1f}" fill="#FFE2BE"/>'
+SIG = f"""<g><path d="M884 900 L884 420 L770 420" stroke="#101412" stroke-width="10" fill="none"/>
+<rect x="742" y="420" width="58" height="168" rx="12" fill="#090B0A" stroke="#28302C" stroke-width="2"/>
+""" + "".join(f'{glow(f"w1-sg{i}", 771, 452 + 52 * i, 46, c, 0.0, 14)}<circle id="w1-sl{i}" cx="771" cy="{452 + 52 * i}" r="19" fill="#151917"/>'
+              for i, c in enumerate([RED, AMBER, GREEN])) + "</g>"
+REFL = "".join(f'<rect id="w1-rf{i}" x="{x0}" y="{y0}" width="{w0}" height="{h0}" fill="url(#w1-refl)" opacity="0" filter="url(#bl6)"/>' for i, (x0, y0, w0, h0) in enumerate([(342, 808, 16, 90), (440, 808, 16, 90), (606, 840, 22, 80), (760, 840, 22, 80)]))
+WORLDS["w1"] = ("r01", "r03", f"""<svg class="art" viewBox="0 0 {W} {H}">
+<defs>{blur_defs(4, 6, 8, 10, 14, 24)}
+{lg("w1-sky", [(0, "#050807"), (0.5, "#0E1714"), (0.75, "#2A271E"), (0.9, "#6A3D25"), (1, "#B2602F")])}
+{lg("w1-road", [(0, "#1A1D1B"), (1, "#0A0C0B")])}
+{lg("w1-refl", [(0, "#FF4636"), (1, "#FF463600")])}
+</defs>
+<rect x="-200" y="-200" width="1480" height="770" fill="url(#w1-sky)"/>
+{''.join(sky)}{LOTUS}{CRANE}
+{facade(-1, 300, 470, ["#E59A55", "#7FB59A", "#E9C07A", "#D36A4A"])}
+{facade(1, 330, 470, ["#E9C07A", "#E59A55", "#7FB59A"])}
+<path d="M500 560 L580 560 L1400 1100 L-320 1100 Z" fill="url(#w1-road)"/>
+<path d="M500 560 L-320 1100 M580 560 L1400 1100" stroke="#3A423E" stroke-width="3"/>
+{''.join(dashes)}{''.join(zebra)}{lamps_}{REFL}
+{bus_rear(498, 556, 0.36, "#6C2A20", "#D8C7A0", "w1")}
+{tuk(336, 628, 0.98, "w1")}
+{bike(548, 670, 0.9, "w1")}
+{car_rear(608, 650, 0.92, "w1")}
+{SIG}
+</svg>""")
+w1_js = []
+r1 = T("r01")
+w1_js.append(f'tl.set("#w1-sl2", {{attr: {{fill: "{GREEN}"}}}}, 0); tl.set("#w1-sg2", {{opacity: 0.75}}, 0);')
+w1_js.append(f'tl.to("#w1-sl2", {{attr: {{fill: "#151917"}}, duration: 0.1}}, 1.0); tl.to("#w1-sg2", {{opacity: 0, duration: 0.1}}, 1.0);')
+w1_js.append(f'tl.to("#w1-sl1", {{attr: {{fill: "{AMBER}"}}, duration: 0.1}}, 1.03); tl.to("#w1-sg1", {{opacity: 0.75, duration: 0.1}}, 1.03);')
+w1_js.append(f'tl.to("#w1-sl1", {{attr: {{fill: "#151917"}}, duration: 0.1}}, 1.95); tl.to("#w1-sg1", {{opacity: 0, duration: 0.1}}, 1.95);')
+w1_js.append(f'tl.to("#w1-sl0", {{attr: {{fill: "{RED}"}}, duration: 0.1}}, 1.98); tl.to("#w1-sg0", {{opacity: 0.8, duration: 0.1}}, 1.98);')
+w1_js.append('tl.to(["#w1-tl1", "#w1-tl2", "#w1-cl1", "#w1-cl2", "#w1-bl", "#w1-bl1", "#w1-bl2"], {attr: {fill: "' + RED + '"}, duration: 0.15, stagger: 0.07}, 2.1);')
+w1_js.append('tl.to(["#w1-tg1", "#w1-tg2", "#w1-cg1", "#w1-cg2", "#w1-bg", "#w1-bg1", "#w1-bg2"], {opacity: 0.85, duration: 0.2, stagger: 0.07}, 2.1);')
+w1_js.append('tl.to("[id^=w1-rf]", {opacity: 0.22, duration: 0.3, stagger: 0.07}, 2.15);')
+w1_js.append(f'tl.to("#w1-tuk", {{y: 1.6, duration: 0.07, ease: "none", yoyo: true, repeat: {int((T("r04") - r1) / 0.07) - 2}}}, 0);')
+WORLDS["w1"] += ("\n".join(w1_js),)
 
-# ================================================================ r02 the dashboard speaks the same language
-sid = "r02"; d = dur(sid)
-html = chip("r02-chip", "YOUR DASHBOARD") + cluster("r02") + f'<div id="r02-wash" style="position:absolute;inset:-600px;background:radial-gradient(circle at 50% 50%,#FF6A50 0%,{RED} 45%,#B3261C 100%)"></div>'
-js = kb(sid, "540px 860px", 1.04) + f"""
-tl.to("#r02-wash", {{opacity: 0, duration: 0.75, ease: "power2.out"}}, 0.0);
-IN("#r02-chip", 0.5, 0.4);
-""" + "".join(f'ON("#r02-l{i}", "{RED}", 0.0, 0.01);\n' for i, (c, col) in enumerate(CL_LAMPS) if col == RED) + \
-    "".join(f'ON("#r02-l{i}", "{col}", {at(sid, 0, "same") + 0.07 * j:.3f});\n' for j, (i, col) in enumerate([(i, col) for i, (c, col) in enumerate(CL_LAMPS) if col != RED]))
-OV[sid] = scene(sid, html, js)
+# ================================================================ w2: home lane at night (r04 to r05, seen only at the top in close-up)
+WORLDS["w2"] = ("r04", "r05", f"""<svg class="art" viewBox="0 0 {W} {H}">
+<defs>{blur_defs(10, 18)}{lg("w2-sky", [(0, "#040605"), (1, "#0E1512")])}</defs>
+<rect x="-200" y="-200" width="1480" height="1200" fill="url(#w2-sky)"/>
+<path d="M-200 700 L1280 700 L1280 1000 L-200 1000 Z" fill="#0B0E0D"/>
+<rect x="-200" y="640" width="560" height="140" fill="#141A17"/><rect x="700" y="650" width="600" height="130" fill="#131916"/>
+<rect x="380" y="610" width="290" height="170" fill="#0C100E" stroke="#26302B" stroke-width="3"/>
+{''.join(f'<path d="M{390 + 24 * i} 616 V776" stroke="#26302B" stroke-width="3"/>' for i in range(12))}
+<path d="M880 780 V560 L840 560" stroke="#101412" stroke-width="6" fill="none"/>{glow("", 840, 566, 40, "#FFB067", 0.5, 18)}
+<path d="M120 640 C140 560 100 520 150 470 C200 520 170 580 200 640" fill="#0D1210"/>
+<path d="M0 860 L1080 860 L1080 1000 L0 1000 Z" fill="#090B0A"/>
+</svg>""", "")
 
-# ================================================================ r03 the colour code
-sid = "r03"; d = dur(sid)
-ROWS = [("RED", RED, RED_T, "Stop when it’s safe. Get help.", ["oil", "temp", "battery", "brake"], [RED] * 4),
-        ("AMBER", AMBER, AMBER_T, "Get it checked soon.", ["engine", "abs", "tpms", "steering"], [AMBER] * 4),
-        ("GREEN / BLUE", GREEN, GREEN_T, "Information: something is on.", ["lowbeam", "indicators", "highbeam", "cruise"], [GREEN, GREEN, BLUE, GREEN])]
-html = f'<div id="r03-ttl" class="ttl" style="top:300px;font-size:78px">THE COLOUR CODE</div>'
-for i, (name, col, tcol, sub, icons, icol) in enumerate(ROWS):
-    top = 400 + i * 262
-    disc = (f"background:conic-gradient({GREEN} 0 50%,{BLUE} 50% 100%)" if i == 2 else f"background:{col}")
-    ic = "".join(lamp(f"r03-i{i}{j}", c, 776 + (j % 2) * 112, 62 + (j // 2) * 104, 62) for j, c in enumerate(icons))
-    html += f"""<div id="r03-c{i}" class="card" style="left:70px;top:{top}px;width:940px;height:228px">
-<div id="r03-d{i}" style="position:absolute;left:34px;top:54px;width:120px;height:120px;border-radius:50%;{disc};box-shadow:0 0 50px 6px {col}66;opacity:.18"></div>
-<div style="position:absolute;left:190px;top:46px;font-size:62px;font-weight:800;letter-spacing:-.02em;color:{tcol}">{name}</div>
-<div style="position:absolute;left:192px;top:128px;width:520px;font-size:31px;font-weight:600;line-height:1.25;color:{WHITE}">{sub}</div>
-{ic}</div>"""
-js = kb(sid) + 'UP("#r03-ttl", 0.0, 0.6);\n'
-for i, (name, col, tcol, sub, icons, icol) in enumerate(ROWS):
-    t0 = at(sid, i) - 0.25
-    js += f'UP("#r03-c{i}", {t0:.3f}, 0.6, 60); tl.to("#r03-d{i}", {{opacity: 1, duration: 0.2}}, {t0 + 0.3:.3f});\n'
-    js += "".join(f'ON("#r03-i{i}{j}", "{c}", {t0 + 0.45 + 0.09 * j:.3f});\n' for j, c in enumerate(icol))
-OV[sid] = scene(sid, html, js)
+# ================================================================ w3: a cold morning in Nuwara Eliya (r06)
+def tea_rows(y0, y1, n, side):
+    out = []
+    for r in range(n):
+        yy = y0 + (y1 - y0) * r / n
+        sc = 0.5 + 1.1 * r / n
+        x = -40 if side < 0 else 1120
+        k = 0
+        while (x < 470 - r * 26) if side < 0 else (x > 610 + r * 26):
+            rr = 13 * sc + (k % 3) * 2
+            out.append(f'<ellipse cx="{x:.0f}" cy="{yy - (k % 2) * 3:.0f}" rx="{rr * 1.3:.0f}" ry="{rr * 0.8:.0f}" fill="{["#2E5A43", "#356A4E", "#2A523D"][(k + r) % 3]}"/>')
+            out.append(f'<ellipse cx="{x - rr * 0.3:.0f}" cy="{yy - rr * 0.45 - (k % 2) * 3:.0f}" rx="{rr * 0.6:.0f}" ry="{rr * 0.25:.0f}" fill="#5D8F6E" opacity=".45"/>')
+            x += side * -1 * (rr * 2.1); k += 1
+    return "".join(out)
+def oak(x, y, s):
+    return (f'<g transform="translate({x} {y}) scale({s})" opacity=".85"><path d="M0 0 L2 -150 M1 -90 L-16 -120 M1 -110 L18 -140" stroke="#4E5F56" stroke-width="4" fill="none"/>'
+            f'<ellipse cx="-14" cy="-128" rx="16" ry="9" fill="#55695E"/><ellipse cx="16" cy="-146" rx="18" ry="10" fill="#55695E"/><ellipse cx="2" cy="-158" rx="14" ry="8" fill="#5E7268"/></g>')
+mist = "".join(f'<div id="w3-m{k}" style="position:absolute;left:-300px;top:{430 + 95 * k}px;width:1700px;height:{90 + 30 * k}px;border-radius:50%;filter:blur(26px);'
+               f'background:linear-gradient(90deg,rgba(232,236,232,0) 0%,rgba(232,236,232,.55) 30%,rgba(232,236,232,.25) 55%,rgba(232,236,232,.6) 80%,rgba(232,236,232,0) 100%)"></div>' for k in range(3))
+WORLDS["w3"] = ("r06", "r06", f"""<svg class="art" viewBox="0 0 {W} {H}">
+<defs>{blur_defs(6, 30)}{lg("w3-sky", [(0, "#7F8C86"), (0.6, "#B9C2BB"), (1, "#D6DBD4")])}{lg("w3-road", [(0, "#8E958F"), (1, "#3E4441")])}</defs>
+<rect x="-200" y="-200" width="1480" height="1200" fill="url(#w3-sky)"/>
+<circle cx="760" cy="330" r="70" fill="#F4F2EA" opacity=".55" filter="url(#bl30)"/><circle cx="760" cy="330" r="34" fill="#F7F5EE" opacity=".7"/>
+<path d="M-200 520 C80 420 260 430 420 470 C600 520 760 400 1280 450 L1280 1000 L-200 1000 Z" fill="#8A9892"/>
+<g transform="translate(150 450)"><path d="M0 40 L170 34 L170 0 L0 6 Z" fill="#E7E6DE"/><path d="M-6 8 L176 2 L168 -12 L4 -6 Z" fill="#8A6F5A"/>
+{''.join(f'<rect x="{12 + 20 * i}" y="{14 - i * 0.6:.1f}" width="9" height="12" fill="#5B6A63"/>' for i in range(8))}</g>
+<path d="M-200 590 C100 520 300 540 500 575 C700 610 880 520 1280 560 L1280 1000 L-200 1000 Z" fill="#62766C"/>
+{oak(820, 575, 0.8)}{oak(900, 570, 0.7)}{oak(90, 585, 0.9)}{oak(330, 560, 0.6)}
+<path d="M-200 690 C150 610 380 640 520 600 C700 640 900 600 1280 650 L1280 1000 L-200 1000 Z" fill="#3B5546"/>
+{tea_rows(660, 900, 7, -1)}{tea_rows(660, 900, 7, 1)}
+<path d="M560 600 C540 640 470 680 430 740 C400 790 380 860 330 1000 L760 1000 C700 880 660 800 640 740 C620 690 590 650 575 600 Z" fill="url(#w3-road)"/>
+<path d="M567 610 C556 660 520 720 530 800 C540 860 545 920 548 1000" stroke="#E8E6DA" stroke-width="3" stroke-dasharray="14 18" fill="none" opacity=".55"/>
+</svg>{mist}
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 0% 95%,rgba(230,236,232,.55),rgba(230,236,232,0) 70%),radial-gradient(ellipse 60% 35% at 100% 95%,rgba(230,236,232,.5),rgba(230,236,232,0) 70%);filter:blur(10px)"></div>""",
+    "\n".join(f'tl.fromTo("#w3-m{k}", {{x: {-90 + 60 * k}}}, {{x: {110 - 70 * k}, duration: {dur("r06"):.3f}, ease: "none"}}, 0);' for k in range(3)))
 
-# ================================================================ r04 the start-up check
-sid = "r04"; d = dur(sid)
-ENG = cl_pos(0)
-html = f"""<div id="r04-ttl" class="ttl" style="top:300px;font-size:78px">THE START-UP</div>
-<div id="r04-ttl2" class="ttl" style="top:386px;font-size:78px;color:{MINT}">CHECK</div>
-<div id="r04-btn" style="position:absolute;left:800px;top:300px;width:150px;height:150px;border-radius:50%;border:3px solid #3A443E;background:{CARBON};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
-<div class="mono" style="font-size:19px;font-weight:600;letter-spacing:.1em;color:{GREY}">ENGINE</div>
-<div style="font-size:30px;font-weight:800;letter-spacing:.02em">START</div>
-<div class="mono" style="font-size:19px;font-weight:600;letter-spacing:.1em;color:{GREY}">STOP</div></div>
-<div id="r04-ring" style="position:absolute;left:794px;top:294px;width:162px;height:162px;border-radius:50%;border:4px solid {MINT};opacity:0"></div>
-{cluster("r04")}
-<div id="r04-scan" style="position:absolute;left:70px;top:548px;width:10px;height:622px;background:{MINT};box-shadow:0 0 30px 8px {MINT}88;opacity:0"></div>
-{chip("r04-k1", "SELF-CHECK", 480)}{chip("r04-k2", "RUNNING", 480, dot=GREEN)}
-<div id="r04-hl" style="position:absolute;left:{ENG[0] - 50}px;top:{ENG[1] - 50}px;width:100px;height:100px;border-radius:12px;border:4px solid {AMBER};opacity:0"></div>
-<div id="r04-tag" style="position:absolute;left:300px;top:{ENG[1] - 60}px;opacity:0">
-<div style="font-size:54px;font-weight:800;letter-spacing:-.02em;color:{AMBER_T};white-space:nowrap">THE ONE TO READ</div></div>"""
-t_on = at(sid, 0, "almost")
-t_go = at(sid, 2, "go")
-js = f"""UP("#r04-ttl", 0.0, 0.6); UP("#r04-ttl2", 0.12, 0.6); IN("#r04-btn", 0.1, 0.4);
-tl.to("#r04-btn", {{scale: 0.9, duration: 0.12, yoyo: true, repeat: 1}}, {at(sid, 0) + 0.05:.3f});
-FT("#r04-ring", {{opacity: 1, scale: 1}}, {{opacity: 0, scale: 1.5, duration: 0.8, ease: "power2.out"}}, {at(sid, 0) + 0.1:.3f});
-""" + "".join(f'ON("#r04-l{i}", "{col}", {t_on + 0.025 * i:.3f}, 0.05);\n' for i, (c, col) in enumerate(CL_LAMPS)) + f"""
-tl.to("#r04-n0", {{rotation: 135, duration: 0.7, ease: "power2.inOut", yoyo: true, repeat: 1}}, {t_on:.3f});
-tl.to("#r04-n1", {{rotation: 135, duration: 0.7, ease: "power2.inOut", yoyo: true, repeat: 1}}, {t_on:.3f});
-IN("#r04-k1", {at(sid, 1) - 0.1:.3f}, 0.3);
-tl.fromTo("#r04-scan", {{opacity: 0, x: 0}}, {{opacity: 1, x: 930, duration: 1.1, ease: "power1.inOut"}}, {at(sid, 1):.3f});
-tl.to("#r04-scan", {{opacity: 0, duration: 0.2}}, {at(sid, 1) + 1.15:.3f});
-OUT("#r04-k1", {t_go - 0.3:.3f}, 0.2); IN("#r04-k2", {t_go - 0.1:.3f}, 0.3);
-""" + "".join(f'OFF("#r04-l{i}", {t_go + 0.07 * j:.3f});\n' for j, i in enumerate([3, 9, 1, 6, 11, 4, 8, 2, 10, 5, 7])) + f"""
-tl.to("#r04-n1", {{rotation: -135 + 270 * 0.8 / 8, duration: 0.6, ease: "back.out(2)"}}, {t_go:.3f});
-OUT(["#r04-k2", "#r04-btn", "#r04-ttl", "#r04-ttl2"], {at(sid, 3) - 0.35:.3f}, 0.3);
-tl.to("#r04-cam", {{x: {400 - 1.7 * ENG[0]:.1f}, y: {560 - 1.7 * ENG[1]:.1f}, scale: 1.7, transformOrigin: "0px 0px", duration: 1.1, ease: "power3.inOut"}}, {at(sid, 3) - 0.3:.3f});
-tl.to("#r04-hl", {{opacity: 1, duration: 0.25}}, {at(sid, 3) + 0.5:.3f});
-tl.to("#r04-hl", {{scale: 1.12, duration: 0.4, yoyo: true, repeat: 5, ease: "sine.inOut"}}, {at(sid, 3) + 0.6:.3f});
-"""
-# the tag sits outside the camera so it stays sharp and in place
-OV[sid] = scene(sid, html.replace(f'<div id="r04-tag"', '<!--tag-->'), js + f'UP("#r04-tag", {at(sid, 3, "one") + 0.7:.3f}, 0.5);\n')
-tagdiv = f"""<div id="r04-tag" style="position:absolute;left:70px;top:1000px;width:940px;text-align:center;opacity:0">
-<span style="font-size:58px;font-weight:800;letter-spacing:-.02em;color:{AMBER_T}">THE ONE TO READ</span></div>"""
-OV[sid] = re.sub(r'<!--tag-->.*?</div></div>', '', OV[sid], flags=re.S)
-OV[sid] = OV[sid].replace("</div></div></div>\n</div>", f"</div></div>{tagdiv}</div>\n</div>")
+# ================================================================ w4: crawling up the Kandy road on a hot afternoon (r07)
+def palm(x, y, s, lean=1):
+    fr = "".join(f'<path d="M0 -200 C{lean * 10 + 40 * math.cos(a):.0f} {-200 - 30 * math.sin(a) - 20:.0f} {90 * math.cos(a):.0f} {-200 - 50 * math.sin(a) + 40:.0f} {120 * math.cos(a):.0f} {-200 - 40 * math.sin(a) + 90:.0f}" stroke="#2E4A2A" stroke-width="7" fill="none" stroke-linecap="round"/>' for a in [0.3, 0.9, 1.6, 2.2, 2.8, -0.2, 3.4])
+    return f'<g transform="translate({x} {y}) scale({s})"><path d="M0 0 C{lean * 12} -70 {lean * -8} -140 0 -200" stroke="#4A3E30" stroke-width="10" fill="none"/>{fr}</g>'
+kerb = "".join(f'<path d="M{760 + 25 * i - i * i * 0.9:.0f} {960 - 34 * i:.0f} l14 -2 l-3 -26 l-14 2 Z" fill="{"#F2F0E8" if i % 2 else "#141614"}"/>' for i in range(11))
+jungle = "".join(f'<ellipse cx="{820 + (i * 97) % 300}" cy="{380 + (i * 53) % 260}" rx="{60 + (i * 31) % 50}" ry="{44 + (i * 17) % 30}" fill="{["#2F4A2B", "#3A5733", "#263F24", "#44623A"][i % 4]}"/>' for i in range(18))
+WORLDS["w4"] = ("r07", "r07", f"""<svg class="art" viewBox="0 0 {W} {H}">
+<defs>{blur_defs(10, 40)}{lg("w4-sky", [(0, "#E9DFC9"), (1, "#D5C6A4")])}{lg("w4-road", [(0, "#77746C"), (1, "#3B3A36")])}{lg("w4-rf", [(0, "#FF4636"), (1, "#FF463600")])}</defs>
+<rect x="-200" y="-200" width="1480" height="1200" fill="url(#w4-sky)"/>
+<circle cx="900" cy="220" r="150" fill="#FFF8E6" opacity=".8" filter="url(#bl40)"/>
+<path d="M-200 470 C100 400 400 380 640 420 C800 450 1000 380 1280 410 L1280 1000 L-200 1000 Z" fill="#8C9A7B" opacity=".7"/>
+{jungle}
+{palm(990, 640, 1.1, -1)}{palm(870, 600, 0.8, 1)}
+<path d="M-200 300 L120 320 L260 420 L340 560 L380 700 L300 1000 L-200 1000 Z" fill="#7A6652"/>
+{''.join(f'<path d="M-200 {340 + 60 * i} C0 {350 + 60 * i} 150 {380 + 62 * i} {270 + 14 * i} {440 + 58 * i}" stroke="#5E4D3C" stroke-width="{3 + i % 3}" fill="none"/>' for i in range(9))}
+<path d="M-200 300 C-60 250 60 240 140 280 C200 300 240 340 260 420" fill="#3E5A34"/>
+<path d="M330 1000 C420 800 520 640 640 520 C680 480 720 470 760 476 L800 480 C760 520 720 600 760 700 C790 780 860 880 980 1000 Z" fill="url(#w4-road)"/>
+<path d="M560 1000 C590 820 650 640 740 500" stroke="#E8E3D2" stroke-width="4" stroke-dasharray="20 22" fill="none" opacity=".6"/>
+{kerb}
+<rect x="520" y="820" width="70" height="120" fill="url(#w4-rf)" opacity=".25"/>
+{bus_rear(560, 440, 0.62, "#8E2A22", "#E2D6B4", "w4")}
+{car_rear(420, 640, 1.0, "w4", "#3A4040")}
+{tuk(730, 640, 0.95, "w4")}
+</svg>""", f"""tl.set(["#w4-bl1", "#w4-bl2", "#w4-cl1", "#w4-cl2", "#w4-tl1", "#w4-tl2"], {{attr: {{fill: "{RED}"}}}}, 0);
+tl.set(["#w4-bg1", "#w4-bg2", "#w4-cg1", "#w4-cg2", "#w4-tg1", "#w4-tg2"], {{opacity: 0.8}}, 0);
+tl.to("#w4-tuk", {{y: 1.5, duration: 0.07, ease: "none", yoyo: true, repeat: {int(dur("r07") / 0.07) - 2}}}, 0);""")
 
-# ================================================================ shared: a hatchback / hybrid side profile
-CAR_BODY = ("M120 985 L120 930 C120 905 135 890 165 882 L340 840 C400 790 470 760 590 756 C700 754 790 790 860 845 "
-            "L930 868 C960 878 975 900 975 930 L975 985 H870 A70 70 0 0 0 730 985 H360 A70 70 0 0 0 220 985 H120 Z")
-def car_side(pre, draw=True, glass=True):
-    f = dr if draw else ln
-    parts = [f(CAR_BODY, "ln", 'style="fill:none"'),
-             f("M375 846 C430 805 490 785 580 782 L586 846 Z", "ln2"),
-             f("M612 782 C700 784 760 808 815 846 L612 846 Z", "ln2"),
-             f("M600 846 L604 975 M345 862 H900", "ln2"),
-             f("M932 880 L966 893", "lnm"), f("M128 904 L152 898", "ln", f'style="stroke:{RED}"'),
-             f("M60 1052 H1020", "ln2")]
-    for cx in (290, 800):
-        parts += [f(f"M{cx + 62} 990 A62 62 0 1 1 {cx - 62} 990 A62 62 0 1 1 {cx + 62} 990", "ln"),
-                  f(f"M{cx + 34} 990 A34 34 0 1 1 {cx - 34} 990 A34 34 0 1 1 {cx + 34} 990", "ln2")]
-    return "".join(parts)
+# ================================================================ w5: a petrol shed at night (r08 to r11)
+WORLDS["w5"] = ("r08", "r11", f"""<svg class="art" viewBox="0 0 {W} {H}">
+<defs>{blur_defs(8, 14, 30)}{lg("w5-gnd", [(0, "#4C524E"), (1, "#1E2220")])}{lg("w5-can", [(0, "#D9DDD8"), (1, "#9CA29D")])}</defs>
+<rect x="-200" y="-200" width="1480" height="1200" fill="#060807"/>
+<rect x="-200" y="430" width="1480" height="120" fill="#0C100E"/>
+{''.join(glow("", 60 + 140 * i, 470 + (i % 2) * 10, 18, "#FFB067" if i % 3 else "#E9EFEA", 0.4, 8) for i in range(9))}
+<path d="M-200 540 L1280 540 L1280 1000 L-200 1000 Z" fill="url(#w5-gnd)"/>
+<path d="M-200 140 L1280 140 L1280 330 L-200 330 Z" fill="url(#w5-can)"/>
+{''.join(f'<rect x="{80 + 240 * i}" y="{196}" width="160" height="14" rx="7" fill="#FFFFFF"/>{glow("", 160 + 240 * i, 203, 70, "#FFFFFF", 0.55, 30)}' for i in range(4))}
+<rect x="-200" y="330" width="1480" height="64" fill="#161A18"/>
+<text x="540" y="372" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="28" letter-spacing="6" fill="#DADFDB">PETROL 92 · PETROL 95 · DIESEL</text>
+<rect x="120" y="394" width="22" height="300" fill="#C8CDC9"/><rect x="938" y="394" width="22" height="300" fill="#C8CDC9"/>
+<g transform="translate(60 470)"><rect x="0" y="0" width="200" height="330" rx="10" fill="#DDE1DE"/><rect x="0" y="0" width="200" height="56" rx="10" fill="#2A302D"/>
+<rect x="26" y="80" width="148" height="70" rx="6" fill="#0B0F0D"/><text x="100" y="128" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="34" fill="#7CE0A8">--.--</text>
+<rect x="26" y="168" width="148" height="10" rx="5" fill="#B6BCB8"/><path d="M200 120 C250 130 250 230 236 290" stroke="#1A1E1C" stroke-width="8" fill="none"/>
+<rect x="196" y="100" width="22" height="50" rx="5" fill="#2A302D"/></g>
+<rect x="40" y="800" width="240" height="30" fill="#A9AFAB"/>
+{car_rear(610, 540, 1.05, "w5", "#D8DBD8")}
+</svg>""", f"""tl.set(["#w5-cl1", "#w5-cl2"], {{attr: {{fill: "#8A2A20"}}}}, 0);""")
 
-# ================================================================ r05 hybrids: READY
-sid = "r05"; d = dur(sid)
-html = f"""{chip("r05-chip", "HYBRIDS & ELECTRIC CARS")}
-<div id="r05-pan" class="card" style="left:260px;top:370px;width:560px;height:220px"></div>
-{lamp("r05-ready", "ready", 540, 480, 260)}
-<div id="r05-k" style="position:absolute;left:0;width:{W}px;top:618px;text-align:center;opacity:0"><span style="font-size:44px;font-weight:800;color:{GREEN_T}">ON</span><span style="font-size:44px;font-weight:700"> and ready to move</span></div>
-<svg class="art" viewBox="0 0 {W} {H}" style="top:-60px">{car_side("r05")}</svg>
-<div id="r05-snd" style="position:absolute;left:0;width:{W}px;top:606px;display:flex;justify-content:center;align-items:center;gap:22px;opacity:0">
-<svg viewBox="0 0 120 80" width="132" height="88"><path d="M10 30 H28 L50 12 V68 L28 50 H10 Z" fill="none" stroke="{SOFT}" stroke-width="4" stroke-linejoin="round"/>
-<path id="r05-w" d="M66 28 C74 36 74 44 66 52 M80 18 C94 32 94 48 80 62" fill="none" stroke="{SOFT}" stroke-width="4" stroke-linecap="round"/>
-<path id="r05-x" d="M62 10 L112 70" fill="none" stroke="{RED_T}" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
-<div style="font-size:46px;font-weight:800;letter-spacing:-.01em">SILENT <span style="color:{GREY}">is not</span> OFF</div></div>"""
-js = kb(sid, "540px 900px", 1.04) + f"""IN("#r05-chip", 0.0, 0.4); UP("#r05-pan", 0.1, 0.6);
-DRAW("#r05-cam .dr", 0.2, 1.3, 0.03);
-ON("#r05-ready", "{GREEN}", {at(sid, 1, "READY") - 0.05:.3f}, 0.15);
-FT("#r05-ready", {{scale: 0.9}}, {{scale: 1, duration: 0.6, ease: "back.out(2.5)"}}, {at(sid, 1, "READY") - 0.05:.3f});
-UP("#r05-k", {at(sid, 1, "means"):.3f}, 0.5);
-OUT("#r05-k", {at(sid, 1, "even") - 0.25:.3f}, 0.2); UP("#r05-snd", {at(sid, 1, "even") - 0.05:.3f}, 0.5);
-DRAW("#r05-x", {at(sid, 1, "silent") - 0.1:.3f}, 0.35);
-"""
-OV[sid] = scene(sid, html, js)
+# ================================================================ car interior (the whole reel)
+CX_L, CX_R, CY = 300, 780, 1110
+def gauge_svg(cx, labels, unit, red_from=None):
+    out = [f'<circle cx="{cx}" cy="{CY}" r="124" fill="url(#cg-face)"/>',
+           f'<circle cx="{cx}" cy="{CY}" r="124" fill="none" stroke="url(#cg-chrome)" stroke-width="6"/>',
+           f'<circle cx="{cx}" cy="{CY}" r="108" fill="none" stroke="{MINT}" stroke-width="1.5" opacity=".35"/>']
+    n = len(labels)
+    steps = (n - 1) * 4
+    for k in range(steps + 1):
+        a = math.radians(135 + 270 * k / steps)
+        major = k % 4 == 0
+        r0 = 100 if major else 106
+        col = "#E9EDEB" if major else "#6E7772"
+        if red_from is not None and k / steps >= red_from: col = RED
+        out.append(f'<line x1="{cx + r0 * math.cos(a):.1f}" y1="{CY + r0 * math.sin(a):.1f}" x2="{cx + 116 * math.cos(a):.1f}" y2="{CY + 116 * math.sin(a):.1f}" stroke="{col}" stroke-width="{3 if major else 1.6}"/>')
+    for k, lab in enumerate(labels):
+        a = math.radians(135 + 270 * k / (n - 1))
+        out.append(f'<text x="{cx + 82 * math.cos(a):.1f}" y="{CY + 82 * math.sin(a) + 6:.1f}" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="600" font-size="17" fill="#E9EDEB">{lab}</text>')
+    out.append(f'<text x="{cx}" y="{CY - 34}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" letter-spacing="1.5" fill="#8A948E">{unit}</text>')
+    return "".join(out)
 
-# ================================================================ shared: a temperature gauge (C to H)
-def tgauge(pre, cx=770, cy=520, r=150):
-    return f"""<svg class="art" viewBox="0 0 {W} {H}">
-<path class="ln2" d="M{cx - r} {cy} A{r} {r} 0 0 1 {cx + r} {cy}"/>
-<path d="M{cx + r * math.cos(math.radians(-30)):.1f} {cy + r * math.sin(math.radians(-30)):.1f} A{r} {r} 0 0 1 {cx + r} {cy}" fill="none" stroke="{RED}" stroke-width="8" stroke-linecap="round" opacity=".8"/>
-<path d="M{cx - r} {cy} A{r} {r} 0 0 1 {cx + r * math.cos(math.radians(-150)):.1f} {cy + r * math.sin(math.radians(-150)):.1f}" fill="none" stroke="{BLUE}" stroke-width="8" stroke-linecap="round" opacity=".8"/>
-{"".join(f'<line class="ln" x1="{cx + (r - 26) * math.cos(math.radians(a)):.1f}" y1="{cy + (r - 26) * math.sin(math.radians(a)):.1f}" x2="{cx + (r - 8) * math.cos(math.radians(a)):.1f}" y2="{cy + (r - 8) * math.sin(math.radians(a)):.1f}"/>' for a in (-180, -135, -90, -45, 0))}
-<text x="{cx - r - 6}" y="{cy + 48}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="34" fill="{SOFT}">C</text>
-<text x="{cx + r + 6}" y="{cy + 48}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="34" fill="{SOFT}">H</text>
-</svg>
-<div id="{pre}-gn" style="position:absolute;left:{cx - 4}px;top:{cy - r + 22}px;width:8px;height:{r - 22}px;border-radius:4px;background:{WHITE};transform-origin:50% 100%;transform:rotate(-86deg)"></div>
-<div style="position:absolute;left:{cx - 15}px;top:{cy - 15}px;width:30px;height:30px;border-radius:50%;background:{WHITE}"></div>"""
+CLAMPS = {"seatbelt": (214, 1012), "airbag": (258, 992), "indicators": (540, 986), "brake": (822, 992), "highbeam": (866, 1012),
+          "oil": (270, 1190), "battery": (300, 1196), "temp": (330, 1190), "engine": (750, 1190), "abs": (780, 1196), "tpms": (810, 1190)}
+CCOL = {"seatbelt": RED, "airbag": RED, "indicators": GREEN, "brake": RED, "highbeam": BLUE, "oil": RED, "battery": RED,
+        "temp": RED, "engine": AMBER, "abs": AMBER, "tpms": AMBER}
+def clamp(code, size=None):
+    size = size or (28 if CLAMPS[code][1] > 1100 else 32)
+    x, y = CLAMPS[code]
+    return f'<div id="cl-{code}" class="lamp" style="left:{x - size / 2}px;top:{y - size / 2}px;width:{size}px;height:{size}px">{svgicon(code, 2)}</div>'
 
-# ================================================================ r06 a cold hill-country morning: the blue thermometer
-sid = "r06"; d = dur(sid)
-tea = "".join(f'<path class="tea" d="M-20 {1100 + 30 * k} C300 {1000 + 34 * k} 700 {1020 + 32 * k} 1100 {1080 + 26 * k}" fill="none" stroke="#24533F" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 12"/>' for k in range(4))
-mist = "".join(f'<div id="r06-m{k}" style="position:absolute;left:-200px;top:{790 + 110 * k}px;width:1480px;height:{120 + 20 * k}px;background:linear-gradient(90deg,rgba(201,209,204,0) 0%,rgba(201,209,204,.07) 30%,rgba(201,209,204,.025) 60%,rgba(201,209,204,.08) 80%,rgba(201,209,204,0) 100%);border-radius:50%;filter:blur(22px)"></div>' for k in range(3))
-html = f"""{chip("r06-chip", "NUWARA ELIYA · 6:30 AM")}
-{lamp("r06-l", "temp", 290, 470, 190)}
-<div id="r06-g">{tgauge("r06")}</div>
-<svg class="art" viewBox="0 0 {W} {H}">
-{dr("M860 720 A70 70 0 1 1 720 720 A70 70 0 1 1 860 720", "ln2")}
-<path d="M-20 1220 L-20 820 C200 700 380 690 560 760 C740 830 900 700 1100 720 L1100 1220 Z" fill="{OBS}"/>
-{dr("M-20 820 C200 700 380 690 560 760 C740 830 900 700 1100 720", "ln2")}
-<path d="M-20 1220 L-20 940 C250 850 500 870 700 905 C860 935 960 865 1100 880 L1100 1220 Z" fill="#0B0E0C"/>
-{dr("M-20 940 C250 850 500 870 700 905 C860 935 960 865 1100 880", "ln")}
-<path d="M-20 1230 L-20 1070 C300 960 700 980 1100 1040 L1100 1230 Z" fill="#0C110E"/>
-{dr("M-20 1070 C300 960 700 980 1100 1040", "lnm")}
-{tea}</svg>{mist}
-<div id="r06-k1" class="chip" style="top:640px;left:120px;color:#9CC2FF;border-color:#24406B"><i style="background:{BLUE}"></i>COLD ENGINE</div>
-<div id="r06-k2" class="chip" style="top:640px;left:560px;color:{GREEN_T};border-color:#1E4A35"><i style="background:{MINT}"></i>GO EASY</div>"""
-js = kb(sid, "540px 1000px", 1.05) + f"""IN("#r06-chip", 0.0, 0.4); IN("#r06-g", 0.1, 0.5);
-DRAW("#r06-cam .dr", 0.0, 1.6, 0.08); tl.fromTo("#r06-cam .tea", {{opacity: 0}}, {{opacity: 1, duration: 0.5, stagger: 0.12}}, 0.9);
-""" + "".join(f'FT("#r06-m{k}", {{x: {-80 + 50 * k}}}, {{x: {120 - 60 * k}, duration: {d:.3f}, ease: "none"}}, 0);\n' for k in range(3)) + f"""
-ON("#r06-l", "{BLUE}", {at(sid, 0, "blue") - 0.05:.3f}, 0.15); POP("#r06-l", {at(sid, 0, "blue") - 0.1:.3f}, 0.5);
-UP("#r06-k1", {at(sid, 0, "engine"):.3f}, 0.5);
-UP("#r06-k2", {at(sid, 1) - 0.05:.3f}, 0.5);
-tl.to("#r06-gn", {{rotation: -2, duration: {end(sid, 1) - at(sid, 1) + 0.3:.3f}, ease: "power1.inOut"}}, {at(sid, 1):.3f});
-OFF("#r06-l", {end(sid, 1) + 0.05:.3f}, 0.3);
-OUT("#r06-k1", {end(sid, 1) + 0.05:.3f}, 0.3);
-"""
-OV[sid] = scene(sid, html, js)
+def needle(id_, cx, rot):
+    return (f'<div id="{id_}" class="ndl" style="left:{cx - 3}px;top:{CY - 104}px;transform:rotate({rot}deg)"></div>'
+            f'<div class="hub" style="left:{cx - 13}px;top:{CY - 13}px"></div>')
 
-# ================================================================ r07 crawling up the Kandy road: the red thermometer
-sid = "r07"; d = dur(sid)
-ROAD = "M80 1190 C420 1190 940 1170 940 1080 C940 990 260 1010 240 920 C220 830 860 860 860 770 C860 700 560 700 470 640"
-NC = 9
-cars = "".join(f'<g id="r07-car{k}"><rect x="-21" y="-12" width="42" height="24" rx="6" fill="{OBS}" stroke="{SOFT}" stroke-width="2.5"/>'
-               f'<circle cx="-21" cy="-7" r="3.6" fill="{RED}"/><circle cx="-21" cy="7" r="3.6" fill="{RED}"/></g>' for k in range(NC))
-STEPS = [("1", "Pull over safely", WHITE, "Pull"), ("2", "Switch off the engine", WHITE, "switch"), ("3", "Never open a hot radiator cap", RED_T, "never")]
-steps = "".join(f"""<div id="r07-s{i}" class="card" style="left:70px;top:{660 + i * 170}px;width:940px;height:146px;{'border-color:#5A2420' if i == 2 else ''}">
-<div class="mono" style="position:absolute;left:30px;top:33px;width:80px;height:80px;border-radius:6px;background:{MINT if i < 2 else RED};color:#051B10;font-size:46px;font-weight:700;display:flex;align-items:center;justify-content:center">{n}</div>
-<div style="position:absolute;left:140px;top:0;height:146px;display:flex;align-items:center;font-size:{44 if i < 2 else 40}px;font-weight:800;letter-spacing:-.015em;color:{c};white-space:nowrap">{t}</div></div>""" for i, (n, t, c, w) in enumerate(STEPS))
-html = f"""{chip("r07-chip", "KANDY ROAD · TRAFFIC · AC ON")}
-{lamp("r07-l", "temp", 290, 470, 190)}
-<div id="r07-g">{tgauge("r07")}</div>
-<div id="r07-scene"><svg class="art" viewBox="0 0 {W} {H}">
-{dr("M-20 760 C180 620 380 580 540 620 C700 660 880 580 1100 650", "ln2")}
-<path d="{ROAD}" fill="none" stroke="#2A322D" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="r07-road" d="{ROAD}" fill="none" stroke="#0F1311" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="{ROAD}" fill="none" stroke="#4A544E" stroke-width="3" stroke-dasharray="16 16"/>
-{cars}</svg></div>
-<div id="r07-dim" style="position:absolute;left:0;top:620px;width:{W}px;height:620px;background:{OBS};opacity:0"></div>
-{steps}"""
-road_js = r"""
-const road = document.querySelector("#r07-road"), RL = road.getTotalLength(), prog = {p: 0};
-const F = [0.04, 0.13, 0.22, 0.33, 0.44, 0.55, 0.66, 0.76, 0.86];
-function placeCars() {
-  F.forEach((f, k) => {
-    const dd = Math.min(f + prog.p, 0.985) * RL, a = road.getPointAtLength(dd), b = road.getPointAtLength(dd + 3);
-    const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
-    document.querySelector("#r07-car" + k).setAttribute("transform", `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
-  });
-}
-placeCars();
-"""
-js = road_js + f'tl.fromTo(prog, {{p: 0}}, {{p: 0.035, duration: {d:.3f}, ease: "none", immediateRender: true, onUpdate: placeCars}}, 0);\n' + \
-    'tl.set("#r07-gn", {rotation: -4}, 0);\n' + f"""IN("#r07-chip", 0.0, 0.4); IN("#r07-g", 0.05, 0.4); IN("#r07-scene", 0.0, 0.4);
-DRAW("#r07-cam .dr", 0.0, 1.2);
-tl.to("#r07-gn", {{rotation: 78, duration: 2.2, ease: "power2.in"}}, {at(sid, 0) + 0.1:.3f});
-tl.to("#r07-gn", {{rotation: 74, duration: 0.12, yoyo: true, repeat: 9, ease: "sine.inOut"}}, {at(sid, 0) + 2.3:.3f});
-ON("#r07-l", "{RED}", {at(sid, 0, "red") - 0.05:.3f}, 0.15); POP("#r07-l", {at(sid, 0, "red") - 0.1:.3f}, 0.5);
-tl.to("#r07-dim", {{opacity: 0.82, duration: 0.5}}, {at(sid, 1) - 0.35:.3f});
-""" + "".join(f'UP("#r07-s{i}", {at(sid, 1, w) - 0.15:.3f}, 0.5, 50);\n' for i, (n, t, c, w) in enumerate(STEPS))
-OV[sid] = scene(sid, html, js)
+def tft(id_, inner, op=0):
+    return f'<div id="{id_}" class="tftp" style="opacity:{op}">{inner}</div>'
+def seg_bar(pre):
+    return ('<div class="segs"><span class="mono" style="color:#9DB4FF">C</span>' +
+            "".join(f'<i id="{pre}-s{i}"></i>' for i in range(8)) + '<span class="mono" style="color:#FF8A7E">H</span></div>')
+TFT = "".join([
+    tft("t-odo", '<div class="mono tsm" style="display:flex;justify-content:space-between;width:180px"><span>6:40 PM</span><span>31°C</span></div>'
+                 '<div class="mono" style="font-size:38px;font-weight:700;margin-top:18px">64,210</div><div class="mono tsm" style="margin-top:2px">KM</div>', 1),
+    tft("t-red", f'<div class="ti" style="color:{RED}">{svgicon("oil", 2)}</div><div class="tt" style="color:#FF8A7E">STOP<br>SAFELY</div>'),
+    tft("t-amb", f'<div class="ti" style="color:{AMBER}">{svgicon("engine", 2)}</div><div class="tt" style="color:#FFD166">CHECK<br>SOON</div>'),
+    tft("t-inf", f'<div style="display:flex;gap:14px"><div class="ti" style="color:{BLUE}">{svgicon("highbeam", 2)}</div><div class="ti" style="color:{GREEN}">{svgicon("indicators", 2)}</div></div><div class="tt" style="color:#7CE0A8">INFO<br>ONLY</div>'),
+    tft("t-chk", '<div class="tt" style="font-size:22px">SYSTEM<br>CHECK</div><div class="bar"><i id="t-chkb"></i></div>'),
+    tft("t-eng", f'<div class="ti" style="color:{AMBER}">{svgicon("engine", 2)}</div><div class="tt" style="color:#FFD166;font-size:22px">CHECK<br>ENGINE</div>'),
+    tft("t-rdy", f'<div class="ti" style="color:{GREEN};width:150px;height:150px;margin:-20px 0 -24px">{svgicon("ready", 1.6)}</div><div class="mono tsm" style="color:#7CE0A8">HYBRID SYSTEM ON</div>'),
+    tft("t-cold", f'<div class="ti" style="color:{BLUE}">{svgicon("temp", 2)}</div><div class="tt" style="color:#9DB4FF;font-size:22px">ENGINE<br>COLD</div>{seg_bar("tc")}'),
+    tft("t-hot", f'<div class="ti" style="color:{RED}">{svgicon("temp", 2)}</div><div class="tt" style="color:#FF8A7E;font-size:22px">ENGINE<br>HOT</div>{seg_bar("th")}'),
+    tft("t-st1", '<div class="mono tnum">1</div><div class="tt">PULL<br>OVER</div>'),
+    tft("t-st2", '<div class="mono tnum">2</div><div class="tt">SWITCH<br>OFF</div>'),
+    tft("t-st3", f'<div class="mono tnum" style="background:{RED}">3</div><div class="tt" style="color:#FF8A7E;font-size:22px">DON’T OPEN<br>THE CAP</div>'),
+    tft("t-ce", f'<div class="ti" style="color:{AMBER}">{svgicon("engine", 2)}</div><div class="tt" style="color:#FFD166;font-size:22px">CHECK<br>ENGINE</div>'),
+    tft("t-dp", '<div class="tt" style="font-size:24px">DON’T<br>PANIC</div>'),
+    tft("t-bk", '<div class="tt" style="font-size:24px">BOOK A<br>CHECK</div>'),
+    tft("t-ask", '<div class="tt" style="font-size:22px">ASK WHAT<br>IT MEANS</div>'),
+    tft("t-jp", f'<div class="ti" style="color:{AMBER}">{svgicon("engine", 2)}</div><div style="font-family:\'IPA Gothic\';font-size:27px;margin-top:8px">エンジン警告灯</div><div style="font-family:\'IPA Gothic\';font-size:17px;color:#9AA39E;margin-top:6px">点検してください</div>'),
+    tft("t-man", f'<div class="ti" style="color:#E9EDEB">{svgicon("book", 1.8)}</div><div class="tt" style="font-size:20px">SEE OWNER’S<br>MANUAL</div>'),
+])
 
-# ================================================================ r08 at the petrol shed: the amber engine light
-sid = "r08"; d = dur(sid)
-CHIPS = [("Don’t panic", "chk", "Don't"), ("Book a check", "chk", "Book"), ("Ask what it means", "chk", "ask"), ("Not just “switch it off”", "x", "not")]
-chk_svg = f'<svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="{GREEN_T}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-x_svg = f'<svg viewBox="0 0 24 24" width="34" height="34"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="{RED_T}" stroke-width="3" stroke-linecap="round"/></svg>'
-chips = "".join(f"""<div id="r08-c{i}" style="position:absolute;left:70px;top:{935 + i * 76}px;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px 0 18px;border-radius:8px;
-{'background:' + CARBON + ';border:1.5px solid ' + HAIR if k == 'chk' else 'border:1.5px dashed #59625C'};font-size:36px;font-weight:{800 if k == 'chk' else 600};color:{WHITE if k == 'chk' else GREY};white-space:nowrap">
-{chk_svg if k == 'chk' else x_svg}{t}</div>""" for i, (t, k, w) in enumerate(CHIPS))
-html = f"""{chip("r08-chip", "AT THE PETROL SHED")}
-<svg class="art" viewBox="0 0 {W} {H}">
-{dr("M70 380 H1010 V450 H70 Z", "ln")}
-{dr("M200 450 V880 M880 450 V880", "ln", 'style="stroke-width:6"')}
-{dr("M250 640 H370 V880 H250 Z M268 664 H352 V720 H268 Z M370 700 C420 700 420 760 430 800 L450 820", "ln")}
-<g transform="translate(364 322.5) scale(.55)" style="vector-effect:non-scaling-stroke">{car_side("r08").replace('class="ln', 'vector-effect="non-scaling-stroke" class="ln')}</g>
-{dr("M40 880 H1040", "ln2")}
-</svg>
-<div id="r08-sign" class="mono" style="position:absolute;left:70px;top:380px;width:940px;height:70px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:26px;font-weight:700;letter-spacing:.12em;color:{SOFT}">PETROL 92<span style="color:#3A443E">|</span>PETROL 95<span style="color:#3A443E">|</span>DIESEL</div>
-<div id="r08-b" class="card" style="left:600px;top:480px;width:300px;height:190px;border-color:#5A4512"></div>
-{lamp("r08-l", "engine", 750, 575, 140)}
-{chips}"""
-js = kb(sid, "540px 700px", 1.04) + f"""IN("#r08-chip", 0.0, 0.4); DRAW("#r08-cam .dr", 0.0, 1.3, 0.04); IN("#r08-sign", 0.6, 0.4);
-POP("#r08-b", {at(sid, 0, "amber") - 0.25:.3f}, 0.45);
-ON("#r08-l", "{AMBER}", {at(sid, 0, "amber"):.3f}, 0.15); POP("#r08-l", {at(sid, 0, "amber") - 0.15:.3f}, 0.5);
-""" + "".join(f'UP("#r08-c{i}", {at(sid, 1 if i == 0 else 2, w) - 0.12:.3f}, 0.45, 30);\n' for i, (t, k, w) in enumerate(CHIPS))
-OV[sid] = scene(sid, html, js)
+HYB = f"""<div id="c-hyb" style="position:absolute;left:{CX_R - 120}px;top:{CY - 120}px;width:240px;height:240px;border-radius:50%;background:#070A09;opacity:0">
+<svg viewBox="0 0 240 240" width="240" height="240">
+<path d="M{120 + 100 * math.cos(math.radians(135)):.1f} {120 + 100 * math.sin(math.radians(135)):.1f} A100 100 0 0 1 {120 + 100 * math.cos(math.radians(200)):.1f} {120 + 100 * math.sin(math.radians(200)):.1f}" stroke="#5AA7C9" stroke-width="10" fill="none" opacity=".8"/>
+<path d="M{120 + 100 * math.cos(math.radians(206)):.1f} {120 + 100 * math.sin(math.radians(206)):.1f} A100 100 0 0 1 {120 + 100 * math.cos(math.radians(318)):.1f} {120 + 100 * math.sin(math.radians(318)):.1f}" stroke="{GREEN}" stroke-width="10" fill="none" opacity=".85"/>
+<path d="M{120 + 100 * math.cos(math.radians(324)):.1f} {120 + 100 * math.sin(math.radians(324)):.1f} A100 100 0 0 1 {120 + 100 * math.cos(math.radians(405)):.1f} {120 + 100 * math.sin(math.radians(405)):.1f}" stroke="#E9EDEB" stroke-width="10" fill="none" opacity=".7"/>
+<text x="46" y="182" font-family="JetBrains Mono" font-weight="700" font-size="16" fill="#8BC4DE">CHG</text>
+<text x="120" y="60" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="16" fill="#7CE0A8">ECO</text>
+<text x="194" y="182" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="16" fill="#E9EDEB">PWR</text>
+</svg></div>"""
 
-# ================================================================ r09 many of our cars came from Japan
-sid = "r09"; d = dur(sid)
-ARC = "M850 455 Q560 250 248 640"
-html = f"""{chip("r09-chip", "RECONDITIONED CARS")}
-<svg class="art" viewBox="0 0 {W} {H}">
-{dr("M838 520 C852 488 868 462 892 442 C918 420 936 392 944 360 M948 346 C952 330 956 318 962 306 M824 538 C812 552 798 560 786 566 M880 470 C872 480 866 490 860 500", "ln", 'style="stroke-width:6"')}
-{dr("M248 652 C268 662 280 700 273 730 C266 756 243 766 230 750 C218 730 222 690 248 652 Z", "lnm", 'style="fill:#0F241A"')}
-<path id="r09-arc" d="{ARC}" fill="none" stroke="{MINT}" stroke-width="3" stroke-dasharray="10 12" opacity=".9"/>
-<g id="r09-ship"><path d="M-30 -2 H30 L20 14 H-20 Z M-12 -2 V-14 H12 V-2" fill="{OBS}" stroke="{WHITE}" stroke-width="3" stroke-linejoin="round"/></g>
-<text id="r09-jp" x="900" y="600" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="28" letter-spacing="3" fill="{SOFT}">JAPAN</text>
-<text id="r09-sl" x="250" y="820" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="28" letter-spacing="3" fill="{GREEN_T}">SRI LANKA</text>
-</svg>
-<div id="r09-scr" class="card" style="left:70px;top:880px;width:940px;height:320px">
-<div style="position:absolute;inset:14px;border:1.5px solid #262D29;border-radius:6px"></div>
-<div id="r09-ja" style="position:absolute;left:220px;top:56px;font-family:'IPA Gothic';font-size:66px;color:{WHITE};white-space:nowrap">エンジン警告灯</div>
-<div id="r09-en" class="mono" style="position:absolute;left:224px;top:146px;font-size:28px;font-weight:600;letter-spacing:.1em;color:{GREY}">“ENGINE WARNING LIGHT”</div>
-<div id="r09-same" style="position:absolute;left:52px;top:222px;display:flex;align-items:center;gap:16px">
-<i style="width:30px;height:30px;border-radius:50%;background:{RED};box-shadow:0 0 18px {RED}"></i><i style="width:30px;height:30px;border-radius:50%;background:{AMBER};box-shadow:0 0 18px {AMBER}"></i><i style="width:30px;height:30px;border-radius:50%;background:{GREEN};box-shadow:0 0 18px {GREEN}"></i>
-<span style="margin-left:12px;font-size:38px;font-weight:800;letter-spacing:-.01em">Same colours. Same meaning.</span></div>
-</div>
-{lamp("r09-l", "engine", 140, 990, 120)}"""
-ship_js = r"""
-const arc = document.querySelector("#r09-arc"), AL = arc.getTotalLength(), sp = {p: 0};
-function placeShip() {
-  const a = arc.getPointAtLength(sp.p * AL), b = arc.getPointAtLength(Math.min(sp.p * AL + 3, AL));
-  const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
-  document.querySelector("#r09-ship").setAttribute("transform", `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${(Math.abs(ang) > 90 ? ang + 180 : ang).toFixed(1)}) ${Math.abs(ang) > 90 ? "scale(-1 1)" : ""}`);
-}
-placeShip();
-"""
-js = kb(sid, "540px 700px", 1.04) + ship_js + f"""IN("#r09-chip", 0.0, 0.4);
-DRAW("#r09-cam .dr", 0.0, 1.0, 0.2); IN("#r09-jp", 0.3, 0.4); IN("#r09-sl", 0.6, 0.4);
-FT("#r09-arc", {{strokeDashoffset: 300}}, {{strokeDashoffset: 0, duration: {d:.3f}, ease: "none"}}, 0);
-IN("#r09-arc", 0.2, 0.5);
-tl.fromTo(sp, {{p: 0}}, {{p: 1, duration: {at(sid, 0, "so") - 0.2:.3f}, ease: "power1.inOut", immediateRender: true, onUpdate: placeShip}}, 0.4);
-IN("#r09-ship", 0.35, 0.3);
-UP("#r09-scr", {at(sid, 0, "screens") - 0.3:.3f}, 0.55, 50);
-ON("#r09-l", "{AMBER}", {at(sid, 0, "screens"):.3f}, 0.15); IN("#r09-l", {at(sid, 0, "screens") - 0.3:.3f}, 0.4);
-IN("#r09-ja", {at(sid, 0, "Japanese") - 0.1:.3f}, 0.3); IN("#r09-en", {at(sid, 0, "Japanese") + 0.5:.3f}, 0.4);
-UP("#r09-same", {at(sid, 1, "colours") - 0.1:.3f}, 0.5, 20);
-"""
-OV[sid] = scene(sid, html, js)
-
-# ================================================================ r10 keep your owner's manual handy
-sid = "r10"; d = dur(sid)
-pg = ""
-for side, codes in [(0, ["oil", "battery", "temp"]), (1, ["engine", "abs", "tpms"])]:
-    for j, c in enumerate(codes):
-        x0 = 210 if side == 0 else 630
-        pg += lamp(f"r10-i{side}{j}", c, x0, 720 + j * 130, 70, GREY)
-        pg += f'<div class="r10-tx" style="position:absolute;left:{x0 + 56}px;top:{702 + j * 130}px;width:190px;height:10px;border-radius:3px;background:#2A302C"></div><div class="r10-tx" style="position:absolute;left:{x0 + 56}px;top:{726 + j * 130}px;width:130px;height:10px;border-radius:3px;background:#202622"></div>'
-html = f"""{chip("r10-chip", "OWNER’S MANUAL")}
-<div id="r10-t1" class="ttl" style="top:360px;font-size:76px">SYMBOLS DIFFER</div>
-<div id="r10-t2" class="ttl" style="top:444px;font-size:76px;color:{GREY}">BETWEEN MODELS</div>
-<svg class="art" viewBox="0 0 {W} {H}">
-{dr("M540 600 C440 570 260 560 140 580 L140 1080 C260 1060 440 1070 540 1100 Z", "ln", 'style="fill:#0E110F"')}
-{dr("M540 600 C640 570 820 560 940 580 L940 1080 C820 1060 640 1070 540 1100 Z", "ln", 'style="fill:#0E110F"')}
-{dr("M540 600 L540 1100", "ln2")}
-</svg>{pg}"""
-js = kb(sid, "540px 840px", 1.05) + f"""IN("#r10-chip", 0.0, 0.3); UP("#r10-t1", 0.05, 0.5); UP("#r10-t2", {at(sid, 0, "between") - 0.2:.3f}, 0.5);
-DRAW("#r10-cam .dr", 0.0, 0.9, 0.08);
-tl.fromTo(".r10-tx", {{opacity: 0}}, {{opacity: 1, duration: 0.3, stagger: 0.05}}, 0.6);
-""" + "".join(f'IN("#r10-i{s}{j}", {0.55 + 0.08 * (s * 3 + j):.3f}, 0.3);\n' for s in range(2) for j in range(3)) + f"""
-ON("#r10-i10", "{AMBER}", {at(sid, 0, "manual") - 0.1:.3f}, 0.2); ON("#r10-i02", "{RED}", {at(sid, 0, "manual") + 0.1:.3f}, 0.2);
-"""
-OV[sid] = scene(sid, html, js)
-
-# ================================================================ r11 look up any light in MotorPal
-sid = "r11"; d = dur(sid)
-TILES = [("oil", RED, "Stop safely"), ("temp", RED, "Stop safely"), ("battery", RED, "Stop safely"),
-         ("engine", AMBER, "Check soon"), ("abs", AMBER, "Check soon"), ("tpms", AMBER, "Check soon"),
-         ("highbeam", BLUE, "Information"), ("ready", GREEN, "Information"), ("indicators", GREEN, "Information")]
-tiles = ""
-for i, (c, col, lv) in enumerate(TILES):
-    tx, ty = 326 + (i % 3) * 146, 640 + (i // 3) * 158
-    tiles += f"""<div id="r11-t{i}" style="position:absolute;left:{tx}px;top:{ty}px;width:136px;height:146px;border-radius:8px;background:{CARBON};border:1.5px solid {HAIR}">
-<div class="lamp" style="left:34px;top:22px;width:68px;height:68px;color:{col}">{svgicon(c)}</div>
-<div class="mono" style="position:absolute;left:0;width:136px;top:104px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:{GREY}">{lv}</div></div>"""
-html = f"""<div id="r11-ph" style="position:absolute;left:290px;top:300px;width:500px;height:930px;border-radius:56px;border:3px solid #3A443E;background:{OBS}">
-<div style="position:absolute;left:200px;top:18px;width:100px;height:26px;border-radius:13px;background:#1A1F1C"></div></div>
-<div id="r11-ui">
-<div style="position:absolute;left:326px;top:372px;font-size:38px;font-weight:700;letter-spacing:-.02em">Dashboard lights</div>
-<div style="position:absolute;left:326px;top:424px;width:430px;font-size:18px;line-height:1.35;color:{GREY}">Tap the light you see to find out what it means and what to do.</div>
-<div style="position:absolute;left:326px;top:492px;width:428px;height:56px;border-radius:6px;background:{CARBON};border:1.5px solid {HAIR};display:flex;align-items:center;padding:0 16px;gap:10px">
-<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="{GREY}" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
-<span id="r11-q" style="font-size:20px;color:{GREY}">Search, e.g. oil, battery, tyre</span></div>
-<div style="position:absolute;left:326px;top:568px;display:flex;gap:8px">{''.join(f'<span class="mono" style="font-size:15px;font-weight:600;padding:7px 12px;border-radius:6px;{"background:rgba(0,168,107,.12);color:" + GREEN_T + ";border:1.5px solid " + MINT if j == 0 else "color:" + GREY + ";border:1.5px solid " + HAIR}">{w}</span>' for j, w in enumerate(["All", "Red", "Amber", "Info"]))}</div>
+PH_X, PH_Y, PH_W, PH_H = 770, 520, 220, 440
+TILES = [("oil", RED), ("temp", RED), ("battery", RED), ("engine", AMBER), ("abs", AMBER), ("tpms", AMBER), ("highbeam", BLUE), ("ready", GREEN), ("indicators", GREEN)]
+tiles = "".join(f'<div id="ph-t{i}" style="position:absolute;left:{12 + (i % 3) * 62}px;top:{150 + (i // 3) * 70}px;width:58px;height:64px;border-radius:5px;background:{CARBON};border:1px solid {HAIR}">'
+                f'<div class="lamp lit" style="left:13px;top:9px;width:32px;height:32px;color:{c}">{svgicon(code, 2)}</div>'
+                f'<div class="mono" style="position:absolute;left:0;width:58px;top:46px;text-align:center;font-size:6px;color:{GREY}">{"STOP SAFELY" if c == RED else "CHECK SOON" if c == AMBER else "INFORMATION"}</div></div>' for i, (code, c) in enumerate(TILES))
+PHONE_HTML = f"""<div id="ph" style="position:absolute;left:{PH_X}px;top:{PH_Y}px;width:{PH_W}px;height:{PH_H}px;opacity:0">
+<div style="position:absolute;left:-14px;top:{PH_H - 60}px;width:{PH_W + 28}px;height:40px;border-radius:8px;background:#121513;border:1.5px solid #262C29"></div>
+<div style="position:absolute;inset:0;border-radius:28px;background:#050605;border:4px solid #2A302D"></div>
+<div style="position:absolute;left:10px;top:10px;width:{PH_W - 20}px;height:{PH_H - 20}px;border-radius:20px;background:{OBS};overflow:hidden">
+<div style="position:absolute;left:12px;top:24px;font-size:17px;font-weight:700;letter-spacing:-.02em">Dashboard lights</div>
+<div style="position:absolute;left:12px;top:48px;width:176px;font-size:8.5px;line-height:1.35;color:{GREY}">Tap the light you see to find out what it means and what to do.</div>
+<div style="position:absolute;left:12px;top:80px;width:176px;height:26px;border-radius:5px;background:{CARBON};border:1px solid {HAIR};display:flex;align-items:center;padding:0 8px;gap:6px">
+<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="{GREY}" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+<span id="ph-q" style="font-size:9.5px;color:{GREY}">Search, e.g. oil, battery, tyre</span></div>
+<div style="position:absolute;left:12px;top:116px;display:flex;gap:4px">{''.join(f'<span class="mono" style="font-size:7.5px;font-weight:600;padding:3px 6px;border-radius:4px;{"background:rgba(0,168,107,.14);color:#34D38B;border:1px solid " + MINT if j == 0 else "color:" + GREY + ";border:1px solid " + HAIR}">{w}</span>' for j, w in enumerate(["All", "Red", "Amber", "Info"]))}</div>
 {tiles}
-<div id="r11-sel" style="position:absolute;left:{326 + 146 - 4}px;top:{640 - 4}px;width:144px;height:154px;border-radius:10px;border:3px solid {MINT};opacity:0"></div>
-</div>"""
-js = f"""FT("#r11-ph", {{y: 260, opacity: 0}}, {{y: 0, opacity: 1, duration: 0.7, ease: "expo.out"}}, 0);
-FT("#r11-ui", {{y: 260, opacity: 0}}, {{y: 0, opacity: 1, duration: 0.7, ease: "expo.out"}}, 0);
-tl.fromTo("#r11-ui [id^=r11-t]", {{opacity: 0, scale: 0.85}}, {{opacity: 1, scale: 1, duration: 0.35, stagger: 0.05, ease: "back.out(2)"}}, 0.35);
-POP("#r11-sel", {at(sid, 0, "MotorPal") - 0.2:.3f}, 0.4);
-tl.to(["#r11-ph", "#r11-ui"], {{scale: 0.82, opacity: 0, y: -60, duration: 0.5, ease: "power2.in", transformOrigin: "540px 760px"}}, {d - 0.5:.3f});
-"""
-OV[sid] = scene(sid, html, js, ending=False)
+<div id="ph-sel" style="position:absolute;left:{12 + 62 - 2}px;top:{150 - 2}px;width:62px;height:68px;border-radius:7px;border:2px solid {MINT};opacity:0"></div>
+</div></div>"""
 
-# ================================================================ r12 the logo, then the tagline
-sid = "r12"; d = dur(sid)
+car_html = f"""<div id="car-cam" class="cam">
+<svg class="art" viewBox="0 0 {W} {H}">
+<defs>{blur_defs(6, 18)}
+{lg("cg-face", [(0, "#0C100E"), (1, "#050706")])}
+{lg("cg-chrome", [(0, "#5A625D"), (0.45, "#1A1E1C"), (0.55, "#2A302C"), (1, "#6E7772")], 0, 1)}
+{lg("c-head", [(0, "#050606"), (1, "#0C0F0D")])}
+{lg("c-dash", [(0, "#1C201E"), (0.25, "#111412"), (1, "#070807")])}
+{lg("c-hood", [(0, "#1E2321"), (1, "#0D100E")])}
+{lg("c-rim", [(0, "#3A403C"), (0.12, "#191C1A"), (1, "#0A0C0B")])}
+{lg("c-mir", [(0, "#1C2420"), (1, "#0B0F0D")])}
+</defs>
+<path d="M-400 -400 H1480 V170 C1100 128 -20 128 -400 170 Z" fill="url(#c-head)"/>
+<path d="M-400 160 C-60 140 40 136 96 136 L-400 760 Z" fill="#0A0C0B"/><path d="M1480 160 C1140 140 1040 136 984 136 L1480 760 Z" fill="#0A0C0B"/>
+<path d="M96 136 L-400 760" stroke="#1A1F1C" stroke-width="3"/><path d="M984 136 L1480 760" stroke="#1A1F1C" stroke-width="3"/>
+<path d="M540 120 V170" stroke="#0E110F" stroke-width="16"/>
+<rect x="390" y="164" width="300" height="74" rx="34" fill="#0E1110" stroke="#262C29" stroke-width="2"/>
+<rect x="402" y="174" width="276" height="54" rx="26" fill="url(#c-mir)"/>
+<circle cx="508" cy="204" r="5" fill="#FFF1D6" opacity=".7"/><circle cx="572" cy="204" r="5" fill="#FFF1D6" opacity=".7"/>
+{glow("", 508, 204, 12, "#FFF1D6", 0.35, 6)}{glow("", 572, 204, 12, "#FFF1D6", 0.35, 6)}
+<path d="M-400 940 C200 896 880 896 1480 940 L1480 2400 L-400 2400 Z" fill="url(#c-dash)"/>
+<path d="M-400 940 C200 896 880 896 1480 940" stroke="#323935" stroke-width="2.5" fill="none"/>
+<path d="M120 922 C400 908 680 908 960 922" stroke="#060706" stroke-width="5" stroke-dasharray="40 8" fill="none" opacity=".8"/>
+<path d="M112 1010 C124 918 320 900 540 900 C760 900 956 918 968 1010 L984 1262 L96 1262 Z" fill="url(#c-hood)"/>
+<path d="M112 1010 C124 918 320 900 540 900 C760 900 956 918 968 1010" stroke="#363D39" stroke-width="2" fill="none"/>
+<rect x="150" y="958" width="780" height="300" rx="64" fill="#040504"/>
+{gauge_svg(CX_L, [0, 20, 40, 60, 80, 100, 120, 140, 160, 180], "KM/H")}
+{gauge_svg(CX_R, [0, 1, 2, 3, 4, 5, 6, 7, 8], "X1000 R/MIN", red_from=0.82)}
+<path d="M-100 1880 L380 1830 L700 1830 L1180 1880 L1180 1960 L-100 1960 Z" fill="#0B0D0C"/>
+<rect x="370" y="1740" width="340" height="250" rx="70" fill="#0F1211" stroke="#222825" stroke-width="2"/>
+<circle cx="540" cy="1924" r="642" fill="none" stroke="url(#c-rim)" stroke-width="84"/>
+<circle cx="540" cy="1924" r="664" fill="none" stroke="#3A413D" stroke-width="2" opacity=".8"/>
+<circle cx="540" cy="1924" r="642" fill="none" stroke="#1F2421" stroke-width="2" stroke-dasharray="6 7"/>
+</svg>
+{needle("n-spd", CX_L, -135)}{needle("n-rpm", CX_R, -135)}
+{HYB}
+<div id="n-hyb" class="ndl" style="left:{CX_R - 3}px;top:{CY - 104}px;transform:rotate(-30deg);opacity:0"></div>
+{''.join(clamp(c) for c in CLAMPS)}
+<div id="c-ring" style="position:absolute;left:{CLAMPS['engine'][0] - 26}px;top:{CLAMPS['engine'][1] - 26}px;width:52px;height:52px;border-radius:10px;border:2.5px solid {AMBER};opacity:0"></div>
+<div id="c-tft" style="position:absolute;left:426px;top:1008px;width:228px;height:206px;border-radius:14px;background:linear-gradient(180deg,#0B0F0D,#060807);border:1.5px solid #1C221F;overflow:hidden">{TFT}</div>
+<div id="c-scan" style="position:absolute;left:150px;top:958px;width:6px;height:300px;background:{MINT};box-shadow:0 0 24px 6px rgba(0,168,107,.6);opacity:0"></div>
+{PHONE_HTML}
+</div>
+<div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.035) 42%,rgba(255,255,255,0) 52%)"></div>"""
+car_css = f""".lamp{{position:absolute;color:{LOFF}}}
+.lamp svg{{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px currentColor)}}
+.ndl{{position:absolute;width:6px;height:104px;border-radius:3px;background:linear-gradient(0deg,{NEEDLE} 0%,#FFB49A 100%);box-shadow:0 0 10px rgba(255,106,61,.55);transform-origin:50% 100%}}
+.hub{{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3A403C,#0E110F);border:1.5px solid #2A302C}}
+.tftp{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}}
+.tsm{{font-size:13px;font-weight:600;letter-spacing:.12em;color:#7E8883}}
+.tt{{font-weight:800;font-size:26px;line-height:1.08;letter-spacing:.01em;margin-top:10px}}
+.ti{{width:64px;height:64px}} .ti svg{{width:100%;height:100%;filter:drop-shadow(0 0 6px currentColor)}}
+.tnum{{width:46px;height:46px;border-radius:6px;background:{MINT};color:#051B10;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center}}
+.segs{{display:flex;align-items:center;gap:4px;margin-top:14px}} .segs span{{font-size:14px;font-weight:700;margin:0 4px}}
+.segs i{{width:14px;height:12px;border-radius:2px;background:#1A201D}}
+.bar{{width:150px;height:6px;border-radius:3px;background:#1A201D;margin-top:16px;overflow:hidden}} .bar i{{display:block;width:100%;height:100%;background:{MINT};transform-origin:0 50%;transform:scaleX(0)}}
+"""
+
+# ---------------------------------------------------------------- what the car does, scene by scene (global times)
+CJ = []
+def J(s): CJ.append(s)
+def tft_to(new, t, old=None):
+    if old: J(f'HIDE("#{old}", {t:.3f}, 0.18);')
+    J(f'SHOW("#{new}", {t + 0.12:.3f}, 0.25);')
+def lamps(codes, col, t, d=0.1, st=0.0):
+    for i, c in enumerate(codes):
+        J(f'ON("#cl-{c}", "{col if col else CCOL[c]}", {t + st * i:.3f}, {d});')
+def off(codes, t, st=0.0):
+    for i, c in enumerate(codes): J(f'OFF("#cl-{c}", {t + st * i:.3f});')
+def needle_to(id_, frac, t, d=0.8, ease="power2.inOut"):
+    J(f'tl.to("#{id_}", {{rotation: {-135 + 270 * frac:.1f}, duration: {d}, ease: "{ease}"}}, {t:.3f});')
+ALL = list(CLAMPS)
+REDS, AMBS, INFOS = ["oil", "battery", "temp", "brake", "seatbelt", "airbag"], ["engine", "abs", "tpms"], ["highbeam", "indicators"]
+# r01: idling at the junction, engine on
+J(f'tl.set("#n-rpm", {{rotation: {-135 + 270 * 0.8 / 8:.1f}}}, 0);')
+J(f'tl.to("#n-rpm", {{rotation: {-135 + 270 * 0.85 / 8:.1f}, duration: 0.5, yoyo: true, repeat: 9, ease: "sine.inOut"}}, 0.2);')
+# r02: the dashboard answers in the same colours
+t = A("r02", 0, "same")
+lamps(["oil", "battery", "brake"], RED, t - 0.15, st=0.05); lamps(AMBS, AMBER, t + 0.2, st=0.05)
+lamps(["highbeam"], BLUE, t + 0.45); lamps(["indicators"], GREEN, t + 0.55)
+off(ALL, T("r03") - 0.05)
+# r03: the colour code
+t0, t1, t2 = A("r03", 0) - 0.15, A("r03", 1) - 0.15, A("r03", 2) - 0.15
+tft_to("t-red", t0, "t-odo"); lamps(REDS, RED, t0 + 0.1, st=0.05)
+off(REDS, t1); tft_to("t-amb", t1, "t-red"); lamps(AMBS, AMBER, t1 + 0.1, st=0.06)
+off(AMBS, t2); tft_to("t-inf", t2, "t-amb"); lamps(["highbeam"], BLUE, t2 + 0.1); lamps(["indicators"], GREEN, t2 + 0.2)
+off(INFOS, T("r04") - 0.1); J(f'HIDE("#t-inf", {T("r04") - 0.1:.3f}, 0.15);')
+# r04: switched off, then the start-up check
+J(f'tl.to("#n-rpm", {{rotation: -135, duration: 0.4}}, {T("r04") - 0.1:.3f});')
+J(f'tl.to(["#n-spd", "#n-rpm"], {{opacity: 0.25, duration: 0.3}}, {T("r04"):.3f});')
+ts = A("r04", 0, "almost")
+J(f'tl.to(["#n-spd", "#n-rpm"], {{opacity: 1, duration: 0.2}}, {ts - 0.1:.3f});')
+lamps(ALL, None, ts, d=0.05, st=0.02)
+tft_to("t-chk", ts - 0.05)
+J(f'tl.to("#t-chkb", {{scaleX: 1, duration: {A("r04", 2, "go") - ts:.3f}, ease: "none"}}, {ts:.3f});')
+J(f'tl.to(["#n-spd", "#n-rpm"], {{rotation: 135, duration: 0.7, ease: "power2.inOut", yoyo: true, repeat: 1}}, {ts + 0.05:.3f});')
+J(f'tl.fromTo("#c-scan", {{opacity: 0, x: 0}}, {{opacity: 1, x: 774, duration: 0.95, ease: "power1.inOut"}}, {A("r04", 1):.3f});')
+J(f'tl.to("#c-scan", {{opacity: 0, duration: 0.2}}, {A("r04", 1) + 1.0:.3f});')
+tg = A("r04", 2, "go")
+off([c for c in ["temp", "seatbelt", "abs", "oil", "highbeam", "airbag", "tpms", "battery", "indicators", "brake"]], tg, st=0.08)
+needle_to("n-rpm", 0.8 / 8, tg, 0.6, "back.out(2)")
+tft_to("t-eng", A("r04", 3) - 0.2, "t-chk")
+J(f'tl.fromTo("#c-ring", {{opacity: 0, scale: 1.4}}, {{opacity: 1, scale: 1, duration: 0.4, ease: "power2.out"}}, {A("r04", 3, "stays") - 0.1:.3f});')
+J(f'tl.to("#c-ring", {{scale: 1.15, duration: 0.35, yoyo: true, repeat: 5, ease: "sine.inOut"}}, {A("r04", 3, "stays") + 0.35:.3f});')
+J(f'HIDE("#c-ring", {T("r05") - 0.2:.3f}, 0.2);')
+# r05: a hybrid, ready and silent
+off(["engine"], T("r05") - 0.1); J(f'HIDE("#t-eng", {T("r05") - 0.1:.3f}, 0.15);')
+J(f'HIDE(["#n-rpm"], {T("r05"):.3f}, 0.2); SHOW(["#c-hyb", "#n-hyb"], {T("r05") + 0.1:.3f}, 0.4);')
+J(f'tl.to("#n-hyb", {{rotation: -8, duration: 1.2, yoyo: true, repeat: 3, ease: "sine.inOut"}}, {T("r05") + 0.6:.3f});')
+tft_to("t-rdy", A("r05", 1, "READY") - 0.15)
+J(f'tl.fromTo("#t-rdy .ti", {{scale: 0.8}}, {{scale: 1, duration: 0.6, ease: "back.out(2.4)"}}, {A("r05", 1, "READY") - 0.05:.3f});')
+J(f'HIDE(["#c-hyb", "#n-hyb", "#t-rdy"], {T("r06") - 0.15:.3f}, 0.2); SHOW("#n-rpm", {T("r06"):.3f}, 0.3);')
+# r06: a cold morning in the hills, driving gently
+needle_to("n-rpm", 1.6 / 8, T("r06") + 0.1, 0.8); needle_to("n-spd", 30 / 180, T("r06") + 0.1, 1.2)
+J(f'tl.to("#n-spd", {{rotation: {-135 + 270 * 34 / 180:.1f}, duration: 1.4, yoyo: true, repeat: 3, ease: "sine.inOut"}}, {T("r06") + 1.3:.3f});')
+tb = A("r06", 0, "blue")
+lamps(["temp"], BLUE, tb - 0.05); tft_to("t-cold", tb - 0.1)
+J(f'tl.to("#tc-s0", {{backgroundColor: "{BLUE}", duration: 0.2}}, {tb:.3f});')
+J("".join(f'tl.to("#tc-s{i}", {{backgroundColor: "{MINT}", duration: 0.2}}, {A("r06", 1) + 0.5 * i:.3f});' for i in range(1, 5)))
+J(f'tl.to("#tc-s0", {{backgroundColor: "{MINT}", duration: 0.3}}, {end("r06", 1) + T("r06"):.3f});')
+off(["temp"], T("r06", end("r06", 1)) + 0.05)
+J(f'HIDE("#t-cold", {T("r07") - 0.1:.3f}, 0.15);')
+# r07: overheating in traffic on the climb
+needle_to("n-spd", 8 / 180, T("r07"), 1.0); needle_to("n-rpm", 1.1 / 8, T("r07"), 1.0)
+J(f'SHOW("#t-hot", {T("r07") + 0.1:.3f}, 0.3);')
+J("".join(f'tl.to("#th-s{i}", {{backgroundColor: "{MINT if i < 4 else AMBER if i < 6 else RED}", duration: 0.15}}, {T("r07") + 0.1 + (0 if i < 4 else (A("r07", 0) - T("r07") - 0.1) + 0.35 * (i - 4)):.3f});' for i in range(8)))
+lamps(["temp"], RED, A("r07", 0, "red") - 0.05)
+J(f'tl.to("#cl-temp", {{scale: 1.25, duration: 0.25, yoyo: true, repeat: 3}}, {A("r07", 0, "red"):.3f});')
+tft_to("t-st1", A("r07", 1, "Pull") - 0.2, "t-hot")
+tft_to("t-st2", A("r07", 1, "switch") - 0.2, "t-st1")
+tft_to("t-st3", A("r07", 1, "never") - 0.2, "t-st2")
+J(f'HIDE("#t-st3", {T("r08") - 0.1:.3f}, 0.15);'); off(["temp"], T("r08") - 0.1)
+# r08: at the petrol shed, the amber engine light
+needle_to("n-spd", 0, T("r08"), 0.8); needle_to("n-rpm", 0.8 / 8, T("r08"), 0.8)
+J(f'SHOW("#t-odo", {T("r08") + 0.1:.3f}, 0.3);')
+ta = A("r08", 0, "amber")
+lamps(["engine"], AMBER, ta - 0.05)
+J(f'tl.fromTo("#cl-engine", {{scale: 1.5}}, {{scale: 1, duration: 0.5, ease: "back.out(2)"}}, {ta - 0.05:.3f});')
+tft_to("t-ce", ta - 0.1, "t-odo")
+tft_to("t-dp", A("r08", 1) - 0.1, "t-ce")
+tft_to("t-bk", A("r08", 2, "Book") - 0.15, "t-dp")
+tft_to("t-ask", A("r08", 2, "ask") - 0.15, "t-bk")
+# r09: a reconditioned car from Japan
+tft_to("t-jp", A("r09", 0, "screens") - 0.3, "t-ask")
+tc = A("r09", 1, "colours")
+lamps(["oil", "battery", "brake"], RED, tc - 0.1, st=0.04); off(["oil", "battery", "brake"], tc + 0.7)
+lamps(["highbeam"], BLUE, tc + 0.6); lamps(["indicators"], GREEN, tc + 0.6); off(INFOS, tc + 1.4)
+# r10: the owner's manual
+tft_to("t-man", T("r10") + 0.2, "t-jp")
+# r11: the phone in its holder
+J(f'tl.fromTo("#ph", {{opacity: 0, y: 120}}, {{opacity: 1, y: 0, duration: 0.7, ease: "power3.out"}}, {T("r11") - 0.1:.3f});')
+J(f'tl.fromTo("#ph [id^=ph-t]", {{opacity: 0, scale: 0.8}}, {{opacity: 1, scale: 1, duration: 0.3, stagger: 0.04, ease: "back.out(2)"}}, {T("r11") + 0.5:.3f});')
+J(f'tl.fromTo("#ph-sel", {{opacity: 0, scale: 1.3}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "power2.out"}}, {A("r11", 0, "MotorPal") - 0.2:.3f});')
+
+CAR_END = T("r12") + 1.2
+car_js = cam_js("#car-cam", 0.0, CAR_END) + "\n".join(CJ)
+open(f"{P}/compositions/car.html", "w").write(comp("car", car_html, car_js, car_css))
+
+# ---------------------------------------------------------------- the worlds
+for wid, spec in WORLDS.items():
+    s0, s1, art, js = spec[0], spec[1], spec[2], spec[3]
+    c0, c1 = T(s0), T(s1) + dur(s1)
+    html = f'<div id="{wid}-cam" class="cam">{art}</div>'
+    open(f"{P}/compositions/{wid}.html", "w").write(comp(wid, html, cam_js(f"#{wid}-cam", c0, c1) + js))
+
+# ---------------------------------------------------------------- opening title (the hook)
+title_html = f"""<div id="tt1" style="position:absolute;left:90px;top:300px;font-size:92px;font-weight:800;letter-spacing:-.035em;line-height:1">The junction code</div>
+<div id="tt2" style="position:absolute;left:94px;top:410px;font-size:32px;font-weight:500;color:{SOFT};letter-spacing:-.005em">Dashboard lights, for Sri Lankan roads</div>"""
+title_js = """tl.fromTo("#tt1", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.8, ease: "expo.out"}, 0.15);
+tl.fromTo("#tt2", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.8, ease: "expo.out"}, 0.45);
+tl.to(["#tt1", "#tt2"], {opacity: 0, y: -12, duration: 0.5, ease: "power2.in"}, 3.3);"""
+open(f"{P}/compositions/title.html", "w").write(comp("title", title_html, title_js, "#tt1,#tt2{text-shadow:0 2px 18px rgba(0,0,0,.6)}"))
+
+# ---------------------------------------------------------------- end card: the logo, then the tagline
 SEG = re.findall(r'<path id="segment-[^"]+" d="([^"]+)"', open(f"{P}/assets/logo/motorpal-logo-dark.svg").read())
-segs = "".join(f'<path class="seg" d="{dd}" fill="{MINT}"/>' for dd in SEG)
-t_tag = at(sid, 0)
-t_name = t_tag - 0.95
+segs = "".join(f'<path d="{dd}" fill="{MINT}"/>' for dd in SEG)
+t_tag = at("r12", 0); t_name = t_tag - 0.95; T0 = t_name - 1.6
 TW = ["Know", "your", "vehicle", "better."]
-tag_spans = "".join(f'<span id="r12-w{i}" style="display:inline-block;margin-right:{0 if i == 3 else 16}px;{"color:" + BRIGHT if i == 3 else ""}">{w}</span>' for i, w in enumerate(TW))
-html = f"""<div style="position:absolute;inset:-600px;background:{OBS}"></div>
-<div id="r12-logo" style="position:absolute;left:90px;top:700px;width:900px;height:265px">
+tag_spans = "".join(f'<span id="e-w{i}" style="display:inline-block;margin-right:{0 if i == 3 else 16}px;{"color:" + BRIGHT if i == 3 else ""}">{w}</span>' for i, w in enumerate(TW))
+end_html = f"""<div id="e-bg" style="position:absolute;inset:0;background:{OBS};opacity:0"></div>
+<div id="e-logo" style="position:absolute;left:90px;top:700px;width:900px;height:265px">
 <svg viewBox="0 0 1360 400" width="900" height="265" style="overflow:visible">
-<defs><clipPath id="r12-clip"><rect id="r12-cr" x="380" y="0" width="0" height="400"/></clipPath></defs>
+<defs><clipPath id="e-clip"><rect id="e-cr" x="380" y="0" width="0" height="400"/></clipPath></defs>
 <g transform="translate(40 40) scale(0.625)">
-<mask id="r12-m" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="520"><path id="r12-wedge" d="M256 282 Z" fill="#fff"/></mask>
-<g mask="url(#r12-m)">{segs}</g>
-<path id="r12-needle" d="M256 282 L172 345" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none" opacity="0"/>
-<circle id="r12-hub" cx="256" cy="282" r="0" fill="#FFFFFF"/>
-</g>
-<g clip-path="url(#r12-clip)"><text x="410" y="262" font-family="Plus Jakarta Sans" font-weight="700" font-size="190" letter-spacing="-7.6"><tspan fill="#FFFFFF">Motor</tspan><tspan fill="{MINT}">Pal</tspan></text></g>
+<mask id="e-m" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="520"><path id="e-wedge" d="M256 282 Z" fill="#fff"/></mask>
+<g mask="url(#e-m)">{segs}</g>
+<path id="e-needle" d="M256 282 L172 345" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none" opacity="0"/>
+<circle id="e-hub" cx="256" cy="282" r="0" fill="#FFFFFF"/></g>
+<g clip-path="url(#e-clip)"><text x="410" y="262" font-family="Plus Jakarta Sans" font-weight="700" font-size="190" letter-spacing="-7.6"><tspan fill="#FFFFFF">Motor</tspan><tspan fill="{MINT}">Pal</tspan></text></g>
 </svg></div>
 <svg viewBox="0 0 900 80" width="900" height="80" style="position:absolute;left:90px;top:960px;overflow:visible">
-<path id="r12-pl" d="M0 40 H380 L404 40 L420 8 L442 72 L462 22 L478 40 H900" fill="none" stroke="{MINT}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>
-</svg>
-<div id="r12-tag" style="position:absolute;left:0;width:{W}px;top:1064px;text-align:center;font-weight:700;font-size:68px;letter-spacing:-.02em;white-space:nowrap">{tag_spans}</div>
-<div id="r12-cta" class="mono" style="position:absolute;left:0;width:{W}px;top:1180px;text-align:center;font-size:28px;font-weight:600;letter-spacing:.12em;color:{GREY}">DASHBOARD LIGHTS GUIDE · IN THE APP</div>"""
-LOGO_JS = r"""
+<path id="e-pl" d="M0 40 H380 L404 40 L420 8 L442 72 L462 22 L478 40 H900" fill="none" stroke="{MINT}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
+<div id="e-tag" style="position:absolute;left:0;width:{W}px;top:1064px;text-align:center;font-weight:700;font-size:68px;letter-spacing:-.02em;white-space:nowrap">{tag_spans}</div>"""
+end_js = r"""
 const DC = [256, 282], DR = 200, NL = Math.hypot(96, 50), NEND = Math.atan2(-50, 96) * 180 / Math.PI + 360;
 function wedge(a) {
   const r = Math.PI / 180, x0 = DC[0] + DR * Math.cos(135 * r), y0 = DC[1] + DR * Math.sin(135 * r);
   const x1 = DC[0] + DR * Math.cos(a * r), y1 = DC[1] + DR * Math.sin(a * r);
   return a <= 135.01 ? "M256 282 Z" : `M256 282 L${x0.toFixed(2)} ${y0.toFixed(2)} A${DR} ${DR} 0 ${a - 135 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
 }
-function needle(a) {
-  const r = a * Math.PI / 180;
-  return `M256 282 L${(256 + NL * Math.cos(r)).toFixed(2)} ${(282 + NL * Math.sin(r)).toFixed(2)}`;
-}
+function needle(a) { const r = a * Math.PI / 180; return `M256 282 L${(256 + NL * Math.cos(r)).toFixed(2)} ${(282 + NL * Math.sin(r)).toFixed(2)}`; }
 const sw = {a: 135}, nd = {a: 135};
-"""
-T0 = t_name - 1.6
-js = LOGO_JS + f"""tl.to(sw, {{a: 406, duration: 1.1, ease: "power2.inOut", onUpdate: () => document.querySelector("#r12-wedge").setAttribute("d", wedge(sw.a))}}, {T0:.3f});
-tl.to("#r12-hub", {{attr: {{r: 30}}, duration: 0.45, ease: "back.out(2.4)"}}, {T0 + 0.45:.3f});
-tl.to("#r12-needle", {{opacity: 1, duration: 0.2}}, {T0 + 0.55:.3f});
-tl.fromTo(nd, {{a: 135}}, {{a: NEND, duration: 1.3, ease: "back.out(1.4)", immediateRender: true, onUpdate: () => document.querySelector("#r12-needle").setAttribute("d", needle(nd.a))}}, {T0 + 0.55:.3f});
-tl.to("#r12-cr", {{attr: {{width: 1000}}, duration: 1.1, ease: "expo.out"}}, {t_name - 0.25:.3f});
-tl.to("#r12-logo", {{y: -40, duration: 1.3, ease: "power3.inOut"}}, {t_name + 0.5:.3f});
-tl.to("#r12-pl", {{strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut"}}, {t_name + 0.7:.3f});
-""" + "".join(f'tl.fromTo("#r12-w{i}", {{opacity: 0, y: 22}}, {{opacity: 1, y: 0, duration: 0.6, ease: "expo.out"}}, {w:.3f});\n'
-              for i, w in enumerate([t_tag + 0.0, t_tag + 0.22, t_tag + 0.45, t_tag + 0.82])) + \
-    f'UP("#r12-cta", {t_tag + 1.9:.3f}, 0.6, 16);\n'
-OV[sid] = scene(sid, html, js, ending=False)
+tl.to("#e-bg", {opacity: 1, duration: 0.6, ease: "power2.inOut"}, 0);
+""" + f"""tl.to(sw, {{a: 406, duration: 1.1, ease: "power2.inOut", onUpdate: () => document.querySelector("#e-wedge").setAttribute("d", wedge(sw.a))}}, {T0:.3f});
+tl.to("#e-hub", {{attr: {{r: 30}}, duration: 0.45, ease: "back.out(2.4)"}}, {T0 + 0.45:.3f});
+tl.to("#e-needle", {{opacity: 1, duration: 0.2}}, {T0 + 0.55:.3f});
+tl.fromTo(nd, {{a: 135}}, {{a: NEND, duration: 1.3, ease: "back.out(1.4)", immediateRender: true, onUpdate: () => document.querySelector("#e-needle").setAttribute("d", needle(nd.a))}}, {T0 + 0.55:.3f});
+tl.to("#e-cr", {{attr: {{width: 1000}}, duration: 1.1, ease: "expo.out"}}, {t_name - 0.25:.3f});
+tl.to("#e-logo", {{y: -40, duration: 1.3, ease: "power3.inOut"}}, {t_name + 0.5:.3f});
+tl.to("#e-pl", {{strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut"}}, {t_name + 0.7:.3f});
+""" + "".join(f'tl.fromTo("#e-w{i}", {{opacity: 0, y: 22}}, {{opacity: 1, y: 0, duration: 0.6, ease: "expo.out"}}, {w:.3f});\n' for i, w in enumerate([t_tag, t_tag + 0.22, t_tag + 0.45, t_tag + 0.82]))
+open(f"{P}/compositions/endcard.html", "w").write(comp("endcard", end_html, end_js))
 
-os.makedirs(f"{P}/compositions", exist_ok=True)
-for k, h in OV.items():
-    open(f"{P}/compositions/{k}.html", "w").write(h)
-
-# ================================================================ captions: big, word by word, inside the Reels safe area
+# ---------------------------------------------------------------- captions: plain subtitles, a phrase at a time
 groups = []
 for sid, si, a, b, w in WORDS:
-    if sid == "r12": continue   # the tagline is on screen already
+    if sid == "r12": continue
     g = groups[-1] if groups else None
     txt = " ".join(x[4] for x in g["w"]) if g else ""
-    if not g or g["key"] != (sid, si) or len(g["w"]) >= 4 or len(txt) + len(w) > 22 or re.search(r"[,:.?]$", g["w"][-1][4]):
+    if not g or g["key"] != (sid, si) or len(txt) + len(w) > 30 or re.search(r"[,:.?]$", g["w"][-1][4]):
         groups.append({"key": (sid, si), "w": []}); g = groups[-1]
     g["w"].append((sid, si, a, b, w))
 cap_html, cap_js = "", ""
 for gi, g in enumerate(groups):
     a0, b1 = g["w"][0][2], g["w"][-1][3]
     nxt = groups[gi + 1]["w"][0][2] if gi + 1 < len(groups) else b1 + 1
-    out_t = min(b1 + 0.35, nxt - 0.16)
-    spans = " ".join(f'<span id="cw{gi}_{k}">{w[4]}</span>' for k, w in enumerate(g["w"]))
-    cap_html += f'<div id="cg{gi}" class="cg"><span class="bx">{spans}</span></div>\n'
-    cap_js += f'tl.fromTo("#cg{gi}", {{opacity: 0, y: 14, scale: 0.96}}, {{opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power2.out"}}, {max(a0 - 0.06, 0):.3f});\n'
-    cap_js += f'tl.to("#cg{gi}", {{opacity: 0, duration: 0.08}}, {out_t:.3f});\n'
-    for k, w in enumerate(g["w"]):
-        cap_js += f'tl.to("#cw{gi}_{k}", {{color: "{BRIGHT}", duration: 0.05}}, {w[2]:.3f}); tl.to("#cw{gi}_{k}", {{color: "{WHITE}", duration: 0.1}}, {w[3]:.3f});\n'
+    out_t = min(b1 + 0.4, nxt - 0.22)
+    top = 1170 if g["key"][0] == "r11" else 846
+    cap_html += f'<div id="cg{gi}" class="cg" style="top:{top}px">{" ".join(w[4] for w in g["w"])}</div>\n'
+    cap_js += f'tl.fromTo("#cg{gi}", {{opacity: 0}}, {{opacity: 1, duration: 0.12, ease: "none"}}, {max(a0 - 0.05, 0):.3f}); tl.to("#cg{gi}", {{opacity: 0, duration: 0.1, ease: "none"}}, {out_t:.3f});\n'
 open(f"{P}/compositions/captions.html", "w").write(f"""<template>
 <style>{FONTS}
 #root{{position:absolute;inset:0;width:{W}px;height:{H}px}}
-.cg{{position:absolute;left:90px;width:900px;top:1112px;text-align:center;opacity:0}}
-.bx{{display:inline;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:58px;line-height:1.24;letter-spacing:-.015em;color:rgba(255,255,255,.62);
-  background:rgba(10,10,10,.78);padding:4px 20px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+.cg{{position:absolute;left:90px;width:900px;text-align:center;opacity:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:46px;
+  line-height:1.2;letter-spacing:-.01em;color:#FFFFFF;text-shadow:0 2px 4px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.75)}}
 </style>
 <div id="root" data-composition-id="captions" data-width="{W}" data-height="{H}">
 {cap_html}</div>
@@ -653,9 +689,13 @@ window.__timelines["captions"] = tl;
 </template>
 """)
 
-# ================================================================ index
-hosts = "".join(f'<div id="{k}" data-composition-id="{k}" data-composition-src="compositions/{k}.html" data-start="{SCHED[k]["start"]}" data-duration="{SCHED[k]["dur"]}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index:1"></div>\n' for k in OV)
-cap_host = (f'<div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{TOTAL}" data-track-index="2" data-track-kind="captions" data-width="{W}" data-height="{H}" style="z-index:7"></div>\n' if CAPTIONS else "")
+# ---------------------------------------------------------------- index
+def host(cid, start, d, track, z, kind="graphics"):
+    return (f'<div id="{cid}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{start:.4f}" '
+            f'data-duration="{d:.4f}" data-track-index="{track}" data-track-kind="{kind}" data-width="{W}" data-height="{H}" style="z-index:{z}"></div>\n')
+hosts = "".join(host(wid, T(sp[0]), T(sp[1]) + dur(sp[1]) - T(sp[0]), 1, 1) for wid, sp in WORLDS.items())
+hosts += host("car", 0, CAR_END, 2, 3) + host("title", 0, 4.0, 3, 4) + host("endcard", T("r12"), dur("r12"), 3, 6)
+hosts += host("captions", 0, TOTAL, 4, 7, "captions") if CAPTIONS else ""
 open(f"{P}/index.html", "w").write(f"""<!doctype html>
 <html lang="en" data-composition-variables='[]'>
 <head>
@@ -666,25 +706,21 @@ open(f"{P}/index.html", "w").write(f"""<!doctype html>
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:{OBS}}}
-#bg{{position:absolute;inset:0;background-color:{OBS};
-  background-image:linear-gradient(#111312 1px,transparent 1px),linear-gradient(90deg,#111312 1px,transparent 1px);
-  background-size:48px 48px;background-position:-1px -1px;z-index:0}}
-#vig{{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(10,10,10,0) 55%,rgba(10,10,10,.7) 100%)}}
-#grain{{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>");background-size:320px 320px}}
+#vig{{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,.55) 100%)}}
+#grain{{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>");background-size:320px 320px}}
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
-<div id="bg" data-layout-ignore></div>
-{hosts}{cap_host}<div id="vig" data-layout-ignore></div>
+{hosts}<div id="vig" data-layout-ignore></div>
+<div id="grain" data-layout-ignore></div>
 <script>
 window.__timelines = window.__timelines || {{}};
 window.__timelines["main"] = gsap.timeline({{ paused: true }});
 </script>
-<div id="grain" data-layout-ignore></div>
 <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="{TOTAL}" data-track-index="5" data-volume="1"></audio>
 </div>
 </body>
 </html>
 """)
-print("built", len(OV), "scenes,", len(groups), "caption groups, total", TOTAL)
+print("built: worlds", list(WORLDS), "car, title, endcard,", len(groups), "caption groups; total", TOTAL)
