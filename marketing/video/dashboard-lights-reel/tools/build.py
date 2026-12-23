@@ -7,13 +7,14 @@ from timing import TOTAL, FPS, S, L, E, P, shots, BEEP, CHAPTERS, OPENERS
 R, A, G, K = "#8E150E", "#944900", "#00623B", "#1F1B18"
 SHOT = {n: (a, b) for n, _, a, b in shots()}
 if "plate" in sys.argv:
-    D = os.environ.get("PLATES", "/tmp/claude-0/s/491817284118/scratchpad/plates"); lst = f"{D}/list.txt"; n = 0
+    D = os.environ.get("PLATES", "/tmp/claude-0/s/491817284118/scratchpad/plates"); n = 0
     from transitions import bake; TX = bake(D)
-    with open(lst, "w") as f:
+    import shutil; seq = f"{D}/_seq"; shutil.rmtree(seq, ignore_errors=True); os.makedirs(seq)   # numbered pictures at a fixed rate: a concat list doubles and skips frames
+    if True:
         for s, _, a, b in shots():
-            for q in sorted(os.listdir(f"{D}/{s}")): assert int(q[:5]) == n, (s, q, n); f.write(f"file '{TX.get(n, f'{D}/{s}/{q}')}'\nduration {1/FPS:.8f}\n"); n += 1
+            for q in sorted(os.listdir(f"{D}/{s}")): assert int(q[:5]) == n, (s, q, n); os.symlink(TX.get(n, f"{D}/{s}/{q}"), f"{seq}/{n:05d}.jpg"); n += 1
     assert n == round(TOTAL * FPS), (n, TOTAL * FPS)
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-vf", f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.35,noise=alls=2:allf=t,fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "13", "-g", "12", "-r", str(FPS), f"{P}/assets/plate.mp4"], check=True)
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{seq}/%05d.jpg", "-vf", f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.35,noise=alls=2:allf=t,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "13", "-g", "12", "-r", str(FPS), f"{P}/assets/plate.mp4"], check=True)
 # (from, to, thin line, bold line, colour, small print)
 sh = lambda n: SHOT[n]
 C = [(L("hook", 0) - .1, sh("hook")[1], "YOUR DASHBOARD", "LIGHTS UP.", K), (L("hook", 1), sh("hook2")[1], "", "YOU PANIC.", K), (L("hook", 2), sh("hook3")[1] - .7, "DO YOU KNOW", "WHAT TO DO?", K),
@@ -59,12 +60,19 @@ j(f'tl.fromTo("#red",{{opacity:.12}},{{opacity:1,duration:{H1-H0-.02:.3f},ease:"
 # black and silence after the beep, then the road fades up; every chapter after that opens out of a soft fade
 j(f'tl.set("#dip",{{opacity:1}},{H1:.3f});tl.to("#dip",{{opacity:0,duration:1.0,ease:"power1.inOut"}},{H1+.42:.3f});')
 for c in CHAPTERS: j(f'tl.fromTo("#dip",{{opacity:0}},{{opacity:1,duration:.3,ease:"power1.in",immediateRender:false}},{S(c)-.3:.3f});tl.to("#dip",{{opacity:0,duration:.4,ease:"power1.out"}},{S(c)+.02:.3f});')
-for n in DARK: a, b = SHOT[n]; j(f'tl.set("#top",{{opacity:1}},{a:.3f});tl.set("#top",{{opacity:0}},{b-.002:.3f});')
+def fade(el, on):   # follows the picture: fades with a dissolve, switches at a hard cut
+    last = 0; j(f'tl.set("{el}",{{opacity:0}},0);')
+    for n, _, a, b in shots():
+        v = on(n)
+        if v != last:
+            w = 0 if n in HARD else .34 if n in MORPH else .24
+            j(f'tl.set("{el}",{{opacity:{v}}},{a:.3f});' if not w else f'tl.fromTo("{el}",{{opacity:{last}}},{{opacity:{v},duration:{2*w:.2f},ease:"sine.inOut",immediateRender:false}},{a-w:.3f});')
+        last = v
+from transitions import HARD, MORPH
+fade("#top", lambda n: int(n in DARK))
 RAIN = ("road1", "road2", "garage", "climb", "pull", "home")
-for n in RAIN:
-    a, b = SHOT[n]; g = .5 if n == "home" else 1
-    j(f'tl.set("#rain",{{opacity:{g}}},{a:.3f});tl.set("#rain",{{opacity:0}},{b:.3f});')
-    for k, (dy, d) in enumerate(((960, .62), (960, .9))): j(f'tl.fromTo("#r{k}",{{x:0,y:-960}},{{x:{-dy*.16:.0f},y:0,duration:{d},repeat:{math.ceil((b-a)/d)-1},ease:"none",immediateRender:false}},{a:.3f});')
+fade("#rain", lambda n: 0 if n not in RAIN else .5 if n == "home" else 1)
+for k, d in enumerate((.62, .9)): j(f'tl.fromTo("#r{k}",{{x:0,y:-960}},{{x:-154,y:0,duration:{d},repeat:{math.ceil(TOTAL/d)-1},ease:"none"}},0);')   # one unbroken fall, so it never restarts in view
 CH5 = CHAPTERS[:5]; e5 = S("home")
 j(f'tl.fromTo("#prog",{{opacity:0}},{{opacity:1,duration:.4}},{S("eng")+.1:.3f});tl.to("#prog",{{opacity:0,duration:.3}},{e5-.35:.3f});')
 for i, c in enumerate(CH5): j(f'tl.fromTo("#pg{i}",{{scaleX:0}},{{scaleX:1,duration:{(S(CHAPTERS[i+1]) - S(c)):.3f},ease:"none"}},{S(c):.3f});')
