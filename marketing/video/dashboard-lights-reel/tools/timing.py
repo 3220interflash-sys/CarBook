@@ -12,6 +12,7 @@ def S(s): return SCHED[s]["start"]
 def L(s, i, w=0): return round(SCHED[s]["vo"] + VO[s]["lines"][i]["words"][w], 3)
 def E(s, i): return round(SCHED[s]["vo"] + VO[s]["lines"][i]["end"], 3)
 CHAPTERS = ["eng", "batt", "brake", "temp", "oil", "home", "next", "tag"]   # each opens out of a soft fade
+OPENERS = {"d_eng", "d_batt", "d_brake", "climb", "d_oil", "home", "next", "tag"}   # the first shot of each chapter
 def BEEP(): return round(E("hook", 2) + .2, 3), S("road")               # the long warning tone: starts, stops dead
 def shots():
     """name, scene builder, start, end. Cuts land just before the word they belong to."""

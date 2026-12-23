@@ -22,3 +22,10 @@
 **Voice rules (owner, December 2026):** talk like a person explaining something to a friend, in full, grammatical sentences; nothing poetic, nothing that sounds like a list being read out. Let the reader's own pauses stand. Not rushed, but never slow for its own sake: 1 min 50 s, not 3 min.
 **Voice:** Eleven v4 Turbo, "Imogen", 4.8 Higgsfield credits (owner allowed up to 5 for this film on 23 December 2026). Recordings in `assets/vo/master/`, cut by `tools/cut_vo.py`.
 **Motion:** 30 frames a second.
+
+## Finish rules (owner, 23 December 2026: smooth, no stuck or glitchy frames, professional alignment, fonts, transitions and morphs)
+- **Headlines:** Plus Jakarta Sans, thin line 44 px, bold line 72 px, always on the same two baselines, centred. Only "LAKHS." is bigger. Words rise in reading order; each word is parked below its mask before the card shows.
+- **Progress:** five short bars above the headline, one per light, in MotorPal green.
+- **Transitions (`tools/transitions.py`):** two kinds. The lit lamp grows into the big sign of the next shot (same symbol, matched in place, size and tilt), or both pictures push in gently while one dissolves into the other. The three opening cuts are hard on purpose; chapters change through a soft fade.
+- **Camera:** one slow drift that starts each shot where the last one ended. Shake is a smooth tremble set on every frame, never random jumps.
+- No generated video clips: they would not match the set.

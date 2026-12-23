@@ -114,7 +114,7 @@ def cam(cx=0, cz=.68, zoom=1, rise=1.68, dist=20):   # looks straight ahead at (
     sc = bpy.context.scene
     if not sc.camera: c = bpy.data.cameras.new("c"); c.sensor_fit = "VERTICAL"; c.sensor_height = 36; o = bpy.data.objects.new("c", c); o.rotation_euler = (R(90), 0, 0); bpy.context.collection.objects.link(o); sc.camera = o
     o = sc.camera; o.data.lens = put(85 * zoom); loc(o, cx, -dist, cz - rise); o.data.shift_y = rise / (dist * 36 / (85 * zoom))
-def dawn(sh, t, a, b, rest, off=9): sh.at(rest + off * (1 - out(t, a - .1, a + 1.3)) + off * ss(t, b - .28, b + .1))   # sunlight opens the shot, shadow closes it
+def dawn(sh, t, a, b, rest, off=9): sh.at(rest + off * (1 - out(t, a - .1, a + 1.3)))   # sunlight opens the shot, shadow closes it
 # ------------------------------------------------------------ the dashboard
 KEYS = ["eng", "batt", "brake", "temp", "oil"]; LX = [-1.76 + .88 * i for i in range(5)]
 def dash(name, a, b):
@@ -163,7 +163,7 @@ def dash(name, a, b):
 # ------------------------------------------------------------ the five signs on their blocks
 BLK = lambda t, t0: (t - t0) % .74 < .37
 def hero_eng(name, a, b):
-    reset(); wall(); s = Sun(-55, 36); slab([(4.0, 7), (7, 7), (7, -7), (-.3, -7)], 3.92, 3.98, "amb"); corner(); la = Lamp("amb", "#A08C74", .5); flat("eng", -.1, .3, .02, 2.5, la, .42, R(14)); word("CHECK ENGINE", -1.146, -.454, -1.15, .29, rz=R(-45)); sh = Shade(s, 58)
+    reset(); wall(); s = Sun(-55, 36); slab([(4.0, 7), (7, 7), (7, -7), (-.3, -7)], 3.92, 3.98, "amb"); corner(); la = Lamp("amb", "#A08C74", .5); flat("eng", -.1, .3, .02, 2.5, la, .42, R(14)); sh = Shade(s, 58)
     fl = L("eng", 2, 3) - .1
     def f(t): la.set(1 if t < fl else (1 if BLK(t, fl) else .04)); dawn(sh, t, a, b, -5.6); cam()
     return f
@@ -179,14 +179,14 @@ def hero_temp(name, a, b):
     def f(t): x = mix(-1.15, -.5, out(t, a - .2, st)); loc(o, x=x, z=x * k + .03); la.set(1); dawn(sh, t, a, b, -11.2, 15); cam(0, .85, 1, 1.65)
     return f
 def hero_oil(name, a, b):
-    reset(); wall(); s = Sun(-50, 40); slab([(3.5, 7), (7, 7), (7, -7), (.2, -7)], 3.92, 3.98, "red"); corner(); la = Lamp("red", "#A08C74", .3); flat("oil", -.25, .15, .02, 2.3, la, .42); word("OIL PRESSURE", -1.146, -.454, -1.15, .31, rz=R(-45))
+    reset(); wall(); s = Sun(-50, 40); slab([(3.5, 7), (7, 7), (7, -7), (.2, -7)], 3.92, 3.98, "red"); corner(); la = Lamp("red", "#A08C74", .3); flat("oil", -.25, .15, .02, 2.3, la, .42);
     c = bpy.data.curves.new("d", "CURVE"); c.dimensions = "3D"; c.bevel_depth = .07; c.bevel_resolution = 8; c.use_fill_caps = True; sp = c.splines.new("POLY"); P = [(.76, -.5, .04), (.76, -.78, .05), (.75, -.88, .02), (.74, -.95, -.08)] + [(.74, -.96, -.2 - .15 * i) for i in range(20)]
     sp.points.add(len(P) - 1); [setattr(q, "co", (*p, 1)) for q, p in zip(sp.points, P)]; fin(bpy.data.objects.new("d", c), "oil"); tip = ball(.74, -.96, -.2, .12, "oil", (1, .8, 1.35)); ball(.76, -.55, .02, .16, "oil", (1, 1.2, .25)); sh = Shade(s, 58)
     def f(t):
         u = ss(t, a + .1, min(b, a + 3) + .1); z = mix(-.12, -2.75, u); n = len(P) - 1; i = 3 + max(0, (-.2 - z) / .15) if z < -.2 else 3; c.bevel_factor_end = put(min(1, max(.1, i / n))); loc(tip, z=z); la.set(1); dawn(sh, t, a, b, mix(-5.6, -3.4, u)); cam()
     return f
 def lever(name, a, b):   # the real thing, from the side: console, gaiter, steel arm, ribbed grip, push button; its lamp sits above it
-    reset(); wall(); s = Sun(-46, 42, 4.6); X, Z = 1.25, -1.25; d = L("brake", 2, 3) - .15; q = L("brake", 4, 4) - .05
+    reset(); wall(); s = Sun(-46, 42, 4.6); X, Z = 1.25, -1.25; d = L("brake", 2, 3) - .15; q = L("brake", 3, 4) - .05
     M["arm"] = mat("arm", "#C6C1B8", .35, metal=.35); box(1.05, 3.9, 1.0, 1.7, .16, 1.35, "panel", b=.05); la = Lamp("red", "#6B6157", 1.0); flat("brake", 1.05, 3.78, 1.25, 1.1, la, .08, bv=.008)
     slab([(-7, -2.05), (-1.6, -2.0), (-.2, -1.72), (2.2, -1.62), (7, -1.62), (7, -9), (-7, -9)], -1.5, 2.4, "dark", .06); box(1.0, -.1, -1.74, 1.7, 1.1, .16, "ink", b=.05); boot = ball(X + .02, -.1, -1.55, .62, "ink", (1, .8, .62))
     p = [box(0, 0, 0, 1.5, .2, .24, "arm", b=.05, org=(-.75, 0, -.12)), cyl(-2.2, 0, 0, .27, 1.7, "ink", "x", .1), cyl(-3.12, 0, 0, .13, .22, "arm", "x", .03), cyl(-1.33, 0, 0, .29, .09, "arm", "x", .02)] + [cyl(-1.62 - .16 * i, 0, 0, .285, .05, "panel", "x", .02) for i in range(8)]
