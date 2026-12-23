@@ -25,32 +25,35 @@ FEEL = {
 "tender":  (.84, -.4, 2.8, -2.0, 1.10, -1.5, "soft"),     # someone you love
 "invite":  (.96,  .9, 3.4, -.5, 1.15, -.5, "warm"),
 "alarm":   (1.06, 1.6, 3.8, -1.0, 1.25,  1.5, "bella"),   # something is wrong, now
+"urgent2": (.94,  .6, 3.2, -2.5, 1.20,  1.0, "bella"),   # flat, wide-eyed
 "breath":  (.88, -.8, 2.4, -3.0, 1.10, -1.0, "soft"),     # the stomach-drop
 "urgent":  (1.0, 1.4, 3.8,  3.5, 1.25,  1.2, "bright"),   # a question with a clock on it
 "stress":  (.74,  .6, 3.2, -3.5, 1.20,  2.2, "warm"),     # the one word that matters
 "proud":   (.88,  .2, 3.0, -1.5, 1.15,  0.5, "warm"),
 }
-LINES = {   # text, feeling, silence after
-"hook": [("Your dashboard lights up.", "alarm", .3), ("Your heart drops.", "breath", .5), ("Would you know what to do?", "urgent", .9)],
-"road": [("Picture the Kandy road. Mist. Rain. It's getting late.", "story", .5), ("And a light comes on.", "worry", .6),
-         ("You think, it's only ten more minutes to home.", "tempt", .6), ("So you keep driving.", "rueful", .8)],
-"five": [("Here are five signs you should never guess about.", "clear", .7)],
-"eng":  [("The check engine light.", "clear", .4), ("If it's steady, don't panic. Book a check soon.", "reassure", .6),
-         ("But if it's flashing, slow down,", "alert", .2), ("and get it checked straight away.", "firm", .8)],
-"batt": [("The battery light fools everyone.", "smile", .35), ("You may not need a new one.", "reassure", .35),
-         ("It just isn't being charged.", "worry", .45), ("So turn off the AC,", "clear", .25), ("and don't go home. Go to the nearest garage.", "firm", .85)],
-"brake":[("Your brakes. First, check the handbrake.", "clear", .35), ("We've all done it.", "smile", .7), ("Still on?", "ask", .5),
-         ("Then don't drive. Not even ten minutes.", "firm", .55), ("Not with your family in the car.", "tender", .95)],
-"temp": [("Now you're on the climb. Steep. Slow. Bumper to bumper.", "story", .45), ("And this one turns red.", "worry", .5), ("Your engine is overheating.", "alert", .45),
-         ("Stop. Switch off. Let it cool.", "firm", .6), ("And please, never open the radiator cap while it's hot.", "plead", .9)],
-"oil":  [("And this is the one you never ignore.", "worry", .4), ("Oil pressure.", "firm", .5), ("Ten more minutes without oil, and metal grinds on metal.", "alert", .45), ("The bearings go. The engine seizes.", "firm", .6),
-         ("Now it's not an oil top up. It's a rebuild, or a whole new engine.", "worry", .45), ("That can cost you lakhs.", "firm", .8),
-         ("Pull over, somewhere safe. Switch off.", "firm", .4), ("And call for help.", "reassure", .95)],
-"home": [("Home will still be there.", "tender", .5), ("Just get there safely.", "tender", 1.0)],
-"next": [("And there's more.", "curious", .35), ("A B S brakes.", "clear", .2), ("Air bags.", "clear", .2), ("Power steering.", "worry", .5),
-         ("Check out our next video for more signs.", "invite", .8)],
+LINES = {   # text, feeling, silence after. Plain spoken English: nothing poetic, one idea per line, and room to take it in
+"hook": [("Your dashboard lights up.", "alarm", .45), ("You panic.", "urgent2", .55), ("Do you know what to do?", "ask", 3.0)],
+"road": [("Let's say you're driving home to Kandy.", "story", .7), ("It's raining, and it's getting late.", "story", .9), ("Then, a light comes on.", "worry", 1.2),
+         ("You're only ten minutes from home, so you keep driving.", "tempt", .8), ("But is that safe? It depends on which light it is.", "clear", 1.0)],
+"five": [("So let's go through five of them, one by one.", "reassure", .9)],
+"eng":  [("The first one is the check engine light.", "clear", .8), ("If it stays on, and the car feels normal, don't panic. Just get it checked soon.", "reassure", .9),
+         ("But if it's flashing, that's more serious.", "worry", .7), ("Slow down, and get it checked straight away.", "firm", 1.1)],
+"batt": [("Next, the battery light.", "clear", .7), ("Most people think they need a new battery.", "smile", .6), ("But often, the battery is just not being charged while you drive.", "clear", .8),
+         ("And when it runs out, the car stops.", "worry", .9), ("So turn off the AC,", "firm", .3), ("and drive to the nearest garage, not home.", "firm", 1.1)],
+"brake":[("Number three is the brake warning light.", "clear", .7), ("First, check your handbrake.", "clear", .5), ("Sometimes, it's just not fully down.", "smile", .9), ("If the light goes off, that's all it was.", "reassure", 1.0),
+         ("But if it stays on,", "worry", .35), ("don't drive.", "firm", .8), ("It could mean your brakes won't stop the car in time.", "worry", 1.2)],
+"temp": [("Now you're going uphill, in slow traffic.", "story", .8), ("And then, this light turns red.", "worry", .8), ("It means your engine is overheating.", "clear", .7),
+         ("So pull over, somewhere safe. Switch off, and let it cool down.", "firm", 1.0), ("And don't open the radiator cap while it's hot. The steam can burn you badly.", "plead", 1.2)],
+"oil":  [("The last one is the most serious.", "worry", .7), ("The oil pressure light.", "firm", .8), ("Oil stops the metal parts inside your engine from rubbing together.", "clear", .8),
+         ("Without it, they grind against each other, and get very hot.", "worry", .7), ("Keep driving, and the engine can lock up completely.", "firm", 1.5),
+         ("Now it's not just an oil top up.", "clear", .5), ("You may have to rebuild the engine, or replace it.", "worry", .8), ("That can cost you lakhs.", "firm", 1.2),
+         ("So if you see this light, pull over, switch off, and call for help.", "firm", 1.3)],
+"home": [("So the next time a light comes on, don't panic, and don't guess.", "reassure", .7), ("Find out what it means, and get home safely.", "tender", .8)],
+"next": [("And there are more lights to know about.", "curious", .6), ("A B S brakes.", "clear", .35), ("Air bags.", "clear", .35), ("Power steering.", "clear", .7),
+         ("Check out our next video for more signs.", "invite", .6)],
 "tag":  [("MotorPal.", "proud", .75), ("Know your vehicle", "proud", .62), ("better.", "stress", .4)],
 }
+COMMA, STOP = .30, .62   # how long the voice rests at a comma and at a full stop inside a line
 SAY = {"That can cost you lakhs.": "That can cost you lahks.", "better.": "Better!"}   # spelled the way it should sound
 ORDER = list(LINES)
 SR = 44100
@@ -65,7 +68,7 @@ def trim(x, sr):
 def res(x, a, b): return np.interp(np.arange(int(len(x) * b / a)) * a / b, np.arange(len(x)), x)
 import sherpa_onnx as so
 A = os.environ.get("ASR_DIR", "/tmp/claude-0/s/491817284118/scratchpad/tts/sherpa-onnx-zipformer-small-en-2023-06-26") + "/"
-rec = so.OfflineRecognizer.from_transducer(*[A + f"{n}-epoch-99-avg-1.onnx" for n in ("encoder", "decoder", "joiner")], tokens=A + "tokens.txt", num_threads=4)
+rec = so.OfflineRecognizer.from_transducer(*[A + f"{n}-epoch-99-avg-1.onnx" for n in ("encoder", "decoder", "joiner")], tokens=A + "tokens.txt", num_threads=1)
 def words(x, sr):
     st = rec.create_stream(); st.accept_waveform(16000, np.concatenate([np.zeros(4800), res(x, sr, 16000), np.zeros(4800)]).astype(np.float32)); rec.decode_stream(st)
     out = []
@@ -82,13 +85,33 @@ def measure(x, sr):
     f = parselmouth.Sound(x.astype(float), sr).to_pitch(.01, 90, 420).selected_array["frequency"]; f = 12 * np.log2(f[f > 0] / BASE)
     if len(f) < 8: return 9, 9, 9
     m = float(np.median(f)); return m, float(np.std(f)), float(np.mean(f[-max(4, len(f) // 5):]) - m)
+def breaks(text, x, sr, heard):   # where the voice rests at each comma: (start, end) of the quiet stretch, in samples
+    ws = text.split(); sm = difflib.SequenceMatcher(a=[norm(w) for w in ws], b=[norm(h[0]) for h in heard]); tm = {b.a + i: heard[b.b + i][1] for b in sm.get_matching_blocks() for i in range(b.size)}
+    h = int(.01 * sr); e = np.array([np.sqrt(np.mean(x[i:i + h] ** 2)) for i in range(0, len(x) - h, h)]); q = e < max(.012, .13 * np.percentile(e, 80)); runs, s0 = [], None
+    for i, v in enumerate(list(q) + [False]):
+        if v and s0 is None: s0 = i
+        elif not v and s0 is not None:
+            if i - s0 >= 4: runs.append((s0 * h, i * h))
+            s0 = None
+    out = []
+    for i, w in enumerate(ws[:-1]):
+        if w[-1] != "," or i + 1 not in tm: continue
+        c = [r for r in runs if abs(r[1] / sr - tm[i + 1]) < .3 and r not in out]
+        if c: out.append(max(c, key=lambda r: (r[1] - r[0]) - abs(r[1] / sr - tm[i + 1]) * sr * .3))
+    return out
+def rest(text, x, sr):   # opens every comma up to a proper breath
+    for a, b in sorted(breaks(text, x, sr, words(x, sr)), reverse=True):
+        need = int(COMMA * sr) - (b - a)
+        if need > 0:
+            m = (a + b) // 2; n = min(m - a, b - m, int(.01 * sr)); y0, y1 = x[:m].copy(), x[m:].copy(); y0[-n:] *= np.linspace(1, 0, n); y1[:n] *= np.linspace(0, 1, n); x = np.concatenate([y0, np.zeros(need), y1])
+    return x
 def casting(text, feel):
     sp, h, live, end, rng, g, c = FEEL[feel]; best = None; ws = [norm(w) for w in text.split()]
     for col in dict.fromkeys((c, "bella")):
-        for off in (-8, 0, 25, 60, 110, 180):
-            x, sr = k.create(SAY.get(text, text), voice=voice(col, off), speed=sp * 1.04, lang="en-us"); m = measure(x, sr); heard = words(x, sr)
+        for off in (-8, 0, 40, 110):
+            x, sr = k.create(SAY.get(text, text), voice=voice(col, off), speed=sp, lang="en-us"); m = measure(x, sr); heard = words(x, sr)
             ok = difflib.SequenceMatcher(a=ws, b=[norm(q[0]) for q in heard]).ratio(); sps = len(x) / sr
-            cost = .5 * abs(m[0] - h) + .9 * abs(m[1] - live) + .45 * abs(m[2] - end) + 12 * (1 - ok) + (.5 if col != c else 0)
+            cost = .5 * abs(m[0] - h) + .9 * abs(m[1] - live) + .45 * abs(m[2] - end) + 12 * (1 - ok) + (.5 if col != c else 0) + .8 * (sum(w[-1] == "," for w in text.split()) - len(breaks(text, x, sr, heard)))
             if best is None or cost < best[0]: best = (cost, x, sr, m, col, off)
     _, x, sr, m, col, off = best; print(f"  {feel:9s} {col:6s} {off:4d}  height {m[0]:+.1f} lively {m[1]:.1f} end {m[2]:+.1f} | {text}", flush=True)
     return act(x, sr, rng, float(np.clip(h + .5 - m[0], -1.7, 1.2)), float(np.clip((end - m[2]) * .6, -1.6, 3.2))), sr, sp, g
@@ -99,9 +122,13 @@ T = {}
 for sid, lines in LINES.items():
     t, buf, info = 0.0, [], []
     for text, feel, gap in lines:
-        gap *= .88
-        x, sr, sp, g = casting(text, feel); x = trim(x, sr)
-        heard = words(x, sr); ws = text.split(); d = len(x) / sr
+        bits, heard, o = [], [], 0.0
+        for q_ in re.findall(r"[^.?!]+[.?!]*", text):
+            q_ = q_.strip(); x, sr, sp, g = casting(q_, feel); x = trim(x, sr); n_ = q_.count(",") - len(breaks(q_, x, sr, words(x, sr))); x = rest(q_, x, sr); x = x / np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)) * .1
+            if n_ and q_[-1] != ",": print("  comma without a rest:", q_)
+            if bits: bits.append(np.zeros(int(STOP * sr))); o += STOP
+            heard += [[w, tt + o] for w, tt in words(x, sr)]; bits.append(x); o += len(x) / sr
+        x = np.concatenate(bits); ws = text.split(); d = len(x) / sr
         sm = difflib.SequenceMatcher(a=[norm(w) for w in ws], b=[norm(h[0]) for h in heard]); tm = {}
         for b in sm.get_matching_blocks():
             for i in range(b.size): tm[b.a + i] = max(0, heard[b.b + i][1])
@@ -112,7 +139,7 @@ for sid, lines in LINES.items():
             else: tm_i = tm[i]
             wt.append(round(t + tm_i, 3))
         if sm.ratio() < 1: print("  heard:", " ".join(h[0] for h in heard), "| wrote:", text)
-        x = x * 10 ** (g / 20) * (.11 / np.sqrt(np.mean(x ** 2)))
+        x = x * 10 ** (g / 20) * (.115 / np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)))
         n = int(.008 * sr); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
         info.append({"text": text, "feel": feel, "start": round(t, 3), "end": round(t + d, 3), "words": wt})
         buf += [x, np.zeros(int(gap * sr))]; t += d + gap

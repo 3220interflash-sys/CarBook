@@ -5,141 +5,165 @@
    "feeling": "alarm"
   },
   {
-   "say": "Your heart drops.",
-   "feeling": "breath"
+   "say": "You panic.",
+   "feeling": "urgent2"
   },
   {
-   "say": "Would you know what to do?",
-   "feeling": "urgent"
+   "say": "Do you know what to do?",
+   "feeling": "ask"
   }
  ],
  "road": [
   {
-   "say": "Picture the Kandy road. Mist. Rain. It's getting late.",
+   "say": "Let's say you're driving home to Kandy.",
    "feeling": "story"
   },
   {
-   "say": "And a light comes on.",
+   "say": "It's raining, and it's getting late.",
+   "feeling": "story"
+  },
+  {
+   "say": "Then, a light comes on.",
    "feeling": "worry"
   },
   {
-   "say": "You think, it's only ten more minutes to home.",
+   "say": "You're only ten minutes from home, so you keep driving.",
    "feeling": "tempt"
   },
   {
-   "say": "So you keep driving.",
-   "feeling": "rueful"
+   "say": "But is that safe? It depends on which light it is.",
+   "feeling": "clear"
   }
  ],
  "five": [
   {
-   "say": "Here are five signs you should never guess about.",
-   "feeling": "clear"
+   "say": "So let's go through five of them, one by one.",
+   "feeling": "reassure"
   }
  ],
  "eng": [
   {
-   "say": "The check engine light.",
+   "say": "The first one is the check engine light.",
    "feeling": "clear"
   },
   {
-   "say": "If it's steady, don't panic. Book a check soon.",
+   "say": "If it stays on, and the car feels normal, don't panic. Just get it checked soon.",
    "feeling": "reassure"
   },
   {
-   "say": "But if it's flashing, slow down,",
-   "feeling": "alert"
+   "say": "But if it's flashing, that's more serious.",
+   "feeling": "worry"
   },
   {
-   "say": "and get it checked straight away.",
+   "say": "Slow down, and get it checked straight away.",
    "feeling": "firm"
   }
  ],
  "batt": [
   {
-   "say": "The battery light fools everyone.",
+   "say": "Next, the battery light.",
+   "feeling": "clear"
+  },
+  {
+   "say": "Most people think they need a new battery.",
    "feeling": "smile"
   },
   {
-   "say": "You may not need a new one.",
-   "feeling": "reassure"
+   "say": "But often, the battery is just not being charged while you drive.",
+   "feeling": "clear"
   },
   {
-   "say": "It just isn't being charged.",
+   "say": "And when it runs out, the car stops.",
    "feeling": "worry"
   },
   {
    "say": "So turn off the AC,",
-   "feeling": "clear"
+   "feeling": "firm"
   },
   {
-   "say": "and don't go home. Go to the nearest garage.",
+   "say": "and drive to the nearest garage, not home.",
    "feeling": "firm"
   }
  ],
  "brake": [
   {
-   "say": "Your brakes. First, check the handbrake.",
+   "say": "Number three is the brake warning light.",
    "feeling": "clear"
   },
   {
-   "say": "We've all done it.",
+   "say": "First, check your handbrake.",
+   "feeling": "clear"
+  },
+  {
+   "say": "Sometimes, it's just not fully down.",
    "feeling": "smile"
   },
   {
-   "say": "Still on?",
-   "feeling": "ask"
+   "say": "If the light goes off, that's all it was.",
+   "feeling": "reassure"
   },
   {
-   "say": "Then don't drive. Not even ten minutes.",
+   "say": "But if it stays on,",
+   "feeling": "worry"
+  },
+  {
+   "say": "don't drive.",
    "feeling": "firm"
   },
   {
-   "say": "Not with your family in the car.",
-   "feeling": "tender"
+   "say": "It could mean your brakes won't stop the car in time.",
+   "feeling": "worry"
   }
  ],
  "temp": [
   {
-   "say": "Now you're on the climb. Steep. Slow. Bumper to bumper.",
+   "say": "Now you're going uphill, in slow traffic.",
    "feeling": "story"
   },
   {
-   "say": "And this one turns red.",
+   "say": "And then, this light turns red.",
    "feeling": "worry"
   },
   {
-   "say": "Your engine is overheating.",
-   "feeling": "alert"
+   "say": "It means your engine is overheating.",
+   "feeling": "clear"
   },
   {
-   "say": "Stop. Switch off. Let it cool.",
+   "say": "So pull over, somewhere safe. Switch off, and let it cool down.",
    "feeling": "firm"
   },
   {
-   "say": "And please, never open the radiator cap while it's hot.",
+   "say": "And don't open the radiator cap while it's hot. The steam can burn you badly.",
    "feeling": "plead"
   }
  ],
  "oil": [
   {
-   "say": "And this is the one you never ignore.",
+   "say": "The last one is the most serious.",
    "feeling": "worry"
   },
   {
-   "say": "Oil pressure.",
+   "say": "The oil pressure light.",
    "feeling": "firm"
   },
   {
-   "say": "Ten more minutes without oil, and metal grinds on metal.",
-   "feeling": "alert"
+   "say": "Oil stops the metal parts inside your engine from rubbing together.",
+   "feeling": "clear"
   },
   {
-   "say": "The bearings go. The engine seizes.",
+   "say": "Without it, they grind against each other, and get very hot.",
+   "feeling": "worry"
+  },
+  {
+   "say": "Keep driving, and the engine can lock up completely.",
    "feeling": "firm"
   },
   {
-   "say": "Now it's not an oil top up. It's a rebuild, or a whole new engine.",
+   "say": "Now it's not just an oil top up.",
+   "feeling": "clear"
+  },
+  {
+   "say": "You may have to rebuild the engine, or replace it.",
    "feeling": "worry"
   },
   {
@@ -147,27 +171,23 @@
    "feeling": "firm"
   },
   {
-   "say": "Pull over, somewhere safe. Switch off.",
+   "say": "So if you see this light, pull over, switch off, and call for help.",
    "feeling": "firm"
-  },
-  {
-   "say": "And call for help.",
-   "feeling": "reassure"
   }
  ],
  "home": [
   {
-   "say": "Home will still be there.",
-   "feeling": "tender"
+   "say": "So the next time a light comes on, don't panic, and don't guess.",
+   "feeling": "reassure"
   },
   {
-   "say": "Just get there safely.",
+   "say": "Find out what it means, and get home safely.",
    "feeling": "tender"
   }
  ],
  "next": [
   {
-   "say": "And there's more.",
+   "say": "And there are more lights to know about.",
    "feeling": "curious"
   },
   {
@@ -180,7 +200,7 @@
   },
   {
    "say": "Power steering.",
-   "feeling": "worry"
+   "feeling": "clear"
   },
   {
    "say": "Check out our next video for more signs.",

@@ -3,7 +3,7 @@ python3 tools/build.py            writes index.html and compositions/film.html
 python3 tools/build.py plate      also joins the rendered frames into assets/plate.mp4"""
 import json, math, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from timing import TOTAL, FPS, S, L, E, P, shots
+from timing import TOTAL, FPS, S, L, E, P, shots, BEEP, CHAPTERS
 R, A, G, K = "#8E150E", "#A65300", "#00623B", "#1F1B18"
 SHOT = {n: (a, b) for n, _, a, b in shots()}
 if "plate" in sys.argv:
@@ -15,21 +15,21 @@ if "plate" in sys.argv:
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-vf", f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.35,noise=alls=3:allf=t,fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "13", "-g", "12", "-r", str(FPS), f"{P}/assets/plate.mp4"], check=True)
 # (from, to, thin line, bold line, colour, small print)
 sh = lambda n: SHOT[n]
-C = [(L("hook", 0) - .1, sh("hook")[1], "", "YOUR DASHBOARD|LIGHTS UP.", K), (L("hook", 1), sh("hook2")[1], "", "YOUR HEART|DROPS.", K), (L("hook", 2), sh("hook3")[1], "WOULD YOU KNOW", "WHAT TO DO?", K),
- (L("road", 0), sh("road1")[1], "THE KANDY ROAD.", "IT’S GETTING LATE.", K), (L("road", 1), sh("lamp")[1], "", "A LIGHT COMES ON.", A),
- (L("road", 2, 2), L("road", 3) - .1, "IT’S ONLY", "TEN MORE MINUTES.", K), (L("road", 3), sh("road2")[1], "SO YOU", "KEEP DRIVING.", R),
- (L("five", 0, 2), sh("five")[1], "FIVE SIGNS YOU", "SHOULD NEVER GUESS.", R),
- (L("eng", 0), sh("d_eng")[1], "ONE", "CHECK ENGINE", A), (L("eng", 1), L("eng", 2) - .1, "STEADY?", "BOOK A CHECK SOON.", A), (L("eng", 2, 2), L("eng", 3) - .05, "FLASHING?", "SLOW DOWN.", A), (L("eng", 3), sh("eng")[1], "GET IT CHECKED", "STRAIGHT AWAY.", A),
- (L("batt", 0, 1), sh("d_batt")[1], "TWO", "BATTERY", R), (L("batt", 1), L("batt", 2) - .05, "YOU MAY NOT", "NEED A NEW ONE.", K), (L("batt", 2), L("batt", 3) - .1, "IT JUST ISN’T", "BEING CHARGED.", R), (L("batt", 3), sh("batt")[1], "TURN OFF", "THE AC.", K), (L("batt", 4), sh("garage")[1], "NOT HOME.", "THE NEAREST|GARAGE.", R),
- (L("brake", 0), sh("d_brake")[1], "THREE", "BRAKES", R), (L("brake", 0, 2), L("brake", 2) - .1, "FIRST, CHECK", "THE HANDBRAKE.", K), (L("brake", 2), sh("lever")[1], "", "STILL ON?", R), (L("brake", 3), L("brake", 3, 3) - .05, "THEN", "DON’T DRIVE.", R), (L("brake", 3, 3), sh("disc")[1], "NOT EVEN", "TEN MINUTES.", R), (L("brake", 4), sh("family")[1], "NOT WITH", "YOUR FAMILY|IN THE CAR.", R),
- (L("temp", 0, 5), sh("climb")[1], "STEEP. SLOW.", "BUMPER TO BUMPER.", K), (L("temp", 1), sh("d_temp")[1], "FOUR", "TEMPERATURE", R), (L("temp", 2), L("temp", 3) - .1, "YOUR ENGINE", "IS OVERHEATING.", R), (L("temp", 3), sh("temp")[1], "STOP. SWITCH OFF.", "LET IT COOL.", R), (L("temp", 4, 2), sh("cap")[1], "NEVER OPEN THE CAP", "WHILE IT’S HOT.", R),
- (L("oil", 0), sh("d_oil")[1], "FIVE", "NEVER IGNORE|THIS ONE.", R), (L("oil", 1), sh("oil")[1], "", "OIL PRESSURE", R),
- (L("oil", 2), L("oil", 2, 5) - .05, "TEN MORE MINUTES", "WITHOUT OIL.", K), (L("oil", 2, 5), L("oil", 3) - .08, "METAL GRINDS", "ON METAL.", A), (L("oil", 3), sh("engine")[1], "THE BEARINGS GO.", "THE ENGINE SEIZES.", R),
- (L("oil", 4), L("oil", 4, 7) - .05, "THIS IS NOT", "AN OIL TOP UP.", K), (L("oil", 4, 7), L("oil", 5) - .08, "IT’S A REBUILD, OR", "A NEW ENGINE.", R), (L("oil", 5), sh("bill")[1], "THAT CAN COST YOU", "LAKHS.", R),
- (L("oil", 6), L("oil", 7) - .1, "PULL OVER.", "SWITCH OFF.", R), (L("oil", 7), sh("pull")[1], "AND", "CALL FOR HELP.", K),
- (L("home", 0), L("home", 1) - .1, "HOME WILL", "STILL BE THERE.", "#FFF4E4"), (L("home", 1), sh("home")[1], "JUST GET THERE", "SAFELY.", "#FFF4E4"),
+C = [(L("hook", 0) - .1, sh("hook")[1], "", "YOUR DASHBOARD|LIGHTS UP.", K), (L("hook", 1), sh("hook2")[1], "", "YOU PANIC.", K), (L("hook", 2), sh("hook3")[1] - .9, "DO YOU KNOW", "WHAT TO DO?", K),
+ (L("road", 0, 3), L("road", 1) - .1, "YOU’RE DRIVING", "HOME TO KANDY.", K), (L("road", 1), sh("road1")[1], "IT’S RAINING.", "IT’S GETTING LATE.", K), (L("road", 2), sh("lamp")[1], "THEN,", "A LIGHT COMES ON.", A),
+ (L("road", 3, 2), L("road", 3, 6) - .08, "ONLY TEN MINUTES", "FROM HOME.", K), (L("road", 3, 6), sh("road2")[1], "SO YOU", "KEEP DRIVING.", K), (L("road", 4), L("road", 4, 4) - .08, "", "IS THAT SAFE?", R), (L("road", 4, 4), S("five") - .15, "IT DEPENDS ON", "WHICH LIGHT IT IS.", K),
+ (L("five", 0, 4), sh("five")[1], "FIVE LIGHTS,", "ONE BY ONE.", K),
+ (L("eng", 0, 4), sh("d_eng")[1], "NUMBER ONE", "CHECK ENGINE", A), (L("eng", 1), L("eng", 1, 9) - .1, "STAYS ON, AND", "THE CAR FEELS NORMAL?", K), (L("eng", 1, 9), L("eng", 2) - .15, "DON’T PANIC.", "GET IT CHECKED SOON.", A), (L("eng", 2, 2), L("eng", 3) - .1, "FLASHING?", "MORE SERIOUS.", R), (L("eng", 3), sh("eng")[1], "SLOW DOWN.", "GET IT CHECKED|STRAIGHT AWAY.", R),
+ (L("batt", 0, 2), sh("d_batt")[1], "NUMBER TWO", "BATTERY", R), (L("batt", 1), L("batt", 2) - .1, "DO YOU NEED", "A NEW BATTERY?", K), (L("batt", 2), L("batt", 3) - .15, "OFTEN, IT’S JUST", "NOT BEING CHARGED.", R), (L("batt", 3), L("batt", 4) - .15, "WHEN IT RUNS OUT,", "THE CAR STOPS.", R), (L("batt", 4), sh("batt")[1], "TURN OFF", "THE AC.", K), (L("batt", 5), sh("garage")[1], "DRIVE TO", "THE NEAREST|GARAGE.", K),
+ (L("brake", 0, 4), sh("d_brake")[1], "NUMBER THREE", "BRAKE WARNING", R), (L("brake", 1), L("brake", 3) - .15, "FIRST, CHECK", "YOUR HANDBRAKE.", K), (L("brake", 3), L("brake", 4) - .15, "LIGHT GOES OFF?", "THAT’S ALL IT WAS.", G), (L("brake", 4), sh("lever")[1], "BUT IF IT", "STAYS ON…", R), (L("brake", 5), L("brake", 6) - .15, "", "DON’T DRIVE.", R), (L("brake", 6, 4), sh("disc")[1], "YOUR BRAKES MIGHT", "NOT STOP IN TIME.", R),
+ (L("temp", 0), sh("climb")[1], "UPHILL,", "IN SLOW TRAFFIC.", K), (L("temp", 1, 2), sh("d_temp")[1], "NUMBER FOUR", "TEMPERATURE", R), (L("temp", 2, 2), L("temp", 3) - .15, "YOUR ENGINE", "IS OVERHEATING.", R), (L("temp", 3), L("temp", 3, 5) - .1, "PULL OVER", "SOMEWHERE SAFE.", K), (L("temp", 3, 5), sh("temp")[1], "SWITCH OFF.", "LET IT COOL.", K), (L("temp", 4, 1), L("temp", 4, 9) - .1, "DON’T OPEN THE CAP", "WHILE IT’S HOT.", R), (L("temp", 4, 9), sh("cap")[1], "STEAM CAN", "BURN YOU BADLY.", R),
+ (L("oil", 0), sh("d_oil")[1], "NUMBER FIVE", "THE MOST SERIOUS.", R), (L("oil", 1), sh("oil")[1], "", "OIL PRESSURE", R),
+ (sh("engine")[0] + .1, L("oil", 3) - .15, "OIL STOPS METAL", "RUBBING ON METAL.", K), (L("oil", 3), L("oil", 4) - .15, "WITHOUT IT,", "THE PARTS GRIND.", A), (L("oil", 4), sh("engine")[1], "THE ENGINE CAN", "LOCK UP.", R),
+ (L("oil", 5), L("oil", 6) - .1, "NOT JUST", "AN OIL TOP UP.", K), (L("oil", 6), L("oil", 7) - .15, "A REBUILD, OR", "A NEW ENGINE.", R), (L("oil", 7), sh("bill")[1], "THAT CAN COST YOU", "LAKHS.", R),
+ (L("oil", 8, 6), L("oil", 8, 10) - .1, "PULL OVER.", "SWITCH OFF.", K), (L("oil", 8, 10), sh("pull")[1], "AND", "CALL FOR HELP.", K),
+ (L("home", 0, 8), L("home", 1) - .15, "DON’T PANIC.", "DON’T GUESS.", K), (L("home", 1), L("home", 1, 5) - .1, "FIND OUT", "WHAT IT MEANS.", K), (L("home", 1, 5), sh("home")[1], "AND GET HOME", "SAFELY.", K),
  (L("next", 1), L("next", 2) - .05, "", "ABS BRAKES", A), (L("next", 2), L("next", 3) - .05, "", "AIRBAGS", A), (L("next", 3), L("next", 4) - .1, "", "POWER STEERING", A), (L("next", 4), sh("next")[1], "MORE SIGNS IN", "OUR NEXT VIDEO.", R)]
-DARK = {"hook", "hook2", "hook3", "lamp", "road1", "road2", "five", "garage", "family", "climb", "pull", "home", "engine"} | {n for n in SHOT if n.startswith("d_")}
+DARK = {"hook", "hook2", "hook3", "lamp", "road1", "road2", "five", "garage", "climb", "pull", "home", "engine"} | {n for n in SHOT if n.startswith("d_")}
 at = lambda t: next(n for n, (a, b) in SHOT.items() if a <= t + .1 < b)
 C = [(a, b, l, h, {R: "#FF8571", A: "#FFB740", K: "#FFF4E4"}.get(c, c) if at(a) in DARK else c) for a, b, l, h, c in C]
 fit = lambda q, m, tr: min(m if q != "LAKHS." else 190, int(890 / (max(len(y) for y in q.split("|")) * (.665 + tr))))
@@ -40,6 +40,7 @@ for i, (a, b, l, h, c) in enumerate(C):
     j(f'tl.set("#c{i}",{{opacity:1}},{a-.06:.3f});tl.fromTo("#c{i} i",{{yPercent:115}},{{yPercent:0,duration:.5,stagger:.055,ease:"power3.out",immediateRender:false}},{a-.06:.3f});tl.to("#c{i} i",{{yPercent:-115,duration:.24,ease:"power2.in"}},{b-.26:.3f});tl.set("#c{i}",{{opacity:0}},{b:.3f});')
 for i, (n, _, a, b) in enumerate(shots()):   # the picture is always drifting, a different way each shot
     z0, z1, x0, x1 = [(1.03, 1.075, 0, 0), (1.045, 1.045, 14, -14), (1.08, 1.035, 0, 0), (1.045, 1.06, -12, 12)][i % 4]
+    if b - a > 6 and n not in ("bill", "next", "lever"): z1 = max(z0, z1) + .07   # long shots lean in slowly while she explains
     if n == "tag": z0, z1, x0, x1 = 1.03, 1.0, 0, 0
     if n.startswith("hook") or n == "engine": z0, z1, x0, x1 = 1.05, 1.05, 0, 0
     j(f'tl.fromTo("#pw",{{scale:{z0},x:{x0},y:0}},{{scale:{z1},x:{x1},y:0,duration:{b-a:.3f},ease:"none",immediateRender:{"true" if i==0 else "false"}}},{a:.3f});')
@@ -50,12 +51,17 @@ def shake(t0, t1, amp, tag=""):
         g = amp * (1 - i / n) if tag else amp * (.35 + .65 * max(0, 1 - ((t0 + i * .05 - .12) % .4) / .22)); x, y = g * math.sin(i * 2.399 + 1), g * math.cos(i * 3.77)
         j(f'tl.set("#shk",{{x:{x:.1f},y:{y:.1f},rotation:{x*.03:.3f}}},{t0+i*.05:.3f});')
     j(f'tl.set("#shk",{{x:0,y:0,rotation:0}},{t1:.3f});')
-SZ = L("oil", 3, 3) + .45; shake(.12, sh("hook3")[1] - .1, 13); shake(L("oil", 2, 5), SZ - .02, 5); shake(SZ, SZ + .5, 26, "x"); [shake(q, q + .3, 12, "x") for q in (L("oil", 4, 7) + .2, L("oil", 4, 10) + .2)]
+SZ = L("oil", 4, 6) + .2; H0, H1 = BEEP(); shake(.12, H0 - .02, 11); shake(L("oil", 3, 3), SZ - .02, 4); shake(SZ, SZ + .5, 26, "x"); [shake(q, q + .3, 12, "x") for q in (L("oil", 6, 4) + .2, L("oil", 6, 8) + .2)]
+for i in range(int((H1 - H0) / .05) - 1): g = 3 + 19 * (i * .05 / (H1 - H0)) ** 2; j(f'tl.set("#shk",{{x:{g*math.sin(i*2.399):.1f},y:{g*math.cos(i*3.77):.1f},rotation:{g*.03*math.sin(i*2.399):.3f}}},{H0+i*.05:.3f});')
+j(f'tl.set("#shk",{{x:0,y:0,rotation:0}},{H1:.3f});')
 q = .12
-while q < sh("hook3")[1] - .3: j(f'tl.fromTo("#red",{{opacity:0}},{{opacity:.8,duration:.05,ease:"none",immediateRender:false}},{q:.3f});tl.to("#red",{{opacity:.12,duration:.2,ease:"power1.in"}},{q+.15:.3f});'); q += .4
-j(f'tl.set("#red",{{opacity:0}},{sh("hook3")[1]:.3f});')
+while q < H0 - .3: j(f'tl.fromTo("#red",{{opacity:0}},{{opacity:.8,duration:.05,ease:"none",immediateRender:false}},{q:.3f});tl.to("#red",{{opacity:.12,duration:.2,ease:"power1.in"}},{q+.15:.3f});'); q += .4
+j(f'tl.fromTo("#red",{{opacity:.12}},{{opacity:1,duration:{H1-H0-.02:.3f},ease:"power2.in",immediateRender:false}},{H0:.3f});tl.set("#red",{{opacity:0}},{H1:.3f});')   # one long build, no flicker
+# black and silence after the beep, then the road fades up; every chapter after that opens out of a soft fade
+j(f'tl.set("#dip",{{opacity:1}},{H1:.3f});tl.to("#dip",{{opacity:0,duration:1.5,ease:"power1.inOut"}},{H1+.75:.3f});')
+for c in CHAPTERS: j(f'tl.fromTo("#dip",{{opacity:0}},{{opacity:1,duration:.5,ease:"power1.in",immediateRender:false}},{S(c)-.5:.3f});tl.to("#dip",{{opacity:0,duration:.6,ease:"power1.out"}},{S(c)+.02:.3f});')
 for n in DARK: a, b = SHOT[n]; j(f'tl.set("#top",{{opacity:1}},{a:.3f});tl.set("#top",{{opacity:0}},{b-.002:.3f});')
-RAIN = ("road1", "road2", "garage", "family", "climb", "pull", "home")
+RAIN = ("road1", "road2", "garage", "climb", "pull", "home")
 for n in RAIN:
     a, b = SHOT[n]; g = .5 if n == "home" else 1
     j(f'tl.set("#rain",{{opacity:{g}}},{a:.3f});tl.set("#rain",{{opacity:0}},{b:.3f});')
@@ -97,6 +103,7 @@ film = f"""<template><style>{FONTS}
 .l{{font-weight:300;letter-spacing:.2em;margin-right:-.2em;line-height:1.25}}.h{{font-weight:800;letter-spacing:.12em;margin-right:-.12em;line-height:1.2;margin-top:12px}}
 #rain{{position:absolute;inset:0;opacity:0;overflow:hidden}}#rain div{{position:absolute;left:-200px;top:0;width:1500px;height:2880px}}#red{{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 72% 62% at 50% 46%,rgba(255,30,10,0) 45%,rgba(220,10,0,.75) 100%)}}
 #top{{position:absolute;left:0;top:0;width:1080px;height:760px;opacity:0;background:linear-gradient(rgba(12,17,22,.72),rgba(12,17,22,.6) 45%,rgba(12,17,22,0))}}
+#dip{{position:absolute;inset:0;opacity:0;background:#0B0D0E}}
 .sm{{background:radial-gradient(circle,rgba(150,144,138,.8) 0,rgba(120,114,108,.4) 40%,rgba(100,95,90,0) 70%)}}
 #logo{{position:absolute;left:{LX0:.1f}px;top:{LY0}px;width:0;height:0}}#dial{{position:absolute;left:0;top:0;width:{MW:.1f}px;height:{MW:.1f}px;overflow:visible}}
 #nm{{position:absolute;left:{(410-40)*KL:.1f}px;top:0;height:{MW:.1f}px;width:{(1310-410)*KL:.0f}px;overflow:hidden;white-space:nowrap;font-weight:700;font-size:{190*KL:.1f}px;letter-spacing:{-7.6*KL:.2f}px;color:#0B0B0F}}#nm i{{position:absolute;left:0;top:{(222-190*.985)*KL:.1f}px;font-style:normal;line-height:1.26}}
@@ -104,7 +111,7 @@ film = f"""<template><style>{FONTS}
 #man{{position:absolute;left:0;top:456px;width:1080px;text-align:center;font-size:32px;font-weight:500;color:{K}}}</style>
 <div id="root" data-composition-id="film" data-width="1080" data-height="1920" data-layout-allow-overflow><div id="rain">{RN}</div><div id="red"></div><div id="top"></div>{''.join(ST)}{''.join(cards)}
 <div id="man">Signs differ between models. Check your owner’s manual.</div>
-<div id="logo"><div id="nm"><i>Motor<span style="color:#006E47">Pal</span></i></div><svg id="dial" viewBox="0 0 512 512"><rect id="tile" width="512" height="512" rx="120" fill="#050505"/>{"".join(f'<path id="g{i}" d="{d}" fill="#00A86B"/>' for i, d in enumerate(SEG))}<path id="needle" d="M256 282L352 232" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none"/><circle id="hub" cx="256" cy="282" r="30" fill="#FFFFFF"/></svg></div><div id="rule"></div><div id="tg">{''.join(f'<span id="tw{i}">{w}</span>' for i, w in enumerate(['Know','your','vehicle','<b>better.</b>']))}</div></div>
+<div id="logo"><div id="nm"><i>Motor<span style="color:#006E47">Pal</span></i></div><svg id="dial" viewBox="0 0 512 512"><rect id="tile" width="512" height="512" rx="120" fill="#050505"/>{"".join(f'<path id="g{i}" d="{d}" fill="#00A86B"/>' for i, d in enumerate(SEG))}<path id="needle" d="M256 282L352 232" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none"/><circle id="hub" cx="256" cy="282" r="30" fill="#FFFFFF"/></svg></div><div id="rule"></div><div id="tg">{''.join(f'<span id="tw{i}">{w}</span>' for i, w in enumerate(['Know','your','vehicle','<b>better.</b>']))}</div><div id="dip"></div></div>
 <script>(function(){{const tl=gsap.timeline({{paused:true}});
 {chr(10).join(q for q in J if '#pw' not in q and '#shk' not in q)}
 window.__timelines["film"]=tl;}})();</script></template>"""
