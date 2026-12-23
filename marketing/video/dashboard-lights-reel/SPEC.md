@@ -1,7 +1,7 @@
 # "Ten more minutes", second cut: shot plan
 
 **Idea:** panic first, then the story, then the answers. One wet drive on the Kandy road, and the thought "it's only ten more minutes".
-**Format:** 1080 x 1920, 24 fps, 2 min 59 s (Instagram allows 3 min). The first cut's code and notes are in `docs_v4/`.
+**Format:** 1080 x 1920, 30 fps, 1 min 50 s. The first cut's code and notes are in `docs_v4/`.
 
 | Part | Pictures | Sound |
 | --- | --- | --- |
@@ -19,4 +19,6 @@
 **The cost line:** "lakhs", with no exact figure. A Sri Lankan classifieds page (riyasewana.com, seen in search results in December 2026) showed used engines asking Rs. 185,000 and Rs. 275,000 before labour. No reliable local price for a rebuild was found; get a garage quote before ever printing a number.
 **Logo:** `motorpal-logo-light.svg` proportions and colours, unchanged.
 
-**Voice rules (owner, December 2026):** plain spoken English, nothing poetic. A rest at every comma (0.3 s) and full stop (0.6 s), about a second after each idea, and a soft fade between chapters. When it runs long, cut lines; never speed her up.
+**Voice rules (owner, December 2026):** talk like a person explaining something to a friend, in full, grammatical sentences; nothing poetic, nothing that sounds like a list being read out. Let the reader's own pauses stand. Not rushed, but never slow for its own sake: 1 min 50 s, not 3 min.
+**Voice:** Eleven v4 Turbo, "Imogen", 4.8 Higgsfield credits (owner allowed up to 5 for this film on 23 December 2026). Recordings in `assets/vo/master/`, cut by `tools/cut_vo.py`.
+**Motion:** 30 frames a second.

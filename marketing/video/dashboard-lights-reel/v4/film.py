@@ -148,15 +148,15 @@ def dash(name, a, b):
             else: cam(0, mix(.45, 1.05, ss(t, a, b)), mix(1.02, 1.12, ss(t, a, H0)) + .38 * up * up, 1.0)
             return
         gl.energy = put(0)
-        spd = {"hook": 52, "lamp": 48, "five": 44, "d_eng": 46, "d_batt": 44, "d_brake": 40, "d_temp": 14, "d_oil": 38}[name]; rot(nd, y=R(-120 + 240 * spd / 160) + wob(t)); rot(n1, y=R(-110 + 150 * (.45 if name != "d_temp" else mix(.5, 1.3, ss(t, a, L("temp", 1, 5) + .5)))))
+        spd = {"hook": 52, "lamp": 48, "five": 44, "d_eng": 46, "d_batt": 44, "d_brake": 40, "d_temp": 14, "d_oil": 38}[name]; rot(nd, y=R(-120 + 240 * spd / 160) + wob(t)); rot(n1, y=R(-110 + 150 * (.45 if name != "d_temp" else mix(.5, 1.3, ss(t, a, L("temp", 1, 3) + .6)))))
         dawn(sh, t, a, b, -3.4, 7) if name != "hook" else sh.at(-3.4 + 5 * (1 - out(t, -.6, 1.6)) + 7 * ss(t, b - .28, b + .1))
         foc = {"d_eng": 0, "d_batt": 1, "d_brake": 2, "d_temp": 3, "d_oil": 4, "hook": 0, "lamp": 0}.get(name)
         if name == "five":
-            c0 = L("road", 4, 5)
-            for i, k in enumerate(KEYS): lamps[k].set(bl(t, c0 + .34 * i))
+            c0 = L("road", 4, 5) - .1
+            for i, k in enumerate(KEYS): lamps[k].set(bl(t, c0 + .24 * i))
             cam(0, .72, 1.0)
         else:
-            t0 = {"hook": .1, "lamp": L("road", 2, 2), "d_temp": L("temp", 1, 5) - .1, "d_oil": L("oil", 0, 3)}.get(name, a + .15)
+            t0 = {"hook": .1, "lamp": L("road", 2, 2), "d_temp": L("temp", 1, 3) - .1, "d_oil": L("oil", 0, 3)}.get(name, a + .15)
             for i, k in enumerate(KEYS): lamps[k].set(bl(t, t0) if i == foc else 0)
             z = 2.35 if name == "hook" else 1.7; cam(max(-1.1, min(1.1, LX[foc])) if name != "hook" else -1.28, {2.35: 1.62, 1.7: 1.62}[z], z, 1.2)
     return f
@@ -169,9 +169,9 @@ def hero_eng(name, a, b):
     return f
 def hero_batt(name, a, b):
     reset(); wall(); s = Sun(-48, 40); slab([(-7, 7), (-3.4, 7), (.2, -7), (-7, -7)], 3.92, 3.98, "red"); box(0, 1.2, -14, 3.9, 4, 14, "sand"); la = Lamp("red", "#A08C74", .3); flat("batt", 0, -.3, .02, 2.2, la, .42, R(-12)); word("BATTERY", -.55, -.8, -2.5, .36)
-    bars = [Lamp("red", "#B9AA98", .3) for _ in range(6)]; [box(-1.38 + .552 * i, -.83, -1.75, .36, .1, 1.1, bars[i]) for i in range(6)]; sh = Shade(s, 118); d0 = L("batt", 2, 7)
+    bars = [Lamp("red", "#B9AA98", .3) for _ in range(6)]; [box(-1.38 + .552 * i, -.83, -1.75, .36, .1, 1.1, bars[i]) for i in range(6)]; sh = Shade(s, 118); d0 = L("batt", 2, 5)
     def f(t):
-        la.set(1); [bars[i].set(1 if i < 2 else 1 - ss(t, d0 + .75 * (5 - i), d0 + .75 * (5 - i) + .3)) for i in range(6)]; dawn(sh, t, a, b, -10.4, 15); cam(0, .3, 1, .8)
+        la.set(1); [bars[i].set(1 if i < 2 else 1 - ss(t, d0 + .5 * (5 - i), d0 + .5 * (5 - i) + .22)) for i in range(6)]; dawn(sh, t, a, b, -10.4, 15); cam(0, .3, 1, .8)
     return f
 def hero_temp(name, a, b):
     reset(); wall(); s = Sun(-60, 30, 4.2, .19, (1, .9, .8)); slab([(3.9, 7), (7, 7), (7, -7), (1.6, -7)], 3.92, 3.98, "red"); k = 2.3 / 8; slab([(-5, -14), (5, -14), (5, 5 * k), (-5, -5 * k)], -1.6, 4, "sand", .02)
@@ -186,7 +186,7 @@ def hero_oil(name, a, b):
         u = ss(t, a + .1, min(b, a + 3) + .1); z = mix(-.12, -2.75, u); n = len(P) - 1; i = 3 + max(0, (-.2 - z) / .15) if z < -.2 else 3; c.bevel_factor_end = put(min(1, max(.1, i / n))); loc(tip, z=z); la.set(1); dawn(sh, t, a, b, mix(-5.6, -3.4, u)); cam()
     return f
 def lever(name, a, b):   # the real thing, from the side: console, gaiter, steel arm, ribbed grip, push button; its lamp sits above it
-    reset(); wall(); s = Sun(-46, 42, 4.6); X, Z = 1.25, -1.25; d = L("brake", 2, 4) - .1; q = L("brake", 4, 3) - .05
+    reset(); wall(); s = Sun(-46, 42, 4.6); X, Z = 1.25, -1.25; d = L("brake", 2, 3) - .15; q = L("brake", 4, 4) - .05
     M["arm"] = mat("arm", "#C6C1B8", .35, metal=.35); box(1.05, 3.9, 1.0, 1.7, .16, 1.35, "panel", b=.05); la = Lamp("red", "#6B6157", 1.0); flat("brake", 1.05, 3.78, 1.25, 1.1, la, .08, bv=.008)
     slab([(-7, -2.05), (-1.6, -2.0), (-.2, -1.72), (2.2, -1.62), (7, -1.62), (7, -9), (-7, -9)], -1.5, 2.4, "dark", .06); box(1.0, -.1, -1.74, 1.7, 1.1, .16, "ink", b=.05); boot = ball(X + .02, -.1, -1.55, .62, "ink", (1, .8, .62))
     p = [box(0, 0, 0, 1.5, .2, .24, "arm", b=.05, org=(-.75, 0, -.12)), cyl(-2.2, 0, 0, .27, 1.7, "ink", "x", .1), cyl(-3.12, 0, 0, .13, .22, "arm", "x", .03), cyl(-1.33, 0, 0, .29, .09, "arm", "x", .02)] + [cyl(-1.62 - .16 * i, 0, 0, .285, .05, "panel", "x", .02) for i in range(8)]
@@ -196,7 +196,7 @@ def lever(name, a, b):   # the real thing, from the side: console, gaiter, steel
         on = 1 - ss(t, d + .5, d + .6) if t < q else (1 if (t - q) % .4 < .22 else .12); la.set(on); dawn(sh, t, a, b, -5.6); cam(-.1, .2, 1, 1.3)
     return f
 def engine(name, a, b):   # one cylinder cut open: piston, rod, crankshaft. Dry, it grinds, glows and seizes
-    reset(); wall("dark"); s = Sun(-46, 40, 4.4, .3, (1, .92, .84)); M["steel"] = mat("steel", "#B9B4AB", .38, metal=.35); g0 = L("oil", 3, 3) - .1; g1 = L("oil", 4, 6) + .2; CZ, RR, RL = -1.35, .72, 2.05
+    reset(); wall("dark"); s = Sun(-46, 40, 4.4, .3, (1, .92, .84)); M["steel"] = mat("steel", "#B9B4AB", .38, metal=.35); g0 = L("oil", 2, 1); g1 = E("oil", 4) - .02; CZ, RR, RL = -1.35, .72, 2.05
     slab([(-1.95, 2.35), (-1.12, 2.35), (-1.12, -.1), (-1.55, -.55), (-1.95, -.55)], -.3, 1.4, "clay", .04); slab([(1.95, 2.35), (1.12, 2.35), (1.12, -.1), (1.55, -.55), (1.95, -.55)], -.3, 1.4, "clay", .04)
     slab([(-1.95, 2.38), (1.95, 2.38), (1.95, 2.72), (-1.95, 2.72)], -.3, 1.4, "clay", .04); box(0, 1.6, -4, 9, .3, 9, "panel", b=0); ring(0, .2, CZ, 1.62, 1.9, "clay", 1.1, 150, 390, .03)
     for sd in (-1, 1): [box(sd * 2.12, .3, .1 + .36 * i, .5, .9, .13, "clay", b=.03) for i in range(6)]
@@ -217,7 +217,7 @@ def engine(name, a, b):   # one cylinder cut open: piston, rod, crankshaft. Dry,
         dawn(sh, t, a, b, -5.6); cam(k * .6, .575, .9, 1.2)
     return f
 def bill(name, a, b):   # what ignoring it costs: three blocks, each one bigger
-    reset(); wall(); s = Sun(-50, 40, 4.6); T = [a + .25, L("oil", 6, 4) - .15, L("oil", 6, 8) - .15]; H = [.75, 2.0, 3.35]; g = []; B0 = -2.55
+    reset(); wall(); s = Sun(-50, 40, 4.6); T = [a + .15, L("oil", 5, 5) - .2, L("oil", 5, 9) - .2]; H = [.75, 2.0, 3.35]; g = []; B0 = -2.55
     slab([(-7, B0), (7, B0), (7, -9), (-7, -9)], -1.6, 4, "sand", .02)
     for i, (w, ic, h, m, sz) in enumerate((("OIL TOP UP", "oil", H[0], "clay", .74), ("REBUILD", "gear", H[1], "clay", .74), ("NEW ENGINE", "eng", H[2], "red", .92))):
         q = [box(0, 0, -5, 1.36, 1.3, 5, m, b=.03), flat(ic, 0, -.1, .02, sz, Lamp("red" if i != 1 else "amb", "#A08C74", .4), .26, bv=.01)]; word_ = flat("T " + w, 0, -.655, -.34 if i != 1 else -.38, 1.14, "ink" if i < 2 else "cream", .02, 0, 0); q[1].data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = lin(SAT["red" if i != 1 else "amb"]) + [1]; g.append(group(q + [word_], (-1.46, 0, 1.46)[i], .4, B0))
@@ -232,7 +232,7 @@ def disc(name, a, b):
     for i in range(5): q = i * R(72); pr.append(cyl(.45 * math.cos(q), -.3, .45 * math.sin(q), .07, .16, "steel", b=.01, v=6))
     for i in range(24):
         for r in (.92, 1.2): q = R(15 * i) + (.13 if r > 1 else 0); pr.append(cyl(r * math.cos(q), -.075, r * math.sin(q), .035, .02, "ink", b=0, v=14))
-    g = group(pr, X, .4, Z); g.scale = (.8,) * 3; cl = box(.9, .3, 1.38, .5, .55, .92, "bus", b=.08, ry=R(-24)); sh = Shade(s, 58); st = L("brake", 3, 1) + .1; w = 5.2
+    g = group(pr, X, .4, Z); g.scale = (.8,) * 3; cl = box(.9, .3, 1.38, .5, .55, .92, "bus", b=.08, ry=R(-24)); sh = Shade(s, 58); st = E("brake", 4) - .08; w = 5.2
     def f(t): x = min(1, max(0, (t - st) / .7)); rot(g, y=w * (min(t, st) - a) + w * .7 * (x - x * x / 2)); loc(cl, x=.98 - .1 * ss(t, st - .15, st + .05)); dawn(sh, t, a, b, -5.6); cam()
     return f
 def cap(name, a, b):
@@ -277,7 +277,7 @@ def road(name, a, b):
         if i % 3: mid += [flat("pine", x + dx, 1.95 + .1 * j, h2(x + dx) - .08, (1.15 + .3 * math.sin(i * 2.1)) * sc_, "tree", .1) for j, (dx, sc_) in enumerate(((0, 1), (.42, .72)))]
         else: r = .3 + .1 * math.sin(i * 1.7); mid += [ball(x, 2.0, h2(x) + r * 1.5, r, "tree", (1, .8, 1.15)), cyl(x, 2.0, h2(x) + r * .3, .04, r * 1.4, "dark", "z", 0, 12)]
     v0 = {"road1": 0, "road2": 6.5}.get(name, 0); dist = sp * (b - a)
-    stop = {"garage": E("batt", 5) - .25, "pull": L("oil", 8, 6) + 1.2, "home": L("home", 0) + 2.6}.get(name)
+    stop = {"garage": E("batt", 3) - .1, "pull": L("oil", 7, 1) + 1.3, "home": L("home", 0) + 2.3}.get(name)
     def D(t):
         if name == "family": return 0
         if stop is None: return v0 + sp * (t - a)
@@ -306,12 +306,12 @@ def road(name, a, b):
     return f
 # ------------------------------------------------------------ part two, and the logo
 def nextv(name, a, b):
-    reset(); wall(); s = Sun(-58, 36); K = [("abs", 1), ("airbag", 2), ("steer", 3), ("tpms", None), ("hybrid", None), ("gear", None)]; la = []
+    reset(); wall(); s = Sun(-58, 36); K = [("abs", 6), ("airbag", 9), ("steer", 12), ("tpms", None), ("hybrid", None), ("gear", None)]; la = []
     for i, (k, ln) in enumerate(K):
-        x, z = (-1.08 if i % 2 == 0 else 1.08), 1.5 - 1.72 * (i // 2); m = Lamp("red" if k == "hybrid" else "amb", "#B9AA98", .5); flat(k, x, 3.9, z - .62 * SH[k]["h"], 1.3, m, .24, bv=.01); la.append((m, L("next", ln) - .05 if ln else L("next", 4, 4) + .22 * (i - 3)))
+        x, z = (-1.08 if i % 2 == 0 else 1.08), 1.5 - 1.72 * (i // 2); m = Lamp("red" if k == "hybrid" else "amb", "#B9AA98", .5); flat(k, x, 3.9, z - .62 * SH[k]["h"], 1.3, m, .24, bv=.01); la.append((m, a + .35 + .22 * i if ln else a + .35 + .22 * 3 + .22 * (i - 3)))
         if k == "abs": flat("T ABS", x, 3.88, z - .2, .56, m, .24, bv=.004)
-    sh = Shade(s, 118); c = L("next", 4)
-    def f(t): [m.set(out(t, t0, t0 + .3)) for m, t0 in la]; dawn(sh, t, a, b, mix(1.2, -3.5, ss(t, a + .2, a + 2.6))); cam(0, .1, 1, .1)
+    sh = Shade(s, 118); c = L("next", 0)
+    def f(t): [m.set(out(t, t0, t0 + .3)) for m, t0 in la]; dawn(sh, t, a, b, mix(1.2, -3.5, ss(t, a + .1, a + 1.8))); cam(0, .1, 1, .1)
     return f
 def tag(name, a, b):   # an empty sunlit wall: the logo itself is the real logo file, laid on top in the edit
     reset(); wall(); s = Sun(-52, 38, 5.0, .26); box(0, 1.2, -16, 30, 6, 13.1, "sand", b=.03); slab([(4.6, 7), (7, 7), (7, -7), (1.4, -7)], 3.92, 3.98, "mint"); sh = Shade(s, 58)

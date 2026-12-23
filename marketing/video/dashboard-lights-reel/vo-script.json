@@ -1,224 +1,61 @@
 {
  "hook": [
-  {
-   "say": "Your dashboard lights up.",
-   "feeling": "alarm"
-  },
-  {
-   "say": "You panic.",
-   "feeling": "urgent2"
-  },
-  {
-   "say": "Do you know what to do?",
-   "feeling": "ask"
-  }
+  "Your dashboard lights up.",
+  "You panic.",
+  "Do you know what to do?"
  ],
  "road": [
-  {
-   "say": "Let's say you're driving home to Kandy.",
-   "feeling": "story"
-  },
-  {
-   "say": "It's raining, and it's getting late.",
-   "feeling": "story"
-  },
-  {
-   "say": "Then, a light comes on.",
-   "feeling": "worry"
-  },
-  {
-   "say": "You're only ten minutes from home, so you keep driving.",
-   "feeling": "tempt"
-  },
-  {
-   "say": "But is that safe? It depends on which light it is.",
-   "feeling": "clear"
-  }
- ],
- "five": [
-  {
-   "say": "So let's go through five of them, one by one.",
-   "feeling": "reassure"
-  }
+  "Say you're driving home to Kandy.",
+  "It's misty, it's raining really hard, and you're running late.",
+  "Then a light comes up.",
+  "So you're probably thinking, I'm ten minutes away, I'll just keep driving.",
+  "But is that safe? Well, that depends on the light."
  ],
  "eng": [
-  {
-   "say": "The first one is the check engine light.",
-   "feeling": "clear"
-  },
-  {
-   "say": "If it stays on, and the car feels normal, don't panic. Just get it checked soon.",
-   "feeling": "reassure"
-  },
-  {
-   "say": "But if it's flashing, that's more serious.",
-   "feeling": "worry"
-  },
-  {
-   "say": "Slow down, and get it checked straight away.",
-   "feeling": "firm"
-  }
+  "First, the check engine light.",
+  "If it stays on, don't panic, just get it checked soon.",
+  "But if it's flashing,",
+  "slow down, and get it checked straight away."
  ],
  "batt": [
-  {
-   "say": "Next, the battery light.",
-   "feeling": "clear"
-  },
-  {
-   "say": "Most people think they need a new battery.",
-   "feeling": "smile"
-  },
-  {
-   "say": "But often, the battery is just not being charged while you drive.",
-   "feeling": "clear"
-  },
-  {
-   "say": "And when it runs out, the car stops.",
-   "feeling": "worry"
-  },
-  {
-   "say": "So turn off the AC,",
-   "feeling": "firm"
-  },
-  {
-   "say": "and drive to the nearest garage, not home.",
-   "feeling": "firm"
-  }
+  "Next, the battery light.",
+  "You may not need a new battery.",
+  "A lot of the time, it just isn't charging while you drive.",
+  "So turn off the AC, and head to the nearest garage, not home."
  ],
  "brake": [
-  {
-   "say": "Number three is the brake warning light.",
-   "feeling": "clear"
-  },
-  {
-   "say": "First, check your handbrake.",
-   "feeling": "clear"
-  },
-  {
-   "say": "Sometimes, it's just not fully down.",
-   "feeling": "smile"
-  },
-  {
-   "say": "If the light goes off, that's all it was.",
-   "feeling": "reassure"
-  },
-  {
-   "say": "But if it stays on,",
-   "feeling": "worry"
-  },
-  {
-   "say": "don't drive.",
-   "feeling": "firm"
-  },
-  {
-   "say": "It could mean your brakes won't stop the car in time.",
-   "feeling": "worry"
-  }
+  "Then, the brake light.",
+  "First, check your handbrake.",
+  "Sometimes it's just not all the way down.",
+  "But if the light stays on,",
+  "please don't drive."
  ],
  "temp": [
-  {
-   "say": "Now you're going uphill, in slow traffic.",
-   "feeling": "story"
-  },
-  {
-   "say": "And then, this light turns red.",
-   "feeling": "worry"
-  },
-  {
-   "say": "It means your engine is overheating.",
-   "feeling": "clear"
-  },
-  {
-   "say": "So pull over, somewhere safe. Switch off, and let it cool down.",
-   "feeling": "firm"
-  },
-  {
-   "say": "And don't open the radiator cap while it's hot. The steam can burn you badly.",
-   "feeling": "plead"
-  }
+  "Now you're going uphill, in slow traffic,",
+  "and this one turns red.",
+  "Your engine is overheating.",
+  "So pull over, switch off, and let it cool down.",
+  "And don't open the radiator cap while it's hot."
  ],
  "oil": [
-  {
-   "say": "The last one is the most serious.",
-   "feeling": "worry"
-  },
-  {
-   "say": "The oil pressure light.",
-   "feeling": "firm"
-  },
-  {
-   "say": "Oil stops the metal parts inside your engine from rubbing together.",
-   "feeling": "clear"
-  },
-  {
-   "say": "Without it, they grind against each other, and get very hot.",
-   "feeling": "worry"
-  },
-  {
-   "say": "Keep driving, and the engine can lock up completely.",
-   "feeling": "firm"
-  },
-  {
-   "say": "Now it's not just an oil top up.",
-   "feeling": "clear"
-  },
-  {
-   "say": "You may have to rebuild the engine, or replace it.",
-   "feeling": "worry"
-  },
-  {
-   "say": "That can cost you lakhs.",
-   "feeling": "firm"
-  },
-  {
-   "say": "So if you see this light, pull over, switch off, and call for help.",
-   "feeling": "firm"
-  }
+  "And the last one is the most serious.",
+  "The oil pressure light.",
+  "Without oil,",
+  "the parts inside your engine grind together,",
+  "until the engine locks up.",
+  "Then you might need a rebuild, or a whole new engine,",
+  "and that can cost you lakhs.",
+  "So pull over, switch off, and call for help."
  ],
  "home": [
-  {
-   "say": "So the next time a light comes on, don't panic, and don't guess.",
-   "feeling": "reassure"
-  },
-  {
-   "say": "Find out what it means, and get home safely.",
-   "feeling": "tender"
-  }
+  "So the next time a light comes up, don't guess."
  ],
  "next": [
-  {
-   "say": "And there are more lights to know about.",
-   "feeling": "curious"
-  },
-  {
-   "say": "A B S brakes.",
-   "feeling": "clear"
-  },
-  {
-   "say": "Air bags.",
-   "feeling": "clear"
-  },
-  {
-   "say": "Power steering.",
-   "feeling": "clear"
-  },
-  {
-   "say": "Check out our next video for more signs.",
-   "feeling": "invite"
-  }
+  "And check out our next video for more signs."
  ],
  "tag": [
-  {
-   "say": "MotorPal.",
-   "feeling": "proud"
-  },
-  {
-   "say": "Know your vehicle",
-   "feeling": "proud"
-  },
-  {
-   "say": "better.",
-   "feeling": "stress"
-  }
+  "MotorPal.",
+  "Know your vehicle",
+  "better."
  ]
 }
