@@ -1,4 +1,4 @@
-"""Soundtrack for the "Five lights" reel. Free, local tools only (owner's rule: no paid services).
+"""Soundtrack for "Ten more minutes". Free, local tools only (owner's rule: no paid services).
 - Score: felt piano and warm pads composed here in numpy, one harmony per scene, D minor turning to F major at the end.
 - Sound design: every visible action has a sound, synthesised here or from the media-use skill's royalty-free set.
 - Voice: assets/vo (Kokoro, af_bella, directed line by line in build_vo.py).
@@ -10,7 +10,7 @@ import soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from timing import SCHED, TOTAL, S, L as LN, E  # noqa: E402
+from timing import SCHED, TOTAL, S, L as LN, E, shots  # noqa: E402
 
 SR = 44100
 N = int(round(TOTAL * SR)) + SR // 2
@@ -24,18 +24,24 @@ def t_arr(d):
     return np.arange(int(d * SR)) / SR
 
 
+def fast(n):   # next length an FFT likes; odd lengths can be a hundred times slower
+    from scipy.fft import next_fast_len
+    return next_fast_len(n, True)
+
+
 def lowpass(x, fc):
-    X = np.fft.rfft(x, axis=-1)
-    f = np.fft.rfftfreq(x.shape[-1], 1 / SR)
-    X *= 1 / np.sqrt(1 + (f / fc) ** 4)
-    return np.fft.irfft(X, x.shape[-1], axis=-1)
+    m = fast(x.shape[-1]); f = np.fft.rfftfreq(m, 1 / SR)
+    return np.fft.irfft(np.fft.rfft(x, m, axis=-1) / np.sqrt(1 + (f / fc) ** 4), m, axis=-1)[..., : x.shape[-1]]
 
 
 def bandpass(x, lo, hi):
-    X = np.fft.rfft(x, axis=-1)
-    f = np.fft.rfftfreq(x.shape[-1], 1 / SR)
-    X *= (1 / np.sqrt(1 + (f / hi) ** 4)) * (1 / np.sqrt(1 + (lo / np.maximum(f, 1)) ** 4))
-    return np.fft.irfft(X, x.shape[-1], axis=-1)
+    m = fast(x.shape[-1]); f = np.fft.rfftfreq(m, 1 / SR)
+    g = (1 / np.sqrt(1 + (f / hi) ** 4)) * (1 / np.sqrt(1 + (lo / np.maximum(f, 1)) ** 4))
+    return np.fft.irfft(np.fft.rfft(x, m, axis=-1) * g, m, axis=-1)[..., : x.shape[-1]]
+
+
+def smooth(x, k):   # running average
+    c = np.cumsum(np.concatenate([np.zeros(k // 2 + 1), x, np.zeros(k - k // 2)])); return ((c[k:] - c[:-k]) / k)[: len(x)]
 
 
 def env(n, a, r, shape=4.0):
@@ -91,8 +97,8 @@ def felt(f, d=3.2):
 
 # scene: chords (bass, notes), piano density in beats, pad level
 DM, BB, F, CM, GM, AM = (38, [57, 62, 65]), (34, [58, 62, 65]), (41, [57, 60, 65]), (36, [55, 60, 64]), (43, [58, 62, 67]), (45, [57, 60, 64])
-SCORE = {"hook": ([DM, BB], 4, .16), "oil": ([DM, GM, BB, AM], 2, .17), "temp": ([BB, F, DM, AM], 2, .17), "brake": ([GM, DM, BB, F], 4, .15),
-         "batt": ([DM, BB, GM, AM], 2, .17), "eng": ([BB, F, CM], 2, .16), "close": ([BB, CM], 1, .24), "tag": ([F, F], 1, .28)}
+SCORE = {"hook": ([DM], 4, .14), "road": ([BB, F, GM, AM], 2, .2), "five": ([DM, CM], 2, .16), "eng": ([BB, F, CM], 2, .16), "batt": ([GM, DM, BB, F], 2, .16), "brake": ([GM, DM, BB, GM], 4, .15),
+         "temp": ([BB, GM, DM, AM], 2, .17), "oil": ([DM, GM, BB, AM], 4, .16), "home": ([BB, F], 2, .26), "next": ([GM, BB, DM, CM], 2, .17), "tag": ([F, F], 1, .28)}
 ks = list(SCHED)
 for n_, k in enumerate(ks):
     a = S(k); b = S(ks[n_ + 1]) if n_ + 1 < len(ks) else END
@@ -107,7 +113,7 @@ for n_, k in enumerate(ks):
 # room around the piano
 ir = rng.standard_normal((int(2.2 * SR), 2)) * np.exp(-np.arange(int(2.2 * SR)) / SR * 3.2)[:, None]
 for c_ in (0, 1):
-    m_ = np.fft.irfft(np.fft.rfft(music[:, c_], N + len(ir)) * np.fft.rfft(lowpass(ir[:, c_], 3500), N + len(ir)))[:N]
+    m_ = np.fft.irfft(np.fft.rfft(music[:, c_], fast(N + len(ir))) * np.fft.rfft(lowpass(ir[:, c_], 3500), fast(N + len(ir))), fast(N + len(ir)))[:N]
     music[:, c_] += m_ / (np.abs(m_).max() + 1e-9) * np.abs(music[:, c_]).max() * .35
 music = lowpass(music.T, 6500).T
 
@@ -225,43 +231,53 @@ def motor(d, f0=26, f1=None):   # an engine idling, optionally spinning down
     return (s + lowpass(rng.standard_normal(len(t)), 500) * (.4 + .4 * np.sin(2 * np.pi * ph))) * np.minimum(1, t / .15) * np.minimum(1, (d - t) / .2)
 
 
-truckw = lambda t: C(t + .1, whoosh_syn(.95, 180, 1600), .2)
-sign_on = lambda t, n=2: (C(t, L["click"], .14), C(t + .08, dash(n), .1))
+SH_ = {n: (a, b) for n, _, a, b in shots()}
+light = lambda t: C(t - .12, whoosh_syn(.8, 160, 1300), .13)            # the shadow sliding off each new set
+def lamp(t, n=1): C(t, L["click"], .13); C(t + .06, dash(n), .1)         # relay click and the car's own chime
+def stone(t, g=.2): C(t, lowpass(clunk(), 1400), g)
+def drive(n, f0=30, f1=30, g=.09, stop=None):                             # engine and tyres for a road shot
+    a, b = SH_[n]; e = min(b, stop) if stop else b
+    C(a - .1, motor(e - a + .15, f0, f1), g); C(a - .1, bandpass(rng.standard_normal(int((e - a + .2) * SR)), 200, 1400) * np.interp(np.linspace(0, 1, int((e - a + .2) * SR)), [0, .1, .8, 1], [0, 1, 1, 0]), g * .32)
+def night(a, b, g=.012):                                                   # crickets at dusk
+    d = b - a; q = t_arr(d); C(a, np.sin(2 * np.pi * 4300 * q) * (np.sin(2 * np.pi * 17 * q) > .2) * (np.sin(2 * np.pi * .9 * q) > -.3) * np.minimum(1, q / .6) * np.minimum(1, (d - q) / .5), g, .5)
+for n, (a, b) in SH_.items():
+    if n != "hook": light(a)
 # hook
-C(.07, dash(2), .13); C(.05, thump(), .4); C(0, hum(4.2, 55), .06)
-h = LN("hook", 2) - .35
-C(h, L["whoosh-cinematic"], .16); C(h + .3, rumble(S("oil") - h), .3)
-# oil
-o = S("oil"); C(o + .62, drip(), .22); r1 = LN("oil", 4)
-C(o + .3, motor(r1 - o - .3), .1); C(r1, motor(1.4, 26, 4) * np.linspace(1, .2, int(1.4 * SR)), .11)
-g = LN("oil", 1, 3)
-for i in range(5): C(g + .1 + .62 * i, screech(.45), .018, .3 * (-1) ** i)
-C(r1 + 1.35, clunk(), .16)
-# temperature
-t = S("temp"); truckw(t); C(t + .5, rumble(LN("temp", 6) - t - .5), .2); C(t + .6, putter(4.5), .06, -.4); C(LN("temp", 2) + .2, horn(400, .18), .018, .6)
-sign_on(LN("temp", 3, 3))
-for q in range(4): C(LN("temp", 5, 1) + .62 * q, L["click-soft"], .12); C(LN("temp", 5, 1) + .62 * q + .31, L["click-soft"], .08)
-C(LN("temp", 6) + .15, whoosh_syn(.6), .1); st = LN("temp", 6, 2)
-C(st - .1, bandpass(rng.standard_normal(int(3.4 * SR)), 2500, 8000) * np.interp(np.arange(int(3.4 * SR)) / SR, [0, .4, 2.6, 3.4], [0, 1, .8, 0]), .05)
+C(.1, dash(2), .15); C(.1, L["click"], .16); C(.05, thump(), .3); C(0, hum(3.8, 55), .05)
+drive("road1", 30, 32); lamp(LN("road", 1, 1), 2); drive("road2", 32, 36)
+for i in range(5): C(LN("five", 0, 2) + .2 * i, L["click"], .12, -.5 + .25 * i); C(LN("five", 0, 2) + .2 * i, beep([523, 587, 698, 784, 1047][i], .18), .022, -.5 + .25 * i)
+for n in ("d_eng", "d_batt", "d_brake"): lamp(SH_[n][0] + .15)
+f = LN("eng", 2, 3) - .1
+while f < SH_["eng"][1] - .3: C(f, L["click-soft"], .17); C(f + .37, L["click-soft"], .12); f += .74
+# battery drains
+d0 = LN("batt", 2, 3)
+for i in range(4): C(d0 + .5 * i, beep(520 - 60 * i, .14), .035); C(d0 + .5 * i, L["click-soft"], .12)
+C(LN("batt", 3, 2), L["click"], .15); st = LN("batt", 4, 3); drive("garage", 34, 16, .09, st); C(st - .05, clunk(), .1)
 # brakes
-t = S("brake"); truckw(t); sign_on(LN("brake", 0) - .1, 1); a = LN("brake", 1, 3) + .05
-for i in range(7): C(a + .07 * i, L["click-soft"], .13, .2)
-C(a + .55, clunk(), .2); C(LN("brake", 3) - .1, dash(1), .08); C(LN("brake", 5) - .2, gurgle(1.5), .07); C(LN("brake", 6), whoosh_syn(.8, 150, 1200), .1)
-# battery
-t = S("batt"); truckw(t); sign_on(LN("batt", 0, 1), 1); sp_ = LN("batt", 2, 4)
-C(t + .4, motor(sp_ - t - .4, 58), .035); C(sp_, motor(1.2, 58, 8) * np.linspace(1, .1, int(1.2 * SR)), .045)
-for n in range(4): C(sp_ + .55 + .62 * n, beep(520 - 60 * n, .12), .035)
-C(LN("batt", 4, 3), L["click"], .14)
-# check engine
-t = S("eng"); truckw(t); sign_on(LN("eng", 0, 2), 1); C(LN("eng", 2, 2) - .1, L["click-soft"], .14)
-for f in json.load(open(os.path.join(ROOT, "assets", "vo", "cues.json")))["flash"]: C(f, L["click-soft"], .13); C(f + .36, L["click-soft"], .17)
-# close and logo
-t = S("close"); C(t, L["whoosh-cinematic"], .14)
-for i in range(5): C(LN("close", 2) + .16 * i, beep([523, 587, 698, 784, 1047][i], .16), .02, -.6 + .3 * i)
-g0 = S("tag") + .1; C(g0, whoosh_syn(.9, 300, 3500), .14)
-for i in range(5): C(g0 + .6 + .06 * i, L["click-soft"], .12, -.4 + .2 * i)
-C(g0 + 1.38, whoosh_syn(.5, 500, 4000), .1); nm = LN("tag", 0)
-C(nm - .06, L["impact-bass-2"], .4); C(nm + 1.0, beep(1320, .08), .03); C(LN("tag", 1, 3) + .45, thump(), .45); C(LN("tag", 1, 3) + .3, L["chime"], .12)
+h = LN("brake", 0, 5) - .05
+for i in range(7): C(h + .06 * i, L["click-soft"], .14, .3)
+C(h + .5, clunk(), .22, .3); C(LN("brake", 2) - .05, dash(1), .1)
+a, x = SH_["disc"][0], LN("brake", 3, 1) + .1; C(a, whoosh_syn(max(.5, x - a + .5), 500, 2600), .1); C(x - .02, screech(.7), .03, .2); C(x + .68, thump(), .32)
+C(SH_["family"][0], motor(SH_["family"][1] - SH_["family"][0], 22), .04)
+# the climb
+a, b = SH_["climb"]; drive("climb", 24, 28, .1); C(a + .2, putter(b - a - .2), .05, -.6); C(a, motor(b - a, 15, 17), .09, .5); C(a + 1.5, horn(380, .2), .02, .6); C(a + 1.85, horn(380, .32), .02, .6)
+lamp(LN("temp", 1, 3), 2); C(SH_["temp"][0] + .1, rumble(2.4), .15); stone(LN("temp", 3) + .1, .22)
+q = LN("temp", 4, 3) - .3; n = int((SH_["cap"][1] - q) * SR); C(q, bandpass(rng.standard_normal(n), 2500, 8500) * np.interp(np.linspace(0, 1, n), [0, .12, .8, 1], [0, 1, .8, 0]), .05)
+for i in range(9): C(q + .25 + .17 * i, clunk() * .6, .05, .2 * (-1) ** i)
+# oil
+lamp(LN("oil", 0, 3), 2); a, b = SH_["oil"]; C(a + .25, drip(), .2); C(a + .3, motor(b - a - .3, 30, 21), .08); C(b - 1.2, screech(.5), .012)
+st = LN("oil", 3) + 1.0; drive("pull", 30, 12, .1, st + .1); f = st - .7
+while f < SH_["pull"][1] - .2: C(f, L["click"], .1); C(f + .37, L["click-soft"], .1); f += .74
+C(LN("oil", 3, 4) + .3, motor(.8, 14, 4), .08)
+# home, part two
+st = LN("home", 0) + .2; drive("home", 28, 14, .07, st); night(*SH_["home"]); C(st + .5, clunk(), .07); C(LN("home", 1, 3), L["chime"], .08)
+for i in (1, 2, 3): lamp(LN("next", i) - .05)
+for i in range(3): C(LN("next", 4, 4) + .22 * i, L["click"], .1, -.3 + .3 * i)
+# logo
+g0 = S("tag")
+for i in range(4): stone(g0 + .42 + .12 * i, .24)
+C(g0 + 1.2, whoosh_syn(.8, 500, 4000), .1); nm = LN("tag", 0)
+C(nm - .06, L["impact-bass-2"], .35); C(LN("tag", 1, 3) + .3, L["chime"], .13)
 
 for t0, sig, g, p in cues:
     place(fx, sig, t0, g, p)
@@ -269,14 +285,14 @@ for t0, sig, g, p in cues:
 # ================================================================ mix
 def rms_env(x, win=0.08):
     k = int(win * SR)
-    e = np.sqrt(np.convolve(x ** 2, np.ones(k) / k, mode="same"))
+    e = np.sqrt(np.maximum(0, smooth(x ** 2, k)))
     return e
 
 
 v_env = rms_env(vo.mean(axis=1))
 active = (v_env > 0.01).astype(float)
 k = int(0.25 * SR)
-active = np.convolve(active, np.ones(k) / k, mode="same")  # smooth attack/release
+active = smooth(active, k)  # smooth attack/release
 duck = 1 - 0.72 * np.clip(active * 1.6, 0, 1)                # about -11 dB under speech
 music_d = music * duck[:, None]
 fx_d = fx * (1 - 0.5 * np.clip(active, 0, 1))[:, None]

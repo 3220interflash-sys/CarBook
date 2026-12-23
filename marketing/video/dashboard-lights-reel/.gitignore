@@ -7,3 +7,5 @@ out/preview/
 .hyperframes/
 node_modules/
 __pycache__/
+# joined from the 3D frames by tools/build.py plate
+assets/plate.mp4
