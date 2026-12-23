@@ -4,7 +4,7 @@ python3 tools/build.py plate      also joins the rendered frames into assets/pla
 import json, math, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from timing import TOTAL, FPS, S, L, E, P, shots, BEEP, CHAPTERS, OPENERS
-R, A, G, K = "#8E150E", "#A65300", "#00623B", "#1F1B18"
+R, A, G, K = "#8E150E", "#944900", "#00623B", "#1F1B18"
 SHOT = {n: (a, b) for n, _, a, b in shots()}
 if "plate" in sys.argv:
     D = os.environ.get("PLATES", "/tmp/claude-0/s/491817284118/scratchpad/plates"); lst = f"{D}/list.txt"; n = 0
