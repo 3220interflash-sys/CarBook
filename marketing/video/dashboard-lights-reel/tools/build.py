@@ -36,7 +36,9 @@ for i, (n, _, a, b) in enumerate(shots()):   # the picture is always drifting, a
     z0, z1, x0, x1 = [(1.03, 1.075, 0, 0), (1.045, 1.045, 14, -14), (1.08, 1.035, 0, 0), (1.045, 1.06, -12, 12)][i % 4]
     if n == "tag": z0, z1, x0, x1 = 1.05, 1.02, 0, 0
     if n == "hook": z0, z1 = 1.02, 1.09
-    j(f'tl.fromTo("#pw",{{scale:{z0},x:{x0}}},{{scale:{z1},x:{x1},duration:{b-a:.3f},ease:"none",immediateRender:{"true" if i==0 else "false"}}},{a:.3f});')
+    y0 = 150 if i == 0 else 0            # the opening picture sits lower, so the headline clears the dashboard edge
+    if i == 0: z0, z1, x0, x1 = 1.15, 1.17, 72, 78
+    j(f'tl.fromTo("#pw",{{scale:{z0},x:{x0},y:{y0}}},{{scale:{z1},x:{x1},y:{y0},duration:{b-a:.3f},ease:"none",immediateRender:{"true" if i==0 else "false"}}},{a:.3f});')
 nm, tg = L("tag", 0), L("tag", 1)
 j(f'tl.fromTo("#nm i",{{yPercent:112}},{{yPercent:0,duration:.75,ease:"power3.out"}},{nm-.08:.3f});')
 j(f'tl.fromTo("#rule",{{scaleX:0}},{{scaleX:1,duration:.7,ease:"power2.inOut"}},{nm+.6:.3f});')
@@ -55,7 +57,7 @@ film = f"""<template><style>{FONTS}
 .l{{font-weight:300;letter-spacing:.2em;margin-right:-.2em;line-height:1.25}}.h{{font-weight:800;letter-spacing:.12em;margin-right:-.12em;line-height:1.2;margin-top:12px}}
 #nm{{position:absolute;left:0;top:296px;width:1080px;text-align:center;font-size:148px;font-weight:700;letter-spacing:-.04em;line-height:1.2;color:{K};overflow:hidden}}#nm i{{display:inline-block;font-style:normal}}
 #rule{{position:absolute;left:510px;top:500px;width:60px;height:3px;background:{K}}}#tg{{position:absolute;left:0;top:530px;width:1080px;display:flex;justify-content:center;gap:15px;font-size:54px;font-weight:300;letter-spacing:.02em;color:{K}}}#tg b{{font-weight:800;color:{G}}}
-#man{{position:absolute;left:0;top:502px;width:1080px;text-align:center;font-size:32px;font-weight:500;color:{K}}}</style>
+#man{{position:absolute;left:0;top:456px;width:1080px;text-align:center;font-size:32px;font-weight:500;color:{K}}}</style>
 <div id="root" data-composition-id="film" data-width="1080" data-height="1920" data-layout-allow-overflow>{''.join(ST)}{''.join(cards)}
 <div id="man">Signs differ between models. Check your owner’s manual.</div>
 <div id="nm"><i>Motor<span style="color:{G}">Pal</span></i></div><div id="rule"></div><div id="tg">{''.join(f'<span id="tw{i}">{w}</span>' for i, w in enumerate(['Know','your','vehicle','<b>better.</b>']))}</div></div>

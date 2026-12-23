@@ -252,7 +252,7 @@ while f < SH_["eng"][1] - .3: C(f, L["click-soft"], .17); C(f + .37, L["click-so
 # battery drains
 d0 = LN("batt", 2, 3)
 for i in range(4): C(d0 + .5 * i, beep(520 - 60 * i, .14), .035); C(d0 + .5 * i, L["click-soft"], .12)
-C(LN("batt", 3, 2), L["click"], .15); st = LN("batt", 4, 3); drive("garage", 34, 16, .09, st); C(st - .05, clunk(), .1)
+C(LN("batt", 3, 2), L["click"], .15); st = E("batt", 4) - .25; drive("garage", 34, 16, .09, st); C(st - .05, clunk(), .1)
 # brakes
 h = LN("brake", 0, 5) - .05
 for i in range(7): C(h + .06 * i, L["click-soft"], .14, .3)
@@ -270,7 +270,7 @@ st = LN("oil", 3) + 1.0; drive("pull", 30, 12, .1, st + .1); f = st - .7
 while f < SH_["pull"][1] - .2: C(f, L["click"], .1); C(f + .37, L["click-soft"], .1); f += .74
 C(LN("oil", 3, 4) + .3, motor(.8, 14, 4), .08)
 # home, part two
-st = LN("home", 0) + .2; drive("home", 28, 14, .07, st); night(*SH_["home"]); C(st + .5, clunk(), .07); C(LN("home", 1, 3), L["chime"], .08)
+st = LN("home", 0) + 1.3; drive("home", 28, 14, .07, st); night(*SH_["home"]); C(st + .5, clunk(), .07); C(LN("home", 1, 3), L["chime"], .08)
 for i in (1, 2, 3): lamp(LN("next", i) - .05)
 for i in range(3): C(LN("next", 4, 4) + .22 * i, L["click"], .1, -.3 + .3 * i)
 # logo

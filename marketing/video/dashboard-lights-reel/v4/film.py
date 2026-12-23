@@ -214,10 +214,11 @@ def road(name, a, b):
     m2 = mk(h2, 1.7, 2.3, "hill"); m3 = mk(h3, 2.8, 3.3, "far"); near, mid, bk = [fr, rd, line], [m2], [m3]
     for i in range(16):
         x = -7 + 2.05 * i + .5 * math.sin(i * 2.4)
+        if name == "road2" and abs(x - 11.4) < 1.5: continue   # keeps the view of the house clear
         if i % 3 == 1: q = flat("palm", x, 1.95, h2(x) - .06, 1.35 + .2 * math.sin(i), "tree", .1); mid.append(q)
         else: r = .3 + .1 * math.sin(i * 1.7); mid += [ball(x, 2.0, h2(x) + r * 1.5, r, "tree", (1, .8, 1.15)), cyl(x, 2.0, h2(x) + r * .3, .04, r * 1.4, "dark", "z", 0, 12)]
     v0 = {"road1": 0, "road2": 6.5}.get(name, 0); dist = sp * (b - a)
-    stop = {"garage": L("batt", 4, 3), "pull": L("oil", 3) + 1.0, "home": L("home", 0) + .2}.get(name)
+    stop = {"garage": E("batt", 4) - .25, "pull": L("oil", 3) + 1.0, "home": L("home", 0) + 1.3}.get(name)
     def D(t):
         if name == "family": return 0
         if stop is None: return v0 + sp * (t - a)
@@ -226,7 +227,7 @@ def road(name, a, b):
     if name == "road1":
         x = 3.6; near += [box(x, -.85, h(x) - .5, 1.1, .22, 1.72, "cream", b=.05), box(x, -.85, h(x) + 1.2, 1.1, .22, .26, "amb", b=.04), word("KANDY", x, -.975, h(x) + .72, .23, "ink", th=.02), word("8 KM", x, -.975, h(x) + .28, .28, "ink", th=.02)]
     def house(x, y, z, q, m="cream"): return [box(x, y, z - .3, 1.5 * q, .5, .95 * q + .3, m, b=.02), slab([(x - .95 * q, z + .9 * q), (x + .95 * q, z + .9 * q), (x, z + 1.6 * q)], y - .4, y + .35, "red", .02), box(x + .38 * q, y - .27, z + .32 * q, .36 * q, .06, .36 * q, "warm", b=0), box(x - .4 * q, y - .27, z + .32 * q, .36 * q, .06, .36 * q, "warm", b=0), box(x, y - .27, z, .3 * q, .06, .62 * q, "dark", b=0)]
-    if name == "road2": x = 11.4; mid += house(x, 1.75, h2(x) + .02, .62)
+    if name == "road2": x = 11.4; mid += house(x, 2.58, h2(x) - .06, .62)
     if name == "home": x = Dend + 1.28; near += house(x, .55, h(x) + .02, 1.15); near += [flat("palm", x - 1.35, 1.1, h(x), 2.3, "tree", .14)]
     if name == "garage": x = Dend + 1.3; near += [box(x, .6, h(x) - .3, 2.7, .9, 2.0, "cream"), box(x, .1, h(x) - .1, 1.9, .16, 1.3, "dark", b=0), box(x, .05, h(x) + 1.62, 2.9, 1.1, .16, "red"), word("GARAGE", x, .12, h(x) + 1.36, .22, "red", th=.05)]
     haz = None
@@ -255,12 +256,13 @@ def nextv(name, a, b):
 def tag(name, a, b):
     reset(); wall(); s = Sun(-52, 38); slab([(4.2, 7), (7, 7), (7, -7), (-.8, -7)], 3.92, 3.98, "mint"); corner(); full = SH["gauge"]["p"]; seg = []
     for i in range(4): SH["g%d" % i] = {"p": [full[i]]}; m = Lamp("mint", "#C4130B", .08); seg.append((m, flat("g%d" % i, 0, -.35, .02, 2.1, m, .42)))
-    cxn, czn = SH["hub"]["p"][0][0], None; px = [p[0] for p in cxn]; pz = [p[1] for p in cxn]; ox, oz = (min(px) + max(px)) / 2 * 2.1, (min(pz) + max(pz)) / 2 * 2.1
+    cxn = SH["hub"]["p"][0][0]; px = [p[0] for p in cxn]; pz = [p[1] for p in cxn]; ox, oz = (min(px) + max(px)) / 2 * 2.1, (min(pz) + max(pz)) / 2 * 2.1
+    mean = lambda v: sum(v) / len(v); DIR = [Vector((mean([p[0] for p in full[i][0]]) * 2.1 - ox, mean([p[1] for p in full[i][0]]) * 2.1 - oz)).normalized() for i in range(4)]
     nd = flat("needle", 0, -.5, .02, 2.1, "white", .3); hb = flat("hub", 0, -.55, .02, 2.1, "white", .34)
     for o in (nd,): o.location = (ox, -.5, .02 + oz); [setattr(p, "co", (p.co[0] - ox, p.co[1] - oz, 0, 1)) for q in o.data.splines for p in q.points]
     sh = Shade(s, 58); t0 = a + .45; nm = L("tag", 0)
     def f(t):
-        for i, (m, o) in enumerate(seg): u = out(t, a + .1 + .12 * i, a + .6 + .12 * i); loc(o, z=.02 + 2.6 * (1 - u) * (1 if u < 1 else 0)); m.set(ss(t, t0 + .75 + .09 * i, t0 + 1.0 + .09 * i))
+        for i, (m, o) in enumerate(seg): u = out(t, a + .1 + .12 * i, a + .6 + .12 * i); loc(o, x=.8 * (1 - u) * DIR[i][0], z=.02 + 1.5 * (1 - u) * max(.62, DIR[i][1])); m.set(ss(t, t0 + .75 + .09 * i, t0 + 1.0 + .09 * i))
         x = min(1, max(0, (t - t0 - .75) / .8)); e = 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; rot(nd, y=R(-150 * (1 - e))); sh.at(-5.4 + 9 * (1 - out(t, a - .1, a + .9))); cam()
     return f
 SETS = {"dash": dash, "road": road, "next": nextv, "tag": tag, "hero_eng": hero_eng, "hero_batt": hero_batt, "hero_temp": hero_temp, "hero_oil": hero_oil, "lever": lever, "disc": disc, "cap": cap}
