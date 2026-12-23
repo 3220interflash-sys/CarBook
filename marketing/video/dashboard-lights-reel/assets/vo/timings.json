@@ -1,124 +1,131 @@
 {
  "hook": {
-  "duration": 2.907,
-  "after": 0.8,
+  "duration": 4.248,
+  "after": 0.9,
   "lines": [
    {
-    "text": "Have you ever seen this light,",
-    "feel": "curious",
+    "text": "Your dashboard lights up.",
+    "feel": "alarm",
     "start": 0.0,
-    "end": 1.314,
+    "end": 1.47,
     "words": [
      0.0,
-     0.02,
      0.22,
-     0.46,
-     0.74,
-     0.98
+     0.86,
+     1.26
     ]
    },
    {
-    "text": "and wondered what it means?",
-    "feel": "curious",
-    "start": 1.508,
-    "end": 2.907,
+    "text": "Your heart drops.",
+    "feel": "breath",
+    "start": 1.734,
+    "end": 2.859,
     "words": [
-     1.508,
-     1.528,
-     2.048,
-     2.248,
-     2.408
+     1.734,
+     1.914,
+     2.234
+    ]
+   },
+   {
+    "text": "Would you know what to do?",
+    "feel": "urgent",
+    "start": 3.299,
+    "end": 4.248,
+    "words": [
+     3.299,
+     3.319,
+     3.479,
+     3.679,
+     3.839,
+     3.999
     ]
    }
   ]
  },
  "road": {
-  "duration": 9.921,
-  "after": 0.75,
+  "duration": 11.036,
+  "after": 0.8,
   "lines": [
    {
-    "text": "Picture the Kandy road. It's getting late.",
+    "text": "Picture the Kandy road. Mist. Rain. It's getting late.",
     "feel": "story",
     "start": 0.0,
-    "end": 2.325,
+    "end": 3.793,
     "words": [
      0.0,
      0.3,
      0.58,
      0.86,
-     1.26,
-     1.58,
-     1.94
+     1.54,
+     2.22,
+     2.74,
+     3.06,
+     3.42
     ]
    },
    {
-    "text": "A light comes on.",
+    "text": "And a light comes on.",
     "feel": "worry",
-    "start": 2.765,
-    "end": 3.806,
+    "start": 4.233,
+    "end": 5.76,
     "words": [
-     2.765,
-     2.785,
-     3.145,
-     3.585
+     4.233,
+     4.373,
+     4.573,
+     4.893,
+     5.413
     ]
    },
    {
-    "text": "And you think, it's only ten more minutes to home.",
+    "text": "You think, it's only ten more minutes to home.",
     "feel": "tempt",
-    "start": 4.29,
-    "end": 7.238,
+    "start": 6.288,
+    "end": 9.018,
     "words": [
-     4.29,
-     4.31,
-     4.55,
-     4.95,
-     5.31,
-     5.63,
-     5.99,
-     6.27,
-     6.67,
-     6.87
+     6.288,
+     6.388,
+     6.748,
+     7.108,
+     7.428,
+     7.748,
+     8.028,
+     8.428,
+     8.628
     ]
    },
    {
-    "text": "Most of us just keep driving.",
+    "text": "So you keep driving.",
     "feel": "rueful",
-    "start": 7.766,
-    "end": 9.921,
+    "start": 9.546,
+    "end": 11.036,
     "words": [
-     7.766,
-     8.106,
-     8.226,
-     8.466,
-     8.786,
-     9.146
+     9.546,
+     9.686,
+     9.966,
+     10.286
     ]
    }
   ]
  },
  "five": {
-  "duration": 3.87,
+  "duration": 2.853,
   "after": 0.7,
   "lines": [
    {
-    "text": "So here are five signs you'll often see, and what to do.",
+    "text": "Here are five signs you should never guess about.",
     "feel": "clear",
     "start": 0.0,
-    "end": 3.87,
+    "end": 2.853,
     "words": [
      0.0,
      0.14,
-     0.46,
-     0.74,
-     1.14,
-     1.58,
-     1.82,
-     2.26,
-     2.74,
-     3.06,
-     3.3,
-     3.5
+     0.38,
+     0.82,
+     1.38,
+     1.62,
+     1.78,
+     2.06,
+     2.46
     ]
    }
   ]
@@ -336,88 +343,88 @@
   ]
  },
  "temp": {
-  "duration": 14.506,
+  "duration": 15.864,
   "after": 0.9,
   "lines": [
    {
-    "text": "Now you're on the climb. Hot. Slow. Bumper to bumper.",
+    "text": "Now you're on the climb. Steep. Slow. Bumper to bumper.",
     "feel": "story",
     "start": 0.0,
-    "end": 3.253,
+    "end": 4.611,
     "words": [
      0.0,
-     0.14,
-     0.38,
+     0.22,
      0.5,
      0.66,
-     1.3,
-     1.74,
-     2.26,
-     2.62,
-     2.78
+     0.86,
+     1.54,
+     2.5,
+     3.38,
+     3.86,
+     4.02
     ]
    },
    {
     "text": "And this one turns red.",
     "feel": "worry",
-    "start": 3.649,
-    "end": 5.269,
+    "start": 5.007,
+    "end": 6.627,
     "words": [
-     3.649,
-     3.709,
-     3.989,
-     4.309,
-     4.789
+     5.007,
+     5.067,
+     5.347,
+     5.667,
+     6.147
     ]
    },
    {
     "text": "Your engine is overheating.",
     "feel": "alert",
-    "start": 5.709,
-    "end": 6.976,
+    "start": 7.067,
+    "end": 8.334,
     "words": [
-     5.709,
-     5.769,
-     6.129,
-     6.329
+     7.067,
+     7.127,
+     7.487,
+     7.687
     ]
    },
    {
     "text": "Stop. Switch off. Let it cool.",
     "feel": "firm",
-    "start": 7.372,
-    "end": 10.306,
+    "start": 8.73,
+    "end": 11.664,
     "words": [
-     7.372,
-     8.032,
-     8.472,
-     9.072,
-     9.392,
-     9.632
+     8.73,
+     9.39,
+     9.83,
+     10.43,
+     10.75,
+     10.99
     ]
    },
    {
     "text": "And please, never open the radiator cap while it's hot.",
     "feel": "plead",
-    "start": 10.834,
-    "end": 14.506,
+    "start": 12.192,
+    "end": 15.864,
     "words": [
-     10.834,
-     10.934,
-     11.814,
-     12.254,
-     12.574,
-     12.694,
-     13.294,
-     13.614,
-     13.814,
-     14.094
+     12.192,
+     12.292,
+     13.172,
+     13.612,
+     13.932,
+     14.052,
+     14.652,
+     14.972,
+     15.172,
+     15.452
     ]
    }
   ]
  },
  "oil": {
-  "duration": 10.905,
+  "duration": 22.467,
   "after": 0.95,
   "lines": [
    {
@@ -447,44 +454,97 @@
     ]
    },
    {
-    "text": "Ten more minutes could ruin your engine.",
+    "text": "Ten more minutes without oil, and metal grinds on metal.",
     "feel": "alert",
     "start": 4.23,
-    "end": 6.468,
+    "end": 7.359,
     "words": [
      4.23,
-     4.41,
-     4.65,
-     5.13,
-     5.33,
+     4.37,
+     4.61,
+     5.01,
+     5.29,
      5.73,
-     5.93
+     5.93,
+     6.33,
+     6.81,
+     6.97
+    ]
+   },
+   {
+    "text": "The bearings go. The engine seizes.",
+    "feel": "firm",
+    "start": 7.755,
+    "end": 10.886,
+    "words": [
+     7.755,
+     7.855,
+     8.575,
+     9.175,
+     9.535,
+     10.211
+    ]
+   },
+   {
+    "text": "Now it's not an oil top up. It's a rebuild, or a whole new engine.",
+    "feel": "worry",
+    "start": 11.414,
+    "end": 15.547,
+    "words": [
+     11.414,
+     11.554,
+     11.794,
+     11.994,
+     12.154,
+     12.474,
+     12.794,
+     13.154,
+     13.474,
+     13.594,
+     14.234,
+     14.434,
+     14.554,
+     14.834,
+     15.034
+    ]
+   },
+   {
+    "text": "That can cost you lakhs.",
+    "feel": "firm",
+    "start": 15.943,
+    "end": 17.809,
+    "words": [
+     15.943,
+     16.203,
+     16.483,
+     16.923,
+     17.366
     ]
    },
    {
     "text": "Pull over, somewhere safe. Switch off.",
     "feel": "firm",
-    "start": 6.952,
-    "end": 9.221,
+    "start": 18.514,
+    "end": 20.782,
     "words": [
-     6.952,
-     7.172,
-     7.492,
-     7.892,
-     8.372,
-     8.852
+     18.514,
+     18.733,
+     19.053,
+     19.454,
+     19.933,
+     20.414
     ]
    },
    {
     "text": "And call for help.",
     "feel": "reassure",
-    "start": 9.573,
-    "end": 10.905,
+    "start": 21.134,
+    "end": 22.467,
     "words": [
-     9.573,
-     9.833,
-     10.193,
-     10.393
+     21.134,
+     21.394,
+     21.754,
+     21.954
     ]
    }
   ]
@@ -521,8 +581,8 @@
   ]
  },
  "next": {
-  "duration": 10.031,
-  "after": 0.9,
+  "duration": 8.203,
+  "after": 0.8,
   "lines": [
    {
     "text": "And there's more.",
@@ -536,64 +596,57 @@
     ]
    },
    {
-    "text": "Brakes that can lock.",
-    "feel": "worry",
-    "start": 1.5,
-    "end": 2.534,
+    "text": "A B S brakes.",
+    "feel": "clear",
+    "start": 1.456,
+    "end": 2.705,
     "words": [
-     1.5,
-     1.76,
-     1.96,
-     2.16
+     1.456,
+     1.596,
+     1.876,
+     2.156
     ]
    },
    {
-    "text": "Air bags that might not open.",
-    "feel": "worry",
-    "start": 2.754,
-    "end": 4.871,
+    "text": "Air bags.",
+    "feel": "clear",
+    "start": 2.881,
+    "end": 3.903,
     "words": [
-     2.754,
-     3.014,
-     3.574,
-     3.774,
-     4.054,
-     4.414
+     2.881,
+     3.221
     ]
    },
    {
-    "text": "Steering that suddenly goes heavy.",
+    "text": "Power steering.",
     "feel": "worry",
-    "start": 5.091,
-    "end": 7.219,
+    "start": 4.079,
+    "end": 5.435,
     "words": [
-     5.091,
-     5.631,
-     5.911,
-     6.431,
-     6.751
+     4.079,
+     4.579
     ]
    },
    {
     "text": "Check out our next video for more signs.",
     "feel": "invite",
-    "start": 7.703,
-    "end": 10.031,
+    "start": 5.875,
+    "end": 8.203,
     "words": [
-     7.703,
-     7.883,
-     8.043,
-     8.163,
-     8.563,
-     8.963,
-     9.123,
-     9.403
+     5.875,
+     6.055,
+     6.215,
+     6.335,
+     6.735,
+     7.135,
+     7.295,
+     7.575
     ]
    }
   ]
  },
  "tag": {
-  "duration": 3.4,
+  "duration": 4.72,
   "after": 0.4,
   "lines": [
    {
@@ -606,15 +659,23 @@
     ]
    },
    {
-    "text": "Know your vehicle better.",
+    "text": "Know your vehicle",
     "feel": "proud",
     "start": 1.928,
-    "end": 3.4,
+    "end": 3.072,
     "words": [
      1.928,
-     2.148,
-     2.428,
-     2.988
+     2.188,
+     2.468
+    ]
+   },
+   {
+    "text": "better.",
+    "feel": "stress",
+    "start": 3.617,
+    "end": 4.72,
+    "words": [
+     3.797
     ]
    }
   ]

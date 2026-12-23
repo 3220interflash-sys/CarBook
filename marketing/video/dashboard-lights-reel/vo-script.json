@@ -1,35 +1,39 @@
 {
  "hook": [
   {
-   "say": "Have you ever seen this light,",
-   "feeling": "curious"
+   "say": "Your dashboard lights up.",
+   "feeling": "alarm"
   },
   {
-   "say": "and wondered what it means?",
-   "feeling": "curious"
+   "say": "Your heart drops.",
+   "feeling": "breath"
+  },
+  {
+   "say": "Would you know what to do?",
+   "feeling": "urgent"
   }
  ],
  "road": [
   {
-   "say": "Picture the Kandy road. It's getting late.",
+   "say": "Picture the Kandy road. Mist. Rain. It's getting late.",
    "feeling": "story"
   },
   {
-   "say": "A light comes on.",
+   "say": "And a light comes on.",
    "feeling": "worry"
   },
   {
-   "say": "And you think, it's only ten more minutes to home.",
+   "say": "You think, it's only ten more minutes to home.",
    "feeling": "tempt"
   },
   {
-   "say": "Most of us just keep driving.",
+   "say": "So you keep driving.",
    "feeling": "rueful"
   }
  ],
  "five": [
   {
-   "say": "So here are five signs you'll often see, and what to do.",
+   "say": "Here are five signs you should never guess about.",
    "feeling": "clear"
   }
  ],
@@ -97,7 +101,7 @@
  ],
  "temp": [
   {
-   "say": "Now you're on the climb. Hot. Slow. Bumper to bumper.",
+   "say": "Now you're on the climb. Steep. Slow. Bumper to bumper.",
    "feeling": "story"
   },
   {
@@ -127,8 +131,20 @@
    "feeling": "firm"
   },
   {
-   "say": "Ten more minutes could ruin your engine.",
+   "say": "Ten more minutes without oil, and metal grinds on metal.",
    "feeling": "alert"
+  },
+  {
+   "say": "The bearings go. The engine seizes.",
+   "feeling": "firm"
+  },
+  {
+   "say": "Now it's not an oil top up. It's a rebuild, or a whole new engine.",
+   "feeling": "worry"
+  },
+  {
+   "say": "That can cost you lakhs.",
+   "feeling": "firm"
   },
   {
    "say": "Pull over, somewhere safe. Switch off.",
@@ -155,15 +171,15 @@
    "feeling": "curious"
   },
   {
-   "say": "Brakes that can lock.",
-   "feeling": "worry"
+   "say": "A B S brakes.",
+   "feeling": "clear"
   },
   {
-   "say": "Air bags that might not open.",
-   "feeling": "worry"
+   "say": "Air bags.",
+   "feeling": "clear"
   },
   {
-   "say": "Steering that suddenly goes heavy.",
+   "say": "Power steering.",
    "feeling": "worry"
   },
   {
@@ -177,8 +193,12 @@
    "feeling": "proud"
   },
   {
-   "say": "Know your vehicle better.",
+   "say": "Know your vehicle",
    "feeling": "proud"
+  },
+  {
+   "say": "better.",
+   "feeling": "stress"
   }
  ]
 }

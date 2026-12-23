@@ -1,6 +1,7 @@
 """Soundtrack for "Ten more minutes". Free, local tools only (owner's rule: no paid services).
-- Score: felt piano and warm pads composed here in numpy, one harmony per scene, D minor turning to F major at the end.
-- Sound design: every visible action has a sound, synthesised here or from the media-use skill's royalty-free set.
+- Score: a tense 100 bpm pulse composed here (sub, muted synth sixteenths, ticks, half-time drums). It builds sign by sign, stops dead when the engine
+  seizes, and only relaxes into F major when the car is home.
+- Sound design: real public-domain recordings (assets/sfx, see CREDITS.md) for engines, rain, thunder and horns; the rest is synthesised here.
 - Voice: assets/vo (Kokoro, af_bella, directed line by line in build_vo.py).
 Writes assets/audio/{music,sfx,vo,mix}.wav; the mix is -14 LUFS, true peak -1.5 dBTP."""
 import json, os, subprocess, sys
@@ -95,27 +96,70 @@ def felt(f, d=3.2):
     return (s + n) * np.minimum(1, t / .006) * np.minimum(1, (d - t) / .3)
 
 
-# scene: chords (bass, notes), piano density in beats, pad level
-DM, BB, F, CM, GM, AM = (38, [57, 62, 65]), (34, [58, 62, 65]), (41, [57, 60, 65]), (36, [55, 60, 64]), (43, [58, 62, 67]), (45, [57, 60, 64])
-SCORE = {"hook": ([DM], 4, .14), "road": ([BB, F, GM, AM], 2, .2), "five": ([DM, CM], 2, .16), "eng": ([BB, F, CM], 2, .16), "batt": ([GM, DM, BB, F], 2, .16), "brake": ([GM, DM, BB, GM], 4, .15),
-         "temp": ([BB, GM, DM, AM], 2, .17), "oil": ([DM, GM, BB, AM], 4, .16), "home": ([BB, F], 2, .26), "next": ([GM, BB, DM, CM], 2, .17), "tag": ([F, F], 1, .28)}
-ks = list(SCHED)
-for n_, k in enumerate(ks):
-    a = S(k); b = S(ks[n_ + 1]) if n_ + 1 < len(ks) else END
-    ch, dens, lev = SCORE[k]; d = (b - a) / len(ch)
-    for i, (bass, notes) in enumerate(ch):
-        t0 = a + i * d
-        for q in notes: place(music, pad_note(hz(q), d + .7), t0 - .15, lev, rng.uniform(-.5, .5))
-        place(music, pad_note(hz(bass), d + .5), t0 - .1, lev * 1.1)
-        beats = max(2, round(d / .833)); bt = d / beats; arp = [notes[0], notes[2], notes[1] + 12, notes[2], notes[0] + 12, notes[1]]
-        for j in range(0, beats * 2, dens):
-            if t0 + j * bt / 2 < END - 1.2: place(music, felt(hz(arp[(j // dens) % 6])), t0 + j * bt / 2, .15 if j else .2, .25 * (-1) ** j)
+SH_ = {n: (a, b) for n, _, a, b in shots()}
+BEAT = .6; BAR = 4 * BEAT; SEIZE = LN("oil", 3, 3) + .45
+def onset(n, a=.003): t = np.arange(n) / SR; return np.minimum(1, t / a)
+def synth(f, d, bright, drive=1.0):          # muted synth note: a saw whose top closes quickly
+    t = t_arr(d); s = np.zeros_like(t)
+    for k in range(1, 15):
+        if f * k > 9000: break
+        s += np.sin(2 * np.pi * f * k * t + k * .7) / k * np.exp(-t * (3 + k * (9 - 7 * bright)))
+    return np.tanh(s * drive) * onset(len(t)) * np.minimum(1, (d - t) / .03)
+def kick():
+    t = t_arr(.42); f = 44 + 95 * np.exp(-t * 32); return np.tanh(1.6 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-t * 9) + lowpass(rng.standard_normal(len(t)), 3000) * np.exp(-t * 180) * .25
+def snare():
+    t = t_arr(.4); return bandpass(rng.standard_normal(len(t)), 900, 7500) * np.exp(-t * 14) * .7 + np.sin(2 * np.pi * 178 * t) * np.exp(-t * 26) * .6
+def tick(o=0):
+    t = t_arr(.07); return bandpass(rng.standard_normal(len(t)), 6500 - 2500 * o, 13000) * np.exp(-t * (95 - 45 * o))
+def sub(f, d):
+    t = t_arr(d); return np.tanh(1.3 * (np.sin(2 * np.pi * f * t) + .22 * np.sin(4 * np.pi * f * t))) * onset(len(t), .02) * np.minimum(1, (d - t) / .12)
+def braam(f, d):                              # low, wide warning swell
+    t = t_arr(d); s = sum(np.sin(2 * np.pi * f * k * (1 + de) * t + k * de * 900) / k for k in range(1, 22) for de in (-.004, 0, .005)); e = np.minimum(1, t / .05) * np.exp(-t * 1.5)
+    o = np.exp(-t * 2.2); return np.tanh((lowpass(s, 260) * (1 - o * .5) + lowpass(s, 1500) * o * .7) * .8) * e
+def rise(d):                                  # filtered noise and a climbing tone
+    t = t_arr(d); u = t / d; n = rng.standard_normal(len(t)); return (bandpass(n, 500, 2500) * (1 - u) * .5 + bandpass(n, 2500, 9000) * u) * u ** 2.2 + .25 * np.sin(2 * np.pi * np.cumsum(110 * 2 ** (u * 2.2)) / SR) * u ** 2
+# section: start, end, sub, pulse, brightness, ticks, drums, pad   (0 to 1)
+z = lambda n: SH_[n][0]
+SEC = [(z("road1"), z("five"), .7, 0, 0, .35, 0, .5), (z("five"), z("d_eng"), .9, .5, .25, .8, .4, .2), (z("d_eng"), z("d_batt"), .8, .6, .3, .8, .6, .1), (z("d_batt"), z("garage"), .8, .6, .35, .9, .6, .1), (z("garage"), z("d_brake"), .9, .75, .45, 1, .8, .1),
+       (z("d_brake"), z("disc"), .8, .6, .4, .9, .6, .1), (z("disc"), z("family"), 1, .8, .55, 1, 1, .1), (z("family"), z("climb"), .5, 0, 0, .3, 0, .8), (z("climb"), z("d_temp"), .8, .7, .3, .9, .6, .3), (z("d_temp"), z("cap"), 1, .85, .55, 1, .9, .2), (z("cap"), z("d_oil"), .8, .7, .4, .9, .5, .3),
+       (z("d_oil"), z("engine"), .9, 0, 0, .5, 0, .3), (z("engine"), SEIZE, 1, 1, .75, 1, 1, .2), (z("bill"), z("pull"), .9, .35, .2, .6, 0, .3), (z("pull"), z("home"), .8, .5, .25, .7, .3, .4), (z("home"), z("next"), .35, 0, 0, 0, 0, 1), (z("next"), z("tag"), .8, .6, .4, .8, .6, .3)]
+PROG = [(38, [62, 65, 69]), (38, [62, 65, 69]), (34, [62, 65, 70]), (36, [60, 64, 67])]; HOME = [(41, [57, 60, 65]), (34, [58, 62, 65]), (41, [57, 60, 67])]
+G0 = z("five"); side = np.ones(N)
+for n_, (a, b, sb, pu, br, ti, dr, pd) in enumerate(SEC):
+    j0 = int(np.ceil((a - G0) / (BEAT / 4) - 1e-6)); j = j0
+    while G0 + j * BEAT / 4 < b - .02:
+        q = G0 + j * BEAT / 4; bar = (j // 16) % 4; s16 = j % 16; bass, ch = (HOME if n_ == 15 else PROG)[bar % (3 if n_ == 15 else 4)]
+        if s16 % 8 == 0 or j == j0:
+            d = min((8 - s16 % 8) * BEAT / 4, b - q)
+            if d > .15 and sb: place(music, sub(hz(bass), d + .05), q, .34 * sb)
+        if (s16 == 0 or j == j0) and pd:
+            d = min((16 - s16) * BEAT / 4, b - q)
+            if d > .3: [place(music, pad_note(hz(m), d + .55), q - .05, .20 * pd, p_) for m, p_ in zip(ch, (-.5, .1, .5))]
+        if pu:
+            acc = (1, .45, .62, .45, .85, .45, .62, .72)[j % 8]; note = bass + 12 + (12 if j % 8 in (3, 7) else 0); place(music, synth(hz(note), .19, br, 1.6), q, .19 * pu * acc, .18 * (-1) ** j)
+            if br > .4 and j % 2 == 0: place(music, synth(hz(ch[(j // 2) % 3] + 12), .3, .35), q, .055 * pu, .55 * (-1) ** (j // 2))
+        if ti and j % 2 == 0: place(music, tick(1 if j % 8 == 4 else 0), q, .075 * ti * (1 if j % 4 == 0 else .6), .35 * (-1) ** (j // 2))
+        if dr:
+            if s16 in ((0, 6, 10) if dr > .7 else (0, 10)): place(music, kick(), q, .5 * dr); i = int(q * SR); m = int(.26 * SR); side[i:i + m] = np.minimum(side[i:i + m], np.linspace(.35, 1, len(side[i:i + m])))
+            if s16 == 8: place(music, snare(), q, .2 * dr, .05)
+        j += 1
+for n in ("five", "d_batt", "d_brake", "d_temp", "d_oil", "engine"): q = z(n); place(music, braam(hz(38), 2.6), q, .16 if n != "d_oil" else .26); place(music, rise(1.2), q - 1.2, .05)
+# opening: a swell that never resolves; then the chord the whole film has been waiting for
+place(music, braam(hz(38), 3), .1, .34); place(music, braam(hz(39), 2.6), SH_["hook3"][0], .3); place(music, rise(2.0), SH_["hook3"][1] - 2.0, .1)
+g = z("tag"); LOCK = LN("tag", 0) - .12; place(music, rise(1.5), LOCK - 1.5, .05); BT = LN("tag", 2)
+for q, d, ch, lev in ((g, LOCK - g + .4, [53, 60, 65], .16), (LOCK, BT - LOCK + .4, [53, 57, 60, 67], .22), (BT, END - BT, [41, 53, 60, 65, 69], .3)): [place(music, pad_note(hz(m), d), q, lev, -.5 + i / max(1, len(ch) - 1)) for i, m in enumerate(ch)]
+place(music, sub(hz(41), 2.4), LOCK, .34); place(music, sub(hz(41), min(3, END - BT)), BT, .34); place(music, kick(), LOCK, .5); place(music, kick(), BT, .55)
+def glass(f, d=2.2): t = t_arr(d); return (np.sin(2 * np.pi * f * t + 1.1 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t * 9)) * np.exp(-t * 3.2) + .3 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t * 5)) * onset(len(t))
+for i, m in enumerate((65, 72, 77)): place(music, glass(hz(m)), LOCK + .15 * i, .13, -.3 + .3 * i)      # the MotorPal sound: three notes up
+for i, m in enumerate((77, 84)): place(music, glass(hz(m), 2.6), BT + .09 * i, .12, .3 - .6 * i)
 # room around the piano
 ir = rng.standard_normal((int(2.2 * SR), 2)) * np.exp(-np.arange(int(2.2 * SR)) / SR * 3.2)[:, None]
 for c_ in (0, 1):
     m_ = np.fft.irfft(np.fft.rfft(music[:, c_], fast(N + len(ir))) * np.fft.rfft(lowpass(ir[:, c_], 3500), fast(N + len(ir))), fast(N + len(ir)))[:N]
-    music[:, c_] += m_ / (np.abs(m_).max() + 1e-9) * np.abs(music[:, c_]).max() * .35
-music = lowpass(music.T, 6500).T
+    music[:, c_] += m_ / (np.abs(m_).max() + 1e-9) * np.abs(music[:, c_]).max() * .22
+music[:, 0] *= side; music[:, 1] *= side
+i0, i1 = int(SEIZE * SR), int((SH_['bill'][0] - .05) * SR); music[i0:i1] *= np.linspace(1, 0, 900)[-1] if False else .06   # silence after the engine dies
+music = lowpass(music.T, 13000).T
 
 # ================================================================ voice
 vo = np.zeros((N, 2))
@@ -231,53 +275,88 @@ def motor(d, f0=26, f1=None):   # an engine idling, optionally spinning down
     return (s + lowpass(rng.standard_normal(len(t)), 500) * (.4 + .4 * np.sin(2 * np.pi * ph))) * np.minimum(1, t / .15) * np.minimum(1, (d - t) / .2)
 
 
-SH_ = {n: (a, b) for n, _, a, b in shots()}
-light = lambda t: C(t - .12, whoosh_syn(.8, 160, 1300), .13)            # the shadow sliding off each new set
-def lamp(t, n=1): C(t, L["click"], .13); C(t + .06, dash(n), .1)         # relay click and the car's own chime
-def stone(t, g=.2): C(t, lowpass(clunk(), 1400), g)
-def drive(n, f0=30, f1=30, g=.09, stop=None):                             # engine and tyres for a road shot
-    a, b = SH_[n]; e = min(b, stop) if stop else b
-    C(a - .1, motor(e - a + .15, f0, f1), g); C(a - .1, bandpass(rng.standard_normal(int((e - a + .2) * SR)), 200, 1400) * np.interp(np.linspace(0, 1, int((e - a + .2) * SR)), [0, .1, .8, 1], [0, 1, 1, 0]), g * .32)
-def night(a, b, g=.012):                                                   # crickets at dusk
-    d = b - a; q = t_arr(d); C(a, np.sin(2 * np.pi * 4300 * q) * (np.sin(2 * np.pi * 17 * q) > .2) * (np.sin(2 * np.pi * .9 * q) > -.3) * np.minimum(1, q / .6) * np.minimum(1, (d - q) / .5), g, .5)
+REC = {}
+def rec(n, d, at=0, rate=1.0, fi=.12, fo=.2):   # a real recording: cut, looped if needed, pitched, levelled
+    if n not in REC: x, r = sf.read(f"{ROOT}/assets/sfx/{n}.wav"); x = np.trim_zeros(x); REC[n] = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * .16
+    x = REC[n]; m = int(d * SR); idx = at * SR + (np.arange(m) * rate if np.isscalar(rate) else np.cumsum(np.interp(np.arange(m), np.linspace(0, m, len(rate)), rate))); L_ = len(x) - 1; xf = int(.25 * SR)
+    pos = np.mod(idx, L_ - xf); y = np.interp(pos, np.arange(L_ + 1), x); w = np.clip((pos - 0) / xf, 0, 1); y = np.where((idx >= L_ - xf) & (w < 1), y * np.sqrt(w) + np.interp(np.minimum(pos + L_ - xf, L_), np.arange(L_ + 1), x) * np.sqrt(1 - w), y)
+    q = np.arange(m) / SR; return y * np.minimum(1, q / max(fi, .002)) * np.minimum(1, (d - q) / max(fo, .002))
+def tone(fs, d, dec, a=.004): q = t_arr(d); return sum(am * np.sin(2 * np.pi * f * q) for f, am in fs) * np.exp(-q * dec) * np.minimum(1, q / a) * np.minimum(1, (d - q) / .01)
+def metal(f, d=.5, dec=12, amt=1): q = t_arr(d); s = sum(np.sin(2 * np.pi * f * r * q + r) * np.exp(-q * dec * (.6 + .3 * r)) / (1 + .4 * r) for r in (1, 1.51, 2.32, 2.93, 4.07, 5.43)); return s * .4 + bandpass(rng.standard_normal(len(q)), 1500, 9000) * np.exp(-q * 90) * .6 * amt
+def alarm(): return tone(((1046, 1), (2093, .35), (3139, .18), (1318, .5)), .15, 4)                       # the urgent one
+def chime(n=3, gap=.34):                                                                                   # the usual one: a rounded double-tone, repeated
+    o = np.zeros(int((n * gap + .7) * SR))
+    for i in range(n): x = tone(((784, 1), (988, .55), (1568, .2)), .7, 7); k = int(i * gap * SR); o[k:k + len(x)] += x
+    return o
+def relay(up=1): q = t_arr(.05); return bandpass(rng.standard_normal(len(q)), 1800 if up else 1100, 6500 if up else 4200) * np.exp(-q * 150) + .5 * np.sin(2 * np.pi * (2300 if up else 1500) * q) * np.exp(-q * 170)
+def heart(): q = t_arr(.7); y = np.zeros_like(q); [y.__setitem__(slice(int(o * SR), None), y[int(o * SR):] + g_ * np.sin(2 * np.pi * np.cumsum(48 + 40 * np.exp(-q[:len(q) - int(o * SR)] * 40)) / SR) * np.exp(-q[:len(q) - int(o * SR)] * 13)) for o, g_ in ((0, 1), (.24, .7))]; return np.tanh(y * 1.5)
+def skid(d):                                                                                               # rubber on tar: a rough, wandering howl with grit
+    q = t_arr(d); w = smooth(rng.standard_normal(len(q)), 500) * 22; s = np.zeros_like(q)
+    for f0, am in ((890, 1), (1175, .8), (1420, .6), (1890, .35)): ph = 2 * np.pi * np.cumsum(f0 * (1 + .05 * w + .012 * smooth(rng.standard_normal(len(q)), 90) * 9) * (1.05 - .16 * q / d)) / SR; s += am * np.tanh(2.2 * np.sin(ph))
+    return (bandpass(s, 700, 5200) * (.7 + .3 * np.abs(smooth(rng.standard_normal(len(q)), 700)) * 26).clip(0, 1.2) + .5 * bandpass(rng.standard_normal(len(q)), 900, 5000)) * np.interp(q, [0, .05, d * .7, d], [0, 1, .8, 0])
+def padsqueal(d): q = t_arr(d); f = 2750 * (1 + .012 * np.sin(2 * np.pi * 5.3 * q) - .05 * q / d); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sin(ph) + .4 * np.sin(1.507 * ph) + .22 * np.sin(2.01 * ph)) * (.75 + .25 * np.sin(2 * np.pi * 31 * q)) * np.interp(q, [0, .1, d * .8, d], [0, 1, .9, 0])
+def drainbar(i): q = t_arr(.55); f = [330, 294, 247, 196][i] * 2 ** (-.35 * (q / .55)); ph = 2 * np.pi * np.cumsum(f) / SR; return (np.sin(ph) + .3 * np.sin(2 * ph) * np.exp(-q * 18) + .8 * np.sin(2 * np.pi * np.cumsum(62 + 60 * np.exp(-q * 45)) / SR) * np.exp(-q * 11)) * np.exp(-q * 6.5) * onset(len(q), .006)
+def powerdown(d): q = t_arr(d); f = 150 * 2 ** (-1.7 * q / d); ph = 2 * np.pi * np.cumsum(f) / SR; s = sum(np.sin(ph * k * (1 + de)) / k for k in range(1, 12) for de in (0, .004)); u = (q / d); return (lowpass(s, 1400) * (1 - u) + lowpass(s, 220) * u) * np.minimum(1, q / .25) * np.minimum(1, (d - q) / .35)
+light = lambda t: C(t - .12, whoosh_syn(.7, 160, 1300), .07)
+def lamp(t, n=3): C(t, relay(), .3); C(t + .03, chime(n), .17)
+def cabin(n, g=.05): a, b = SH_[n]; C(a - .1, rec("rain-roof", b - a + .2, 1, fi=.15), g * 1.3); C(a - .1, lowpass(rec("rain-drive", b - a + .2, .5, fi=.15), 700), g)
+def drive(n, r0=1.0, r1=1.0, g=.16, stop=None):   # real engine, tyres on a wet road, rain and hill wind
+    a, b = SH_[n]; e = min(b, stop + .4) if stop else b; C(a - .1, rec("car-idle", e - a + .15, .3, np.linspace(r0, r1, 20), fo=.4), g); C(a - .1, rec("rain", b - a + .2, .4), .10); C(a - .1, rec("wind", b - a + .2, 1.5, fi=.3), .045)
+    m = int((e - a + .2) * SR); C(a - .1, bandpass(rng.standard_normal(m), 500, 4500) * np.interp(np.linspace(0, 1, m), [0, .1, .7, 1], [0, 1, 1, 0 if stop else 1]), .022)
 for n, (a, b) in SH_.items():
-    if n != "hook": light(a)
-# hook
-C(.1, dash(2), .15); C(.1, L["click"], .16); C(.05, thump(), .3); C(0, hum(3.8, 55), .05)
-drive("road1", 30, 32); lamp(LN("road", 1, 1), 2); drive("road2", 32, 36)
-for i in range(5): C(LN("five", 0, 2) + .2 * i, L["click"], .12, -.5 + .25 * i); C(LN("five", 0, 2) + .2 * i, beep([523, 587, 698, 784, 1047][i], .18), .022, -.5 + .25 * i)
-for n in ("d_eng", "d_batt", "d_brake"): lamp(SH_[n][0] + .15)
-f = LN("eng", 2, 3) - .1
-while f < SH_["eng"][1] - .3: C(f, L["click-soft"], .17); C(f + .37, L["click-soft"], .12); f += .74
-# battery drains
-d0 = LN("batt", 2, 3)
-for i in range(4): C(d0 + .5 * i, beep(520 - 60 * i, .14), .035); C(d0 + .5 * i, L["click-soft"], .12)
-C(LN("batt", 3, 2), L["click"], .15); st = E("batt", 4) - .25; drive("garage", 34, 16, .09, st); C(st - .05, clunk(), .1)
-# brakes
-h = LN("brake", 0, 5) - .05
-for i in range(7): C(h + .06 * i, L["click-soft"], .14, .3)
-C(h + .5, clunk(), .22, .3); C(LN("brake", 2) - .05, dash(1), .1)
-a, x = SH_["disc"][0], LN("brake", 3, 1) + .1; C(a, whoosh_syn(max(.5, x - a + .5), 500, 2600), .1); C(x - .02, screech(.7), .03, .2); C(x + .68, thump(), .32)
-C(SH_["family"][0], motor(SH_["family"][1] - SH_["family"][0], 22), .04)
+    if not n.startswith("hook"): light(a)
+# --- the opening: alarm, relays, heartbeat, engine labouring, rain
+a, b = 0, SH_["hook3"][1]; C(.12, L["impact-bass-1"], .5); q = .12; i = 0
+while q < b - .25: loud = 1 if q < LN("hook", 0) - .1 else .5; C(q, alarm(), .3 * loud); C(q, relay(), .3); C(q + .2, relay(0), .22); q += .4
+C(0, rec("rain-roof", b, 0, fi=.01), .1); C(0, rec("rain-drive", b, 0, fi=.01), .12); C(0, rec("accel", 3.0, 2.0, np.linspace(1.15, .6, 12), fi=.01, fo=.8), .3); C(.05, skid(.8), .05); C(.0, rec("thunder", 4, .95, fi=.01, fo=1.5), .16)
+for q in np.concatenate([[1.0], np.arange(LN("hook", 1) - .05, b - .4, .78)]): C(q, heart(), .42)
+# --- the Kandy road
+drive("road1", 1.05, 1.15); C(SH_["road1"][0] + 1.6, rec("thunder2", 3.6, .3, .8, fo=2), .14, .4); cabin("lamp"); lamp(LN("road", 1, 2)); drive("road2", 1.15, 1.35)
+cabin("five"); c0 = LN("five", 0, 2)
+for i in range(5): C(c0 + .2 * i, relay(), .3, -.5 + .25 * i); C(c0 + .2 * i, tone(((587 + 98 * i, 1), (1174 + 196 * i, .3)), .4, 9), .10, -.5 + .25 * i)
+for n in ("d_eng", "d_batt", "d_brake"): cabin(n); lamp(SH_[n][0] + .15)
+# flashing engine sign: every flash is heard, relay on, chime, relay off
+f = LN("eng", 2, 3) - .1; C(LN("eng", 0) , rec("car-idle", .5, 0), .0)
+while f < SH_["eng"][1] - .3: C(f, relay(), .42); C(f + .01, tone(((988, 1), (1319, .5), (1976, .2)), .3, 9), .15); C(f + .37, relay(0), .34); f += .74
+# battery: power draining away, one soft drop for each bar
+d0 = LN("batt", 2, 3); C(d0 - .1, powerdown(2.5), .05)
+for i in range(4): C(d0 + .5 * i, drainbar(i), .3)
+C(LN("batt", 3, 2), relay(0), .4); C(LN("batt", 3, 2) - .5, lowpass(rng.standard_normal(int(.62 * SR)), 1800) * np.linspace(.3, 1, int(.62 * SR)) ** .2 * np.interp(np.arange(int(.62 * SR)), [0, .5 * SR, .62 * SR], [.6, 1, 0]), .05)   # the AC fan, switched off
+st = E("batt", 4) - .25; drive("garage", 1.15, .8, .16, st); C(st + .1, metal(210, .5, 14), .06)
+# handbrake: thumb button, ratchet, the arm landing; then the lamp comes back
+h = LN("brake", 0, 5) - .05; C(h - .22, relay(), .4, -.3)
+for i in range(8): C(h + .12 + .042 * i, metal(1150 + 60 * (i % 3), .09, 60, 1.6), .26, -.2)
+C(h + .56, thump(), .4, -.1); C(h + .56, metal(240, .3, 24), .16, -.1); C(h + .6, relay(0), .35, .3); f = LN("brake", 2) - .05
+while f < SH_["lever"][1] - .15: C(f, relay(), .4, .3); C(f, tone(((988, 1), (1319, .5)), .2, 9), .15, .3); f += .4
+# brakes biting: disc whirr, pad squeal, tyres
+a, x = SH_["disc"][0], LN("brake", 3, 1) + .1; q = t_arr(x - a + .5); C(a - .05, bandpass(rng.standard_normal(len(q)), 700, 3800) * (.55 + .45 * np.sin(2 * np.pi * 9 * q)) * np.minimum(1, q / .1) * np.interp(q, [0, x - a, x - a + .5], [1, 1, 0]), .10); C(x - .12, padsqueal(.85), .045, .15); C(x - .05, skid(.95), .15, -.1); C(x + .78, thump(), .5); C(x + .78, metal(150, .5, 12), .1)
+drive("family", .9, .9, .1); C(SH_["family"][0] + .3, heart(), .16); C(SH_["family"][0] + 1.5, heart(), .16)
 # the climb
-a, b = SH_["climb"]; drive("climb", 24, 28, .1); C(a + .2, putter(b - a - .2), .05, -.6); C(a, motor(b - a, 15, 17), .09, .5); C(a + 1.5, horn(380, .2), .02, .6); C(a + 1.85, horn(380, .32), .02, .6)
-lamp(LN("temp", 1, 3), 2); C(SH_["temp"][0] + .1, rumble(2.4), .15); stone(LN("temp", 3) + .1, .22)
-q = LN("temp", 4, 3) - .3; n = int((SH_["cap"][1] - q) * SR); C(q, bandpass(rng.standard_normal(n), 2500, 8500) * np.interp(np.linspace(0, 1, n), [0, .12, .8, 1], [0, 1, .8, 0]), .05)
-for i in range(9): C(q + .25 + .17 * i, clunk() * .6, .05, .2 * (-1) ** i)
-# oil
-lamp(LN("oil", 0, 3), 2); a, b = SH_["oil"]; C(a + .25, drip(), .2); C(a + .3, motor(b - a - .3, 30, 21), .08); C(b - 1.2, screech(.5), .012)
-st = LN("oil", 3) + 1.0; drive("pull", 30, 12, .1, st + .1); f = st - .7
-while f < SH_["pull"][1] - .2: C(f, L["click"], .1); C(f + .37, L["click-soft"], .1); f += .74
-C(LN("oil", 3, 4) + .3, motor(.8, 14, 4), .08)
-# home, part two
-st = LN("home", 0) + 1.3; drive("home", 28, 14, .07, st); night(*SH_["home"]); C(st + .5, clunk(), .07); C(LN("home", 1, 3), L["chime"], .08)
-for i in (1, 2, 3): lamp(LN("next", i) - .05)
-for i in range(3): C(LN("next", 4, 4) + .22 * i, L["click"], .1, -.3 + .3 * i)
-# logo
+a, b = SH_["climb"]; drive("climb", .85, .95, .14); C(a, rec("truck", b - a, .4, .8), .26, .5); C(a, rec("tuk", b - a, .5, 1.05), .11, -.6); C(a + 1.75, rec("horn", .28, .5, .92, .01, .05), .07, .6); C(a + 2.15, rec("horn", .5, 1.0, .92, .01, .08), .07, .6)
+cabin("d_temp"); lamp(LN("temp", 1, 3)); C(SH_["temp"][0] + .1, rec("car-idle", 2.6, .5, np.linspace(1.3, 1.5, 9), fo=.1), .16); k = LN("temp", 3) + .1; C(k, thump(), .4); C(LN("temp", 3, 1) + .1, relay(0), .4); C(LN("temp", 3, 1) + .1, rec("engine-down", 1.6, .8, .8, .01, .7), .10)
+q = LN("temp", 4, 3) - .3; n = int((SH_["cap"][1] - q) * SR); C(q, bandpass(rng.standard_normal(n), 2200, 11000) * np.interp(np.linspace(0, 1, n), [0, .1, .8, 1], [0, 1, .8, 0]), .085)
+for i in range(11): C(q + .25 + .14 * i, metal(620 + 90 * (i % 3), .12, 45), .10, .2 * (-1) ** i)
+# oil: the engine runs dry
+cabin("d_oil"); lamp(LN("oil", 0, 3), 5); a, b = SH_["oil"]; C(a + .2, drip(), .25); C(a + .75, drip(), .2)
+a, b = SH_["engine"]; g0 = LN("oil", 2, 5) - .1; u = np.linspace(0, 1, 30); C(a - .1, rec("car-idle", SEIZE - a + .1, .3, np.where(u < (g0 - a) / (SEIZE - a), 1.35, 1.35 - .8 * (u - (g0 - a) / (SEIZE - a))), fo=.03), .3)
+q = a; per = .4833
+while q < SEIZE - .1:
+    v = min(1, max(0, (q - g0) / 2)); C(q, metal(330 - 90 * v, .3, 26, 1), .05 + .24 * v); C(q + per / 2, metal(410, .2, 34), .03 + .12 * v); q += per * (1 + .5 * v)
+m = int((SEIZE - g0) * SR); q = np.arange(m) / SR; sc = bandpass(rng.standard_normal(m), 1200, 5200) + .6 * np.sin(2 * np.pi * np.cumsum(1750 + 260 * np.sin(2 * np.pi * 2.0 * q) + 1200 * smooth(rng.standard_normal(m), 400)) / SR); C(g0, sc * (.35 + .65 * np.abs(np.sin(np.pi * 2.05 * q)) ** 3) * np.interp(q, [0, .4, q[-1]], [0, .6, 1]), .10)
+C(SEIZE, L["impact-bass-1"], .7); C(SEIZE, metal(95, 1.4, 5, 1.6), .6); C(SEIZE + .06, metal(170, .9, 8), .3); C(SEIZE + .05, skid(.3), .06); C(SEIZE + .3, bandpass(rng.standard_normal(int(1.3 * SR)), 2500, 9000) * np.exp(-t_arr(1.3) * 2.2) * np.minimum(1, t_arr(1.3) / .15), .05)
+# what it costs: three blocks land, each heavier
+for i, q in enumerate((SH_["bill"][0] + .25, LN("oil", 4, 7) - .15, LN("oil", 4, 10) - .15)): C(q, rumble(.55), .3 + .2 * i); C(q + .38, lowpass(clunk(), 900 - 200 * i), .4 + .25 * i); C(q + .38, thump(), .2 + .28 * i)
+C(LN("oil", 5, 4), L["impact-bass-2"], .55)
+st = LN("oil", 6) + 1.0; drive("pull", 1.1, .7, .16, st + .1); f = st - .7
+while f < SH_["pull"][1] - .2: C(f, relay(), .34); C(f + .37, relay(0), .28); f += .74
+C(LN("oil", 6, 4) + .25, rec("engine-down", 1.2, 1.0, .7, .01, .5), .08)
+# home, part two, logo
+st = LN("home", 0) + 1.3; drive("home", .95, .7, .12, st); C(st + .55, metal(190, .3, 22), .06); C(st + .55, thump(), .14)
+for i in (1, 2, 3): q = LN("next", i) - .05; C(q, relay(), .35); C(q + .02, chime(1), .17)
+for i in range(3): C(LN("next", 4, 4) + .22 * i, relay(), .3, -.3 + .3 * i)
 g0 = S("tag")
-for i in range(4): stone(g0 + .42 + .12 * i, .24)
-C(g0 + 1.2, whoosh_syn(.8, 500, 4000), .1); nm = LN("tag", 0)
-C(nm - .06, L["impact-bass-2"], .35); C(LN("tag", 1, 3) + .3, L["chime"], .13)
+for i in range(4): C(g0 + .38 + .11 * i, relay(), .26, -.3 + .2 * i)
+q = t_arr(1.0); C(g0 + .75, bandpass(rng.standard_normal(len(q)), 400, 3000) * np.sin(np.pi * q) ** 2, .07); C(LN("tag", 0) - .5, whoosh_syn(.75, 300, 5000), .16)
 
 for t0, sig, g, p in cues:
     place(fx, sig, t0, g, p)
@@ -293,7 +372,7 @@ v_env = rms_env(vo.mean(axis=1))
 active = (v_env > 0.01).astype(float)
 k = int(0.25 * SR)
 active = smooth(active, k)  # smooth attack/release
-duck = 1 - 0.72 * np.clip(active * 1.6, 0, 1)                # about -11 dB under speech
+duck = 1 - 0.68 * np.clip(active * 1.6, 0, 1)                # about -10 dB under speech
 music_d = music * duck[:, None]
 fx_d = fx * (1 - 0.5 * np.clip(active, 0, 1))[:, None]
 

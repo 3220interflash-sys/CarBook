@@ -1,0 +1,15 @@
+# How "Ten more minutes" is made
+
+Everything is free and runs on this machine. No Higgsfield credits, no stock.
+
+1. `python3 tools/build_vo.py` (or with scene names): records the voice in several takes per line, keeps the one closest to the feeling, writes `assets/vo/`. Needs the speech recogniser folder in `ASR_DIR`.
+2. `python3 tools/timing.py`: prints the shot clock, taken from the spoken words.
+3. `python3 v4/shapes.py`: turns the flat drawings into outlines (`v4/shapes.json`).
+4. `python v4/film.py all --w 720 --s 4`: renders the 3D frames (Blender's `bpy` 5.3 from PyPI, in its own Python environment; about two hours on 4 cores). Frames go to the folder in `PLATES`. One shot: `film.py disc`. One still: `film.py disc --at :0.5`. Run one job at a time: two at once are slower than one.
+5. `python3 tools/build_audio.py`: music, sound effects and the mix at -14 LUFS.
+6. `python3 tools/build.py plate`: joins the frames into `assets/plate.mp4` and writes the words on top.
+7. HyperFrames `check --safe-zone reels`, then `render --quality delivery --fps 24 -o master.mp4`.
+8. Make the phone-sized file: `ffmpeg -i master.mp4 -vf hqdn3d=1.2:1.2:3:3 -c:v libx264 -preset medium -crf 20 -maxrate 4500k -bufsize 9000k -pix_fmt yuv420p -c:a copy -movflags +faststart out/motorpal-ten-more-minutes-reel.mp4` (the full render is about 390 MB).
+
+If the voice timing changes, the shots move with it, so render the frames again.
+Earlier designs: "Five lights" (`tools/*_v3.py`, notes in `docs_v3/`), then `*_v2.py` and `build_v1.py`.

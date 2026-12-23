@@ -44,6 +44,7 @@ O["busband"] = polys(F1("M12 214H995L997 262H11Z"), 1, B)
 U = (0, 0, 262, 190)
 O["tuk"] = polys(F1("M8 152V84Q10 26 40 14L176 8Q196 10 206 40L218 84Q250 90 256 128V140H238A30 30 0 0 0 184 152H92A30 30 0 0 0 34 152Z"), 1, U)
 O["tukwin"] = polys(F1("M46 32H112V92H46ZM124 30H176Q186 34 190 48L200 86L182 118H150V96H124Z"), 1, U)
+O["pine"] = polys(F1("M0 -150L26 -96H12L40 -46H18L54 10H8V40H-8V10H-54L-18 -46H-40L-12 -96H-26Z"), 1)
 O["palm"] = polys('<path d="M0 100Q-8 40 6 -20"/><path d="M6 -20Q-30 -46 -58 -14M6 -20Q-22 -20 -40 14M6 -20Q36 -48 62 -18M6 -20Q34 -22 46 12M6 -20Q4 -48 -14 -58M6 -20Q14 -46 34 -56"/>', 9)
 
 seg = re.findall(r'<path id="segment-[^"]+" d="([^"]+)"', open('assets/logo/motorpal-logo-dark.svg').read())
@@ -63,5 +64,5 @@ def word(s, track=130):   # overlapping strokes inside a letter are merged, coun
         x += GS[CM[ord(ch)]].width + track
     g = unary_union(solid).difference(unary_union(holes)) if holes else unary_union(solid); b = g.bounds; w = b[2] - b[0]
     return {"p": [[[((u - (b[0] + b[2]) / 2) / w, (b[3] - v) / w) for u, v in r.coords][:-1] for r in (q.exterior, *q.interiors)] for q in (g.geoms if hasattr(g, 'geoms') else [g])], "w": 1, "h": (b[3] - b[1]) / w, "ratio": w / 1000}
-for s in ("CHECK ENGINE", "BATTERY", "BRAKES", "TEMPERATURE", "OIL PRESSURE", "ABS", "KANDY", "8 KM", "GARAGE", "0", "40", "80", "120", "160", "KM/H", "C", "H", "E", "F"): O["T " + s] = word(s)
+for s in ("CHECK ENGINE", "BATTERY", "BRAKES", "TEMPERATURE", "OIL PRESSURE", "ABS", "KANDY", "8 KM", "GARAGE", "0", "40", "80", "120", "160", "KM/H", "C", "H", "E", "F", "ON", "OFF", "OIL TOP UP", "REBUILD", "NEW ENGINE"): O["T " + s] = word(s)
 json.dump(O, open('v4/shapes.json', 'w')); print({k: len(v['p']) for k, v in O.items()})

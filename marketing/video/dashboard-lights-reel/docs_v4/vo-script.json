@@ -1,0 +1,184 @@
+{
+ "hook": [
+  {
+   "say": "Have you ever seen this light,",
+   "feeling": "curious"
+  },
+  {
+   "say": "and wondered what it means?",
+   "feeling": "curious"
+  }
+ ],
+ "road": [
+  {
+   "say": "Picture the Kandy road. It's getting late.",
+   "feeling": "story"
+  },
+  {
+   "say": "A light comes on.",
+   "feeling": "worry"
+  },
+  {
+   "say": "And you think, it's only ten more minutes to home.",
+   "feeling": "tempt"
+  },
+  {
+   "say": "Most of us just keep driving.",
+   "feeling": "rueful"
+  }
+ ],
+ "five": [
+  {
+   "say": "So here are five signs you'll often see, and what to do.",
+   "feeling": "clear"
+  }
+ ],
+ "eng": [
+  {
+   "say": "The check engine light.",
+   "feeling": "clear"
+  },
+  {
+   "say": "If it's steady, don't panic. Book a check soon.",
+   "feeling": "reassure"
+  },
+  {
+   "say": "But if it's flashing, slow down,",
+   "feeling": "alert"
+  },
+  {
+   "say": "and get it checked straight away.",
+   "feeling": "firm"
+  }
+ ],
+ "batt": [
+  {
+   "say": "The battery light fools everyone.",
+   "feeling": "smile"
+  },
+  {
+   "say": "You may not need a new one.",
+   "feeling": "reassure"
+  },
+  {
+   "say": "It just isn't being charged.",
+   "feeling": "worry"
+  },
+  {
+   "say": "So turn off the AC,",
+   "feeling": "clear"
+  },
+  {
+   "say": "and don't go home. Go to the nearest garage.",
+   "feeling": "firm"
+  }
+ ],
+ "brake": [
+  {
+   "say": "Your brakes. First, check the handbrake.",
+   "feeling": "clear"
+  },
+  {
+   "say": "We've all done it.",
+   "feeling": "smile"
+  },
+  {
+   "say": "Still on?",
+   "feeling": "ask"
+  },
+  {
+   "say": "Then don't drive. Not even ten minutes.",
+   "feeling": "firm"
+  },
+  {
+   "say": "Not with your family in the car.",
+   "feeling": "tender"
+  }
+ ],
+ "temp": [
+  {
+   "say": "Now you're on the climb. Hot. Slow. Bumper to bumper.",
+   "feeling": "story"
+  },
+  {
+   "say": "And this one turns red.",
+   "feeling": "worry"
+  },
+  {
+   "say": "Your engine is overheating.",
+   "feeling": "alert"
+  },
+  {
+   "say": "Stop. Switch off. Let it cool.",
+   "feeling": "firm"
+  },
+  {
+   "say": "And please, never open the radiator cap while it's hot.",
+   "feeling": "plead"
+  }
+ ],
+ "oil": [
+  {
+   "say": "And this is the one you never ignore.",
+   "feeling": "worry"
+  },
+  {
+   "say": "Oil pressure.",
+   "feeling": "firm"
+  },
+  {
+   "say": "Ten more minutes could ruin your engine.",
+   "feeling": "alert"
+  },
+  {
+   "say": "Pull over, somewhere safe. Switch off.",
+   "feeling": "firm"
+  },
+  {
+   "say": "And call for help.",
+   "feeling": "reassure"
+  }
+ ],
+ "home": [
+  {
+   "say": "Home will still be there.",
+   "feeling": "tender"
+  },
+  {
+   "say": "Just get there safely.",
+   "feeling": "tender"
+  }
+ ],
+ "next": [
+  {
+   "say": "And there's more.",
+   "feeling": "curious"
+  },
+  {
+   "say": "Brakes that can lock.",
+   "feeling": "worry"
+  },
+  {
+   "say": "Air bags that might not open.",
+   "feeling": "worry"
+  },
+  {
+   "say": "Steering that suddenly goes heavy.",
+   "feeling": "worry"
+  },
+  {
+   "say": "Check out our next video for more signs.",
+   "feeling": "invite"
+  }
+ ],
+ "tag": [
+  {
+   "say": "MotorPal.",
+   "feeling": "proud"
+  },
+  {
+   "say": "Know your vehicle better.",
+   "feeling": "proud"
+  }
+ ]
+}

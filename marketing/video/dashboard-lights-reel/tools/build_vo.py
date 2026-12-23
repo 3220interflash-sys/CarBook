@@ -24,28 +24,34 @@ FEEL = {
 "plead":   (.88,  .8, 3.6, -1.5, 1.20,  0.3, "warm"),     # please, listen
 "tender":  (.84, -.4, 2.8, -2.0, 1.10, -1.5, "soft"),     # someone you love
 "invite":  (.96,  .9, 3.4, -.5, 1.15, -.5, "warm"),
+"alarm":   (1.06, 1.6, 3.8, -1.0, 1.25,  1.5, "bella"),   # something is wrong, now
+"breath":  (.88, -.8, 2.4, -3.0, 1.10, -1.0, "soft"),     # the stomach-drop
+"urgent":  (1.0, 1.4, 3.8,  3.5, 1.25,  1.2, "bright"),   # a question with a clock on it
+"stress":  (.74,  .6, 3.2, -3.5, 1.20,  2.2, "warm"),     # the one word that matters
 "proud":   (.88,  .2, 3.0, -1.5, 1.15,  0.5, "warm"),
 }
 LINES = {   # text, feeling, silence after
-"hook": [("Have you ever seen this light,", "curious", .22), ("and wondered what it means?", "curious", .8)],
-"road": [("Picture the Kandy road. It's getting late.", "story", .5), ("A light comes on.", "worry", .55),
-         ("And you think, it's only ten more minutes to home.", "tempt", .6), ("Most of us just keep driving.", "rueful", .75)],
-"five": [("So here are five signs you'll often see, and what to do.", "clear", .7)],
+"hook": [("Your dashboard lights up.", "alarm", .3), ("Your heart drops.", "breath", .5), ("Would you know what to do?", "urgent", .9)],
+"road": [("Picture the Kandy road. Mist. Rain. It's getting late.", "story", .5), ("And a light comes on.", "worry", .6),
+         ("You think, it's only ten more minutes to home.", "tempt", .6), ("So you keep driving.", "rueful", .8)],
+"five": [("Here are five signs you should never guess about.", "clear", .7)],
 "eng":  [("The check engine light.", "clear", .4), ("If it's steady, don't panic. Book a check soon.", "reassure", .6),
          ("But if it's flashing, slow down,", "alert", .2), ("and get it checked straight away.", "firm", .8)],
 "batt": [("The battery light fools everyone.", "smile", .35), ("You may not need a new one.", "reassure", .35),
          ("It just isn't being charged.", "worry", .45), ("So turn off the AC,", "clear", .25), ("and don't go home. Go to the nearest garage.", "firm", .85)],
 "brake":[("Your brakes. First, check the handbrake.", "clear", .35), ("We've all done it.", "smile", .7), ("Still on?", "ask", .5),
          ("Then don't drive. Not even ten minutes.", "firm", .55), ("Not with your family in the car.", "tender", .95)],
-"temp": [("Now you're on the climb. Hot. Slow. Bumper to bumper.", "story", .45), ("And this one turns red.", "worry", .5), ("Your engine is overheating.", "alert", .45),
+"temp": [("Now you're on the climb. Steep. Slow. Bumper to bumper.", "story", .45), ("And this one turns red.", "worry", .5), ("Your engine is overheating.", "alert", .45),
          ("Stop. Switch off. Let it cool.", "firm", .6), ("And please, never open the radiator cap while it's hot.", "plead", .9)],
-"oil":  [("And this is the one you never ignore.", "worry", .4), ("Oil pressure.", "firm", .5), ("Ten more minutes could ruin your engine.", "alert", .55),
+"oil":  [("And this is the one you never ignore.", "worry", .4), ("Oil pressure.", "firm", .5), ("Ten more minutes without oil, and metal grinds on metal.", "alert", .45), ("The bearings go. The engine seizes.", "firm", .6),
+         ("Now it's not an oil top up. It's a rebuild, or a whole new engine.", "worry", .45), ("That can cost you lakhs.", "firm", .8),
          ("Pull over, somewhere safe. Switch off.", "firm", .4), ("And call for help.", "reassure", .95)],
 "home": [("Home will still be there.", "tender", .5), ("Just get there safely.", "tender", 1.0)],
-"next": [("And there's more.", "curious", .4), ("Brakes that can lock.", "worry", .25), ("Air bags that might not open.", "worry", .25), ("Steering that suddenly goes heavy.", "worry", .55),
-         ("Check out our next video for more signs.", "invite", .9)],
-"tag":  [("MotorPal.", "proud", .75), ("Know your vehicle better.", "proud", .4)],
+"next": [("And there's more.", "curious", .35), ("A B S brakes.", "clear", .2), ("Air bags.", "clear", .2), ("Power steering.", "worry", .5),
+         ("Check out our next video for more signs.", "invite", .8)],
+"tag":  [("MotorPal.", "proud", .75), ("Know your vehicle", "proud", .62), ("better.", "stress", .4)],
 }
+SAY = {"That can cost you lakhs.": "That can cost you lahks.", "better.": "Better!"}   # spelled the way it should sound
 ORDER = list(LINES)
 SR = 44100
 k = Kokoro(C + "models/kokoro-v1.0.onnx", C + "voices/voices-v1.0.bin")
@@ -80,7 +86,7 @@ def casting(text, feel):
     sp, h, live, end, rng, g, c = FEEL[feel]; best = None; ws = [norm(w) for w in text.split()]
     for col in dict.fromkeys((c, "bella")):
         for off in (-8, 0, 25, 60, 110, 180):
-            x, sr = k.create(text, voice=voice(col, off), speed=sp * 1.04, lang="en-us"); m = measure(x, sr); heard = words(x, sr)
+            x, sr = k.create(SAY.get(text, text), voice=voice(col, off), speed=sp * 1.04, lang="en-us"); m = measure(x, sr); heard = words(x, sr)
             ok = difflib.SequenceMatcher(a=ws, b=[norm(q[0]) for q in heard]).ratio(); sps = len(x) / sr
             cost = .5 * abs(m[0] - h) + .9 * abs(m[1] - live) + .45 * abs(m[2] - end) + 12 * (1 - ok) + (.5 if col != c else 0)
             if best is None or cost < best[0]: best = (cost, x, sr, m, col, off)

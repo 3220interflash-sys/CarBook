@@ -1,0 +1,78 @@
+"""Builds the edit of "Ten more minutes": the 3D plates (v4/film.py) as one picture track, words on top, one clock (tools/timing.py).
+python3 tools/build.py            writes index.html and compositions/film.html
+python3 tools/build.py plate      also joins the rendered frames into assets/plate.mp4"""
+import json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from timing import TOTAL, FPS, S, L, E, P, shots
+R, A, G, K = "#8E150E", "#A65300", "#00623B", "#1F1B18"
+SHOT = {n: (a, b) for n, _, a, b in shots()}
+if "plate" in sys.argv:
+    D = os.environ.get("PLATES", "/tmp/claude-0/s/491817284118/scratchpad/plates"); lst = f"{D}/list.txt"; n = 0
+    with open(lst, "w") as f:
+        for s, _, a, b in shots():
+            for q in sorted(os.listdir(f"{D}/{s}")): assert int(q[:5]) == n, (s, q, n); f.write(f"file '{D}/{s}/{q}'\nduration {1/FPS:.8f}\n"); n += 1
+    assert n == round(TOTAL * FPS), (n, TOTAL * FPS)
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-vf", f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.35,noise=alls=3:allf=t,fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "13", "-g", "12", "-r", str(FPS), f"{P}/assets/plate.mp4"], check=True)
+# (from, to, thin line, bold line, colour, small print)
+sh = lambda n: SHOT[n]
+C = [(.35, sh("hook")[1], "HAVE YOU EVER", "WONDERED WHAT|THIS MEANS?", A),
+ (L("road", 0), sh("road1")[1], "THE KANDY ROAD.", "IT’S GETTING LATE.", K), (L("road", 1), sh("lamp")[1], "", "A LIGHT COMES ON.", A),
+ (L("road", 2, 3), L("road", 3) - .1, "IT’S ONLY", "TEN MORE MINUTES.", K), (L("road", 3), sh("road2")[1], "AND MOST OF US", "KEEP DRIVING.", R),
+ (L("five", 0, 3), sh("five")[1], "FIVE SIGNS", "YOU’LL OFTEN SEE", R),
+ (L("eng", 0), sh("d_eng")[1], "ONE", "CHECK ENGINE", A), (L("eng", 1), L("eng", 2) - .1, "STEADY?", "BOOK A CHECK SOON.", A), (L("eng", 2, 2), L("eng", 3) - .05, "FLASHING?", "SLOW DOWN.", A), (L("eng", 3), sh("eng")[1], "GET IT CHECKED", "STRAIGHT AWAY.", A),
+ (L("batt", 0, 1), sh("d_batt")[1], "TWO", "BATTERY", R), (L("batt", 1), L("batt", 2) - .05, "YOU MAY NOT", "NEED A NEW ONE.", K), (L("batt", 2), L("batt", 3) - .1, "IT JUST ISN’T", "BEING CHARGED.", R), (L("batt", 3), sh("batt")[1], "TURN OFF", "THE AC.", K), (L("batt", 4), sh("garage")[1], "NOT HOME.", "THE NEAREST|GARAGE.", R),
+ (L("brake", 0), sh("d_brake")[1], "THREE", "BRAKES", R), (L("brake", 0, 2), L("brake", 2) - .1, "FIRST, CHECK", "THE HANDBRAKE.", K), (L("brake", 2), sh("lever")[1], "", "STILL ON?", R), (L("brake", 3), L("brake", 3, 3) - .05, "THEN", "DON’T DRIVE.", R), (L("brake", 3, 3), sh("disc")[1], "NOT EVEN", "TEN MINUTES.", R), (L("brake", 4), sh("family")[1], "NOT WITH", "YOUR FAMILY|IN THE CAR.", R),
+ (L("temp", 0, 5), sh("climb")[1], "HOT. SLOW.", "BUMPER TO BUMPER.", K), (L("temp", 1), sh("d_temp")[1], "FOUR", "TEMPERATURE", R), (L("temp", 2), L("temp", 3) - .1, "YOUR ENGINE", "IS OVERHEATING.", R), (L("temp", 3), sh("temp")[1], "STOP. SWITCH OFF.", "LET IT COOL.", R), (L("temp", 4, 2), sh("cap")[1], "NEVER OPEN THE CAP", "WHILE IT’S HOT.", R),
+ (L("oil", 0), sh("d_oil")[1], "FIVE", "NEVER IGNORE|THIS ONE.", R), (L("oil", 2), sh("oil")[1], "TEN MORE MINUTES", "COULD RUIN|YOUR ENGINE.", R), (L("oil", 3), L("oil", 4) - .1, "PULL OVER.", "SWITCH OFF.", R), (L("oil", 4), sh("pull")[1], "AND", "CALL FOR HELP.", R),
+ (L("home", 0), L("home", 1) - .1, "HOME WILL", "STILL BE THERE.", "#FFF4E4"), (L("home", 1), sh("home")[1], "JUST GET THERE", "SAFELY.", "#FFF4E4"),
+ (L("next", 1), L("next", 2) - .05, "BRAKES THAT", "CAN LOCK.", A), (L("next", 2), L("next", 3) - .05, "AIRBAGS THAT", "MIGHT NOT OPEN.", A), (L("next", 3), L("next", 4) - .1, "STEERING THAT", "GOES HEAVY.", A), (L("next", 4), sh("next")[1], "MORE SIGNS IN", "OUR NEXT VIDEO.", R)]
+fit = lambda q, m, tr: min(m, int(890 / (max(len(y) for y in q.split("|")) * (.665 + tr))))
+cards, J = [], []; j = J.append
+for i, (a, b, l, h, c) in enumerate(C):
+    b -= .06; dk = c.startswith("#F"); ink = "#FFF4E4" if dk else K; sp = lambda t, k: "".join(f'<span class="w"><i class="{k}{i}">{w}</i></span> ' for w in t.split(" "))
+    cards.append(f'<div class="card" id="c{i}"{" style=\"top:216px\"" if i == 0 else ""}>' + (f'<div class="l" style="font-size:{fit(l,56,.2)}px;color:{ink}">{sp(l,"l")}</div>' if l else "") + f'<div class="h" style="font-size:{fit(h,80,.12)}px;color:{c}">' + "".join(f"<div>{sp(q,'h')}</div>" for q in h.split("|")) + "</div></div>")
+    j(f'tl.set("#c{i}",{{opacity:1}},{a-.06:.3f});tl.fromTo("#c{i} i",{{yPercent:115}},{{yPercent:0,duration:.5,stagger:.055,ease:"power3.out",immediateRender:false}},{a-.06:.3f});tl.to("#c{i} i",{{yPercent:-115,duration:.24,ease:"power2.in"}},{b-.26:.3f});tl.set("#c{i}",{{opacity:0}},{b:.3f});')
+for i, (n, _, a, b) in enumerate(shots()):   # the picture is always drifting, a different way each shot
+    z0, z1, x0, x1 = [(1.03, 1.075, 0, 0), (1.045, 1.045, 14, -14), (1.08, 1.035, 0, 0), (1.045, 1.06, -12, 12)][i % 4]
+    if n == "tag": z0, z1, x0, x1 = 1.05, 1.02, 0, 0
+    if n == "hook": z0, z1 = 1.02, 1.09
+    y0 = 150 if i == 0 else 0            # the opening picture sits lower, so the headline clears the dashboard edge
+    if i == 0: z0, z1, x0, x1 = 1.15, 1.17, 72, 78
+    j(f'tl.fromTo("#pw",{{scale:{z0},x:{x0},y:{y0}}},{{scale:{z1},x:{x1},y:{y0},duration:{b-a:.3f},ease:"none",immediateRender:{"true" if i==0 else "false"}}},{a:.3f});')
+nm, tg = L("tag", 0), L("tag", 1)
+j(f'tl.fromTo("#nm i",{{yPercent:112}},{{yPercent:0,duration:.75,ease:"power3.out"}},{nm-.08:.3f});')
+j(f'tl.fromTo("#rule",{{scaleX:0}},{{scaleX:1,duration:.7,ease:"power2.inOut"}},{nm+.6:.3f});')
+for i in range(4): j(f'tl.fromTo("#tw{i}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:.5,ease:"power3.out"}},{L("tag",1,i)-.05:.3f});')
+j(f'tl.fromTo("#man",{{opacity:0}},{{opacity:1,duration:.4}},{L("next",4)+.5:.3f});tl.to("#man",{{opacity:0,duration:.2}},{sh("next")[1]-.3:.3f});')
+# steam from the radiator cap: soft puffs that rise, spread and thin out
+ST = []; t0, t1 = L("temp", 4, 3) - .3, sh("cap")[1]; i = 0
+while t0 + .11 * i < t1 - .3:
+    q = t0 + .11 * i; sd = 1 if i % 2 else -1; w = 150 + (i * 53) % 110; x = 540 + sd * (205 + (i * 29) % 40); dx = sd * (60 + (i * 41) % 130); ST.append(f'<div class="st" id="st{i}" style="left:{x-w/2:.0f}px;top:{985-w/2:.0f}px;width:{w}px;height:{w}px"></div>')
+    j(f'tl.fromTo("#st{i}",{{x:0,y:0,scale:.35}},{{x:{dx},y:{-330-(i*67)%170},scale:{2.0+(i%4)*.25},duration:1.7,ease:"power1.out",immediateRender:false}},{q:.3f});tl.fromTo("#st{i}",{{opacity:0}},{{opacity:.62,duration:.25,immediateRender:false}},{q:.3f});tl.to("#st{i}",{{opacity:0,duration:{min(1.4,t1-q-.27):.3f},ease:"none"}},{q+.26:.3f});'); i += 1
+j(f'tl.set(".st",{{opacity:0}},{t1:.3f});')
+FONTS = "".join(f"@font-face{{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-{n}.ttf');font-weight:{w}}}" for n, w in [("Light", 300), ("Medium", 500), ("Bold", 700), ("ExtraBold", 800)])
+film = f"""<template><style>{FONTS}
+#root{{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif}}
+.st{{position:absolute;opacity:0;border-radius:50%;background:radial-gradient(circle,rgba(255,252,246,.95) 0,rgba(255,250,242,.55) 35%,rgba(255,248,238,0) 70%)}}.card{{position:absolute;left:60px;top:268px;width:960px;text-align:center;opacity:0;white-space:nowrap}}.w{{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0}}.w i{{display:inline-block;font-style:normal}}
+.l{{font-weight:300;letter-spacing:.2em;margin-right:-.2em;line-height:1.25}}.h{{font-weight:800;letter-spacing:.12em;margin-right:-.12em;line-height:1.2;margin-top:12px}}
+#nm{{position:absolute;left:0;top:296px;width:1080px;text-align:center;font-size:148px;font-weight:700;letter-spacing:-.04em;line-height:1.2;color:{K};overflow:hidden}}#nm i{{display:inline-block;font-style:normal}}
+#rule{{position:absolute;left:510px;top:500px;width:60px;height:3px;background:{K}}}#tg{{position:absolute;left:0;top:530px;width:1080px;display:flex;justify-content:center;gap:15px;font-size:54px;font-weight:300;letter-spacing:.02em;color:{K}}}#tg b{{font-weight:800;color:{G}}}
+#man{{position:absolute;left:0;top:456px;width:1080px;text-align:center;font-size:32px;font-weight:500;color:{K}}}</style>
+<div id="root" data-composition-id="film" data-width="1080" data-height="1920" data-layout-allow-overflow>{''.join(ST)}{''.join(cards)}
+<div id="man">Signs differ between models. Check your owner’s manual.</div>
+<div id="nm"><i>Motor<span style="color:{G}">Pal</span></i></div><div id="rule"></div><div id="tg">{''.join(f'<span id="tw{i}">{w}</span>' for i, w in enumerate(['Know','your','vehicle','<b>better.</b>']))}</div></div>
+<script>(function(){{const tl=gsap.timeline({{paused:true}});
+{chr(10).join(q for q in J if '#pw' not in q)}
+window.__timelines["film"]=tl;}})();</script></template>"""
+os.makedirs(f"{P}/compositions", exist_ok=True); open(f"{P}/compositions/film.html", "w").write(film)
+open(f"{P}/index.html", "w").write(f"""<!doctype html>
+<html lang="en" data-composition-variables='[]'><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/><title>MotorPal | Ten more minutes</title><script src="assets/js/gsap.min.js"></script>
+<style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:1080px;height:1920px;overflow:hidden;background:#3E3732}}#pw{{position:absolute;inset:0;transform-origin:50% 55%}}#plate{{width:1080px;height:1920px;display:block}}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
+<div id="pw"><video id="plate" class="clip" src="assets/plate.mp4" muted playsinline data-start="0" data-duration="{TOTAL}" data-track-index="0"></video></div>
+<div id="film" data-composition-id="film" data-composition-src="compositions/film.html" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:2"></div>
+<script>window.__timelines=window.__timelines||{{}};(function(){{const tl=gsap.timeline({{paused:true}});{chr(10).join(q for q in J if '#pw' in q)}
+window.__timelines["main"]=tl;}})();</script>
+<audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="{TOTAL}" data-track-index="5" data-volume="1"></audio>
+</div></body></html>""")
+print("total", TOTAL, "cards", len(C))
