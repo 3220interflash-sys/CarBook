@@ -9,7 +9,7 @@ Everything runs on this machine and is free, except the narration: 4.8 Higgsfiel
 5. `python3 tools/build_audio.py`: music, sound effects and the mix at -14 LUFS. Engines, rain, wind, thunder and horns are real public-domain recordings (`assets/sfx/CREDITS.md`).
 6. `python3 tools/build.py plate`: joins the frames into `assets/plate.mp4` and writes the words on top.
 7. HyperFrames `check --safe-zone reels`, then `render --quality delivery --fps 30 -o master.mp4`.
-8. Make the phone-sized file, with the mix attached directly: `ffmpeg -i master.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a -vf hqdn3d=1.2:1.2:3:3 -c:v libx264 -preset medium -crf 20 -maxrate 4800k -bufsize 9600k -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart out/motorpal-ten-more-minutes-v2-reel.mp4`.
+8. Make the phone-sized file, with the mix attached directly: `ffmpeg -i master.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a -vf hqdn3d=1.2:1.2:3:3 -c:v libx264 -preset medium -crf 20 -maxrate 4800k -bufsize 9600k -pix_fmt yuv420p -af "aresample=192000,alimiter=limit=0.6:attack=2:release=60:level=disabled,aresample=48000" -c:a aac -b:a 256k -movflags +faststart out/motorpal-ten-more-minutes-v2-reel.mp4`.
 
 If the voice timing changes, the shots move with it, so render the frames again.
 The first cut of this film is in `docs_v4/`. Earlier designs: "Five lights" (`tools/*_v3.py`, notes in `docs_v3/`), then `*_v2.py` and `build_v1.py`.
