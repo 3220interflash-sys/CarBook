@@ -4,9 +4,10 @@
 The three cuts of the opening stay hard on purpose, and chapters change through a soft fade in the edit."""
 import math, os, cv2, numpy as np
 from timing import FPS, OPENERS, shots
-MORPH = {"eng": ((94, 347, 80), (173, 308, 188)), "batt": ((180, 347, 80), (180, 279, 172)), "lever": ((180, 347, 80), (252, 242, 72)), "temp": ((180, 347, 80), (131, 330, 155)), "oil": ((265, 347, 80), (160, 321, 174))}   # centre x, y and width of the symbol in a 360 px wide frame: before, after
+MORPH = {"eng": ((94, 347, 80), (173, 308, 188)), "batt": ((180, 347, 80), (180, 279, 172)), "lever": ((180, 347, 80), (252, 242, 72)), "temp": ((180, 347, 80), (95, 342, 153)), "oil": ((265, 347, 80), (160, 321, 174))}   # centre x, y and width of the symbol in a 360 px wide frame: before, after
 HARD = {"hook", "hook2", "hook3", "road1", *OPENERS}
 ease = lambda x: x * x * x * (x * (6 * x - 15) + 10); clip = lambda x: min(1, max(0, x))
+SLIDE = {"temp": (1.35, -.45)}   # the big sign is still sliding in: pixels per frame
 TILT = {"temp": 15}   # degrees the big sign leans to the left
 def warp(im, c0, c1, s, k, deg=0):   # scales by s and turns by deg so that point c0 lands on c1
     h, w = im.shape[:2]; M = cv2.getRotationMatrix2D((c0[0] * k, c0[1] * k), deg, s); M[0, 2] += (c1[0] - c0[0]) * k; M[1, 2] += (c1[1] - c0[1]) * k
@@ -21,7 +22,7 @@ def bake(D, only=None):
             for d in (-.33, 0, .33):   # three slices of the frame's time: natural motion blur
                 p = clip((i + .5 + d - (c - W)) / (2 * W)); e = ease(p)
                 if m:
-                    (ax, ay, aw), (bx, by, bw) = MORPH[nb]; sz = aw * (bw / aw) ** e; ct = (ax + (bx - ax) * e, ay + (by - ay) * e); g = TILT.get(nb, 0); x = warp(A, (ax, ay), ct, sz / aw, k, g * e); y = warp(B, (bx, by), ct, sz / bw, k, g * e - g); al = ease(clip((p - .34) / .36))
+                    (ax, ay, aw), (bx, by, bw) = MORPH[nb]; sx, sy = SLIDE.get(nb, (0, 0)); bx += sx * max(0, i - c); by += sy * max(0, i - c); sz = aw * (bw / aw) ** e; ct = (ax + (bx - ax) * e, ay + (by - ay) * e); g = TILT.get(nb, 0); x = warp(A, (ax, ay), ct, sz / aw, k, g * e); y = warp(B, (bx, by), ct, sz / bw, k, g * e - g); al = ease(clip((p - .46) / .32))
                 else: x, y = warp(A, (180, 330), (180, 330), 1 + .05 * e, k), warp(B, (180, 330), (180, 330), 1.05 - .05 * e, k); al = e
                 acc = acc + x * (1 - al) + y * al
             p_ = f"{D}/_tx/{i:05d}.jpg"; cv2.imwrite(p_, np.clip(acc / 3, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 96]); out[i] = p_
