@@ -1,3 +1,15 @@
+# "Ten more minutes", short cut (75 s): what differs from the shot plan below
+
+The project now builds this version. The 1 min 50 s version's scripts and voice timings are kept in `docs_long/`.
+
+- **Hook (0-4 s):** all five lamps are lit and the headline is up on frame 1. Beep, 0.2 s of black, straight to the road.
+- **Voice:** same recording. Eight phrases left out, pauses tightened (`tools/cut_vo.py`; a line with no times is left out but keeps its place, so cues still find their words).
+- **Gone:** the uphill traffic shot, the drive-home shot and the next-video teaser.
+- **Battery:** bars drain in about 2 s. **Handbrake:** drops on "check your handbrake". **Costs:** first block reads OIL CHECK.
+- **New summary (66-70 s):** the five signs in a column with what to do, held still so it can be read and saved.
+- **Text:** 84 px bold and 50 px thin (was 72 and 44), 60 px lower. Amber means soon, red means stop.
+- **Logo:** complete in about 0.7 s.
+
 # "Ten more minutes", second cut: shot plan
 
 **Idea:** panic first, then the story, then the answers. One wet drive on the Kandy road, and the thought "it's only ten more minutes".

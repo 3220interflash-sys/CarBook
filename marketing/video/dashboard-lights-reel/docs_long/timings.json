@@ -1,0 +1,590 @@
+{
+ "hook": {
+  "duration": 3.842,
+  "after": 2.35,
+  "lines": [
+   {
+    "text": "Your dashboard lights up.",
+    "start": 0.0,
+    "end": 1.457,
+    "words": [
+     0.0,
+     0.18,
+     0.66,
+     1.14
+    ]
+   },
+   {
+    "text": "You panic.",
+    "start": 1.457,
+    "end": 2.337,
+    "words": [
+     1.457,
+     1.717
+    ]
+   },
+   {
+    "text": "Do you know what to do?",
+    "start": 2.438,
+    "end": 3.842,
+    "words": [
+     2.437,
+     2.657,
+     2.857,
+     3.057,
+     3.257,
+     3.417
+    ]
+   }
+  ]
+ },
+ "road": {
+  "duration": 16.595,
+  "after": 0.5,
+  "lines": [
+   {
+    "text": "Say you're driving home to Kandy.",
+    "start": 0.0,
+    "end": 1.774,
+    "words": [
+     0.0,
+     0.18,
+     0.42,
+     0.78,
+     0.98,
+     1.377
+    ]
+   },
+   {
+    "text": "It's misty, it's raining really hard, and you're running late.",
+    "start": 2.074,
+    "end": 5.813,
+    "words": [
+     1.934,
+     2.314,
+     2.954,
+     3.274,
+     3.714,
+     4.194,
+     4.554,
+     4.714,
+     4.954,
+     5.354
+    ]
+   },
+   {
+    "text": "Then a light comes up.",
+    "start": 6.369,
+    "end": 7.839,
+    "words": [
+     6.094,
+     6.634,
+     6.874,
+     7.194,
+     7.634
+    ]
+   },
+   {
+    "text": "So you're probably thinking, I'm ten minutes away, I'll just keep driving.",
+    "start": 8.563,
+    "end": 12.476,
+    "words": [
+     8.334,
+     8.594,
+     8.834,
+     9.314,
+     9.754,
+     10.194,
+     10.434,
+     10.834,
+     11.154,
+     11.394,
+     11.594,
+     11.834
+    ]
+   },
+   {
+    "text": "But is that safe? Well, that depends on the light.",
+    "start": 13.146,
+    "end": 16.595,
+    "words": [
+     12.904,
+     13.124,
+     13.364,
+     13.724,
+     14.524,
+     15.124,
+     15.404,
+     15.844,
+     15.964,
+     16.164
+    ]
+   }
+  ]
+ },
+ "eng": {
+  "duration": 10.161,
+  "after": 0.4,
+  "lines": [
+   {
+    "text": "First, the check engine light.",
+    "start": 0.0,
+    "end": 1.98,
+    "words": [
+     0.0,
+     0.54,
+     0.82,
+     1.14,
+     1.58
+    ]
+   },
+   {
+    "text": "If it stays on, don't panic, just get it checked soon.",
+    "start": 2.39,
+    "end": 5.737,
+    "words": [
+     2.197,
+     2.417,
+     2.537,
+     3.017,
+     3.297,
+     3.737,
+     4.297,
+     4.577,
+     4.777,
+     4.897,
+     5.297
+    ]
+   },
+   {
+    "text": "But if it's flashing,",
+    "start": 6.334,
+    "end": 7.427,
+    "words": [
+     6.097,
+     6.317,
+     6.477,
+     6.952
+    ]
+   },
+   {
+    "text": "slow down, and get it checked straight away.",
+    "start": 7.657,
+    "end": 10.161,
+    "words": [
+     7.577,
+     8.077,
+     8.397,
+     8.597,
+     8.797,
+     8.917,
+     9.331,
+     9.746
+    ]
+   }
+  ]
+ },
+ "batt": {
+  "duration": 11.5,
+  "after": 0.4,
+  "lines": [
+   {
+    "text": "Next, the battery light.",
+    "start": 0.0,
+    "end": 1.633,
+    "words": [
+     0.0,
+     0.5,
+     0.7,
+     1.22
+    ]
+   },
+   {
+    "text": "You may not need a new battery.",
+    "start": 2.043,
+    "end": 3.668,
+    "words": [
+     1.857,
+     2.077,
+     2.277,
+     2.517,
+     2.757,
+     2.877,
+     3.077
+    ]
+   },
+   {
+    "text": "A lot of the time, it just isn't charging while you drive.",
+    "start": 4.067,
+    "end": 6.979,
+    "words": [
+     3.887,
+     4.027,
+     4.307,
+     4.387,
+     4.547,
+     4.787,
+     4.987,
+     5.187,
+     5.547,
+     6.027,
+     6.227,
+     6.427
+    ]
+   },
+   {
+    "text": "So turn off the AC, and head to the nearest garage, not home.",
+    "start": 7.683,
+    "end": 11.5,
+    "words": [
+     7.487,
+     7.827,
+     8.147,
+     8.347,
+     8.467,
+     8.947,
+     9.147,
+     9.347,
+     9.467,
+     9.587,
+     10.147,
+     10.707,
+     11.107
+    ]
+   }
+  ]
+ },
+ "brake": {
+  "duration": 9.718,
+  "after": 0.9,
+  "lines": [
+   {
+    "text": "Then, the brake light.",
+    "start": 0.0,
+    "end": 1.482,
+    "words": [
+     0.0,
+     0.34,
+     0.7,
+     1.06
+    ]
+   },
+   {
+    "text": "First, check your handbrake.",
+    "start": 1.9,
+    "end": 3.682,
+    "words": [
+     1.706,
+     2.486,
+     2.846,
+     3.264
+    ]
+   },
+   {
+    "text": "Sometimes it's just not all the way down.",
+    "start": 3.943,
+    "end": 6.093,
+    "words": [
+     3.766,
+     4.466,
+     4.706,
+     4.906,
+     5.106,
+     5.226,
+     5.386,
+     5.666
+    ]
+   },
+   {
+    "text": "But if the light stays on,",
+    "start": 6.772,
+    "end": 8.114,
+    "words": [
+     6.566,
+     6.746,
+     6.906,
+     7.066,
+     7.346,
+     7.826
+    ]
+   },
+   {
+    "text": "please don't drive.",
+    "start": 8.364,
+    "end": 9.718,
+    "words": [
+     8.266,
+     8.766,
+     9.126
+    ]
+   }
+  ]
+ },
+ "temp": {
+  "duration": 13.067,
+  "after": 0.7,
+  "lines": [
+   {
+    "text": "Now you're going uphill, in slow traffic,",
+    "start": 0.0,
+    "end": 2.654,
+    "words": [
+     0.0,
+     0.18,
+     0.46,
+     0.92,
+     1.38,
+     1.58,
+     2.02
+    ]
+   },
+   {
+    "text": "and this one turns red.",
+    "start": 2.934,
+    "end": 4.428,
+    "words": [
+     2.826,
+     2.926,
+     3.246,
+     3.566,
+     3.966
+    ]
+   },
+   {
+    "text": "Your engine is overheating.",
+    "start": 4.907,
+    "end": 6.506,
+    "words": [
+     4.676,
+     5.016,
+     5.456,
+     5.981
+    ]
+   },
+   {
+    "text": "So pull over, switch off, and let it cool down.",
+    "start": 6.932,
+    "end": 10.092,
+    "words": [
+     6.736,
+     7.116,
+     7.476,
+     7.996,
+     8.436,
+     8.756,
+     8.996,
+     9.196,
+     9.396,
+     9.716
+    ]
+   },
+   {
+    "text": "And don't open the radiator cap while it's hot.",
+    "start": 10.554,
+    "end": 13.067,
+    "words": [
+     10.376,
+     10.596,
+     11.036,
+     11.276,
+     11.396,
+     11.916,
+     12.196,
+     12.356,
+     12.636
+    ]
+   }
+  ]
+ },
+ "oil": {
+  "duration": 20.211,
+  "after": 0.7,
+  "lines": [
+   {
+    "text": "And the last one is the most serious.",
+    "start": 0.0,
+    "end": 2.4,
+    "words": [
+     0.0,
+     0.0,
+     0.18,
+     0.58,
+     0.82,
+     1.06,
+     1.22,
+     1.62
+    ]
+   },
+   {
+    "text": "The oil pressure light.",
+    "start": 2.771,
+    "end": 4.211,
+    "words": [
+     2.574,
+     2.874,
+     3.314,
+     3.794
+    ]
+   },
+   {
+    "text": "Without oil,",
+    "start": 4.825,
+    "end": 5.684,
+    "words": [
+     4.554,
+     5.214
+    ]
+   },
+   {
+    "text": "the parts inside your engine grind together,",
+    "start": 5.811,
+    "end": 8.315,
+    "words": [
+     5.734,
+     5.834,
+     6.234,
+     6.594,
+     6.834,
+     7.274,
+     7.714
+    ]
+   },
+   {
+    "text": "until the engine locks up.",
+    "start": 8.56,
+    "end": 10.013,
+    "words": [
+     8.474,
+     8.734,
+     8.894,
+     9.334,
+     9.774
+    ]
+   },
+   {
+    "text": "Then you might need a rebuild, or a whole new engine,",
+    "start": 11.256,
+    "end": 14.228,
+    "words": [
+     10.974,
+     11.314,
+     11.514,
+     11.714,
+     11.954,
+     12.034,
+     12.714,
+     12.914,
+     13.074,
+     13.354,
+     13.634
+    ]
+   },
+   {
+    "text": "and that can cost you lakhs.",
+    "start": 14.577,
+    "end": 16.331,
+    "words": [
+     14.434,
+     14.614,
+     14.934,
+     15.134,
+     15.454,
+     15.893
+    ]
+   },
+   {
+    "text": "So pull over, switch off, and call for help.",
+    "start": 17.128,
+    "end": 20.211,
+    "words": [
+     16.914,
+     17.334,
+     17.694,
+     18.174,
+     18.654,
+     18.974,
+     19.254,
+     19.574,
+     19.774
+    ]
+   }
+  ]
+ },
+ "home": {
+  "duration": 2.654,
+  "after": 0.9,
+  "lines": [
+   {
+    "text": "So the next time a light comes up, don't guess.",
+    "start": 0.0,
+    "end": 2.654,
+    "words": [
+     0.0,
+     0.02,
+     0.18,
+     0.5,
+     0.7,
+     0.82,
+     1.06,
+     1.42,
+     1.62,
+     2.06
+    ]
+   }
+  ]
+ },
+ "next": {
+  "duration": 2.466,
+  "after": 0.7,
+  "lines": [
+   {
+    "text": "And check out our next video for more signs.",
+    "start": 0.0,
+    "end": 2.466,
+    "words": [
+     0.0,
+     0.02,
+     0.34,
+     0.5,
+     0.66,
+     1.0,
+     1.34,
+     1.54,
+     1.82
+    ]
+   }
+  ]
+ },
+ "tag": {
+  "duration": 3.532,
+  "after": 0.4,
+  "lines": [
+   {
+    "text": "MotorPal.",
+    "start": 0.0,
+    "end": 0.784,
+    "words": [
+     0.0
+    ]
+   },
+   {
+    "text": "Know your vehicle",
+    "start": 1.291,
+    "end": 2.45,
+    "words": [
+     1.077,
+     1.497,
+     1.817
+    ]
+   },
+   {
+    "text": "better.",
+    "start": 2.97,
+    "end": 3.532,
+    "words": [
+     2.736
+    ]
+   }
+  ]
+ }
+}

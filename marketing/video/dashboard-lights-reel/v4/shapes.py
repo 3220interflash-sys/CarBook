@@ -64,5 +64,5 @@ def word(s, track=130):   # overlapping strokes inside a letter are merged, coun
         x += GS[CM[ord(ch)]].width + track
     g = unary_union(solid).difference(unary_union(holes)) if holes else unary_union(solid); b = g.bounds; w = b[2] - b[0]
     return {"p": [[[((u - (b[0] + b[2]) / 2) / w, (b[3] - v) / w) for u, v in r.coords][:-1] for r in (q.exterior, *q.interiors)] for q in (g.geoms if hasattr(g, 'geoms') else [g])], "w": 1, "h": (b[3] - b[1]) / w, "ratio": w / 1000}
-for s in ("CHECK ENGINE", "BATTERY", "BRAKES", "TEMPERATURE", "OIL PRESSURE", "ABS", "KANDY", "8 KM", "GARAGE", "0", "40", "80", "120", "160", "KM/H", "C", "H", "E", "F", "ON", "OFF", "OIL TOP UP", "REBUILD", "NEW ENGINE"): O["T " + s] = word(s)
+for s in ("CHECK ENGINE", "BATTERY", "BRAKES", "TEMPERATURE", "OIL PRESSURE", "ABS", "KANDY", "8 KM", "GARAGE", "0", "40", "80", "120", "160", "KM/H", "C", "H", "E", "F", "ON", "OFF", "OIL TOP UP", "OIL CHECK", "REBUILD", "NEW ENGINE"): O["T " + s] = word(s)
 json.dump(O, open('v4/shapes.json', 'w')); print({k: len(v['p']) for k, v in O.items()})

@@ -1,5 +1,7 @@
 # How "Ten more minutes" is made
 
+**Short version (75 s):** `python3 tools/cut_vo.py`, `v4/film.py all`, `tools/build.py plate`, `tools/build_audio.py`, render, then `tools/make_srt.py` for subtitles. No Higgsfield credits were used. To rebuild the 1 min 50 s version, copy the files in `docs_long/` back to `tools/`, `v4/` and `assets/vo/`.
+
 Everything runs on this machine and is free, except the narration: 4.8 Higgsfield credits, which the owner allowed for this film. Do not record again without asking.
 
 1. `python3 tools/cut_vo.py`: cuts the narration in `assets/vo/master/` into scenes and finds when each word is said. Needs the speech recogniser folder in `ASR_DIR`. (The earlier free voice is `docs_v4/tools_v2/build_vo_local.py`.)
