@@ -1,3 +1,10 @@
+# Review: short version (74.6 s)
+
+- 2,239 frames at 30 a second, 1080 x 1920, about 9 Mbps, 85 MB. No frozen stretches; frame order matches the source pictures in every moving shot.
+- Loudness -14.2 LUFS, peak -2.8 dB. Speech recognition could make out the lines in the final mix. The sound was measured, not judged by ear.
+- Opening flashes 2.5 times a second (under the 3 a second safety limit).
+- HyperFrames check with reels safe zones: no errors. Stills reviewed: no text over text, five light-to-sign transitions clean.
+
 # Review: "Ten more minutes", version 2 (1 min 50 s)
 
 | Found | Fixed |
