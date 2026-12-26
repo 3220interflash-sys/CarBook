@@ -1,9 +1,10 @@
-# Review: short version (74.6 s)
+# Review: short version (95 s)
 
-- 2,239 frames at 30 a second, 1080 x 1920, about 9 Mbps, 85 MB. No frozen stretches; frame order matches the source pictures in every moving shot.
-- Loudness -14.2 LUFS, peak -2.8 dB. Speech recognition could make out the lines in the final mix. The sound was measured, not judged by ear.
-- Opening flashes 2.5 times a second (under the 3 a second safety limit).
-- HyperFrames check with reels safe zones: no errors. Stills reviewed: no text over text, five light-to-sign transitions clean.
+- 2,858 frames at 30 a second, 1080 x 1920, 72 MB. No frozen stretches. Frame order matches the source pictures; the few mismatches are in near-black fades and the sign's blinks, where neighbouring frames look alike.
+- Check engine sign measured blinking in the finished file, first change at 26.2 s on the word "flashing". (The first short cut was sent with this blink missing.)
+- Beep to story: level and pitch fall in one continuous line into rain, engine and music, no gap.
+- Loudness -14.2 LUFS, peak -3.0 dB. Speech recognition could make out the lines. Sound was measured, not judged by ear.
+- HyperFrames check with reels safe zones: no errors. No text over text.
 
 # Review: "Ten more minutes", version 2 (1 min 50 s)
 
