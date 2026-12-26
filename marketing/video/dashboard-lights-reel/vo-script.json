@@ -7,8 +7,8 @@
  "road": [
   "Say you're driving home to Kandy.",
   "Then a light comes up.",
-  "I'm ten minutes away, I'll just keep driving.",
-  "But is that safe?"
+  "So you're probably thinking, I'm ten minutes away, I'll just keep driving.",
+  "But is that safe? Well, that depends on the light."
  ],
  "eng": [
   "First, the check engine light.",
@@ -29,11 +29,13 @@
   "please don't drive."
  ],
  "temp": [
+  "Number four, the temperature light.",
   "Your engine is overheating.",
   "So pull over, switch off, and let it cool down.",
   "And don't open the radiator cap while it's hot."
  ],
  "oil": [
+  "And the last one is the most serious.",
   "The oil pressure light.",
   "Without oil,",
   "the parts inside your engine grind together,",
@@ -43,7 +45,8 @@
   "So pull over, switch off, and call for help."
  ],
  "home": [
-  "So the next time a light comes up, don't guess."
+  "So the next time a light comes up, don't panic, and don't guess.",
+  "Know what it means, and you'll know what to do."
  ],
  "tag": [
   "MotorPal.",

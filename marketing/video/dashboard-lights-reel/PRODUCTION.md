@@ -1,6 +1,6 @@
 # How "Ten more minutes" is made
 
-**Short version (75 s):** `python3 tools/cut_vo.py`, `v4/film.py all`, `tools/build.py plate`, `tools/build_audio.py`, render, then `tools/make_srt.py` for subtitles. No Higgsfield credits were used. To rebuild the 1 min 50 s version, copy the files in `docs_long/` back to `tools/`, `v4/` and `assets/vo/`.
+**Short version (95 s):** `python3 tools/cut_vo.py`, `v4/film.py all`, `tools/build.py plate`, `tools/build_audio.py`, render, then `tools/make_srt.py` for subtitles. The two new lines are in `assets/vo/master/extra.mp3` (0.6 Higgsfield credits, approved by the owner). To rebuild the 1 min 50 s version, copy the files in `docs_long/` back to `tools/`, `v4/` and `assets/vo/`.
 
 Everything runs on this machine and is free, except the narration: 4.8 Higgsfield credits, which the owner allowed for this film. Do not record again without asking.
 

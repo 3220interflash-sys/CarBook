@@ -11,133 +11,149 @@ You panic.
 Do you know what to do?
 
 4
-00:00:05,412 --> 00:00:07,436
+00:00:06,612 --> 00:00:08,646
 Say you're driving home to Kandy.
 
 5
-00:00:07,476 --> 00:00:09,205
+00:00:08,896 --> 00:00:10,625
 Then a light comes up.
 
 6
-00:00:09,335 --> 00:00:11,955
-“I'm ten minutes away,
-I'll just keep driving.”
+00:00:10,975 --> 00:00:15,149
+So you're probably thinking, “I'm ten
+minutes away, I'll just keep driving.”
 
 7
-00:00:11,995 --> 00:00:13,469
-But is that safe?
+00:00:15,399 --> 00:00:19,108
+But is that safe? Well,
+that depends on the light.
 
 8
-00:00:13,619 --> 00:00:15,729
+00:00:19,658 --> 00:00:21,898
 First, the check engine light.
 
 9
-00:00:15,769 --> 00:00:19,265
+00:00:21,998 --> 00:00:25,604
 If it stays on, don't panic,
 just get it checked soon.
 
 10
-00:00:19,305 --> 00:00:20,508
+00:00:25,754 --> 00:00:27,107
 But if it's flashing,
 
 11
-00:00:20,548 --> 00:00:23,312
+00:00:27,157 --> 00:00:29,921
 slow down, and get it
 checked straight away.
 
 12
-00:00:23,462 --> 00:00:25,225
+00:00:30,521 --> 00:00:32,414
 Next, the battery light.
 
 13
-00:00:25,265 --> 00:00:27,020
+00:00:32,514 --> 00:00:34,399
 You may not need a new battery.
 
 14
-00:00:27,060 --> 00:00:30,142
+00:00:34,449 --> 00:00:37,621
 A lot of the time, it just
 isn't charging while you drive.
 
 15
-00:00:30,182 --> 00:00:34,259
+00:00:37,771 --> 00:00:41,848
 So turn off the AC, and head to
 the nearest garage, not home.
 
 16
-00:00:34,659 --> 00:00:36,271
+00:00:42,548 --> 00:00:44,290
 Then, the brake light.
 
 17
-00:00:36,311 --> 00:00:38,353
+00:00:44,390 --> 00:00:46,432
 First, check your handbrake.
 
 18
-00:00:38,523 --> 00:00:39,976
+00:00:46,832 --> 00:00:48,395
 But if the light stays on,
 
 19
-00:00:40,016 --> 00:00:41,630
+00:00:48,435 --> 00:00:50,049
 please don't drive.
 
 20
-00:00:42,100 --> 00:00:43,829
-Your engine is overheating.
+00:00:51,349 --> 00:00:53,897
+Number four, the
+temperature light.
 
 21
-00:00:43,869 --> 00:00:47,179
+00:00:54,047 --> 00:00:55,906
+Your engine is overheating.
+
+22
+00:00:55,956 --> 00:00:59,376
 So pull over, switch off,
 and let it cool down.
 
-22
-00:00:47,219 --> 00:00:49,992
+23
+00:00:59,526 --> 00:01:02,299
 And don't open the radiator
 cap while it's hot.
 
-23
-00:00:50,262 --> 00:00:51,832
-The oil pressure light.
-
 24
-00:00:51,872 --> 00:00:52,781
-Without oil,
+00:01:02,899 --> 00:01:05,559
+And the last one is
+the most serious.
 
 25
-00:00:52,821 --> 00:00:55,395
+00:01:05,609 --> 00:01:07,310
+The oil pressure light.
+
+26
+00:01:07,410 --> 00:01:08,358
+Without oil,
+
+27
+00:01:08,398 --> 00:01:11,053
 the parts inside your
 engine grind together,
 
-26
-00:00:55,435 --> 00:00:57,148
+28
+00:01:11,093 --> 00:01:12,805
 until the engine locks up.
 
-27
-00:00:57,348 --> 00:01:00,390
+29
+00:01:13,255 --> 00:01:16,397
 Then you might need a rebuild,
 or a whole new engine,
 
-28
-00:01:00,430 --> 00:01:02,434
+30
+00:01:16,437 --> 00:01:18,451
 and that can cost you lakhs.
 
-29
-00:01:02,474 --> 00:01:05,817
+31
+00:01:18,701 --> 00:01:22,045
 So pull over, switch
 off, and call for help.
 
-30
-00:01:06,117 --> 00:01:09,031
-So the next time a light
-comes up, don't guess.
-
-31
-00:01:10,731 --> 00:01:11,685
-MotorPal.
-
 32
-00:01:11,725 --> 00:01:13,133
-Know your vehicle
+00:01:22,745 --> 00:01:26,910
+So the next time a light comes
+up, don't panic, and don't guess.
 
 33
-00:01:13,173 --> 00:01:14,246
+00:01:26,950 --> 00:01:29,646
+Know what it means, and
+you'll know what to do.
+
+34
+00:01:30,746 --> 00:01:31,790
+MotorPal.
+
+35
+00:01:31,890 --> 00:01:33,308
+Know your vehicle
+
+36
+00:01:33,408 --> 00:01:34,481
 better.
 

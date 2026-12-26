@@ -5,7 +5,7 @@ import bpy, json, math, os, sys, time, shutil, warnings
 from mathutils import Vector
 warnings.filterwarnings("ignore")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT + "/tools")
-from timing import S, L, E, BEEP, shots, TOTAL, FPS  # noqa
+from timing import S, L, E, BEEP, TURN, shots, TOTAL, FPS  # noqa
 SH = json.load(open(f"{ROOT}/v4/shapes.json")); OUT = os.environ.get("PLATES", "/tmp/claude-0/s/491817284118/scratchpad/plates")
 A = sys.argv[1:]; opt = lambda k, d: A[A.index(k) + 1] if k in A else d
 WPX, SPP = int(opt("--w", 720)), int(opt("--s", 6)); R = math.radians
@@ -157,14 +157,18 @@ def dash(name, a, b):
             cam(0, .72, 1.0)
         else:
             t0 = {"hook": .1, "lamp": L("road", 2, 2)}.get(name, a + .15)
-            for i, k in enumerate(KEYS): lamps[k].set(bl(t, t0) if i == foc else 0)
+            pv = foc - 1 if name.startswith("d_") and foc else None
+            if pv is not None: t0 = TURN(name[2:])
+            for i, k in enumerate(KEYS): lamps[k].set(bl(t, t0) if i == foc else 1 - ss(t, a + .3, a + .42) if i == pv else 0)
+            if pv is not None:   # slide along the panel from the last sign to this one
+                X0, X1 = (max(-1.1, min(1.1, LX[q])) for q in (pv, foc)); u = min(1, max(0, (t - a - .3) / .7)); cam(X0 + (X1 - X0) * u * u * u * (u * (6 * u - 15) + 10), 1.62, 1.7, 1.2); return
             z = 2.35 if name == "hook" else 1.7; cam(max(-1.1, min(1.1, LX[foc])) if name != "hook" else -1.28, {2.35: 1.62, 1.7: 1.62}[z], z, 1.2)
     return f
 # ------------------------------------------------------------ the five signs on their blocks
 BLK = lambda t, t0: (t - t0) % .74 < .37
 def hero_eng(name, a, b):
     reset(); wall(); s = Sun(-55, 36); slab([(4.0, 7), (7, 7), (7, -7), (-.3, -7)], 3.92, 3.98, "amb"); corner(); la = Lamp("amb", "#A08C74", .5); flat("eng", -.1, .3, .02, 2.5, la, .42, R(14)); sh = Shade(s, 58)
-    fl = L("eng", 2, 3) - .1
+    fl = L("eng", 2, 2) - .05
     def f(t): la.set(1 if t < fl else (1 if BLK(t, fl) else .04)); dawn(sh, t, a, b, -5.6); cam()
     return f
 def hero_batt(name, a, b):
@@ -315,7 +319,7 @@ def nextv(name, a, b):
     return f
 def board(name, a, b):   # the five signs in a column: what to do is written beside each one
     reset(); wall(); s = Sun(-58, 36); la = []
-    for i, k in enumerate(KEYS): z = 1.92 - .98 * i; m = Lamp("amb" if k == "eng" else "red", "#B9AA98", .5); flat(k, -1.66, 3.95, z - .5 * .92 * SH[k]["h"], .92, m, .08, bv=.008); la.append((m, a + .12 + .13 * i))
+    for i, k in enumerate(KEYS): z = 1.92 - .98 * i; m = Lamp("amb" if k == "eng" else "red", "#B9AA98", .5); flat(k, -1.66, 3.95, z - .5 * .92 * SH[k]["h"], .92, m, .08, bv=.008); la.append((m, a + .46 + .22 * i))
     sh = Shade(s, 118)
     def f(t): [m.set(out(t, t0, t0 + .25)) for m, t0 in la]; dawn(sh, t, a, b, -6, 9); cam(0, .1, 1, .1)
     return f
@@ -335,8 +339,8 @@ if __name__ == "__main__":
         fr = [round(float(x) * FPS) for x in at.split(",")] if at and ":" not in at else [round((a + (b - a) * float(x)) * FPS) for x in at[1:].split(",")] if at else range(math.ceil(a * FPS - 1e-6), math.ceil(b * FPS - 1e-6), int(opt("--step", 1)))
         for i in fr:
             KEY.clear(); f(i / FPS); k = tuple(KEY); p = f"{OUT}/{n}/{i:05d}.jpg"
+            if os.path.exists(p) and not at: c[1] += 1; continue   # never copy over a finished frame
             if k in seen: shutil.copy(seen[k], p); c[1] += 1
-            elif os.path.exists(p) and not at: c[1] += 1
             else: sc.render.filepath = p; bpy.ops.render.render(write_still=True); c[0] += 1
             seen.setdefault(k, p)
         sys.stderr.write(f"{n}: {c[0]} rendered, {c[1]} reused, {time.time()-t0:.0f}s\n"); sys.stderr.flush()

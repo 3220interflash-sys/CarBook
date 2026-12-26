@@ -3,7 +3,7 @@ python3 tools/build.py            writes index.html and compositions/film.html
 python3 tools/build.py plate      also joins the rendered frames into assets/plate.mp4"""
 import json, math, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from timing import TOTAL, FPS, S, L, E, P, shots, BEEP, CHAPTERS, OPENERS
+from timing import TOTAL, FPS, S, L, E, P, shots, BEEP, TURN, CHAPTERS, OPENERS
 R, A, G, K = "#8E150E", "#944900", "#00623B", "#1F1B18"
 SHOT = {n: (a, b) for n, _, a, b in shots()}
 if "plate" in sys.argv:
@@ -17,18 +17,18 @@ if "plate" in sys.argv:
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{seq}/%05d.jpg", "-vf", f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.35,noise=alls=2:allf=t,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "13", "-g", "12", "-r", str(FPS), f"{P}/assets/plate.mp4"], check=True)
 # (from, to, thin line, bold line, colour, small print)
 sh = lambda n: SHOT[n]
-C = [(-1, sh("hook")[1], "YOUR DASHBOARD", "LIGHTS UP.", K), (L("hook", 1), sh("hook2")[1], "", "YOU PANIC.", K), (L("hook", 2), sh("hook3")[1] - .3, "DO YOU KNOW", "WHAT TO DO?", K),
+C = [(-1, sh("hook")[1], "YOUR DASHBOARD", "LIGHTS UP.", K), (L("hook", 1), sh("hook2")[1], "", "YOU PANIC.", K), (L("hook", 2), BEEP()[1] + .1, "DO YOU KNOW", "WHAT TO DO?", K),
  (L("road", 0) - .1, sh("road1")[1], "YOU’RE DRIVING", "HOME TO KANDY.", K), (L("road", 2), sh("lamp")[1], "THEN", "A LIGHT COMES UP.", A),
- (L("road", 3), L("road", 3, 8) - .08, "“I’M", "TEN MINUTES AWAY.", K), (L("road", 3, 8), sh("road2")[1], "I’LL JUST", "KEEP DRIVING.”", K), (L("road", 4), sh("five")[1], "BUT", "IS THAT SAFE?", R),
+ (L("road", 3, 4), L("road", 3, 8) - .08, "“I’M", "TEN MINUTES AWAY.", K), (L("road", 3, 8), sh("road2")[1], "I’LL JUST", "KEEP DRIVING.”", K), (L("road", 4), L("road", 4, 4) - .05, "BUT", "IS THAT SAFE?", R), (L("road", 4, 5), sh("five")[1], "THAT DEPENDS", "ON THE LIGHT.", K),
  (L("eng", 0) + .1, sh("d_eng")[1], "NUMBER ONE", "CHECK ENGINE", A), (L("eng", 1), L("eng", 2) - .1, "STAYS ON?", "GET IT CHECKED SOON.", A), (L("eng", 2), sh("eng")[1], "FLASHING?", "EASE OFF.|STOP SAFELY.", R),
- (L("batt", 0) + .1, sh("d_batt")[1], "NUMBER TWO", "BATTERY", R), (L("batt", 1), L("batt", 2) - .1, "YOU MAY NOT", "NEED A NEW ONE.", K), (L("batt", 2, 4), L("batt", 3) - .1, "IT JUST", "ISN’T CHARGING.", R), (L("batt", 3), sh("batt")[1], "TURN OFF", "THE AC.", K),
+ (TURN("batt"), sh("d_batt")[1], "NUMBER TWO", "BATTERY", R), (L("batt", 1), L("batt", 2) - .1, "YOU MAY NOT", "NEED A NEW ONE.", K), (L("batt", 2, 4), L("batt", 3) - .1, "IT JUST", "ISN’T CHARGING.", R), (L("batt", 3), sh("batt")[1], "TURN OFF", "THE AC.", K),
  (L("batt", 3, 5), L("batt", 3, 11) - .1, "HEAD TO", "THE NEAREST|GARAGE.", K), (L("batt", 3, 11) - .02, sh("garage")[1], "ENGINE HEATING UP TOO?", "STOP.", R),
- (L("brake", 0) + .1, sh("d_brake")[1], "NUMBER THREE", "BRAKES", R), (L("brake", 1), L("brake", 3) - .1, "CHECK YOUR HANDBRAKE", "FULLY DOWN?", K), (L("brake", 3), sh("lever")[1], "STILL ON?", "STOP SAFELY.", R), (L("brake", 4), sh("disc")[1], "PLEASE", "DON’T DRIVE.", R),
- (L("temp", 2) - .1, sh("d_temp")[1], "NUMBER FOUR", "TEMPERATURE", R), (sh("temp")[0] + .15, sh("temp")[1], "PULL OVER. SWITCH OFF.", "LET IT COOL.", R), (L("temp", 4, 1), sh("cap")[1], "DON’T OPEN THE CAP", "WHILE IT’S HOT.", R),
- (L("oil", 1) - .1, sh("d_oil")[1], "NUMBER FIVE", "OIL PRESSURE", R), (sh("oil")[0] + .2, sh("oil")[1], "THIS ONE?", "STOP NOW.", R),
+ (TURN("brake"), sh("d_brake")[1], "NUMBER THREE", "BRAKES", R), (L("brake", 1), L("brake", 3) - .1, "CHECK YOUR HANDBRAKE", "FULLY DOWN?", K), (L("brake", 3), sh("lever")[1], "STILL ON?", "STOP SAFELY.", R), (L("brake", 4), sh("disc")[1], "PLEASE", "DON’T DRIVE.", R),
+ (TURN("temp"), sh("d_temp")[1], "NUMBER FOUR", "TEMPERATURE", R), (L("temp", 2) + .1, L("temp", 3) - .1, "YOUR ENGINE", "IS OVERHEATING.", R), (L("temp", 3), sh("temp")[1], "PULL OVER. SWITCH OFF.", "LET IT COOL.", R), (L("temp", 4, 1), sh("cap")[1], "DON’T OPEN THE CAP", "WHILE IT’S HOT.", R),
+ (TURN("oil"), sh("d_oil")[1], "NUMBER FIVE", "THE MOST SERIOUS.", R), (L("oil", 1, 1), sh("oil")[1], "OIL PRESSURE", "STOP NOW.", R),
  (L("oil", 3), L("oil", 4) - .08, "WITHOUT OIL,", "THE PARTS GRIND.", A), (L("oil", 4), sh("engine")[1], "UNTIL", "THE ENGINE LOCKS.", R),
  (L("oil", 5, 2), L("oil", 6) - .1, "A REBUILD, OR", "A NEW ENGINE.", K), (L("oil", 6), sh("bill")[1], "THAT CAN COST YOU", "LAKHS.", R), (L("oil", 7), L("oil", 7, 5) - .08, "PULL OVER.", "SWITCH OFF.", R), (L("oil", 7, 5), sh("pull")[1], "AND", "CALL FOR HELP.", K),
- (S("home") + .15, sh("home")[1], "DON’T GUESS.", "SAVE THIS.", G)]
+ (S("home") + .3, sh("home")[1], "DON’T GUESS.", "SAVE THIS.", G)]
 DARK = {"hook", "hook2", "hook3", "lamp", "road1", "road2", "five", "garage", "pull", "engine"} | {n for n in SHOT if n.startswith("d_")}
 at = lambda t: next(n for n, (a, b) in SHOT.items() if a <= max(0, t + .1) < b)
 C = [(a, b, l, h, {R: "#FF8571", A: "#FFB740", K: "#FFF4E4"}.get(c, c) if at(a) in DARK else c) for a, b, l, h, c in C]
@@ -56,13 +56,15 @@ def shake(t0, t1, amp, tag=""):
     j(f'tl.set("#shk",{{x:0,y:0,rotation:0}},{b/FPS:.4f});')
 SZ = E("oil", 4) - .02; H0, H1 = BEEP(); shake(0, H0, 9); shake(L("oil", 3, 1), SZ - .02, 4); shake(SZ, SZ + .5, 26, "x"); [shake(q, q + .3, 12, "x") for q in (L("oil", 5, 5) + .15, L("oil", 5, 9) + .15)]
 for i in range(round(H0 * FPS), round(H1 * FPS)): put_shake(i, 9 + 11 * ((i / FPS - H0) / (H1 - H0)) ** 2)
-j(f'tl.set("#shk",{{x:0,y:0,rotation:0}},{H1:.3f});')
+RS = S("road")
+for i in range(round(H1 * FPS), round(RS * FPS)): put_shake(i, 20 * (1 - (i / FPS - H1) / (RS - H1)) ** 2)
+j(f'tl.set("#shk",{{x:0,y:0,rotation:0}},{RS:.3f});')
 q = 0
 while q < H0 - .3: j(f'tl.fromTo("#red",{{opacity:0}},{{opacity:.8,duration:.05,ease:"none",immediateRender:false}},{q:.3f});tl.to("#red",{{opacity:.12,duration:.2,ease:"power1.in"}},{q+.15:.3f});'); q += .4
-j(f'tl.fromTo("#red",{{opacity:.12}},{{opacity:1,duration:{H1-H0-.02:.3f},ease:"power2.in",immediateRender:false}},{H0:.3f});tl.set("#red",{{opacity:0}},{H1:.3f});')   # one long build, no flicker
+j(f'tl.fromTo("#red",{{opacity:.12}},{{opacity:1,duration:{H1-H0-.02:.3f},ease:"power2.in",immediateRender:false}},{H0:.3f});tl.to("#red",{{opacity:0,duration:.5,ease:"power1.inOut"}},{H1:.3f});')   # one long build, no flicker
 # black and silence after the beep, then the road fades up; every chapter after that opens out of a soft fade
-j(f'tl.set("#dip",{{opacity:1}},{H1:.3f});tl.to("#dip",{{opacity:0,duration:.16,ease:"power1.out"}},{H1+.2:.3f});')
-for c in CHAPTERS: j(f'tl.fromTo("#dip",{{opacity:0}},{{opacity:1,duration:.2,ease:"power1.in",immediateRender:false}},{S(c)-.2:.3f});tl.to("#dip",{{opacity:0,duration:.28,ease:"power1.out"}},{S(c)+.02:.3f});')
+j(f'tl.to("#dip",{{opacity:1,duration:{RS-H1-.02:.3f},ease:"sine.inOut"}},{H1:.3f});tl.to("#dip",{{opacity:0,duration:1.1,ease:"sine.inOut"}},{RS+.03:.3f});')
+for c in CHAPTERS: j(f'tl.fromTo("#dip",{{opacity:0}},{{opacity:1,duration:.32,ease:"sine.in",immediateRender:false}},{S(c)-.34:.3f});tl.to("#dip",{{opacity:0,duration:.38,ease:"power1.out"}},{S(c)+.02:.3f});')
 def fade(el, on):   # follows the picture: fades with a dissolve, switches at a hard cut
     last = 0; j(f'tl.set("{el}",{{opacity:0}},0);')
     for n, _, a, b in shots():
@@ -89,14 +91,13 @@ j(f'tl.fromTo("#tile",{{opacity:0,scale:.82,svgOrigin:"256 256"}},{{opacity:1,sc
 j(f'tl.fromTo("#hub",{{opacity:0}},{{opacity:1,duration:.15}},{g0+.1:.3f});tl.fromTo("#needle",{{opacity:0,rotation:-150,svgOrigin:"256 282"}},{{opacity:1,rotation:0,duration:.55,ease:"back.out(1.4)",immediateRender:true}},{g0+.15:.3f});')
 j(f'tl.fromTo("#dial",{{x:{540-LX0-MW/2:.1f},scale:1.75}},{{x:0,scale:1,duration:.5,ease:"power3.inOut",immediateRender:true}},{lock-.22:.3f});')
 j(f'tl.fromTo("#nm i",{{xPercent:-104}},{{xPercent:0,duration:.55,ease:"power3.out",immediateRender:true}},{lock:.3f});')
-j(f'tl.fromTo("#rule",{{scaleX:0}},{{scaleX:1,duration:.6,ease:"power2.inOut"}},{tg-.5:.3f});')
 for i in range(3): j(f'tl.fromTo("#tw{i}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:.5,ease:"power3.out"}},{L("tag",1,i)-.05:.3f});')
 bt = L("tag", 2)
 j(f'tl.fromTo("#tw3",{{opacity:0,scale:1.7}},{{opacity:1,scale:1,duration:.42,ease:"power4.out"}},{bt-.04:.3f});')
 BD = [("CHECK IT SOON.", "Flashing? Stop safely", A), ("NEAREST GARAGE.", "Heating up too? Stop", R), ("HANDBRAKE DOWN?", "Still on? Don’t drive", R), ("STOP. LET IT COOL.", "Don’t open the hot cap", R), ("STOP. CALL FOR HELP.", "Switch the engine off", R)]
 b0, b1 = sh("home"); BY = [622, 806, 990, 1174, 1356]
-for i in range(5): j(f'tl.fromTo("#bd{i}",{{opacity:0,x:26}},{{opacity:1,x:0,duration:.4,ease:"power3.out"}},{b0+.16+.13*i:.3f});')
-j(f'tl.fromTo("#man",{{opacity:0}},{{opacity:1,duration:.35}},{b0+.85:.3f});tl.to("#board",{{opacity:0,duration:.15}},{b1-.15:.3f});')
+for i in range(5): j(f'tl.fromTo("#bd{i}",{{opacity:0,x:26}},{{opacity:1,x:0,duration:.4,ease:"power3.out"}},{b0+.5+.22*i:.3f});')
+j(f'tl.fromTo("#man",{{opacity:0}},{{opacity:1,duration:.35}},{b0+1.9:.3f});tl.to("#board",{{opacity:0,duration:.15}},{b1-.15:.3f});')
 # steam from the radiator cap: soft puffs that rise, spread and thin out
 ST = []; t0, t1 = L("temp", 4, 3) - .3, sh("cap")[1]; i = 0
 while t0 + .11 * i < t1 - .3:
@@ -124,12 +125,12 @@ film = f"""<template><style>{FONTS}
 .sm{{background:radial-gradient(circle,rgba(150,144,138,.8) 0,rgba(120,114,108,.4) 40%,rgba(100,95,90,0) 70%)}}
 #logo{{position:absolute;left:{LX0:.1f}px;top:{LY0}px;width:0;height:0}}#dial{{position:absolute;left:0;top:0;width:{MW:.1f}px;height:{MW:.1f}px;overflow:visible}}
 #nm{{position:absolute;left:{(410-40)*KL:.1f}px;top:0;height:{MW:.1f}px;width:{(1310-410)*KL:.0f}px;overflow:hidden;white-space:nowrap;font-weight:700;font-size:{190*KL:.1f}px;letter-spacing:{-7.6*KL:.2f}px;color:#0B0B0F}}#nm i{{position:absolute;left:0;top:{(222-190*.985)*KL:.1f}px;font-style:normal;line-height:1.26}}
-#rule{{position:absolute;left:510px;top:{LY0+MW+42:.0f}px;width:60px;height:3px;background:{K}}}#tg{{position:absolute;left:0;top:{LY0+MW+78:.0f}px;width:1080px;display:flex;justify-content:center;align-items:baseline;gap:16px;font-size:60px;font-weight:400;letter-spacing:.01em;color:{K}}}#tg b{{font-weight:800;color:#006E47;font-size:76px}}#tw3{{display:inline-block}}
+#tg{{position:absolute;left:0;top:{LY0+MW+30:.0f}px;width:1080px;display:flex;justify-content:center;align-items:baseline;gap:16px;font-size:58px;font-weight:400;letter-spacing:.01em;color:{K}}}#tg b{{font-weight:800;color:#006E47;font-weight:700}}#tw3{{display:inline-block}}
 .bd{{position:absolute;left:392px;width:650px;opacity:0}}.bd b{{display:block;font-size:48px;font-weight:800;letter-spacing:.02em;line-height:1.15}}.bd span{{display:block;font-size:36px;font-weight:500;line-height:1.3;color:{K}}}
 #man{{position:absolute;left:0;top:1468px;width:1080px;text-align:center;font-size:40px;line-height:1.3;font-weight:500;color:{K}}}</style>
 <div id="root" data-composition-id="film" data-width="1080" data-height="1920" data-layout-allow-overflow><div id="rain">{RN}</div><div id="red"></div><div id="top"></div><div id="prog">{"".join(f'<div><i id="pg{i}"></i></div>' for i in range(5))}</div>{''.join(ST)}{''.join(cards)}
 <div id="board">{"".join(f'<div class="bd" id="bd{i}" style="top:{BY[i]-54}px"><b style="color:{c}">{h}</b><span>{q}</span></div>' for i, (h, q, c) in enumerate(BD))}<div id="man">Signs differ between models.<br>Check your owner’s manual.</div></div>
-<div id="logo"><div id="nm"><i>Motor<span style="color:#006E47">Pal</span></i></div><svg id="dial" viewBox="0 0 512 512"><rect id="tile" width="512" height="512" rx="120" fill="#050505"/>{"".join(f'<path id="g{i}" d="{d}" fill="#00A86B"/>' for i, d in enumerate(SEG))}<path id="needle" d="M256 282L352 232" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none"/><circle id="hub" cx="256" cy="282" r="30" fill="#FFFFFF"/></svg></div><div id="rule"></div><div id="tg">{''.join(f'<span id="tw{i}">{w}</span>' for i, w in enumerate(['Know','your','vehicle','<b>better.</b>']))}</div><div id="dip"></div></div>
+<div id="logo"><div id="nm"><i>Motor<span style="color:#006E47">Pal</span></i></div><svg id="dial" viewBox="0 0 512 512"><rect id="tile" width="512" height="512" rx="120" fill="#050505"/>{"".join(f'<path id="g{i}" d="{d}" fill="#00A86B"/>' for i, d in enumerate(SEG))}<path id="needle" d="M256 282L352 232" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none"/><circle id="hub" cx="256" cy="282" r="30" fill="#FFFFFF"/></svg></div><div id="tg">{''.join(f'<span id="tw{i}">{w}</span>' for i, w in enumerate(['Know','your','vehicle','<b>better.</b>']))}</div><div id="dip"></div></div>
 <script>(function(){{const tl=gsap.timeline({{paused:true}});
 {chr(10).join(q for q in J if '#pw' not in q and '#shk' not in q)}
 window.__timelines["film"]=tl;}})();</script></template>"""

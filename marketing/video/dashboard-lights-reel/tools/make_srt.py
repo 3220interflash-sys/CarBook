@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from timing import VO, SCHED, P
 q = [(SCHED[s]["vo"] + l["start"], SCHED[s]["vo"] + l["end"], l["text"]) for s, v in VO.items() for l in v["lines"] if l["text"]]
-TX = {"I'm ten minutes away, I'll just keep driving.": "“I'm ten minutes away, I'll just keep driving.”"}
+TX = {"So you're probably thinking, I'm ten minutes away, I'll just keep driving.": "So you're probably thinking, “I'm ten minutes away, I'll just keep driving.”"}
 f = lambda t: "%02d:%02d:%02d,%03d" % (t // 3600, t // 60 % 60, t % 60, round(t % 1 * 1000) % 1000)
 def wrap(t):
     if len(t) <= 34: return t

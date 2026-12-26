@@ -1,14 +1,14 @@
-# "Ten more minutes", short cut (75 s): what differs from the shot plan below
+# "Ten more minutes", short cut (95 s): what differs from the shot plan below
 
-The project now builds this version. The 1 min 50 s version's scripts and voice timings are kept in `docs_long/`.
+The project builds this version. The 1 min 50 s version's scripts and voice timings are kept in `docs_long/`. A first short cut (75 s) felt rushed to the owner; this one breathes.
 
-- **Hook (0-4 s):** all five lamps are lit and the headline is up on frame 1. Beep, 0.2 s of black, straight to the road.
-- **Voice:** same recording. Eight phrases left out, pauses tightened (`tools/cut_vo.py`; a line with no times is left out but keeps its place, so cues still find their words).
-- **Gone:** the uphill traffic shot, the drive-home shot and the next-video teaser.
-- **Battery:** bars drain in about 2 s. **Handbrake:** drops on "check your handbrake". **Costs:** first block reads OIL CHECK.
-- **New summary (66-70 s):** the five signs in a column with what to do, held still so it can be read and saved.
-- **Text:** 84 px bold and 50 px thin (was 72 and 44), 60 px lower. Amber means soon, red means stop.
-- **Logo:** complete in about 0.7 s.
+- **Hook:** all five lamps lit and the headline up on frame 1. The long beep climbs, then falls away into rain, engine and music while the picture sinks to dark and the road rises out of it.
+- **Voice:** longer pauses. Two new lines (0.6 Higgsfield credits, approved by the owner): "Number four, the temperature light." and "So the next time a light comes up, don't panic, and don't guess. Know what it means, and you'll know what to do."
+- **Moving to the next light:** the last lamp goes out, the view slides along the dashboard, the next one lights up with its number.
+- **Check engine:** the sign blinks from the word "flashing".
+- **Brake disc sound:** wet tyres and engine slowing, pads rubbing, a soft settle. No squeal.
+- **Summary:** the five signs in a column with what to do, held still so it can be read and saved.
+- **Logo:** tagline directly under it, no line between.
 
 # "Ten more minutes", second cut: shot plan
 
