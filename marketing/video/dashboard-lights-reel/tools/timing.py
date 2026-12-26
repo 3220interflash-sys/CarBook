@@ -7,7 +7,7 @@ FPS = 30
 SCHED, t = {}, 0.0
 for k, v in VO.items():
     SCHED[k] = {"start": round(t, 3), "vo": round(t + LEAD[k], 3)}; t += LEAD[k] + v["duration"] + (v["after"] if k != "tag" else 1.3)
-TOTAL = round(round(t * FPS) / FPS, 4)
+TOTAL = round(round(t * FPS) / FPS, 6)
 def S(s): return SCHED[s]["start"]
 def L(s, i, w=0): return round(SCHED[s]["vo"] + VO[s]["lines"][i]["words"][w], 3)
 def E(s, i): return round(SCHED[s]["vo"] + VO[s]["lines"][i]["end"], 3)
