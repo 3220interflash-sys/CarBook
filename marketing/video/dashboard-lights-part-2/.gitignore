@@ -1,0 +1,11 @@
+# rebuilt by tools/build_audio.py (each is ~73 MB)
+assets/audio/*.wav
+# temporary render work and previews
+out/work-*/
+out/.*-transaction-*/
+out/preview/
+.hyperframes/
+node_modules/
+__pycache__/
+# joined from the 3D frames by tools/build.py plate
+assets/plate.mp4

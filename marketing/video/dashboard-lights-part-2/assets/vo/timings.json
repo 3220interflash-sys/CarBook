@@ -1,0 +1,484 @@
+{
+ "hook": {
+  "duration": 5.539,
+  "after": 0.4,
+  "lines": [
+   {
+    "text": "Remember those dashboard lights we talked about?",
+    "start": 0.0,
+    "end": 2.317,
+    "words": [
+     0.0,
+     0.38,
+     0.62,
+     1.14,
+     1.38,
+     1.58,
+     1.86
+    ]
+   },
+   {
+    "text": "Well, your dashboard has a few more things to say.",
+    "start": 2.617,
+    "end": 5.539,
+    "words": [
+     2.617,
+     2.957,
+     3.277,
+     3.837,
+     3.997,
+     4.157,
+     4.397,
+     4.637,
+     4.957,
+     5.157
+    ]
+   }
+  ]
+ },
+ "tpms": {
+  "duration": 14.375,
+  "after": 0.4,
+  "lines": [
+   {
+    "text": "You're leaving Kandy, and this one comes up.",
+    "start": 0.0,
+    "end": 2.246,
+    "words": [
+     0.0,
+     0.14,
+     0.56,
+     0.98,
+     1.18,
+     1.42,
+     1.66,
+     2.02
+    ]
+   },
+   {
+    "text": "The horseshoe is your tyre pressure light.",
+    "start": 2.696,
+    "end": 4.912,
+    "words": [
+     2.696,
+     2.756,
+     3.356,
+     3.556,
+     3.816,
+     4.076,
+     4.516
+    ]
+   },
+   {
+    "text": "One or more tyres may be low, so they wear out faster, and grip less.",
+    "start": 5.232,
+    "end": 9.331,
+    "words": [
+     5.232,
+     5.372,
+     5.532,
+     5.832,
+     6.132,
+     6.292,
+     6.492,
+     6.852,
+     7.052,
+     7.212,
+     7.492,
+     7.732,
+     8.212,
+     8.412,
+     8.852
+    ]
+   },
+   {
+    "text": "Check all four against the sticker on your driver's door.",
+    "start": 9.731,
+    "end": 12.458,
+    "words": [
+     9.731,
+     10.031,
+     10.271,
+     10.591,
+     10.911,
+     11.031,
+     11.391,
+     11.511,
+     11.671,
+     12.151
+    ]
+   },
+   {
+    "text": "Don't just reset the light.",
+    "start": 12.778,
+    "end": 14.375,
+    "words": [
+     12.778,
+     13.038,
+     13.398,
+     13.758,
+     13.958
+    ]
+   }
+  ]
+ },
+ "abs": {
+  "duration": 14.719,
+  "after": 0.4,
+  "lines": [
+   {
+    "text": "Then it starts to rain, and the ABS light stays on.",
+    "start": 0.0,
+    "end": 3.136,
+    "words": [
+     0.0,
+     0.06,
+     0.26,
+     0.62,
+     0.78,
+     1.18,
+     1.34,
+     1.72,
+     2.1,
+     2.38,
+     2.86
+    ]
+   },
+   {
+    "text": "ABS stops your wheels from locking when you brake hard, so you can still steer.",
+    "start": 3.586,
+    "end": 7.927,
+    "words": [
+     3.636,
+     4.126,
+     4.446,
+     4.606,
+     4.966,
+     5.126,
+     5.526,
+     5.686,
+     5.926,
+     6.166,
+     6.486,
+     6.686,
+     6.846,
+     7.086,
+     7.446
+    ]
+   },
+   {
+    "text": "Your normal brakes may still work, but that extra help may not.",
+    "start": 8.347,
+    "end": 11.905,
+    "words": [
+     8.347,
+     8.447,
+     8.807,
+     9.167,
+     9.327,
+     9.647,
+     10.087,
+     10.287,
+     10.567,
+     11.007,
+     11.327,
+     11.527
+    ]
+   },
+   {
+    "text": "So keep your distance, and get it checked soon.",
+    "start": 12.255,
+    "end": 14.719,
+    "words": [
+     12.255,
+     12.355,
+     12.635,
+     12.835,
+     13.355,
+     13.555,
+     13.715,
+     13.875,
+     14.275
+    ]
+   }
+  ]
+ },
+ "srs": {
+  "duration": 9.889,
+  "after": 0.4,
+  "lines": [
+   {
+    "text": "You stop for tea, start the car again, and the airbag light won't go off.",
+    "start": 0.0,
+    "end": 4.182,
+    "words": [
+     0.0,
+     0.06,
+     0.38,
+     0.62,
+     1.02,
+     1.38,
+     1.5,
+     1.82,
+     2.18,
+     2.34,
+     2.68,
+     3.02,
+     3.3,
+     3.58,
+     3.82
+    ]
+   },
+   {
+    "text": "That means your airbags may not work in a crash.",
+    "start": 4.602,
+    "end": 7.21,
+    "words": [
+     4.602,
+     4.662,
+     4.982,
+     5.382,
+     5.782,
+     5.942,
+     6.182,
+     6.422,
+     6.542,
+     6.702
+    ]
+   },
+   {
+    "text": "So get a qualified technician to look at it.",
+    "start": 7.53,
+    "end": 9.889,
+    "words": [
+     7.53,
+     7.63,
+     7.79,
+     7.95,
+     8.47,
+     9.03,
+     9.19,
+     9.39,
+     9.67
+    ]
+   }
+  ]
+ },
+ "esc": {
+  "duration": 13.605,
+  "after": 0.4,
+  "lines": [
+   {
+    "text": "Now come the bends, and this one starts flashing.",
+    "start": 0.0,
+    "end": 2.889,
+    "words": [
+     0.0,
+     0.22,
+     0.46,
+     0.62,
+     1.14,
+     1.38,
+     1.62,
+     1.9,
+     2.3
+    ]
+   },
+   {
+    "text": "That's stability control, helping your car hold the road.",
+    "start": 3.339,
+    "end": 6.708,
+    "words": [
+     3.339,
+     3.599,
+     4.239,
+     4.779,
+     5.319,
+     5.519,
+     5.839,
+     6.119,
+     6.279
+    ]
+   },
+   {
+    "text": "So slow down, and steer smoothly.",
+    "start": 7.088,
+    "end": 9.493,
+    "words": [
+     7.088,
+     7.268,
+     7.748,
+     8.108,
+     8.388,
+     8.788
+    ]
+   },
+   {
+    "text": "But if it stays on, it may be switched off, or it may need a check.",
+    "start": 9.943,
+    "end": 13.605,
+    "words": [
+     9.993,
+     9.963,
+     10.083,
+     10.243,
+     10.683,
+     10.963,
+     11.163,
+     11.323,
+     11.523,
+     11.963,
+     12.283,
+     12.523,
+     12.643,
+     12.843,
+     13.043,
+     13.203
+    ]
+   }
+  ]
+ },
+ "eps": {
+  "duration": 10.83,
+  "after": 0.4,
+  "lines": [
+   {
+    "text": "You're almost home, and the steering feels heavy.",
+    "start": 0.0,
+    "end": 2.813,
+    "words": [
+     0.0,
+     0.18,
+     0.66,
+     1.02,
+     1.22,
+     1.38,
+     1.94,
+     2.34
+    ]
+   },
+   {
+    "text": "That's the power steering light.",
+    "start": 3.233,
+    "end": 4.91,
+    "words": [
+     3.233,
+     3.453,
+     3.693,
+     4.013,
+     4.493
+    ]
+   },
+   {
+    "text": "You can still steer, it just takes more effort.",
+    "start": 5.26,
+    "end": 7.944,
+    "words": [
+     5.26,
+     5.32,
+     5.52,
+     5.88,
+     6.4,
+     6.64,
+     6.88,
+     7.2,
+     7.44
+    ]
+   },
+   {
+    "text": "So stop somewhere safe, and get it checked.",
+    "start": 8.324,
+    "end": 10.83,
+    "words": [
+     8.324,
+     8.464,
+     8.824,
+     9.264,
+     9.624,
+     9.904,
+     10.144,
+     10.304
+    ]
+   }
+  ]
+ },
+ "home": {
+  "duration": 7.902,
+  "after": 0.55,
+  "lines": [
+   {
+    "text": "So the next time your dashboard talks, you'll know what it's saying.",
+    "start": 0.0,
+    "end": 3.587,
+    "words": [
+     0.0,
+     0.02,
+     0.26,
+     0.58,
+     0.78,
+     1.02,
+     1.54,
+     2.02,
+     2.38,
+     2.66,
+     2.86,
+     3.14
+    ]
+   },
+   {
+    "text": "Follow MotorPal, and we'll show you what else your car is trying to tell you.",
+    "start": 4.037,
+    "end": 7.902,
+    "words": [
+     4.037,
+     4.547,
+     5.057,
+     5.257,
+     5.497,
+     5.737,
+     5.937,
+     6.097,
+     6.377,
+     6.617,
+     6.817,
+     6.977,
+     7.217,
+     7.377,
+     7.657
+    ]
+   }
+  ]
+ },
+ "tag": {
+  "duration": 3.235,
+  "after": 0.4,
+  "lines": [
+   {
+    "text": "MotorPal.",
+    "start": 0.0,
+    "end": 0.794,
+    "words": [
+     0.05
+    ]
+   },
+   {
+    "text": "Know your vehicle",
+    "start": 1.144,
+    "end": 2.312,
+    "words": [
+     1.144,
+     1.364,
+     1.644
+    ]
+   },
+   {
+    "text": "better.",
+    "start": 2.662,
+    "end": 3.235,
+    "words": [
+     2.662
+    ]
+   }
+  ]
+ }
+}
