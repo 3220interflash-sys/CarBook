@@ -265,7 +265,7 @@ def bag(name, a, b):   # where the cushion should be, there is only an outline
         s.l.energy = 1.2; s.w[1].default_value = .10; gl = bpy.data.lights.new("glow", "AREA"); gl.color = (1, .10, .05); gl.shape = "RECTANGLE"; gl.size, gl.size_y = 5, 1.5; go = bpy.data.objects.new("glow", gl); go.location = (0, -3.6, 2.6); go.rotation_euler = (R(70), 0, 0); bpy.context.collection.objects.link(go); hit = L("hook", 0, 12) + .1
         def h(t):
             u = (t % .4) / .4; bt = max(.2, 1 - ss(u, .42, .62)) * (.4 + .6 * ss(u, -.1, .06)); gl.energy = put(230 * bt); [m.set(bt) for m in la]; sh.at(-3.0); w = min(1, max(0, (t - (hit - .75)) / .75)); k = math.exp(-(t - hit) * 7) * math.sin((t - hit) * 38) if t > hit else 0
-            cam(.05 * k, .68 - .42 * w ** 3, 1.0 + .03 * (t - a) + .62 * w ** 3 + .05 * k)
+            cam(.05 * k, .68 + .05 * w ** 3, 1.0 + .03 * (t - a) + .42 * w ** 3 + .05 * k)   # stops short of the words above
         return h
     def f(t): [m.set(ss(t, t0 + .03 * i, t0 + .03 * i + .12) * (1 if t < t0 + 1.0 else .62 + .38 * math.cos((t - t0 - 1.0) * 2 * math.pi / .9))) for i, m in enumerate(la)]; dawn(sh, t, a, b, -5.6); cam()
     return f
