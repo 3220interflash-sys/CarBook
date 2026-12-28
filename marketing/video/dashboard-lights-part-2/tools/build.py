@@ -61,6 +61,7 @@ def fade(el, on):   # follows the picture: fades with a dissolve, switches at a 
         last = v
 from transitions import HARD, MORPH
 fade("#top", lambda n: int(n in DARK))
+fade("#top2", lambda n: int(n in ("bends", "hold", "swerve")))   # the road runs behind these words: hide its lines
 CH5 = CHAPTERS[:5]; e5 = S("home")
 j(f'tl.fromTo("#prog",{{opacity:0}},{{opacity:1,duration:.4}},{S("tpms")+.1:.3f});tl.to("#prog",{{opacity:0,duration:.3}},{e5-.25:.3f});')
 for i, c in enumerate(CH5): j(f'tl.fromTo("#pg{i}",{{scaleX:0}},{{scaleX:1,duration:{(S(CHAPTERS[i+1]) - S(c)):.3f},ease:"none"}},{S(c):.3f});')
@@ -86,6 +87,7 @@ film = f"""<template><style>{FONTS}
 #root{{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif}}
 .card{{position:absolute;left:60px;top:328px;width:960px;text-align:center;opacity:0;white-space:nowrap}}.w{{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0}}.w i{{display:inline-block;font-style:normal}}
 .l{{font-weight:400;letter-spacing:.14em;margin-right:-.14em;height:58px;line-height:58px}}.h{{font-weight:800;letter-spacing:.05em;margin-right:-.05em;line-height:1.16;margin-top:8px}}
+#top2{{position:absolute;left:0;top:0;width:1080px;height:760px;opacity:0;background:linear-gradient(rgba(12,17,22,.8),rgba(12,17,22,.8) 66%,rgba(12,17,22,0))}}
 #top{{position:absolute;left:0;top:0;width:1080px;height:760px;opacity:0;background:linear-gradient(rgba(12,17,22,.72),rgba(12,17,22,.6) 45%,rgba(12,17,22,0))}}
 #dip{{position:absolute;inset:0;opacity:0;background:#0B0D0E}}
 #prog{{position:absolute;left:350px;top:288px;width:380px;height:6px;display:flex;gap:10px;opacity:0}}#prog div{{flex:1;background:rgba(140,132,122,.45);border-radius:2px;overflow:hidden}}#prog i{{display:block;width:100%;height:100%;background:#00A86B;transform-origin:0 50%}}
@@ -94,7 +96,7 @@ film = f"""<template><style>{FONTS}
 #tg{{position:absolute;left:0;top:{LY0+MW+30:.0f}px;width:1080px;display:flex;justify-content:center;align-items:baseline;gap:16px;font-size:58px;font-weight:400;letter-spacing:.01em;color:{K}}}#tg b{{font-weight:800;color:#006E47;font-weight:700}}#tw3{{display:inline-block}}
 .bd{{position:absolute;left:392px;width:650px;opacity:0}}.bd b{{display:block;font-size:48px;font-weight:800;letter-spacing:.02em;line-height:1.15}}.bd span{{display:block;font-size:36px;font-weight:500;line-height:1.3;color:{K}}}
 #man{{position:absolute;left:0;top:1468px;width:1080px;text-align:center;font-size:40px;line-height:1.3;font-weight:500;color:{K}}}</style>
-<div id="root" data-composition-id="film" data-width="1080" data-height="1920" data-layout-allow-overflow><div id="top"></div><div id="prog">{"".join(f'<div><i id="pg{i}"></i></div>' for i in range(5))}</div>{''.join(cards)}
+<div id="root" data-composition-id="film" data-width="1080" data-height="1920" data-layout-allow-overflow><div id="top"></div><div id="top2"></div><div id="prog">{"".join(f'<div><i id="pg{i}"></i></div>' for i in range(5))}</div>{''.join(cards)}
 <div id="board">{"".join(f'<div class="bd" id="bd{i}" style="top:{BY[i]-54}px"><b style="color:{c}">{h}</b><span>{q}</span></div>' for i, (h, q, c) in enumerate(BD))}<div id="man">Signs differ between models.<br>Check your owner’s manual.</div></div>
 <div id="logo"><div id="nm"><i>Motor<span style="color:#006E47">Pal</span></i></div><svg id="dial" viewBox="0 0 512 512"><rect id="tile" width="512" height="512" rx="120" fill="#050505"/>{"".join(f'<path id="g{i}" d="{d}" fill="#00A86B"/>' for i, d in enumerate(SEG))}<path id="needle" d="M256 282L352 232" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none"/><circle id="hub" cx="256" cy="282" r="30" fill="#FFFFFF"/></svg></div><div id="tg">{''.join(f'<span id="tw{i}">{w}</span>' for i, w in enumerate(['Know','your','vehicle','<b>better.</b>']))}</div><div id="dip"></div></div>
 <script>(function(){{const tl=gsap.timeline({{paused:true}});
