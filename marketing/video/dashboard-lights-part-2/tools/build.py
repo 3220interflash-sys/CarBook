@@ -18,21 +18,21 @@ if "plate" in sys.argv:
 # (from, to, thin line, bold line, colour, small print)
 sh = lambda n: SHOT[n]
 on = lambda n, d=.35: sh(n)[0] + d
-C = [(-1, sh("hook")[1], "REMEMBER", "THESE FIVE?", K), (L("hook", 1, 1), sh("hook2")[1], "YOUR DASHBOARD HAS", "FIVE MORE.", K),
- (S("tpms") + .1, sh("t_road")[1], "YOU’RE", "LEAVING KANDY.", K), (on("d_tpms"), sh("d_tpms")[1], "NUMBER ONE", "TYRE PRESSURE", A), (L("tpms", 1) + .05, sh("tpms")[1], "LOOK FOR", "THE HORSESHOE.", A),
+C = [(-1, sh("hook")[1], "ONE OF THESE LIGHTS", "COULD MEAN…", K), (sh("hook2")[0] + .08, sh("hook2")[1], "YOUR AIRBAGS", "WON’T OPEN.", R), (sh("hook3")[0] + .1, sh("hook3")[1], "DO YOU KNOW", "WHICH ONE?", K),
+ (S("tpms") + .1, sh("t_road")[1], "YOU’RE DRIVING", "HOME FROM WORK.", K), (on("d_tpms"), sh("d_tpms")[1], "NUMBER ONE", "TYRE PRESSURE", A), (L("tpms", 1) + .05, sh("tpms")[1], "LOOK FOR", "THE HORSESHOE.", A),
  (L("tpms", 2), L("tpms", 2, 7) - .08, "ONE OR MORE TYRES", "MAY BE LOW.", A), (L("tpms", 2, 7), sh("tyre")[1], "THEY WEAR FASTER,", "AND GRIP LESS.", A),
- (L("tpms", 3), L("tpms", 4) - .1, "STICKER ON THE DOOR", "CHECK ALL FOUR.", K), (L("tpms", 4), sh("sticker")[1], "DON’T JUST", "RESET THE LIGHT.", R),
- (S("abs") + .15, sh("a_road")[1], "THEN IT", "STARTS TO RAIN.", K), (on("d_abs"), sh("d_abs")[1], "NUMBER TWO", "ABS", A), (on("abs", 0), sh("abs")[1], "THAT’S YOUR", "ANTI-LOCK BRAKES.", A),
+ (L("tpms", 3), sh("sticker")[1], "STICKER BY THE DOOR", "CHECK ALL FOUR.", K), (sh("pump")[0] + .2, sh("pump")[1], "DON’T JUST", "RESET THE LIGHT.", R),
+ (S("abs") + .15, sh("a_road")[1], "NOW YOU’RE", "STUCK IN TRAFFIC.", K), (on("d_abs"), sh("d_abs")[1], "NUMBER TWO", "ABS", A), (on("abs", 0), sh("abs")[1], "THAT’S YOUR", "ANTI-LOCK BRAKES.", A),
  (L("abs", 1, 3), L("abs", 1, 9) - .08, "WHEELS LOCKED?", "YOU SLIDE.", R), (L("abs", 1, 9), sh("swerve")[1], "WITH ABS", "YOU CAN STILL STEER.", G),
  (L("abs", 2), L("abs", 2, 6) - .08, "NORMAL BRAKES", "MAY STILL WORK.", K), (L("abs", 2, 6), sh("disc")[1], "THAT EXTRA HELP", "MAY NOT.", R), (sh("gap")[0] + .06, L("abs", 3, 4) - .08, "KEEP", "YOUR DISTANCE.", K), (L("abs", 3, 4), sh("gap")[1], "GET IT", "CHECKED SOON.", K),
- (S("srs") + .15, sh("tea")[1], "YOU STOP", "FOR TEA.", K), (sh("d_airbag")[0] + 1.0, sh("d_airbag")[1], "NUMBER THREE", "AIRBAG", R), (on("airbag", .2), sh("airbag")[1], "STILL ON", "AFTER STARTING?", R), (L("srs", 1, 2), sh("bag")[1], "IN A CRASH, IT", "MAY NOT WORK.", R), (L("srs", 2, 1), sh("garage")[1], "GET A QUALIFIED", "TECHNICIAN.", K),
- (S("esc") + .15, sh("bends")[1], "NOW COME", "THE BENDS.", K), (on("d_esc"), sh("d_esc")[1], "NUMBER FOUR", "STABILITY CONTROL", A), (on("esc", .2), sh("esc")[1], "FLASHING?", "IT’S WORKING.", A),
+ (S("srs") + .1, sh("dinner")[1], "YOU PICK UP", "DINNER.", K), (sh("d_airbag")[0] + 1.0, sh("d_airbag")[1], "NUMBER THREE", "AIRBAG", R), (L("srs", 1) - .1, sh("airbag")[1], "THAT’S", "THE ONE.", R), (L("srs", 2, 2), sh("bag")[1], "IN A CRASH, IT", "MAY NOT WORK.", R), (L("srs", 3, 1), sh("garage")[1], "GET A QUALIFIED", "TECHNICIAN.", K),
+ (S("esc") + .15, sh("bends")[1], "YOU TAKE A BEND", "TOO FAST.", K), (on("d_esc"), sh("d_esc")[1], "NUMBER FOUR", "STABILITY CONTROL", A), (on("esc", .2), sh("esc")[1], "FLASHING?", "IT’S WORKING.", A),
  (L("esc", 1, 3), L("esc", 2) - .1, "HELPING YOUR CAR", "HOLD THE ROAD.", K), (L("esc", 2), sh("hold")[1], "SLOW DOWN.", "STEER SMOOTHLY.", K),
  (L("esc", 3), L("esc", 3, 10) - .08, "STAYS ON? IT MAY BE", "SWITCHED OFF.", A), (L("esc", 3, 10), sh("escoff")[1], "OR IT MAY", "NEED A CHECK.", R),
  (S("eps") + .15, sh("home_rd")[1], "YOU’RE", "ALMOST HOME.", K), (on("d_steer"), sh("d_steer")[1], "NUMBER FIVE", "POWER STEERING", R), (on("steer", .2), sh("steer")[1], "ALSO CALLED", "EPS", R),
  (L("eps", 2), L("eps", 2, 4) - .08, "YOU CAN", "STILL STEER.", K), (L("eps", 2, 4), sh("wheel")[1], "IT JUST TAKES", "MORE EFFORT.", R), (L("eps", 3, 1), L("eps", 3, 4) - .08, "STOP", "SOMEWHERE SAFE.", K), (L("eps", 3, 4), sh("pull")[1], "GET IT", "CHECKED.", K),
  (S("home") + .3, L("home", 1) - .1, "FOR NEXT TIME", "SAVE THIS.", G), (L("home", 1), sh("board")[1], "FOLLOW MOTORPAL", "THERE’S MORE.", G)]
-DARK = {n for n, k, _, _ in shots() if k in ("dash", "road", "bends", "swerve")}
+DARK = {n for n, k, _, _ in shots() if k in ("dash", "road", "bends", "swerve", "sticker") or n == "hook2"}
 at = lambda t: next(n for n, (a, b) in SHOT.items() if a <= max(0, t + .1) < b)
 C = [(a, b, l, h, {R: "#FF8571", A: "#FFB740", K: "#FFF4E4", G: "#5FE0A8"}.get(c, c) if at(a) in DARK else c) for a, b, l, h, c in C]
 HS, LS = 84, 50
@@ -61,9 +61,6 @@ def fade(el, on):   # follows the picture: fades with a dissolve, switches at a 
         last = v
 from transitions import HARD, MORPH
 fade("#top", lambda n: int(n in DARK))
-RAIN = ("a_road", "gap")
-fade("#rain", lambda n: int(n in RAIN))
-for k, d in enumerate((.62, .9)): j(f'tl.fromTo("#r{k}",{{x:0,y:-960}},{{x:-154,y:0,duration:{d},repeat:{math.ceil(TOTAL/d)-1},ease:"none"}},0);')   # one unbroken fall, so it never restarts in view
 CH5 = CHAPTERS[:5]; e5 = S("home")
 j(f'tl.fromTo("#prog",{{opacity:0}},{{opacity:1,duration:.4}},{S("tpms")+.1:.3f});tl.to("#prog",{{opacity:0,duration:.3}},{e5-.25:.3f});')
 for i, c in enumerate(CH5): j(f'tl.fromTo("#pg{i}",{{scaleX:0}},{{scaleX:1,duration:{(S(CHAPTERS[i+1]) - S(c)):.3f},ease:"none"}},{S(c):.3f});')
@@ -84,16 +81,11 @@ BD = [("CHECK ALL FOUR.", "Don’t just reset the light", A), ("KEEP YOUR DISTAN
 b0, b1 = sh("board"); BY = [622, 806, 990, 1174, 1356]
 for i in range(5): j(f'tl.fromTo("#bd{i}",{{opacity:0,x:26}},{{opacity:1,x:0,duration:.4,ease:"power3.out"}},{b0+.5+.22*i:.3f});')
 j(f'tl.fromTo("#man",{{opacity:0}},{{opacity:1,duration:.35}},{b0+1.9:.3f});tl.to("#board",{{opacity:0,duration:.15}},{b1-.15:.3f});')
-def streaks(k, n, ln, op, w):   # one 960 px tile of rain, stacked three times so it can fall for ever
-    d = "".join(f'M{(i*197.3+k*61)%1500:.0f} {(i*131.7+k*40)%960:.0f}l{-ln*.16:.1f} {ln*(.7+.6*((i*.37)%1)):.0f}' for i in range(n)); d3 = "".join(f'<g transform="translate(0 {960*m})"><path d="{d}"/></g>' for m in range(-1, 4))
-    return f'<div id="r{k}"><svg width="1500" height="2880" viewBox="0 0 1500 2880" fill="none" stroke="#E4ECEF" stroke-opacity="{op}" stroke-width="{w}" stroke-linecap="round">{d3}</svg></div>'
-RN = streaks(0, 70, 120, .34, 2.6) + streaks(1, 110, 70, .2, 1.6)
 FONTS = "".join(f"@font-face{{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans/PlusJakartaSans-{n}.ttf');font-weight:{w}}}" for n, w in [("Light", 300), ("Regular", 400), ("Medium", 500), ("Bold", 700), ("ExtraBold", 800)])
 film = f"""<template><style>{FONTS}
 #root{{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif}}
 .card{{position:absolute;left:60px;top:328px;width:960px;text-align:center;opacity:0;white-space:nowrap}}.w{{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0}}.w i{{display:inline-block;font-style:normal}}
 .l{{font-weight:400;letter-spacing:.14em;margin-right:-.14em;height:58px;line-height:58px}}.h{{font-weight:800;letter-spacing:.05em;margin-right:-.05em;line-height:1.16;margin-top:8px}}
-#rain{{position:absolute;inset:0;opacity:0;overflow:hidden}}#rain div{{position:absolute;left:-200px;top:0;width:1500px;height:2880px}}
 #top{{position:absolute;left:0;top:0;width:1080px;height:760px;opacity:0;background:linear-gradient(rgba(12,17,22,.72),rgba(12,17,22,.6) 45%,rgba(12,17,22,0))}}
 #dip{{position:absolute;inset:0;opacity:0;background:#0B0D0E}}
 #prog{{position:absolute;left:350px;top:288px;width:380px;height:6px;display:flex;gap:10px;opacity:0}}#prog div{{flex:1;background:rgba(140,132,122,.45);border-radius:2px;overflow:hidden}}#prog i{{display:block;width:100%;height:100%;background:#00A86B;transform-origin:0 50%}}
@@ -102,7 +94,7 @@ film = f"""<template><style>{FONTS}
 #tg{{position:absolute;left:0;top:{LY0+MW+30:.0f}px;width:1080px;display:flex;justify-content:center;align-items:baseline;gap:16px;font-size:58px;font-weight:400;letter-spacing:.01em;color:{K}}}#tg b{{font-weight:800;color:#006E47;font-weight:700}}#tw3{{display:inline-block}}
 .bd{{position:absolute;left:392px;width:650px;opacity:0}}.bd b{{display:block;font-size:48px;font-weight:800;letter-spacing:.02em;line-height:1.15}}.bd span{{display:block;font-size:36px;font-weight:500;line-height:1.3;color:{K}}}
 #man{{position:absolute;left:0;top:1468px;width:1080px;text-align:center;font-size:40px;line-height:1.3;font-weight:500;color:{K}}}</style>
-<div id="root" data-composition-id="film" data-width="1080" data-height="1920" data-layout-allow-overflow><div id="rain">{RN}</div><div id="top"></div><div id="prog">{"".join(f'<div><i id="pg{i}"></i></div>' for i in range(5))}</div>{''.join(cards)}
+<div id="root" data-composition-id="film" data-width="1080" data-height="1920" data-layout-allow-overflow><div id="top"></div><div id="prog">{"".join(f'<div><i id="pg{i}"></i></div>' for i in range(5))}</div>{''.join(cards)}
 <div id="board">{"".join(f'<div class="bd" id="bd{i}" style="top:{BY[i]-54}px"><b style="color:{c}">{h}</b><span>{q}</span></div>' for i, (h, q, c) in enumerate(BD))}<div id="man">Signs differ between models.<br>Check your owner’s manual.</div></div>
 <div id="logo"><div id="nm"><i>Motor<span style="color:#006E47">Pal</span></i></div><svg id="dial" viewBox="0 0 512 512"><rect id="tile" width="512" height="512" rx="120" fill="#050505"/>{"".join(f'<path id="g{i}" d="{d}" fill="#00A86B"/>' for i, d in enumerate(SEG))}<path id="needle" d="M256 282L352 232" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" fill="none"/><circle id="hub" cx="256" cy="282" r="30" fill="#FFFFFF"/></svg></div><div id="tg">{''.join(f'<span id="tw{i}">{w}</span>' for i, w in enumerate(['Know','your','vehicle','<b>better.</b>']))}</div><div id="dip"></div></div>
 <script>(function(){{const tl=gsap.timeline({{paused:true}});

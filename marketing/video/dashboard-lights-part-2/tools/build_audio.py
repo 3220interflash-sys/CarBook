@@ -118,7 +118,7 @@ def rise(d):                                  # filtered noise and a climbing to
     t = t_arr(d); u = t / d; n = rng.standard_normal(len(t)); return (bandpass(n, 500, 2500) * (1 - u) * .5 + bandpass(n, 2500, 9000) * u) * u ** 2.2 + .25 * np.sin(2 * np.pi * np.cumsum(110 * 2 ** (u * 2.2)) / SR) * u ** 2
 # section: start, end, sub, pulse, brightness, ticks, drums, pad   (0 to 1)
 z = lambda n: SH_[n][0]
-SEC = [(0, z("t_road"), .5, .22, .15, .35, 0, .6), (z("t_road"), z("d_tpms"), .6, .2, .15, .3, 0, .6), (z("d_tpms"), z("a_road"), .65, .32, .2, .4, .22, .4), (z("a_road"), z("tea"), .7, .36, .24, .45, .26, .4), (z("tea"), z("bends"), .65, .32, .22, .42, .22, .45),
+SEC = [(0, z("t_road"), .5, .22, .15, .35, 0, .6), (z("t_road"), z("d_tpms"), .6, .2, .15, .3, 0, .6), (z("d_tpms"), z("a_road"), .65, .32, .2, .4, .22, .4), (z("a_road"), z("dinner"), .7, .36, .24, .45, .26, .4), (z("dinner"), z("bends"), .65, .32, .22, .42, .22, .45),
        (z("bends"), z("home_rd"), .75, .42, .28, .5, .32, .4), (z("home_rd"), z("board"), .65, .3, .2, .4, .2, .5), (z("board"), z("tag"), .6, .35, .25, .4, .2, .5)]
 PROG = [(38, [62, 65, 69]), (38, [62, 65, 69]), (34, [62, 65, 70]), (36, [60, 64, 67])]; HOME = [(41, [57, 60, 65]), (34, [58, 62, 65]), (41, [57, 60, 67])]
 G0 = 0; side = np.ones(N)
@@ -140,6 +140,7 @@ for n_, (a, b, sb, pu, br, ti, dr, pd) in enumerate(SEC):
             if s16 in ((0, 6, 10) if dr > .7 else (0, 10)): place(music, kick(), q, .5 * dr); i = int(q * SR); m = int(.26 * SR); side[i:i + m] = np.minimum(side[i:i + m], np.linspace(.35, 1, len(side[i:i + m])))
             if s16 == 8: place(music, snare(), q, .2 * dr, .05)
         j += 1
+place(music, braam(hz(38), 3), .1, .34); place(music, braam(hz(39), 2.6), z("hook3"), .28)      # the two low warning swells of Part 1
 g = z("tag"); LOCK = LN("tag", 0) - .02; place(music, rise(.9), LOCK - .9, .05); BT = LN("tag", 2)
 for q, d, ch, lev in ((g, LOCK - g + .4, [53, 60, 65], .16), (LOCK, BT - LOCK + .4, [53, 57, 60, 67], .22), (BT, END - BT, [41, 53, 60, 65, 69], .3)): [place(music, pad_note(hz(m), d), q, lev, -.5 + i / max(1, len(ch) - 1)) for i, m in enumerate(ch)]
 place(music, sub(hz(41), 2.4), LOCK, .34); place(music, sub(hz(41), min(3, END - BT)), BT, .34); place(music, kick(), LOCK, .5); place(music, kick(), BT, .55)
@@ -292,37 +293,45 @@ def drainbar(i): q = t_arr(.55); f = [330, 294, 247, 196][i] * 2 ** (-.35 * (q /
 def powerdown(d): q = t_arr(d); f = 150 * 2 ** (-1.7 * q / d); ph = 2 * np.pi * np.cumsum(f) / SR; s = sum(np.sin(ph * k * (1 + de)) / k for k in range(1, 12) for de in (0, .004)); u = (q / d); return (lowpass(s, 1400) * (1 - u) + lowpass(s, 220) * u) * np.minimum(1, q / .25) * np.minimum(1, (d - q) / .35)
 light = lambda t: C(t - .12, whoosh_syn(.7, 160, 1300), .07)
 def lamp(t, n=3): C(t, relay(), .3); C(t + .03, chime(n), .17)
+def road_(n, d, at=0, rate=1.0, fi=.12, fo=.2): q = t_arr(d); m = int(d * SR); x = bandpass(rng.standard_normal(m), 90, 900) * .16 / .5; return x * (.8 + .2 * smooth(rng.standard_normal(m), 2500) * 40).clip(.4, 1.2) * np.minimum(1, q[:m] / max(fi, .002)) * np.minimum(1, (d - q[:m]) / max(fo, .002))      # tyres on a dry road
 def cabin(n, g=.05, wet=False):
     a, b = SH_[n]
     if not wet: C(a - .1, rec("car-idle", b - a + .2, .3, 1.0, fi=.15), g * 1.6); return
-    C(a - .1, rec("rain-roof", b - a + .2, 1, fi=.15), g * 1.3); C(a - .1, lowpass(rec("rain-drive", b - a + .2, .5, fi=.15), 700), g)
+    C(a - .1, rec("rain-roof", b - a + .2, 1, fi=.15), g * 1.3); C(a - .1, lowpass(road_("rain-drive", b - a + .2, .5, fi=.15), 700), g)
 def drive(n, r0=1.0, r1=1.0, g=.16, stop=None, wet=False):   # real engine, tyres on a wet road, rain and hill wind
     a, b = SH_[n]; e = min(b, stop + .4) if stop else b; C(a - .1, rec("car-idle", e - a + .15, .3, np.linspace(r0, r1, 20), fo=.4), g); wet and C(a - .1, rec("rain", b - a + .2, .4), .10); C(a - .1, rec("wind", b - a + .2, 1.5, fi=.3), .045)
     m = int((e - a + .2) * SR); C(a - .1, bandpass(rng.standard_normal(m), 500, 4500) * np.interp(np.linspace(0, 1, m), [0, .1, .7, 1], [0, 1, 1, 0 if stop else 1]), .022)
 for n, (a, b) in SH_.items():
     if not n.startswith("hook"): light(a)
 # --- opening: the five old lights click off, the five new ones click on
-cabin("hook", .04); cabin("hook2", .04)
-for i in range(5): C(LN("hook", 0, 5) - .1 + .17 * i, relay(0), .26, -.5 + .25 * i); q = LN("hook", 1, 4) - .1 + .3 * i; C(q, relay(), .26, -.5 + .25 * i); C(q, tone(((587 + 98 * i, 1), (1174 + 196 * i, .3)), .5, 7), .08, -.5 + .25 * i)
+cabin("hook", .05); C(.0, L["impact-bass-1"], .5); h2, h3 = SH_["hook2"][0], SH_["hook3"][0]; q = 0.0
+while q < h3 - .1: loud = 1 if q < LN("hook", 0) - .1 else .16; C(q, alarm(), .3 * loud); C(q, relay(), .3 * (.4 + .6 * loud)); C(q + .2, relay(0), .22); q += .4      # the same alarm as Part 1
+for q in np.arange(LN("hook", 0, 4), h3 - .4, .78): C(q, heart(), .24)
+hit = LN("hook", 0, 12) + .1; C(h2 - .05, whoosh_syn(.6, 160, 1300), .10); C(hit - .75, rise(.75) * np.minimum(1, (.75 - t_arr(.75)) / .05), .14); C(hit, thump(), .5); C(hit, L["impact-bass-2"], .24)
+for i, q in enumerate((0, .2, .4, .6, .8, 1.02, 1.26, 1.52)): C(h3 + .1 + q, relay(), .26, -.5 + .25 * (0, 1, 2, 3, 4, 3, 2, 1)[i]); C(h3 + .1 + q, tone(((587, 1), (1174, .3)), .16, 14), .07)
+C(h3 + 1.62, chime(1), .17); C(h3 + 1.62, relay(), .3)
 # --- tyres
 drive("t_road", 1.1, 1.25); cabin("d_tpms"); lamp(SH_["d_tpms"][0] + .45)
 q = LN("tpms", 2, 4) - .1; n = int(1.7 * SR); C(q, bandpass(rng.standard_normal(n), 1400, 7000) * np.interp(np.linspace(0, 1, n), [0, .06, .6, 1], [0, 1, .55, 0]), .06); C(q + 1.2, lowpass(thump(), 160), .3)      # air leaking out, the rim settling
-for i in range(4): q = LN("tpms", 3, 1) - .1 + .42 * i; C(q, relay(), .26, -.3 + .2 * i); C(q, tone(((587 + 98 * i, 1), (1174 + 196 * i, .3)), .4, 8), .08, -.3 + .2 * i)
-C(LN("tpms", 4, 2) + .25, relay(0), .36, .3)
-# --- ABS: rain, the lamp, two cars braking, then an ordinary stop
-drive("a_road", 1.15, 1.2, wet=True); C(SH_["a_road"][0] + .3, rec("thunder2", 3.4, .3, .8, fo=2), .11, .4); cabin("d_abs", wet=True); lamp(SH_["d_abs"][0] + .45)
-q = LN("abs", 1, 5) - .1; d = 1.7; m = int(d * SR); w = np.linspace(1, 0, m); C(q - .9, rec("rain-drive", .95, 1.0, 1.1, fi=.3, fo=.05), .2); C(q, bandpass(rng.standard_normal(m), 350, 1900) * w ** .7 * np.minimum(1, np.arange(m) / SR / .06), .13); C(q, rec("rain-drive", d, 1.6, np.linspace(1.1, .4, 20), fi=.02, fo=.5), .2); C(q + 1.25, lowpass(clunk(), 700), .3, -.3)      # rubber dragging on tar, no squeal
+a = SH_["sticker"][0]; C(a + .05, relay(0), .45, .2); C(a + .1, lowpass(clunk(), 900), .4, .2); C(a + .12, whoosh_syn(.8, 140, 900), .10, .3)      # the door handle, the door swinging
+for i in range(4): q = a + 1.05 + .3 * i; C(q, relay(), .26, -.3 + .2 * i); C(q, tone(((587 + 98 * i, 1), (1174 + 196 * i, .3)), .4, 8), .08, -.3 + .2 * i)
+a = SH_["pump"][0] + .35
+for i in range(3): n = int(.5 * SR); C(a + .5 * i, bandpass(rng.standard_normal(n), 1100, 6000) * np.sin(np.pi * np.linspace(0, 1, n)) ** .7, .075, .1)      # three pushes of air
+C(a + 1.72, relay(0), .4, -.3); C(a + 1.74, tone(((784, 1), (1568, .25)), .5, 7), .10, -.3)
+# --- ABS: slow traffic, the lamp, two cars braking, then an ordinary stop
+drive("a_road", .85, .95); u = SH_["a_road"][1] - SH_["a_road"][0] + .2; C(SH_["a_road"][0] - .05, rec("truck", u, .5, .9, fi=.2, fo=.3), .07, .5); C(SH_["a_road"][0], rec("tuk", u, .3, 1, fi=.2, fo=.3), .06, -.6); C(SH_["a_road"][0] + .35, rec("horn", .4, 0, 1, fi=.01, fo=.1), .05, .6); cabin("d_abs"); lamp(SH_["d_abs"][0] + .45)
+q = LN("abs", 1, 5) - .1; d = 1.7; m = int(d * SR); w = np.linspace(1, 0, m); C(q - .9, road_("rain-drive", .95, 1.0, 1.1, fi=.3, fo=.05), .2); C(q, bandpass(rng.standard_normal(m), 350, 1900) * w ** .7 * np.minimum(1, np.arange(m) / SR / .06), .13); C(q, road_("rain-drive", d, 1.6, np.linspace(1.1, .4, 20), fi=.02, fo=.5), .2); C(q + 1.25, lowpass(clunk(), 700), .3, -.3)      # rubber dragging on tar, no squeal
 a, x = SH_["disc"][0] - .22, LN("abs", 2, 6) - .25 + .1; e = x + .62; D_ = e - a; m = int(D_ * SR); u = np.arange(m) / SR; sp = np.interp(u, [0, max(.1, x - a - .75), D_], [1, 1, .04]); sp = smooth(sp, int(.12 * SR)); on = np.interp(u, [max(0, x - a - .78), max(.05, x - a - .5), D_ - .12, D_], [0, 1, .9, 0])
-C(a, rec("rain-drive", D_, 1.0, np.interp(np.linspace(0, 1, 40), np.linspace(0, 1, m), .3 + .8 * sp), fi=.32, fo=.12) * sp ** .8, .34)
+C(a, road_("rain-drive", D_, 1.0, np.interp(np.linspace(0, 1, 40), np.linspace(0, 1, m), .3 + .8 * sp), fi=.32, fo=.12) * sp ** .8, .34)
 C(a, rec("car-idle", D_, .3, np.interp(np.linspace(0, 1, 40), np.linspace(0, 1, m), .62 + .5 * sp), fi=.32, fo=.15), .16)
 ph = np.cumsum(9 * sp) / SR; nz = rng.standard_normal(m); C(a, (bandpass(nz, 260, 900) * 1.0 + bandpass(nz, 900, 2600) * .35 * sp) * on * (.78 + .22 * np.sin(2 * np.pi * ph)), .34)      # pads on the disc, once a turn
 C(x - .8, thump(), .16); C(e - .06, thump(), .26); C(e - .02, lowpass(rng.standard_normal(int(.35 * SR)), 260) * np.exp(-t_arr(.35) * 11), .5)      # the car rocks back and settles
-drive("gap", 1.0, 1.05, wet=True)
-# --- airbag: parked for tea, the car starts, every light checks itself, one stays
-st = LN("srs", 0, 3) + .25; drive("tea", 1.1, .7, .15, st); a = SH_["d_airbag"][0]; C(a - .05, rec("car-idle", SH_["d_airbag"][1] - a + .1, .2, np.concatenate([[.35, 1.5, 1.25], np.full(9, 1.0)]), fi=.08), .16)
+drive("gap", .9, 1.0); C(SH_["gap"][0], rec("truck", SH_["gap"][1] - SH_["gap"][0], .5, .9, fi=.3, fo=.3), .06, .5)
+# --- airbag: parked outside the kottu shop, the car starts, every light checks itself, one stays
+st = LN("srs", 0, 3) + .3; drive("dinner", 1.1, .7, .15, st); a = SH_["d_airbag"][0]; C(a - .05, rec("car-idle", SH_["d_airbag"][1] - a + .1, .2, np.concatenate([[.35, 1.5, 1.25], np.full(9, 1.0)]), fi=.08), .16)
 C(a + .3, relay(), .34); C(a + .33, chime(1), .12); C(a + 1.35, relay(0), .34); C(a + 1.6, chime(2), .15)
-q = LN("srs", 1, 3) - .1; C(q, rise(.7) * np.minimum(1, (0.7 - t_arr(.7)) / .1), .05); C(q + .7, tone(((294, 1), (440, .4)), .9, 4, .03), .12)
-drive("garage", 1.1, .8, .14, LN("srs", 2, 6) + .1)
+q = LN("srs", 2, 3) - .1; C(q, rise(.7) * np.minimum(1, (0.7 - t_arr(.7)) / .1), .05); C(q + .7, tone(((294, 1), (440, .4)), .9, 4, .03), .12)
+drive("garage", 1.1, .8, .14, LN("srs", 3, 6) + .1)
 # --- stability control: every flash is heard, softer once the voice is explaining it
 drive("bends", 1.25, 1.35); cabin("d_esc"); C(SH_["d_esc"][0] + .45, relay(), .3); f = FLASH()
 while f < SH_["esc"][1] - .25: C(f, relay(), .4); C(f + .01, tone(((988, 1), (1319, .5), (1976, .2)), .3, 9), .13); C(f + .37, relay(0), .32); f += .74

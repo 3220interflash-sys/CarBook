@@ -6,7 +6,7 @@ import math, os, cv2, numpy as np
 from timing import FPS, OPENERS, shots
 MORPH = {"tpms": ((94.8, 346.3, 79.8), (172.3, 295.9, 175.9)), "abs": ((180, 346.3, 79.7), (180.4, 295.1, 215.2)), "airbag": ((180, 346.3, 79.2), (164.8, 288.9, 163.9)), "esc": ((180, 346.3, 61.2), (180.1, 282.6, 134.8)), "steer": ((265.2, 346.3, 79.9), (171.9, 289.1, 208.5)),
  "wheel": ((148.8, 289.1, 162.2), (180, 359.4, 245))}   # from tools/measure.py; centre x, y and width of the symbol in a 360 px wide frame: before, after
-HARD = {"hook", *OPENERS}
+HARD = {"hook", "hook2", "hook3", *OPENERS}
 ease = lambda x: x * x * x * (x * (6 * x - 15) + 10); clip = lambda x: min(1, max(0, x))
 SLIDE, TILT = {}, {}
 def warp(im, c0, c1, s, k, deg=0):   # scales by s and turns by deg so that point c0 lands on c1

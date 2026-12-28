@@ -67,7 +67,7 @@ def flat(k, x, y, z, size, m, depth=.32, rz=0, bv=.012, tilt=0, res=2):
             s = c.splines.new("POLY"); s.points.add(len(r) - 1); s.use_cyclic_u = True
             for p, (px, py) in zip(s.points, r): p.co = (px * size, py * size, 0, 1)
     o = bpy.data.objects.new(k, c); o.location = (x, y, z); o.rotation_euler = (R(90), tilt, rz); return fin(o, m)
-def word(s, x, y, z, size, m="sand", rz=0, th=.07, tilt=0): return flat("T " + s, x, y, z, size * SH["T " + s]["ratio"], m, th, rz, 0, tilt)
+def word(s, x, y, z, size, m="sand", rz=0, th=.07, tilt=0): o = flat("T " + s, x, y, z, size * SH["T " + s]["ratio"], m, th, rz, 0, tilt); o.visible_shadow = False; return o   # letters throw no shadow, so they stay crisp on a phone
 def slab(pts, y0, y1, m, b=0):   # an outline in x,z pushed from y0 (front) back to y1
     n = len(pts); v = [(x, y0, z) for x, z in pts] + [(x, y1, z) for x, z in pts]
     me = bpy.data.meshes.new("s"); me.from_pydata(v, [], [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)]); me.update()
@@ -124,7 +124,7 @@ def sign(k, x, y, z, size, la, depth, rz=0, bv=.012):   # one warning sign; ABS 
     return o
 BLK = lambda t, t0: (t - t0) % .74 < .37
 def dash(name, a, b):
-    reset(); wall(); s = Sun(-46, 40, 1.15, .1, (.70, .83, 1)); s.w[0].default_value = (.55, .68, .85, 1); n = 40; HK = name.startswith("hook"); KS = ONE if name == "hook" else KEYS
+    reset(); wall(); s = Sun(-46, 40, 1.15, .1, (.70, .83, 1)); s.w[0].default_value = (.55, .68, .85, 1); n = 40; HK = name.startswith("hook"); KS = KEYS
     gl = bpy.data.lights.new("glow", "AREA"); gl.color = (1, .10, .05); gl.shape = "RECTANGLE"; gl.size, gl.size_y = 5, 1; go = bpy.data.objects.new("glow", gl); go.location = (0, -3.2, 1.6); go.rotation_euler = (R(90), 0, 0); bpy.context.collection.objects.link(go)
     top = [(4.6 * math.cos(math.pi * i / n) * 1.0, 1.35 + 1.05 * math.sin(math.pi * i / n) ** .8) for i in range(n + 1)]
     slab(top + [(-4.6, -9), (4.6, -9)], 0, 4, "sand", .03)
@@ -145,15 +145,14 @@ def dash(name, a, b):
     sh = Shade(s, 62); bl = lambda t, t0: 0 if t < t0 else (.75 if t < t0 + .07 else .15 if t < t0 + .14 else out(t, t0 + .14, t0 + .4) * .9 + .1)
     foc = {"d_" + k: i for i, k in enumerate(KEYS)}.get(name)
     def f(t):
-        gl.energy = put(0); spd = {"hook": 0, "hook2": 0, "d_tpms": 46, "d_abs": 40, "d_airbag": 0, "d_esc": 44, "d_steer": 34}[name]; rot(nd, y=R(-120 + 240 * spd / 160)); rot(n1, y=R(-110 + 150 * .45))
-        if name == "hook":     # the five from part one, already lit; they bow out one by one
-            q = L("hook", 0, 5) - .1; sh.at(-3.4)
-            for i, k in enumerate(KS): lamps[k].set(1 - ss(t, q + .17 * i, q + .17 * i + .14))
-            return cam(0, .72, 1.0)
-        if name == "hook2":    # five new ones wake up
-            q = L("hook", 1, 4) - .1; sh.at(-3.4)
-            for i, k in enumerate(KS): lamps[k].set(bl(t, q + .3 * i))
-            return cam(0, .72, 1.0)
+        if name == "hook":     # all five beat together in red light, a little over twice a second, and the needle is falling
+            u = (t % .4) / .4; bt = max(.12, 1 - ss(u, .42, .62)) * (1 if t < .1 else .35 + .65 * ss(u, -.1, .06)); gl.energy = put(170 * bt); [lamps[k].set(bt) for k in KS]
+            rot(nd, y=R(-120 + 240 * mix(72, 52, ss(t, 0, b)) / 160 + 1.6 * math.sin(t * 41))); rot(n1, y=R(-110 + 150 * .5)); sh.at(-3.4 + 4 * (1 - out(t, -.4, .5))); return cam(0, .45, mix(1.0, 1.10, ss(t, a, b)), 1.0)
+        if name == "hook3":    # which one? the light runs along the row, slows down, and gives nothing away
+            gl.energy = put(26); rot(nd, y=R(-120)); rot(n1, y=R(-110 + 150 * .5)); sh.at(-3.4); T_ = [a + .1 + q for q in (0, .2, .4, .6, .8, 1.02, 1.26, 1.52)]; al = a + 1.62; i = sum(t >= q for q in T_) - 1; at_ = [0, 1, 2, 3, 4, 3, 2, 1]
+            for j, k in enumerate(KS): lamps[k].set(max(.06, bl(t, al)) if t >= al else (1 if i >= 0 and at_[i] == j else .06))
+            return cam(0, .72, mix(1.0, 1.05, ss(t, a, b)))
+        gl.energy = put(0); spd = {"d_tpms": 46, "d_abs": 18, "d_airbag": 0, "d_esc": 44, "d_steer": 34}[name]; rot(nd, y=R(-120 + 240 * spd / 160)); rot(n1, y=R(-110 + 150 * .45))
         dawn(sh, t, a, b, -3.4, 7); X = max(-1.1, min(1.1, LX[foc]))
         if name == "d_airbag":   # the start-up check: all of them light, four go out, one does not
             u = ss(t, a + 1.0, a + 2.1)
@@ -187,20 +186,36 @@ def tyre(name, a, b):   # one tyre going soft: the rubber sags onto the ground, 
         g = GZ - CZ + DR; d = max(0, g - z)   # everything below the ground line is pressed up, and pushed out sideways
         K.data[i].co = (x + (.20 * math.copysign(1, x) * math.exp(-((z - g - .12) / .34) ** 2) if math.hypot(x, z) > R0 + .1 else 0), y - (.16 if yy_ok(y) else 0) * math.exp(-((z - g - .15) / .4) ** 2) * (math.hypot(x, z) > R0 + .1), max(z, g) if math.hypot(x, z) > R0 + .02 else z)
     M["arm"] = mat("arm", "#C6C1B8", .35, metal=.35); rim = group([ring(0, .1, 0, .84, 1.0, "arm", .5), cyl(0, .16, 0, .24, .2, "arm"), cyl(0, .34, 0, .95, .1, "panel", b=0)] + [box(.55 * math.cos(R(90 + 72 * i)), .16, .55 * math.sin(R(90 + 72 * i)), .72, .14, .2, "arm", ry=-R(90 + 72 * i), org=(0, 0, -.1)) for i in range(5)])
-    GX, GY = 1.42, 1.28; cyl(GX, .3, GY, .52, .2, "panel"); ring(GX, .16, GY, .50, .60, "clay", .3); [box(GX + .38 * math.cos(R(210 - 40 * i)), .18, GY + .38 * math.sin(R(210 - 40 * i)), .03, .04, .11, "cream", b=0, ry=R(90) - R(210 - 40 * i), org=(0, 0, -.05)) for i in range(7)]; nd = box(GX, .12, GY, .045, .04, .36, "white", b=.01); cyl(GX, .1, GY, .06, .06, "white"); word("PSI", GX, .18, GY - .33, .1, "cream", th=.03)
-    sh = Shade(s, 58); t0 = L("tpms", 2, 4) - .1
+    GX, GY = 1.42, 1.28; PU = name == "pump"; cyl(GX, .3, GY, .52, .2, "panel"); ring(GX, .16, GY, .50, .60, "clay", .3); [box(GX + .38 * math.cos(R(210 - 40 * i)), .18, GY + .38 * math.sin(R(210 - 40 * i)), .03, .04, .11, "cream", b=0, ry=R(90) - R(210 - 40 * i), org=(0, 0, -.05)) for i in range(7)]; nd = box(GX, .12, GY, .045, .04, .36, "white", b=.01); cyl(GX, .1, GY, .06, .06, "white"); word("PSI", GX, .18, GY - .33, .1, "cream", th=.03)
+    sh = Shade(s, 58); t0 = L("tpms", 2, 4) - .1; la = None
+    if PU:   # the right pressure is a green band on the gauge; an air hose runs from the valve
+        ring(GX, .17, GY, .40, .49, "car", .02, 48, 84, b=0); la = Lamp("amb", "#A79C8D", .5); flat("tpms", -2.12, 3.7, 1.98, .8, la, .2, bv=.01)
+        vx, vz = .52, -.52; vb = cyl(vx, -.02, vz, .055, .3, "steel"); vb.parent = rim; cu = bpy.data.curves.new("hose", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = .062; cu.bevel_resolution = 6; sp = cu.splines.new("BEZIER"); sp.bezier_points.add(2)
+        for p, (x, y, z, hx, hz) in zip(sp.bezier_points, ((vx, -.2, vz, .0, -.35), (vx + .75, -.75, -1.25, .5, -.12), (vx + 3.2, -.9, -1.0, .8, .3))): p.co = (x, y, z); p.handle_left = (x - hx, y, z - hz); p.handle_right = (x + hx, y, z + hz)
+        ho = fin(bpy.data.objects.new("hose", cu), "red"); ho.parent = rim; nz = cyl(vx, -.2, vz, .1, .16, "ink"); nz.parent = rim
+        t0 = a + .35
     def f(t):
-        u = ss(t, t0, t0 + 1.5); K.value = put(u); loc(ty, CX, 0, CZ - DR * u); loc(rim, CX, 0, CZ - DR * u); rot(nd, y=R(-105 + 210 * mix(.62, .16, u))); dawn(sh, t, a, b, -5.6); cam()
+        if PU: u = 1 - (ss(t, t0, t0 + .5) + ss(t, t0 + .5, t0 + 1.0) + ss(t, t0 + 1.0, t0 + 1.5)) / 3; la.set(1 - ss(t, t0 + 1.72, t0 + 1.84))   # three pushes of air; the light goes out by itself
+        else: u = ss(t, t0, t0 + 1.5)
+        K.value = put(u); loc(ty, CX, 0, CZ - DR * u); loc(rim, CX, 0, CZ - DR * u); rot(nd, y=R(-105 + 210 * mix(.62, .16, u))); dawn(sh, t, a, b, -5.6); cam()
     return f
 yy_ok = lambda y: y < .3
 def topcar(s, y=0, m="car"):
     o = [flat("top", 0, 0, -s / 2, s, m, .16, bv=.03, res=3), flat("topglass", 0, -.12, -s / 2, s, "glass", .03, bv=.004), flat("toplamp", 0, -.12, -s / 2, s, "white", .03, bv=0), flat("toptail", 0, -.12, -s / 2, s, "red", .03, bv=0)]; return group(o, 0, y, 0)
-def sticker(name, a, b):   # the plate on the driver's door: four tyres to check, and the light goes out by itself when they are right
-    reset(); wall(); s = Sun(-52, 40, 4.6); box(0, 3.62, -2.28, 3.7, .3, 4.5, "cream", b=.06); word("TYRE PRESSURE", 0, 3.45, 1.72, .24, "ink", th=.03); box(0, 3.45, 1.56, 3.1, .03, .025, "ink", b=0)
-    g = topcar(2.7, 3.36); g.location[2] = -.3; g.location[0] = .12; T = []; q0 = L("tpms", 3, 1) - .1
-    for i, (sx, z) in enumerate(((-1, .52), (1, .52), (-1, -1.12), (1, -1.12))): m = Lamp("mint", "#C4130B", .5); box(.12 + sx * .70, 3.36, z - .29, .24, .3, .58, m, b=.05); T.append((m, q0 + .42 * i))
-    word("FRONT", -1.22, 3.45, .43, .19, "ink", th=.03); word("REAR", -1.22, 3.45, -1.21, .19, "ink", th=.03); la = Lamp("amb", "#A79C8D", .5); flat("tpms", 1.38, 3.42, .9, .54, la, .08, bv=.008); off = L("tpms", 4, 2) + .25; sh = Shade(s, 58)
-    def f(t): [m.set(out(t, q, q + .3)) for m, q in T]; la.set(1 - ss(t, off, off + .12)); dawn(sh, t, a, b, -6.2); cam()
+def sticker(name, a, b):   # the driver's door swings open, and there it is on the pillar: a plain printed label, no raised letters
+    reset(); wall(); s = Sun(-50, 36, 3.9, .34); M["door"] = mat("door", "#00935B", .4, coat=.5); M["door2"] = mat("door2", "#00794B", .5, coat=.3); M["paper"] = mat("paper", "#F6F0E4", .8); PX = -1.22
+    box(.9, 3.0, -9, 8, .5, 12.0, "dark", b=0); box(1.5, 1.6, -2.9, 1.7, 1.0, 2.5, "panel", b=.3); box(.95, 1.8, -.7, .55, .9, 2.4, "panel", b=.22, ry=R(-8)); box(.80, 1.8, 1.55, .5, .7, .62, "panel", b=.18, ry=R(-8))      # a dark cabin with a seat in it
+    box(0, 1.28, 2.35, 9, 2.4, 6, "door", b=.06); box(PX, .7, -9, 1.75, 1.2, 12, "door2", b=.06); box(-3.46, .86, -9, 2.7, 1.6, 12, "door", b=.06); box(1.6, .5, -9, 7, 1.6, 5.4, "door", b=.10)      # roof, pillar, rear wing, sill
+    D_ = [box(0, 0, 0, 1, 1, 1, "door", b=0)]; bpy.data.objects.remove(D_.pop(), do_unlink=True); HX = 3.3; W = 5.35; o = lambda x: x - HX   # built round its hinge
+    D_ += [box(o(HX - W / 2), 0, -3.45, W, .34, 3.75, "door", b=.10), box(o(HX - W + .13), 0, .2, .26, .3, 2.1, "door", b=.05), box(o(HX - W / 2), 0, 2.12, W, .3, .22, "door", b=.05), box(o(HX - W / 2), .06, .25, W - .4, .05, 1.95, "glass", b=0), box(o(HX - W + .72), -.24, -.38, .82, .16, .17, "cream", b=.06), box(o(HX - W / 2), -.19, -1.75, W - .3, .05, .07, "door2", b=.02)]
+    g = group(D_, HX, -.42, 0); SW, SH_, SZ = 1.42, 1.86, -.72; y = .07; pl = box(PX, y, SZ, SW, .03, SH_, "paper", b=0); ZT = SZ + SH_; P_ = [pl]
+    P_ += [word("TYRE PRESSURE", PX, y - .03, ZT - .25, .128, "ink", th=.01), box(PX, y - .03, ZT - .335, SW - .2, .01, .014, "ink", b=0)]
+    c = topcar(1.02, y - .04); c.scale = (1, .1, 1); c.location = (PX + .27, y - .05, SZ + .72); T = []; q0 = a + 1.05; P_ += list(c.children)
+    for i, (sx, z) in enumerate(((-1, .33), (1, .33), (-1, -.33), (1, -.33))): m = Lamp("mint", "#C4130B", .35); P_.append(box(PX + .27 + sx * .31, y - .04, SZ + .72 + z - .14, .13, .02, .28, m, b=0)); T.append((m, q0 + .3 * i))
+    P_ += [word("FRONT", PX - .42, y - .03, SZ + 1.00, .11, "ink", th=.01), word("REAR", PX - .42, y - .03, SZ + .34, .11, "ink", th=.01)]
+    for q in P_: q.visible_shadow = False
+    def f(t):
+        u = ss(t, a + .05, a + .95); rot(g, z=R(80 * u)); v = ss(t, a + .45, a + 1.45); Z = mix(1.0, 2.25, v); cam(mix(0, PX, v), mix(.68, SZ + .93 + .50 / 2.25, v), Z, mix(1.2, .3, v)); [m.set(out(t, q, q + .22)) for m, q in T]
     return f
 def ribbon(fn, z0, z1, w, y0, y1, m, off=0, st=.12, side=False):   # side: keep the strip level with the road instead of square to it, so rows never fold over themselves
     # a strip that follows x = fn(z)
@@ -224,9 +239,15 @@ def swerve(name, a, b):   # seen from above: locked wheels slide straight on, wh
 def green():
     for n_, c_ in (("sand", "#6F7C5E"), ("row", "#475840"), ("tree", "#33433A"), ("road", "#4C4845")): M[n_] = mat(n_, c_, .95, .35 if n_ == "sand" else .15)
 def bends(name, a, b):   # the hill road from above: the tail starts to step out, and is caught
-    reset(); green(); wall(); s = Sun(-46, 40, 2.6, .34, (.90, .95, 1)); fn = lambda z: .72 * math.sin(z * 1.02 + .4) + .22 * math.sin(z * .47 + 1); z0, z1 = -7, 17
-    o = [ribbon(fn, z0, z1, 1.0, 3.72, 4.05, "road"), ribbon(fn, z0, z1, .05, 3.70, 3.72, "cream", -.44), ribbon(fn, z0, z1, .05, 3.70, 3.72, "cream", .44)] + [ribbon(fn, z0, z1, .13, 3.78, 4.05, "row", sd * (.92 + .32 * i), side=True) for sd in (-1, 1) for i in range(6)]
-    for i in range(48): z = z0 + .5 * i + .2 * math.sin(i * 3.1); sd = 1 if i % 2 else -1; r = .2 + .07 * math.sin(i * 1.7); o.append(ball(fn(z) + sd * (1.55 + .35 * math.sin(i * 2.3)), 3.7, z, r, "tree"))
+    reset(); green(); wall(); s = Sun(-46, 40, 1.7, .32, (.84, .90, 1)); fn = lambda z: .72 * math.sin(z * 1.02 + .4) + .22 * math.sin(z * .47 + 1); z0, z1 = -7, 17
+    o = [ribbon(fn, z0, z1, 1.0, 3.72, 4.05, "road"), ribbon(fn, z0, z1, .05, 3.70, 3.72, "cream", -.44), ribbon(fn, z0, z1, .05, 3.70, 3.72, "cream", .44)] + [ribbon(fn, z0, z1, .16, 3.70, 4.05, "row", sd * .74, side=True) for sd in (-1, 1)]
+    M["tile"] = mat("tile", "#8A3A2A", .85, .2); M["tile2"] = mat("tile2", "#A8957C", .85, .2)
+    def roof(x, z, w, d, m, ry):   # a hipped roof seen from above
+        i_ = min(w, d) * .32; v = [(-w / 2, 0, -d / 2), (w / 2, 0, -d / 2), (w / 2, 0, d / 2), (-w / 2, 0, d / 2), (0, -.42, -d / 2 + i_ + .12), (0, -.42, d / 2 - i_ - .12)]; me = bpy.data.meshes.new("rf"); me.from_pydata(v, [], [(0, 1, 4), (1, 2, 5, 4), (2, 3, 5), (3, 0, 4, 5)]); me.update(); q = bpy.data.objects.new("rf", me); q.location = (x, 3.45, z); q.rotation_euler = (0, ry, 0); return fin(q, m)
+    for i in range(34):
+        z = z0 + .72 * i; sd = 1 if i % 2 else -1; tl = -math.atan((fn(z + .01) - fn(z - .01)) / .02) * -1
+        if i % 4 < 2: q = roof(fn(z) + sd * 1.68, z, 1.02, 1.24, "tile" if i % 3 else "tile2", tl); o += [q, box(fn(z) + sd * 1.68, 3.72, z, .94, .5, 1.14, "cream", b=0, ry=tl, org=(0, 0, -.57))]
+        for j in range(3): r = .17 + .06 * math.sin(i * 1.7 + j * 2); zz = z + .3 * j - .2; o.append(ball(fn(zz) + sd * ((1.2 if i % 4 >= 2 else 2.45) + .42 * j + .1 * math.sin(i * 2.3 + j)), 3.72, zz, r, "tree"))
     for i in range(60): z = z0 + .4 * i; o += [box(fn(z), 3.70, z, .035, .02, .2, "cream", b=0, ry=math.atan((fn(z + .01) - fn(z - .01)) / .02))]
     g = group(o); c = topcar(1.05, 3.52); ZC = -.35; V = 2.0; ts = (b - .75) if name == "bends" else L("esc", 1, 3) + .35; s0 = 0 if name == "bends" else 4.2; sh = Shade(s, 58)
     def f(t):
@@ -239,7 +260,13 @@ def swheel(r=1.4):   # a steering wheel, face on, with its airbag cover in the m
 def bag(name, a, b):   # where the cushion should be, there is only an outline
     reset(); wall(); s = Sun(-50, 40, 4.4); slab([(3.7, 7), (7, 7), (7, -7), (0, -7)], 3.92, 3.98, "red"); g = group(swheel(1.5), 0, 0, .15); la = []; cyl(0, 2.2, .15, .5, 3.6, "dark")
     for i in range(24): q = R(90 - 15 * i); m = Lamp("red", "#7A6F63", .7); o = box(1.02 * math.cos(q), -.62, .15 + 1.02 * math.sin(q), .17, .05, .06, m, b=.015, ry=R(90) - q, org=(0, 0, -.03)); la.append(m)
-    sh = Shade(s, 58); t0 = L("srs", 1, 3) - .1
+    sh = Shade(s, 58); t0 = L("srs", 2, 3) - .1
+    if name == "hook2":   # the opening: red light, and the view thrown forward at the wheel
+        s.l.energy = 1.2; s.w[1].default_value = .10; gl = bpy.data.lights.new("glow", "AREA"); gl.color = (1, .10, .05); gl.shape = "RECTANGLE"; gl.size, gl.size_y = 5, 1.5; go = bpy.data.objects.new("glow", gl); go.location = (0, -3.6, 2.6); go.rotation_euler = (R(70), 0, 0); bpy.context.collection.objects.link(go); hit = L("hook", 0, 12) + .1
+        def h(t):
+            u = (t % .4) / .4; bt = max(.2, 1 - ss(u, .42, .62)) * (.4 + .6 * ss(u, -.1, .06)); gl.energy = put(230 * bt); [m.set(bt) for m in la]; sh.at(-3.0); w = min(1, max(0, (t - (hit - .75)) / .75)); k = math.exp(-(t - hit) * 7) * math.sin((t - hit) * 38) if t > hit else 0
+            cam(.05 * k, .68 - .42 * w ** 3, 1.0 + .03 * (t - a) + .62 * w ** 3 + .05 * k)
+        return h
     def f(t): [m.set(ss(t, t0 + .03 * i, t0 + .03 * i + .12) * (1 if t < t0 + 1.0 else .62 + .38 * math.cos((t - t0 - 1.0) * 2 * math.pi / .9))) for i, m in enumerate(la)]; dawn(sh, t, a, b, -5.6); cam()
     return f
 def wheel(name, a, b):   # it still turns, but it has to be hauled round
@@ -282,45 +309,54 @@ def vehicle(kind, size):
         ws.append(group(p, x, -.3, z))
     g = group(o + ws); g["r"] = R0; return g, ws, o
 def road(name, a, b):
-    reset(); V = {"t_road": (3.0, .06, "morn"), "a_road": (3.0, .10, "late"), "gap": (1.7, .03, "late"), "tea": (2.4, .03, "morn2"), "garage": (3.0, .03, "morn2"), "home_rd": (2.8, .08, "dusk"), "pull": (2.8, .06, "dusk")}[name]; sp, k, tod = V
-    for n_, c_ in (("sand", "#5E6B52"), ("hill", "#66765F"), ("far", "#7F8E88"), ("tree", "#33433A"), ("row", "#475840"), ("ridge", "#95A2A3"), ("sky", "#8D999D")): M[n_] = mat(n_, c_, .95, .45 if n_ in ("sand", "hill") else .15)
-    if tod.startswith("morn"):
-        for n_, c_ in (("sand", "#75805F"), ("hill", "#84906C"), ("far", "#A0AB98"), ("tree", "#435446"), ("row", "#586B4B"), ("ridge", "#B8BFB4"), ("sky", "#C6CABF")): M[n_] = mat(n_, c_, .95, .45 if n_ in ("sand", "hill") else .15)
-    M["white"] = mat("white", "#FFF1D0", .4, emit=3.0); M["warm"] = mat("warm", "#FFB04A", .6, emit=1.5); wall("sky")
-    s = Sun(*{"late": (-40, 52, 1.35, .42, (.80, .89, 1)), "dusk": (-40, 50, .85, .27, (.72, .82, 1)), "morn": (-48, 40, 2.3, .40, (1, .93, .80)), "morn2": (-48, 44, 1.9, .42, (.97, .96, .92))}[tod]); s.l.angle = R(9); s.w[0].default_value = (.72, .82, .92, 1)
-    h = lambda x: k * x + (.10 * math.sin(x * .8) + .05 * math.sin(x * 1.7 + 1) if name not in ("garage", "tea", "gap") else 0)
-    h2 = lambda x: .55 + k * .6 * x + .5 * math.sin(x * .55 + .6) + .2 * math.sin(x * 1.3); h3 = lambda x: 1.75 + .75 * math.sin(x * .5 + 2.2) + .34 * math.sin(x * 1.25 + .4) + .1 * math.sin(x * 3.1); h4 = lambda x: 2.75 + .95 * math.sin(x * .62 + .5) + .35 * math.sin(x * 1.7) + .1 * math.sin(x * 4.3)
-    X = [-9 + .2 * i for i in range(190)]; mk = lambda fn, y0, y1, m: slab([(x, fn(x)) for x in X] + [(X[-1], -22), (X[0], -22)], y0, y1, m)
-    fr = mk(lambda x: h(x) - .06, -1.3, 1.3, "sand"); rd = slab([(x, h(x)) for x in X] + [(x, h(x) - .1) for x in reversed(X)], -1.12, 1.2, "road"); line = slab([(x, h(x) - .03) for x in X] + [(x, h(x) - .075) for x in reversed(X)], -1.135, -1.1, "cream")
-    m2 = mk(h2, 1.7, 2.3, "hill"); m3 = mk(h3, 2.8, 3.1, "far"); m4 = mk(h4, 3.5, 3.7, "ridge"); near, mid, bk = [fr, rd, line], [m2], [m3]
-    strip = lambda fn, o, w, y0, y1, m, b=.02: slab([(x, fn(x) - o) for x in X] + [(x, fn(x) - o - w) for x in reversed(X)], y0, y1, m, b)
-    mid += [strip(h2, .16 + .2 * i, .1, 1.58, 1.75, "row") for i in range(9)]                                  # tea, planted in rows along the slope
-    near += [strip(h, .42 + .42 * i, .24, -1.42, -1.2, "row", .05) for i in range(8)]
-    near += [box(-8.5 + .62 * i, 1.12, h(-8.5 + .62 * i) - .05, .3, .1, .17, "cream" if i % 2 else "ink", b=.02) for i in range(58)]   # the painted stones on the outer edge of a hill road
-    fogs = [veil([(-9, z0), (9, z0), (9, z1), (-9, z1)], y, c, g) for y, z0, z1, c, g in ((3.35, .4, 4.2, "#A3AEB1", .75), (2.5, -.6, 3.0, "#98A4A6", .7), (1.4, -1.5, 1.5, "#93A0A0", .42))]
-    for i in range(16):
-        x = -7 + 2.05 * i + .5 * math.sin(i * 2.4)
-        if i % 3: mid += [flat("pine", x + dx, 1.95 + .1 * j, h2(x + dx) - .08, (1.15 + .3 * math.sin(i * 2.1)) * sc_, "tree", .1) for j, (dx, sc_) in enumerate(((0, 1), (.42, .72)))]
-        else: r = .3 + .1 * math.sin(i * 1.7); mid += [ball(x, 2.0, h2(x) + r * 1.5, r, "tree", (1, .8, 1.15)), cyl(x, 2.0, h2(x) + r * .3, .04, r * 1.4, "dark", "z", 0, 12)]
-    v0 = {"a_road": 6.5, "gap": 3.0}.get(name, 0); dist = sp * (b - a)
-    stop = {"garage": L("srs", 2, 6) + .1, "tea": L("srs", 0, 3) + .25, "pull": L("eps", 3, 1) + 1.0}.get(name)
+    reset(); V = {"t_road": (3.0, "gold"), "a_road": (.9, "eve"), "gap": (1.1, "eve"), "dinner": (2.4, "dusk"), "garage": (3.0, "dusk"), "home_rd": (2.8, "night"), "pull": (2.8, "night")}[name]; sp, tod = V; k = 0
+    PAL = {"gold": ("#8E8674", "#C9AE8C", "#C2A98D", "#5E6A4C", "#CBB596", "#E3C7A0"), "eve": ("#7D7A70", "#A9998A", "#9C9793", "#4C5A48", "#A3A09E", "#BDB4AB"), "dusk": ("#66676A", "#8C8586", "#7F8189", "#3C4A42", "#838994", "#98A0AB"), "night": ("#55595F", "#73727A", "#666B77", "#303C39", "#69717F", "#75808F")}[tod]
+    for n_, c_ in zip(("sand", "hill", "far", "tree", "ridge", "sky"), PAL): M[n_] = mat(n_, c_, .95, .3 if n_ in ("sand", "hill") else .12)
+    M["hill2"] = mat("hill2", "#" + "".join("%02X" % int(int(PAL[1][i:i+2], 16) * q) for i, q in ((1, .92), (3, .86), (5, .80))), .95, .3); M["tile"] = mat("tile", "#7E3528", .85, .2); M["row"] = mat("row", PAL[3], .95, .3); M["road"] = mat("road", "#47433F", .95, .25)
+    lit = {"gold": .25, "eve": .9, "dusk": 1.5, "night": 1.9}[tod]; M["white"] = mat("white", "#FFF1D0", .4, emit=3.0); M["warm"] = mat("warm", "#FFB04A", .6, emit=lit); M["win"] = mat("win", "#6A655F", .5); wall("sky")
+    s = Sun(*{"gold": (-52, 34, 2.7, .36, (1, .86, .68)), "eve": (-44, 44, 1.7, .40, (.96, .92, .90)), "dusk": (-40, 50, 1.05, .32, (.78, .84, 1)), "night": (-40, 50, .7, .25, (.70, .80, 1))}[tod]); s.l.angle = R(6); s.w[0].default_value = (.74, .82, .92, 1)
+    h = lambda x: .025 * math.sin(x * .7); X = [-9 + .2 * i for i in range(190)]; mk = lambda fn, y0, y1, m: slab([(x, fn(x)) for x in X] + [(X[-1], -22), (X[0], -22)], y0, y1, m)
+    fr = mk(lambda x: h(x) - .06, -1.3, 1.6, "sand"); rd = slab([(x, h(x)) for x in X] + [(x, h(x) - .1) for x in reversed(X)], -1.12, 1.2, "road"); line = slab([(x, h(x) - .03) for x in X] + [(x, h(x) - .075) for x in reversed(X)], -1.135, -1.1, "cream")
+    near, mid, bk, m4o = [fr, rd, line], [mk(lambda x: .1, 1.75, 2.6, "sand")], [mk(lambda x: .9, 2.95, 3.2, "far")], [mk(lambda x: 1.5, 3.6, 3.8, "ridge")]
+    near += [box(-8.8 + .5 * i, -1.36, h(-8.8 + .5 * i) - .36, .47, .16, .24, "cream" if i % 2 else "ink", b=.02) for i in range(72)] + [box(X[0] + 19, -1.33, -.56, 38, .1, .1, "row", b=.03)] + [box(-8.6 + 1.5 * i, -1.34, -22, .06, .1, 21.3, "hill2", b=.01) for i in range(24)] + [box(X[0] + 19, -1.36, -1.95, 38, .14, .12, "hill2", b=.03)]      # painted kerb and a plastered wall below it
+    near += [box(-8.5 + .5 * i, 1.35, h(0) - .05, .46, .12, .16, "cream" if i % 2 else "ink", b=.02) for i in range(72)]
+    for i in range(8): x = -6.6 + 3.7 * i; near += [cyl(x, 1.45, 1.35, .035, 2.8, "win", "z", 0, 16), box(x + .24, 1.45, 2.72, .55, .06, .05, "win", b=.01), box(x + .46, 1.45, 2.66, .3, .12, .06, "warm", b=.02)]
+    rs = lambda i, q=1: (math.sin(i * 12.9898 * q + 4.1) * 43758.5453) % 1; x = -7.2; i = 0
+    while x < 14:      # the street: shops and flats, some with tiled roofs, windows lit here and there
+        w = 1.05 + .75 * rs(i); H_ = 1.25 + 1.55 * rs(i, 2); y = 1.95 + .15 * rs(i, 3); m = ("hill", "hill2", "cream")[i % 3] if tod in ("gold", "eve") else ("hill", "hill2")[i % 2]; mid.append(box(x + w / 2, y + .3, 0, w, .7, H_, m, b=.02)); f0 = y - .06
+        if i % 3 == 1: mid.append(slab([(x - .12, H_ - .02), (x + w + .12, H_ - .02), (x + w - .2, H_ + .42), (x + .2, H_ + .42)], y - .14, y + .6, "tile", .02))
+        else: mid.append(box(x + w / 2, y + .26, H_, w + .08, .8, .09, "hill2", b=.02))
+        nx = max(2, int(w / .42)); nz = max(1, int((H_ - .75) / .5))
+        for a_ in range(nx):
+            for c_ in range(nz): mid.append(box(x + w * (a_ + .5) / nx, f0 + .02, .82 + .5 * c_, .2, .05, .28, "warm" if rs(i * 7 + a_ * 3 + c_, 5) < {"gold": .15, "eve": .45, "dusk": .6, "night": .62}[tod] else "win", b=0))
+        mid += [box(x + w / 2, f0, .05, w * .78, .06, .48, "warm" if i % 2 == 0 else "win", b=0), slab([(x + w * .06, .56), (x + w * .94, .56), (x + w * .94, .66), (x + w * .06, .66)], y - .4, y, ("tile", "row", "hill2")[i % 3], .01)]
+        if i % 2: mid += [flat("palm", x + w + .14, 1.72, .02, 1.5 + .5 * rs(i, 4), "tree", .1)]
+        x += w + (.10 if i % 2 == 0 else .42); i += 1
+    for i in range(15): x = -6 + 1.25 * i; H_ = 1.7 + 1.3 * rs(i, 6); bk.append(box(x, 3.0, .5, .8 + .4 * rs(i, 7), .3, H_, "far", b=.02)); bk += [box(x - .2 + .2 * a_, 2.8, .5 + H_ - .35 - .3 * c_, .08, .04, .13, "warm" if tod != "gold" else "ridge", b=0) for a_ in range(3) for c_ in range(4) if rs(i * 11 + a_ + c_ * 5, 8) < .35]
+    LX_ = {"t_road": 1.3, "a_road": -1.5, "gap": 1.75, "home_rd": .7}.get(name)
+    for i in range(9): m4o.append(box(-6 + 1.75 * i, 3.65, 1.2, .5 + .3 * rs(i, 9), .2, 1.6 + 1.0 * rs(i, 10), "ridge", b=.02))
+    if LX_ is not None: m4o += [box(LX_, 3.45, 1.2, .13, .16, 2.05, "ridge", b=.02), slab([(LX_ - .09, 3.1), (LX_ + .09, 3.1), (LX_ + .27, 3.36), (LX_ + .22, 3.5), (LX_ + .09, 3.62), (LX_ - .09, 3.62), (LX_ - .22, 3.5), (LX_ - .27, 3.36)], 3.36, 3.6, "ridge", .03), box(LX_, 3.45, 3.6, .035, .05, .55, "ridge", b=0)]      # the Lotus Tower on the skyline
+    m4 = group(m4o); fogs = [veil([(-9, z0), (9, z0), (9, z1), (-9, z1)], y, c, g) for y, z0, z1, c, g in ((3.35, .2, 4.0, PAL[5], .34), (2.7, -.6, 2.6, PAL[5], .32))]
+    v0 = {"a_road": 5.2, "gap": 3.0, "home_rd": 4.0}.get(name, 0); dist = sp * (b - a)
+    stop = {"garage": L("srs", 3, 6) + .1, "dinner": L("srs", 0, 3) + .3, "pull": L("eps", 3, 1) + 1.0}.get(name)
     def D(t):
         if stop is None: return v0 + sp * (t - a)
         T0 = 1.3; q = stop - T0; return sp * (min(t, q) - a) + (0 if t < q else sp * T0 / 2 * (1 - (1 - min(1, (t - q) / T0)) ** 2))
-    Dend = D(b) if stop else 0; big = {"gap": 1.9, "tea": 2.1, "garage": 2.1}.get(name, 2.5); cx = {"gap": -1.05, "tea": -1.1, "garage": -1.2}.get(name, -.1); car, ws, _ = vehicle("car", big); allv = [(car, ws, cx, 1)]
-    if name == "t_road":
-        x = 3.7; near += [box(x, .95, h(x) - .5, 1.5, .22, 2.3, "cream", b=.05), box(x, .95, h(x) + 1.78, 1.5, .22, .3, "amb", b=.04), word("COLOMBO", x, .82, h(x) + 1.32, .23, "ink", th=.02), word("110 KM", x, .82, h(x) + .84, .29, "ink", th=.02)]
+    Dend = D(b) if stop else 0; big = {"gap": 1.9, "a_road": 1.75, "dinner": 2.1, "garage": 2.1}.get(name, 2.5); cx = {"gap": -1.05, "a_road": -.55, "dinner": -1.15, "garage": -1.2}.get(name, -.1); car, ws, _ = vehicle("car", big); allv = [(car, ws, cx, 1)]
     def house(x, y, z, q, m="cream"): return [box(x, y, z - .3, 1.5 * q, .5, .95 * q + .3, m, b=.02), slab([(x - .95 * q, z + .9 * q), (x + .95 * q, z + .9 * q), (x, z + 1.6 * q)], y - .4, y + .35, "red", .02), box(x + .38 * q, y - .27, z + .32 * q, .36 * q, .06, .36 * q, "warm", b=0), box(x - .4 * q, y - .27, z + .32 * q, .36 * q, .06, .36 * q, "warm", b=0), box(x, y - .27, z, .3 * q, .06, .62 * q, "dark", b=0)]
-    if name == "tea":   # a roadside tea stop: one room, a tin roof, a lit hatch
-        x = Dend + 1.05; near += [box(x, .7, h(x) - .3, 2.1, .9, 1.75, "cream"), box(x + .1, .2, h(x) + .5, 1.1, .1, .62, "warm", b=0), box(x + .1, .05, h(x) + .42, 1.3, .3, .08, "dark", b=.01), slab([(x - 1.3, h(x) + 1.42), (x + 1.3, h(x) + 1.42), (x + 1.2, h(x) + 1.62), (x - 1.2, h(x) + 1.62)], -.25, 1.3, "red", .02), box(x - .35, -.1, h(x) + 1.62, 1.0, .12, .46, "ink", b=.03), word("TEA", x - .35, -.18, h(x) + 1.74, .25, "cream", th=.03)]
-    if name == "garage": x = Dend + 1.3; near += [box(x, .6, h(x) - .3, 2.7, .9, 2.0, "cream"), box(x, .1, h(x) - .1, 1.9, .16, 1.3, "dark", b=0), box(x, .05, h(x) + 1.62, 2.9, 1.1, .16, "red"), word("GARAGE", x, .12, h(x) + 1.36, .22, "red", th=.05)]
+    if name == "dinner":   # a kottu shop, lit up for the evening
+        x = Dend + 1.0; M["glow"] = mat("glow", "#FFC46A", .6, emit=1.7); near += [box(x, .75, -.05, 2.5, .8, 2.0, "cream"), box(x, .33, .08, 2.2, .06, 1.02, "glow", b=0), box(x, .2, .08, 2.24, .14, .42, "bus", b=.02), box(x, .12, .5, 2.36, .3, .07, "dark", b=.01), box(x, .28, 1.32, 2.6, .16, .62, "bus", b=.04), word("KOTTU", x, .17, 1.46, .36, "cream", th=.02)]
+        near += [slab([(x - 1.3 + .433 * j, 1.30), (x - 1.3 + .433 * (j + 1), 1.30), (x - 1.3 + .433 * (j + 1), 1.10), (x - 1.3 + .433 * j, 1.10)], -.12, .34, "cream" if j % 2 else "tile", .01) for j in range(6)] + [box(x - .55, .27, .57, .3, .1, .34, "steel", b=.03), cyl(x - .02, .27, .70, .17, .1, "dark", "y", .01), box(x + .5, .27, .57, .42, .1, .2, "dark", b=.03)]
+    if name == "garage": x = Dend + 1.3; near += [box(x, .6, h(x) - .3, 2.7, .9, 2.0, "cream"), box(x, .1, h(x) - .1, 1.9, .16, 1.3, "dark", b=0), box(x, .05, h(x) + 1.62, 2.9, 1.1, .16, "red"), box(x, .16, h(x) + 1.24, 1.9, .1, .36, "red", b=.02), word("GARAGE", x, .08, h(x) + 1.31, .25, "cream", th=.02)]
     bm = veil([(big * .47, -.02 * big), (big * .47 + 1.9, -.16 * big - .1), (big * .47 + 1.9, .34 * big), (big * .47, .125 * big)], -.42, "#FFE9B8", .5, "X", ((0, 1), (.35, .45), (1, 0)), .15, 1.1); bm.parent = car
     haz = None
     if name == "pull": haz = Lamp("amb", "#8A5A20", 1.1); q = [box(big * -.47, -.38, big * .145, .14, .08, .12, haz, b=.02), box(big * .465, -.38, big * .13, .14, .08, .12, haz, b=.02)]; [setattr(o, "parent", car) for o in q]
     if name == "gap": g, w, _ = vehicle("bus", 2.6); allv.append((g, w, 1.75, .15))
+    if name == "a_road":   # nose to tail: a bus in front, a three-wheeler behind
+        g, w, _ = vehicle("bus", 2.7); allv.append((g, w, 1.95, .02)); g, w, _ = vehicle("tuk", .92); allv.append((g, w, -2.05, .02))
     N, Mi, B = group(near), group(mid), group(bk); sh = Shade(s, 50, dist=13)
     def f(t):
-        d = D(t); mv = min(1, abs(D(t + .02) - d) / .02 / max(sp, .1)); base = -1.05; hz = h(cx + d); loc(N, -d, z=base - hz); loc(Mi, -d * .42, z=base * .3 - k * .5 * d * .42 * .5); loc(B, -d * .16); loc(m4, -d * .07); [loc(q, x=.25 * math.sin(d * .1 + i * 2)) for i, q in enumerate(fogs)]
+        d = D(t); mv = min(1, abs(D(t + .02) - d) / .02 / max(sp, .1)); base = -1.05; hz = h(cx + d); loc(N, -d, z=base - hz); loc(Mi, -d * .5, z=base); loc(B, -d * .2, z=base); loc(m4, -d * .07, z=base); [loc(q, x=.25 * math.sin(d * .1 + i * 2)) for i, q in enumerate(fogs)]
         for g, w, x, m in allv:
             u = x + (0 if m == 1 else (m - 1) * -.9 * (t - a) * .35); z = base - hz + h(u + d); r = math.atan((h(u + d + .4) - h(u + d - .4)) / .8); loc(g, u, -.25, z + .012 * mv * math.sin(t * 19 + x)); rot(g, y=-r + .006 * mv * math.sin(t * 11 + x)); [rot(q, y=(d + u) / g["r"]) for q in w]
         if haz: haz.set(1 if t > stop - .7 and BLK(t, stop - .7) else 0)

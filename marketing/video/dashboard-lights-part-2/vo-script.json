@@ -1,28 +1,29 @@
 {
  "hook": [
-  "Remember those dashboard lights we talked about?",
-  "Well, your dashboard has a few more things to say."
+  "One of these lights could mean your airbags won't open in a crash.",
+  "Do you know which one?"
  ],
  "tpms": [
-  "You're leaving Kandy, and this one comes up.",
+  "You're driving home from work, and this one comes up.",
   "The horseshoe is your tyre pressure light.",
   "One or more tyres may be low, so they wear out faster, and grip less.",
   "Check all four against the sticker on your driver's door.",
   "Don't just reset the light."
  ],
  "abs": [
-  "Then it starts to rain, and the ABS light stays on.",
+  "Then you're stuck in traffic, and the ABS light stays on.",
   "ABS stops your wheels from locking when you brake hard, so you can still steer.",
   "Your normal brakes may still work, but that extra help may not.",
   "So keep your distance, and get it checked soon."
  ],
  "srs": [
-  "You stop for tea, start the car again, and the airbag light won't go off.",
-  "That means your airbags may not work in a crash.",
+  "You pick up dinner, start the car again, and the airbag light won't go off.",
+  "That's the one.",
+  "It means your airbags may not work in a crash.",
   "So get a qualified technician to look at it."
  ],
  "esc": [
-  "Now come the bends, and this one starts flashing.",
+  "You take a bend a little too fast, and this one starts flashing.",
   "That's stability control, helping your car hold the road.",
   "So slow down, and steer smoothly.",
   "But if it stays on, it may be switched off, or it may need a check."

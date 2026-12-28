@@ -1,129 +1,132 @@
 1
-00:00:00,150 --> 00:00:02,717
-Remember those dashboard
-lights we talked about?
+00:00:00,450 --> 00:00:04,305
+One of these lights could mean
+your airbags won't open in a crash.
 
 2
-00:00:02,767 --> 00:00:05,939
-Well, your dashboard has
-a few more things to say.
+00:00:04,375 --> 00:00:05,584
+Do you know which one?
 
 3
-00:00:06,439 --> 00:00:08,935
-You're leaving Kandy,
-and this one comes up.
+00:00:06,534 --> 00:00:09,632
+You're driving home from
+work, and this one comes up.
 
 4
-00:00:09,135 --> 00:00:11,601
+00:00:09,832 --> 00:00:12,298
 The horseshoe is your
 tyre pressure light.
 
 5
-00:00:11,671 --> 00:00:16,020
+00:00:12,368 --> 00:00:16,718
 One or more tyres may be low, so
 they wear out faster, and grip less.
 
 6
-00:00:16,170 --> 00:00:19,147
+00:00:16,788 --> 00:00:19,764
 Check all four against the
 sticker on your driver's door.
 
 7
-00:00:19,217 --> 00:00:21,064
+00:00:20,014 --> 00:00:21,862
 Don't just reset the light.
 
 8
-00:00:21,564 --> 00:00:24,950
-Then it starts to rain,
+00:00:22,662 --> 00:00:26,153
+Then you're stuck in traffic,
 and the ABS light stays on.
 
 9
-00:00:25,150 --> 00:00:29,741
+00:00:26,353 --> 00:00:30,944
 ABS stops your wheels from locking when
 you brake hard, so you can still steer.
 
 10
-00:00:29,911 --> 00:00:33,719
+00:00:31,114 --> 00:00:34,922
 Your normal brakes may still
 work, but that extra help may not.
 
 11
-00:00:33,819 --> 00:00:36,533
+00:00:35,022 --> 00:00:37,736
 So keep your distance,
 and get it checked soon.
 
 12
-00:00:37,133 --> 00:00:41,565
-You stop for tea, start the car again,
+00:00:38,236 --> 00:00:42,694
+You pick up dinner, start the car again,
 and the airbag light won't go off.
 
 13
-00:00:41,735 --> 00:00:44,593
-That means your airbags
-may not work in a crash.
+00:00:42,764 --> 00:00:43,810
+That's the one.
 
 14
-00:00:44,663 --> 00:00:47,272
+00:00:43,960 --> 00:00:46,788
+It means your airbags
+may not work in a crash.
+
+15
+00:00:46,858 --> 00:00:49,466
 So get a qualified
 technician to look at it.
 
-15
-00:00:47,822 --> 00:00:50,961
-Now come the bends, and
-this one starts flashing.
-
 16
-00:00:51,161 --> 00:00:54,780
+00:00:49,866 --> 00:00:54,035
+You take a bend a little too fast,
+and this one starts flashing.
+
+17
+00:00:54,235 --> 00:00:57,854
 That's stability control,
 helping your car hold the road.
 
-17
-00:00:54,910 --> 00:00:57,565
+18
+00:00:57,984 --> 00:01:00,639
 So slow down, and steer smoothly.
 
-18
-00:00:57,765 --> 00:01:01,677
+19
+00:01:00,739 --> 00:01:04,651
 But if it stays on, it may be
 switched off, or it may need a check.
 
-19
-00:01:02,227 --> 00:01:05,290
+20
+00:01:05,051 --> 00:01:08,114
 You're almost home, and
 the steering feels heavy.
 
-20
-00:01:05,460 --> 00:01:07,387
+21
+00:01:08,284 --> 00:01:10,211
 That's the power steering light.
 
-21
-00:01:07,487 --> 00:01:10,421
+22
+00:01:10,311 --> 00:01:13,245
 You can still steer, it
 just takes more effort.
 
-22
-00:01:10,551 --> 00:01:13,307
+23
+00:01:13,375 --> 00:01:16,131
 So stop somewhere safe,
 and get it checked.
 
-23
-00:01:13,907 --> 00:01:17,744
+24
+00:01:16,581 --> 00:01:20,418
 So the next time your dashboard
 talks, you'll know what it's saying.
 
-24
-00:01:17,944 --> 00:01:22,059
+25
+00:01:20,618 --> 00:01:24,733
 Follow MotorPal, and we'll show you what
 else your car is trying to tell you.
 
-25
-00:01:23,159 --> 00:01:24,203
+26
+00:01:25,583 --> 00:01:26,627
 MotorPal.
 
-26
-00:01:24,303 --> 00:01:25,721
+27
+00:01:26,727 --> 00:01:28,145
 Know your vehicle
 
-27
-00:01:25,821 --> 00:01:26,894
+28
+00:01:28,245 --> 00:01:29,318
 better.
 

@@ -9,7 +9,7 @@ W = (0, 0, 100, 200)
 O["top"] = polys(FI("M18 30Q20 6 50 4Q80 6 82 30L88 70V150L84 184Q80 197 50 198Q20 197 16 184L12 150V70Z"), 1, W)
 O["topglass"] = polys(FI("M22 66Q50 50 78 66L72 88Q50 80 28 88Z") + FI("M29 150Q50 156 71 150L77 170Q50 180 23 170Z") + FI("M18 80L25 94V142L18 154Z") + FI("M82 80L75 94V142L82 154Z"), 1, W)
 O["toplamp"] = polys(FI("M20 22Q24 12 34 9L33 18Z") + FI("M80 22Q76 12 66 9L67 18Z"), 1, W); O["toptail"] = polys(FI("M18 182H34V191Q22 190 18 182Z") + FI("M82 182H66V191Q78 190 82 182Z"), 1, W)
-for s in ("TEA", "TYRE PRESSURE", "FRONT", "REAR", "LOCKED", "ESC OFF", "COLOMBO", "110 KM", "PSI", "LOW"): O["T " + s] = word(s)
+for s in ("KOTTU", "RICE & CURRY", "DINNER", "TYRE PRESSURE", "FRONT", "REAR", "LOCKED", "ESC OFF", "COLOMBO", "110 KM", "PSI", "LOW"): O["T " + s] = word(s)
 json.dump(O, open("v4/shapes.json", "w"))
 from PIL import Image, ImageDraw
 im = Image.new("L", (1500, 320), 255); d = ImageDraw.Draw(im)
