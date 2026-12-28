@@ -210,7 +210,7 @@ def ribbon(fn, z0, z1, w, y0, y1, m, off=0, st=.12, side=False):   # side: keep 
 def swerve(name, a, b):   # seen from above: locked wheels slide straight on, wheels that keep turning can steer round
     reset(); wall(); s = Sun(-50, 42, 4.4); t1 = L("abs", 1, 5) - .1; t2 = t1 + 1.25; W = 1.84; BZ = 1.12; ln = 1.16
     for cx in (-1.0, 1.0):
-        box(cx, 3.8, -9, W, .3, 18, "road", b=.03); [box(cx, 3.63, -8.6 + .8 * i, .05, .03, .42, "cream", b=0) for i in range(20) if not 1.5 < -8.6 + .8 * i < 2.5]
+        box(cx, 3.8, -9, W, .3, 18, "road", b=.03); [box(cx, 3.63, -8.6 + .8 * i, .05, .03, .42, "cream", b=0) for i in range(20) if -8.6 + .8 * i < 1.5]
         box(cx - .44, 3.5, BZ, .72, .3, .2, "cream", b=.03); [box(cx - .44 - .27 + .18 * i, 3.34, BZ + .02, .08, .02, .16, "red", b=0, ry=R(0)) for i in range(4)]
     word("LOCKED", -1.0, 3.62, 2.06, .22, "cream", th=.03); word("ABS", 1.0, 3.62, 2.06, .22, "cream", th=.03)
     c1, c2 = topcar(ln, 3.48), topcar(ln, 3.48); zs = BZ - .02 - ln / 2; v0 = 2 * (zs + 1.62) / 1.25; D = lambda t: -1.62 + (v0 * (t - t1) if t < t1 else (lambda u: (zs + 1.62) * (1 - (1 - u) ** 2))(min(1, (t - t1) / (t2 - t1)))) if t < t1 or True else 0

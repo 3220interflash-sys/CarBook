@@ -22,7 +22,7 @@ C = [(-1, sh("hook")[1], "REMEMBER", "THESE FIVE?", K), (L("hook", 1, 1), sh("ho
  (S("tpms") + .1, sh("t_road")[1], "YOU’RE", "LEAVING KANDY.", K), (on("d_tpms"), sh("d_tpms")[1], "NUMBER ONE", "TYRE PRESSURE", A), (L("tpms", 1) + .05, sh("tpms")[1], "LOOK FOR", "THE HORSESHOE.", A),
  (L("tpms", 2), L("tpms", 2, 7) - .08, "ONE OR MORE TYRES", "MAY BE LOW.", A), (L("tpms", 2, 7), sh("tyre")[1], "THEY WEAR FASTER,", "AND GRIP LESS.", A),
  (L("tpms", 3), L("tpms", 4) - .1, "STICKER ON THE DOOR", "CHECK ALL FOUR.", K), (L("tpms", 4), sh("sticker")[1], "DON’T JUST", "RESET THE LIGHT.", R),
- (S("abs") + .15, sh("a_road")[1], "THEN IT", "STARTS TO RAIN.", K), (on("d_abs"), sh("d_abs")[1], "NUMBER TWO", "ABS", A), (on("abs", .2), sh("abs")[1], "THAT’S YOUR", "ANTI-LOCK BRAKES.", A),
+ (S("abs") + .15, sh("a_road")[1], "THEN IT", "STARTS TO RAIN.", K), (on("d_abs"), sh("d_abs")[1], "NUMBER TWO", "ABS", A), (on("abs", 0), sh("abs")[1], "THAT’S YOUR", "ANTI-LOCK BRAKES.", A),
  (L("abs", 1, 3), L("abs", 1, 9) - .08, "WHEELS LOCKED?", "YOU SLIDE.", R), (L("abs", 1, 9), sh("swerve")[1], "WITH ABS", "YOU CAN STILL STEER.", G),
  (L("abs", 2), L("abs", 2, 6) - .08, "NORMAL BRAKES", "MAY STILL WORK.", K), (L("abs", 2, 6), sh("disc")[1], "THAT EXTRA HELP", "MAY NOT.", R), (sh("gap")[0] + .06, L("abs", 3, 4) - .08, "KEEP", "YOUR DISTANCE.", K), (L("abs", 3, 4), sh("gap")[1], "GET IT", "CHECKED SOON.", K),
  (S("srs") + .15, sh("tea")[1], "YOU STOP", "FOR TEA.", K), (sh("d_airbag")[0] + 1.0, sh("d_airbag")[1], "NUMBER THREE", "AIRBAG", R), (on("airbag", .2), sh("airbag")[1], "STILL ON", "AFTER STARTING?", R), (L("srs", 1, 2), sh("bag")[1], "IN A CRASH, IT", "MAY NOT WORK.", R), (L("srs", 2, 1), sh("garage")[1], "GET A QUALIFIED", "TECHNICIAN.", K),
