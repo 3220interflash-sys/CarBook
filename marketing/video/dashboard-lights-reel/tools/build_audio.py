@@ -17,7 +17,7 @@ SR = 44100
 N = int(round(TOTAL * SR)) + SR // 2
 OUT = os.path.join(ROOT, "assets", "audio")
 SFXLIB = "/root/.claude/skills/media-use/audio/assets/sfx"
-rng = np.random.default_rng(11)
+rng = np.random.default_rng(11); rng2 = np.random.default_rng(12)   # the second one feeds the opening's fade, so the rest of the film keeps its exact noise
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -118,6 +118,11 @@ def braam(f, d):                              # low, wide warning swell
     o = np.exp(-t * 2.2); return np.tanh((lowpass(s, 260) * (1 - o * .5) + lowpass(s, 1500) * o * .7) * .8) * e
 def rise(d):                                  # filtered noise and a climbing tone
     t = t_arr(d); u = t / d; n = rng.standard_normal(len(t)); return (bandpass(n, 500, 2500) * (1 - u) * .5 + bandpass(n, 2500, 9000) * u) * u ** 2.2 + .25 * np.sin(2 * np.pi * np.cumsum(110 * 2 ** (u * 2.2)) / SR) * u ** 2
+def rise_out(d, tail):                        # the same climb, but it crests and washes out like a wave instead of stopping
+    b = rise(d); k = int(tail * SR); q = np.arange(k) / SR; n = rng2.standard_normal(k); a = np.minimum(1, q / .05)
+    f = 110 * 2 ** 2.2 * 2 ** (-.25 * q / tail); w = bandpass(n, 2500, 9000) * np.exp(-q * 5.5) + a * (bandpass(n, 900, 3500) * .55 * np.exp(-q * 3.2) + bandpass(n, 250, 1200) * .5 * np.exp(-q * 2.2))
+    ph = 2 * np.pi * np.sum(110 * 2 ** (np.arange(len(b)) / len(b) * 2.2)) / SR + 2 * np.pi * np.cumsum(f) / SR; o = np.concatenate([b, (w + .25 * np.sin(ph) * np.exp(-q * 3)) * np.minimum(1, (tail - q) / .4)])
+    t = np.arange(len(o)) / SR; return o * (1 - .3 * np.exp(-((t - d) / .16) ** 2))   # rounds the peak
 # section: start, end, sub, pulse, brightness, ticks, drums, pad   (0 to 1)
 z = lambda n: SH_[n][0]
 SEC = [(z("road1") - .1, z("lamp"), .45, 0, 0, 0, 0, .7), (z("lamp"), z("five"), .6, 0, 0, .25, 0, .7), (z("five"), z("d_eng"), .7, .25, .15, .4, 0, .5), (z("d_eng"), z("d_batt"), .65, .32, .2, .4, .22, .4), (z("d_batt"), z("d_brake"), .65, .36, .22, .45, .25, .4),
@@ -131,7 +136,7 @@ for n_, (a, b, sb, pu, br, ti, dr, pd) in enumerate(SEC):
         q = G0 + j * BEAT / 4; bar = (j // 16) % 4; s16 = j % 16; bass, ch = (HOME if n_ == 11 else PROG)[bar % (3 if n_ == 11 else 4)]
         if s16 % 8 == 0 or j == j0:
             d = min((8 - s16 % 8) * BEAT / 4, b - q)
-            if d > .15 and sb: place(music, sub(hz(bass), d + .05), q, .34 * sb)
+            if d > .15 and sb: x_ = sub(hz(bass), d + .05); place(music, x_ * np.minimum(1, t_arr(len(x_) / SR + .001)[:len(x_)] / .9) if n_ == 0 and j == j0 else x_, q, .34 * sb)   # the first note swells in under the fading beep
         if (s16 == 0 or j == j0) and pd:
             d = min((16 - s16) * BEAT / 4, b - q)
             if d > .3: [place(music, pad_note(hz(m), d + .55), q - .05, .20 * pd, p_) for m, p_ in zip(ch, (-.5, .1, .5))]
@@ -145,7 +150,7 @@ for n_, (a, b, sb, pu, br, ti, dr, pd) in enumerate(SEC):
         j += 1
 for n in ("d_temp", "d_oil"): q = z(n); place(music, braam(hz(38), 2.6), q, .10 if n != "d_oil" else .2)
 # opening: a swell that never resolves; then the chord the whole film has been waiting for
-place(music, braam(hz(38), 3), .1, .34); place(music, braam(hz(39), 2.6), SH_["hook3"][0], .3); place(music, rise(H1 - H0) * np.minimum(1, (H1 - H0 - t_arr(H1 - H0)) / .12), H0, .24); [place(music, pad_note(hz(m), 2.6) * np.minimum(1, t_arr(2.6) / .9), H1 - .35, .13, p_) for m, p_ in zip([62, 65, 69], (-.5, .1, .5))]
+place(music, braam(hz(38), 3), .1, .34); place(music, braam(hz(39), 2.6), SH_["hook3"][0], .3); place(music, rise_out(H1 - H0, 2.4), H0, .24); [place(music, pad_note(hz(m), 2.6) * np.minimum(1, t_arr(2.6) / .9), H1 - .35, .13, p_) for m, p_ in zip([62, 65, 69], (-.5, .1, .5))]
 g = z("tag"); LOCK = LN("tag", 0) - .02; place(music, rise(.9), LOCK - .9, .05); BT = LN("tag", 2)
 for q, d, ch, lev in ((g, LOCK - g + .4, [53, 60, 65], .16), (LOCK, BT - LOCK + .4, [53, 57, 60, 67], .22), (BT, END - BT, [41, 53, 60, 65, 69], .3)): [place(music, pad_note(hz(m), d), q, lev, -.5 + i / max(1, len(ch) - 1)) for i, m in enumerate(ch)]
 place(music, sub(hz(41), 2.4), LOCK, .34); place(music, sub(hz(41), min(3, END - BT)), BT, .34); place(music, kick(), LOCK, .5); place(music, kick(), BT, .55)
@@ -289,6 +294,9 @@ def chime(n=3, gap=.34):                                                        
     for i in range(n): x = tone(((784, 1), (988, .55), (1568, .2)), .7, 7); k = int(i * gap * SR); o[k:k + len(x)] += x
     return o
 def relay(up=1): q = t_arr(.05); return bandpass(rng.standard_normal(len(q)), 1800 if up else 1100, 6500 if up else 4200) * np.exp(-q * 150) + .5 * np.sin(2 * np.pi * (2300 if up else 1500) * q) * np.exp(-q * 170)
+def room(x, d, g):   # rings on in a small space, so nothing ends on a hard edge
+    n = int(d * SR); i_ = lowpass(np.random.default_rng(5).standard_normal(n), 3800) * np.exp(-np.arange(n) / n * 6.5); m_ = fast(len(x) + n); y = np.concatenate([x, np.zeros(n)]); w = np.fft.irfft(np.fft.rfft(x, m_) * np.fft.rfft(i_, m_), m_)[:len(y)]
+    return y + w / (np.abs(w).max() + 1e-9) * np.abs(x).max() * g
 def heart(): q = t_arr(.7); y = np.zeros_like(q); [y.__setitem__(slice(int(o * SR), None), y[int(o * SR):] + g_ * np.sin(2 * np.pi * np.cumsum(48 + 40 * np.exp(-q[:len(q) - int(o * SR)] * 40)) / SR) * np.exp(-q[:len(q) - int(o * SR)] * 13)) for o, g_ in ((0, 1), (.24, .7))]; return np.tanh(y * 1.5)
 def skid(d):                                                                                               # rubber on tar: a rough, wandering howl with grit
     q = t_arr(d); w = smooth(rng.standard_normal(len(q)), 500) * 22; s = np.zeros_like(q)
@@ -307,22 +315,23 @@ for n, (a, b) in SH_.items():
     if not n.startswith("hook"): light(a)
 # --- the opening: alarm, relays, heartbeat, engine labouring, rain
 a, b = 0, SH_["hook3"][1]; C(.0, L["impact-bass-1"], .5); q = 0.0; i = 0
-while q < H0 - .05: loud = 1 if q < LN("hook", 0) - .1 else .22; C(q, alarm(), .3 * loud); C(q, relay(), .3 * (.4 + .6 * loud)); C(q + .2, relay(0), .22); q += .4
+while q < H0 - .05: loud = max(.26, .62 ** (q / .4)); C(q, room(tone(((1046, 1), (2093, .3), (3139, .12), (1318, .5)), .36, 9, .006), .7, .22), .3 * loud); C(q, relay(), .3 * (.4 + .6 * loud)); C(q + .2, relay(0), .22); q += .4
 C(0, rec("rain-roof", b, 0, fi=.01, fo=.01), .1); C(0, rec("rain-drive", b, 0, fi=.01, fo=.01), .12); C(0, rec("accel", 3.0, 2.0, np.linspace(1.15, .6, 12), fi=.01, fo=.8), .3); C(.05, skid(.8), .05); C(.0, rec("thunder", 4, .95, fi=.01, fo=1.5), .16)
 for q in np.concatenate([[1.0], np.arange(LN("hook", 1) - .05, H0, .78)]): C(q, heart(), .42)
 # the long beep: the alarm stops pulsing and holds, climbing and swelling as if something is about to blow. Then nothing.
-TL = 1.35; m = int((H1 - H0 + TL) * SR); q = np.arange(m) / SR; u = np.minimum(1, q / (H1 - H0)); r = np.clip((q - (H1 - H0 - .12)) / TL, 0, 1)      # u: the build; r: the letting go
-f = 1046 * (1 + .10 * u ** 3) * 2 ** (-.45 * r ** 1.3); ph = 2 * np.pi * np.cumsum(f) / SR; soft = np.exp(-r * 9)
-bp = np.sin(ph) + .5 * np.sin(ph * 1.26) * np.exp(-r * 4) + (.35 * np.sin(ph * 2) + .2 * np.sin(ph * 3) * u) * soft; bp = np.tanh(bp * (1 + 1.9 * u ** 2 * soft)) * np.minimum(1, q / .02) * np.exp(-r * 4.6) * (1 - r) ** .7
+TL = 2.1; m = int((H1 - H0 + TL) * SR); q = np.arange(m) / SR; u = np.minimum(1, q / (H1 - H0)); r = np.clip((q - (H1 - H0 - .12)) / TL, 0, 1)      # u: the build; r: the letting go
+f = 1046 * (1 + .10 * u ** 3) * 2 ** (-.16 * r ** 1.2); ph = 2 * np.pi * np.cumsum(f) / SR; soft = np.exp(-r * 5)
+bp = np.sin(ph) + .5 * np.sin(ph * 1.26) * np.exp(-r * 3) + (.35 * np.sin(ph * 2) + .2 * np.sin(ph * 3) * u) * soft; bp = np.tanh(bp * (1 + 1.9 * u ** 2 * soft)) * np.minimum(1, q / .02) * np.exp(-r * 5.2) * (1 - r)
 beep = bp * (.42 + .42 * u ** 1.5); mb = int((H1 - H0) * SR); ub = np.arange(mb) / mb
-C(H0, lowpass(rng.standard_normal(mb), 120) * ub ** 2 * np.minimum(1, (1 - ub) * 8), 1.0); [C(H0 + x_, heart(), .5) for x_ in np.cumsum([.1, .62, .55]) if H0 + x_ < H1 - .3]
+C(H0, lowpass(rng.standard_normal(mb), 120) * ub ** 2 * np.minimum(1, (1 - ub) * 8), .0); [C(H0 + x_, heart(), .5) for x_ in np.cumsum([.1, .62, .55]) if H0 + x_ < H1 - .3]
 # it does not stop dead: everything in the car sinks away, as if a door closed on it, and the rain is already there underneath
 RS = S("road")
 def sink(t_, s_, g_, p_):
     n = len(s_); q = t_ + np.arange(n) / SR; w = np.interp(q, [H1 - .02, RS + .35], [1, 0]); m = np.interp(q, [H1 - .05, H1 + .3], [0, 1]); s2 = s_ * (1 - m) + lowpass(s_, 500) * m if q[-1] > H1 else s_
     return t_, (s2 * w ** 2 if n > 1 else s2), g_, p_
 cues[:] = [sink(*c) for c in cues]
-C(H0, beep, .52)      # one tone from start to finish: it climbs, then falls away and dulls into the rain
+mt = mb + int(1.8 * SR); ut = np.arange(mt) / mb; C(H0, lowpass(rng2.standard_normal(mt), 120) * np.minimum(ut, 1) ** 2 * np.exp(-np.maximum(0, ut - 1) * mb / SR * 2.6) * np.minimum(1, (mt - np.arange(mt)) / SR / .4), .9)   # the rumble rolls away too
+C(H0, room(beep, 1.6, .16), .5)      # one tone from start to finish: it climbs, then falls away and dulls into the rain
 C(H1 - .7, rec("rain", RS - H1 + 2.2, .4, fi=.9, fo=1.3), .26); C(H1 - .3, rec("car-idle", RS - H1 + 1.8, .3, 1.05, fi=.8, fo=1.2), .22); C(H1 - .4, rec("wind", RS - H1 + 2.4, 1.5, fi=.8, fo=1.4), .12)
 # --- the Kandy road
 drive("road1", 1.05, 1.15); C(SH_["road1"][0] + .7, rec("thunder2", 3.6, .3, .8, fo=2), .14, .4); cabin("lamp"); lamp(LN("road", 2, 2)); drive("road2", 1.15, 1.35)

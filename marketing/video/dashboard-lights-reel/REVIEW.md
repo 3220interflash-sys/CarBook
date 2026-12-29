@@ -3,6 +3,7 @@
 - 2,858 frames at 30 a second, 1080 x 1920, 72 MB. No frozen stretches. Frame order matches the source pictures; the few mismatches are in near-black fades and the sign's blinks, where neighbouring frames look alike.
 - Check engine sign measured blinking in the finished file, first change at 26.2 s on the word "flashing". (The first short cut was sent with this blink missing.)
 - Beep to story: level and pitch fall in one continuous line into rain, engine and music, no gap.
+- 29 December 2026, owner's correction: the opening beep sounded cut off. The rising noise and rumble around it used to stop within a tenth of a second; they now crest and fade over about a second, with a short echo, and the short beeps before it ring out. Only the first 7 seconds of sound changed. The picture is untouched.
 - Loudness -14.2 LUFS, peak -3.0 dB. Speech recognition could make out the lines. Sound was measured, not judged by ear.
 - HyperFrames check with reels safe zones: no errors. No text over text.
 
