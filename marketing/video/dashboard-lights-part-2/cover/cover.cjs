@@ -1,0 +1,12 @@
+// Lays the words and logo over the cover artwork. node cover/cover.cjs <dir with art1.png, art2.png> <out1.png> <out2.png>
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');(async()=>{const P=path.join(__dirname,'..'),[D,...O]=process.argv.slice(2);
+const ff=[['Medium',500],['SemiBold',600],['ExtraBold',800],['Bold',700]].filter(([n])=>fs.existsSync(`${P}/assets/fonts/plus-jakarta-sans/PlusJakartaSans-${n}.ttf`)).map(([n,w])=>`@font-face{font-family:J;src:url(data:font/ttf;base64,${fs.readFileSync(`${P}/assets/fonts/plus-jakarta-sans/PlusJakartaSans-${n}.ttf`).toString('base64')});font-weight:${w}}`).join('');
+const icon=fs.readFileSync(P+'/../../logo/final/motorpal-icon.svg').toString('base64');
+const T=[['10 minutes from home.','KEEP<br>DRIVING?',176,'Part 1'],['Your airbags may not work.','KNOW THIS<br>LIGHT?',168,'Part 2']];
+const b=await chromium.launch();for(let i=0;i<2;i++){const p=await b.newPage({viewport:{width:1080,height:1920}});const[a,h,sz,n]=T[i];
+await p.setContent(`<style>${ff}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:J;color:#fff;background:#000}img.art{position:absolute;inset:0;width:1080px;height:1920px;filter:contrast(1.08) saturate(1.12)}
+#g{position:absolute;inset:0;background:linear-gradient(rgba(5,5,5,.5),rgba(5,5,5,.28) 32%,rgba(5,5,5,0) 42%)}#a{position:absolute;left:70px;right:70px;top:282px;text-align:center;font-weight:600;font-size:56px;line-height:1.2}
+#h{position:absolute;left:0;right:0;top:358px;text-align:center;font-weight:800;font-size:${sz}px;line-height:.98;letter-spacing:-.03em;word-spacing:.07em}
+#f{position:absolute;left:70px;right:70px;top:1590px;height:64px;display:flex;justify-content:space-between;align-items:center;font-size:40px;font-weight:700}#f div{display:flex;align-items:center;gap:18px}#f img{width:64px;height:64px}</style>
+<img class=art src="data:image/png;base64,${fs.readFileSync(`${D}/art${i+1}.png`).toString('base64')}"><div id=g></div><div id=a>${a}</div><div id=h>${h}</div><div id=f><div><img src="data:image/svg+xml;base64,${icon}">MotorPal</div><span>${n}</span></div>`);
+await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);console.log(await p.evaluate(()=>['a','h','f'].map(k=>{const r=document.createRange();r.selectNodeContents(document.getElementById(k));const q=r.getBoundingClientRect();return[k,q.left|0,q.top|0,q.right|0,q.bottom|0].join(' ')}).join(' | ')));await p.screenshot({path:O[i]})}await b.close()})()
