@@ -2,6 +2,8 @@
 
 Pre-production package, 1 January 2027. For the owner's approval. Nothing has been filmed, recorded or paid for.
 
+**Changed the same day by the owner: all 3D, no people, and shorter. The current script is `SCRIPT.md`. Use the sections below for the facts, sound and Part 2 plan only.**
+
 - **Format:** 1080 x 1920 Reel, about 2 min 59 s long (estimated from the narrator's real speed in the two warning light reels)
 - **Voice:** the same British female narrator, 474 words
 - **Post by:** about 9 to 12 January, so people see it before the first weekend (15 to 17 January)
