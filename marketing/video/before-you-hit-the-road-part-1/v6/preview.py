@@ -7,13 +7,15 @@ from PIL import ImageFont
 FD = H + "/../../dashboard-lights-part-2/assets/fonts/plus-jakarta-sans/PlusJakartaSans-"; fo = lambda w, s: ImageFont.truetype(FD + w + ".ttf", s)
 SC = [("party", 0, 4.4), ("beach", 4.0, 3.6), ("cal", 7.2, 4.4), ("bootpack", 11.2, 5.0), ("oil", 15.8, 5.0)]; TOT = 20.8; X = .4
 K, GR, AM = "#1F1B18", "#00623B", "#944900"
-W = [(.25, .95, 3.8, "TIRED AFTER ALL THE", "CELEBRATIONS?", K, AM), (4.4, 5.1, 7.0, "ALL YOU WANT IS", "ONE CALM GETAWAY.", K, GR), (7.6, 8.5, 11.0, "JANUARY HAS", "TWO LONG WEEKENDS.", K, GR), (11.45, 11.9, 13.2, "DATES MARKED.", "BAGS PACKED.", K, GR), (13.6, 14.3, 15.7, "BUT DID ANYONE", "CHECK THE CAR?", K, "#8E150E"), (16.1, 17.7, 20.7, "YOUR OIL SHOULD SIT", "BETWEEN THE MARKS.", K, GR)]
+W = [(.25, .95, 3.8, "TIRED AFTER ALL THE", "CELEBRATIONS?", K, AM), (4.4, 5.1, 7.0, "ALL YOU WANT IS", "ONE CALM GETAWAY.", K, GR), (7.6, 8.5, 11.0, "JANUARY HAS", "TWO LONG WEEKENDS.", K, GR), (12.68, 12.85, 13.8, "DATES MARKED.", "BAGS PACKED.", K, GR), (14.05, 14.5, 15.75, "BUT DID ANYONE", "CHECK THE CAR?", K, "#8E150E"), (16.1, 17.7, 20.7, "YOUR OIL SHOULD SIT", "BETWEEN THE MARKS.", K, GR)]
 def tx(d, y, s, f, c, tr, a):
     w = sum(f.getlength(q) + tr for q in s) - tr; x = 540 - w / 2; c = tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (int(255 * a),)
     for q in s: d.text((x, y), q, font=f, fill=c); x += f.getlength(q) + tr
 pop = lambda u: 1 - (1 - min(1, max(0, u))) ** 3; raw = {}
 def fr(n, t):
-    L = raw.setdefault(n, sorted(glob.glob(f"{FR}/{n}/*.jpg"))); j = round(t * 30); rd = lambda i: cv2.imread(L[min(i, len(L) - 1)]); return rd(j // 2) if j % 2 == 0 else between(rd(j // 2), rd(j // 2 + 1))
+    L = raw.setdefault(n, sorted(glob.glob(f"{FR}/{n}/*.jpg"))); j = round(t * 30); rd = lambda i: cv2.imread(L[min(i, len(L) - 1)]); m = f"{FR}/{n}_mid/{j:04d}.jpg"
+    if j % 2 and os.path.exists(m): return cv2.imread(m)      # quick movements get real in-between frames
+    return rd(j // 2) if j % 2 == 0 else between(rd(j // 2), rd(j // 2 + 1))
 def frame(t):
     k = max(i for i, s in enumerate(SC) if t >= s[1] - 1e-6); n, a, d = SC[k]; f = fr(n, t - a)
     if k and t - a < X: u = (t - a) / X; u = u * u * (3 - 2 * u); f = cv2.addWeighted(f, u, fr(SC[k - 1][0], t - SC[k - 1][1]), 1 - u, 0)
