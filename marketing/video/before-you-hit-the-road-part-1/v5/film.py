@@ -5,7 +5,10 @@ cv2.setNumThreads(1); FR=A[0]; W,HH=1080,1920; AM=(226,120,0); GN=(0,196,127); T
 @functools.lru_cache(6)
 def raw(n,i): L=sorted(glob.glob(f"{FR}/{n}/*.jpg")); return cv2.imread(L[min(i,len(L)-1)])
 def crisp(a): a=cv2.resize(a,(W,HH),interpolation=cv2.INTER_CUBIC); return cv2.addWeighted(a,1.35,cv2.GaussianBlur(a,(0,0),1.6),-.35,0)
-def cg(n,t): j=max(0,round((t-ED[n][0])*FPS)); return crisp(raw(n,j//2) if j%2==0 else between(raw(n,j//2),raw(n,j//2+1)))
+def cg(n,t):
+    j=max(0,round((t-ED[n][0])*FPS)); m=f"{FR}/{n}_mid/{j:04d}.jpg"   # real in-between frames where the guessed ones smudge the lettering
+    if j%2 and os.path.exists(m): return crisp(cv2.imread(m))
+    return crisp(raw(n,j//2) if j%2==0 else between(raw(n,j//2),raw(n,j//2+1)))
 def track(n,t): L=TR[n]; x=min(max(0,(t-ED[n][0])*15),len(L)-1.001); i=int(x); f=x-i; return [(a[0]*(1-f)+b[0]*f,a[1]*(1-f)+b[1]*f) for a,b in zip(L[i],L[i+1])]
 bay,sc=P.b,P.t
 def path(K,t):
@@ -73,15 +76,16 @@ def board(t):
     if v>.01: d.rounded_rectangle((112,y,968,y+170),28,fill=w(v,GN)); d.text((540,y+26),"NEXT: PART 2",font=fo("ExtraBold",52),fill=w(v,(4,20,14)),anchor="ma"); d.text((540,y+102),"Wipers · Lights · Battery · Leaks",font=fo("SemiBold",36),fill=w(v,(4,20,14)),anchor="ma")
     v=pop((t-a-.9)/.4); [d.text((540,1530+44*j),q,font=fo("Medium",32),fill=w(.8*v),anchor="ma") for j,q in enumerate(("Basic checks only. Not sure?","See a professional before you travel."))]; i.paste(o,(0,0),o); return cv_(i)
 # words across the top: in, second line in, out, small line, big line, check number, shade behind
-C=[(.15,r(1.33),r(2.55),"TRIP PLANNED.","BAGS PACKED.",0,80),(r(2.75),r(3.15),r(4.35),"HAVE YOU CHECKED","YOUR CAR?",0,110),(r(9.9),r(10.9),r(12.95),"FOUR QUICK CHECKS","BEFORE YOU GO.",0,120),
- (r(13.3),r(13.55),r(15.2),"FIRST","TYRE PRESSURE.",1,130),(r(15.5),r(15.9),r(17.95),"CHECK THEM COLD.","BEFORE YOU DRIVE.",1,130),(r(18.5),r(18.9),r(20.45),"YOUR NUMBER IS BY","THE DRIVER’S DOOR.",1,150),(r(21.05),r(21.9),r(23.6),"FULL CAR?","USE FULL LOAD.",1,120),(r(23.85),r(24.1),r(25.1),"DON’T FORGET","THE SPARE.",1,120),
+C=[(.15,r(1.33),r(2.55),"TRIP PLANNED.","BAGS PACKED.",0,80),(r(2.75),r(3.15),r(4.35),"HAVE YOU CHECKED","YOUR CAR?",0,145),(r(9.9),r(10.9),r(12.95),"FOUR QUICK CHECKS","BEFORE YOU GO.",0,120),
+ (r(13.3),r(13.55),r(15.2),"FIRST","TYRE PRESSURE.",1,130),(r(15.5),r(15.9),r(17.95),"CHECK THEM COLD.","BEFORE YOU DRIVE.",1,160),(r(18.5),r(18.9),r(20.45),"YOUR NUMBER IS BY","THE DRIVER’S DOOR.",1,150),(r(21.05),r(21.9),r(23.6),"FULL CAR?","USE FULL LOAD.",1,120),(r(23.85),r(24.1),r(25.1),"DON’T FORGET","THE SPARE.",1,190),
  (r(25.6),r(25.85),r(27.55),"NOW LOOK AT","THE TYRES.",2,190),(r(29.6),r(30.5),r(31.7),"CUT, CRACKED OR NAILED?","GET IT CHECKED.",2,190),(r(32.3),r(33.3),r(35.95),"A BULGE?","DON’T START THE TRIP.",2,110),(r(36.7),r(36.95),r(38.4),"NEXT","ENGINE OIL.",3,120),(r(38.85),r(39.1),r(40.3),"OPEN","THE BONNET.",3,175),(r(40.9),r(41.3),r(46.45),"FIND","THE DIPSTICK.",3,175),
  (r(47.0),r(48.5),r(52.1),"HOW TO CHECK IT?","FULL VIDEO COMING.",3,175),(r(52.7),r(54.2),r(56.2),"NOT SURE?","ASK YOUR MECHANIC.",3,175),(r(56.75),r(57.0),r(58.5),"LAST ONE","COOLANT.",4,175),(r(58.85),r(59.3),r(61.4),"ENGINE COLD.","CAP CLOSED.",4,175),(r(61.95),r(62.3),r(65.1),"LOOK FOR A","SEE-THROUGH TANK.",4,175),(r(65.63),r(66.2),r(68.95),"LEVEL BETWEEN","MIN AND MAX.",4,90),(r(69.3),r(70.4),r(72.05),"KEEPS DROPPING?","GET IT CHECKED.",4,90),
  (r(73.6),r(74.0),r(78.0),"FOUR CHECKS.","DONE.",0,90)]
+SHD=[(c[0]-.3,(C[k+1][0]+.1 if k+1<len(C) and C[k+1][0]-c[2]<1.3 else c[2]),c[6]) for k,c in enumerate(C)]   # shade behind the words: eases in and out, and stays on between cards that follow closely
 def words(f,t):
-    L=[c for c in C if c[0]<t<c[2]+.25]
-    if not L: return f
-    i=im_(f); shade(i,max(c[6]*show(t,c[0],c[2]) for c in L))
+    L=[c for c in C if c[0]<t<c[2]+.25]; k=max(v*sm(min(1,max(0,(t-a)/.5)))*(1-sm(min(1,max(0,(t-b)/.6)))) for a,b,v in SHD)
+    if not L and k<.5: return f
+    i=im_(f); shade(i,k)
     for a,a2,b,l,h,ch,_ in L: z=1-pop((t-b)/.25); card(i,l,h,ch,pop((t-a)/.4)*z,pop((t-a2)/.4)*z)
     return cv_(i)
 def composed(t):

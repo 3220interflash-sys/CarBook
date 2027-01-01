@@ -1,13 +1,13 @@
 # Before You Hit the Road, Part 1: short script
 
-1 January 2027. Replaces the 3-minute version in `PRE-PRODUCTION.md` (the owner found it too long). Realistic 3D car on real-looking roads, with real photos where people need to recognise a part (dipstick, coolant tank, tyre tread). Four checks. About a minute and a half (estimate). Not recorded yet.
+1 January 2027. Replaces the 3-minute version in `PRE-PRODUCTION.md` (the owner found it too long). Realistic 3D car on real-looking roads, with real photos where people need to recognise a part (dipstick, coolant tank, tyre tread). Four checks. 1 minute 32 seconds. Voice recorded (3.9 credits, approved by the owner).
 
 **0:00 Opening**
 
 > You've planned the trip. You've packed the bags. But have you checked your car?
 
 - **Picture:** Low camera at the road edge, the car on a coastal bend, sun behind it
-- **On screen:** HAVE YOU CHECKED / YOUR CAR?
+- **On screen:** TRIP PLANNED. / BAGS PACKED., then HAVE YOU CHECKED / YOUR CAR?
 
 **0:05 Why now**
 
@@ -66,6 +66,10 @@
 - **On screen:** MotorPal logo / Know your vehicle better.
 
 **Small lines on screen:** "Locations may vary by vehicle. Check your owner's manual." (engine photos). "No dipstick? Check the screen or your manual." (oil). "Washer water. Not this one." beside the other tank. "Example only. Use the numbers on your own car." (sticker). "Basic checks only. Not sure? See a professional before you travel." (save board).
+
+**Short headings added in the edit:** FOUR QUICK CHECKS / BEFORE YOU GO. · FIRST / TYRE PRESSURE. · YOUR NUMBER IS BY / THE DRIVER'S DOOR. · DON'T FORGET / THE SPARE. · NOW LOOK AT / THE TYRES. · NEXT / ENGINE OIL. · OPEN / THE BONNET. · NOT SURE? / ASK YOUR MECHANIC. · LAST ONE / COOLANT. · LOOK FOR A / SEE-THROUGH TANK. · KEEPS DROPPING? / GET IT CHECKED. Labels: STICKER IS IN HERE, SAME WEAR ON BOTH SIDES?, BULGE, DIPSTICK, COOLANT, KEEP IT CLOSED. Under the 3D tank: "Example tank. Yours may look different."
+
+**Timings above are from the recording.** The film adds a short breath before each check; `v5/clock.py` has the real times.
 
 **Later video promised here:** how to check the dipstick and what it means. Do not publish this line unless that video will be made.
 
