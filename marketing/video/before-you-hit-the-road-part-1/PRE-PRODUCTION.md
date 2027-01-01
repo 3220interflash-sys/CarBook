@@ -2,7 +2,7 @@
 
 Pre-production package, 1 January 2027. For the owner's approval. Nothing has been filmed, recorded or paid for.
 
-- **Format:** 1080 x 1920 Reel, 2:57.6 long (estimated from the narrator's real speed in the two warning light reels)
+- **Format:** 1080 x 1920 Reel, about 2 min 59 s long (estimated from the narrator's real speed in the two warning light reels)
 - **Voice:** the same British female narrator, 474 words
 - **Post by:** about 9 to 12 January, so people see it before the first weekend (15 to 17 January)
 
@@ -48,75 +48,75 @@ And then somebody asks, wait, when did we last check the car?
 
 The good news is, you can check the basics yourself, at home. You don't need to be a mechanic.
 
-**0:34.7 1. Tyre pressure: why**
+**0:34.7 Check 1, Tyre pressure: why**
 
 First, the tyres. They're the only part of your car that touches the road.
 
-**0:39.8 1. Find your number**
+**0:39.8 Check 1, Find your number**
 
 The right pressure is different for every car. Look for a sticker inside the driver's door, or check your owner's manual.
 
-**0:47.1 1. Measure it**
+**0:47.1 Check 1, Measure it**
 
 Check them cold, before you drive, because driving warms the tyres up and pushes the reading higher.
 
-**0:53.5 1. Full car, and the spare**
+**0:53.5 Check 1, Full car, and the spare**
 
 If the car's full of people and bags, use the full load number. And don't forget the spare.
 
-**0:60.0 1. What's at stake**
+**1:00.0 Check 1, What's at stake**
 
 Too low or too high, and it affects your grip, your tyres and your fuel.
 
-**1:05.2 2. Tyre condition: look closer**
+**1:05.2 Check 2, Tyre condition: look closer**
 
 Now, while you're down there, take a closer look.
 
-**1:08.8 2. Tread**
+**1:08.8 Check 2, Tread**
 
 Run your eyes across the whole width. If one side's more worn than the other, get that looked at.
 
-**1:15.5 2. Damage**
+**1:15.5 Check 2, Damage**
 
 Then look for cuts, cracks, and anything stuck in the rubber, like a nail.
 
-**1:20.8 2. The bulge**
+**1:20.8 Check 2, The bulge**
 
 And if you see a bulge on the side, don't start the trip. Get that tyre checked first.
 
-**1:27.3 3. Engine oil: get set**
+**1:27.3 Check 3, Engine oil: get set**
 
 Next, open the bonnet. This one's your engine oil. Park on level ground, switch off, and give it a few minutes. Your manual will say how long.
 
-**1:36.6 3. Find the dipstick**
+**1:36.6 Check 3, Find the dipstick**
 
 Look for the dipstick. It usually has a small loop or handle, often yellow or orange.
 
-**1:43.0 3. Pull, wipe, push, pull**
+**1:43.0 Check 3, Pull, wipe, push, pull**
 
 Pull it out, and wipe it clean. Push it all the way back in, then pull it out again, and look at the tip.
 
-**1:52.8 3. Read it**
+**1:52.8 Check 3, Read it**
 
 The oil should sit between the two marks. Below the lower one? Top up with the oil your manual recommends, and don't overfill it.
 
-**2:01.5 3. No dipstick?**
+**2:01.5 Check 3, No dipstick?**
 
 No dipstick? Some newer cars show the oil level on the screen instead.
 
-**2:06.2 4. Coolant: cold only**
+**2:06.2 Check 4, Coolant: cold only**
 
 And last, the coolant. It helps keep your engine from overheating on those long climbs. Only check it when the engine's completely cold.
 
-**2:14.2 4. Find the right tank**
+**2:14.2 Check 4, Find the right tank**
 
 Find the see-through tank with the MIN and MAX lines. The one with the windscreen symbol on the cap is your washer water, not this.
 
-**2:23.3 4. Read it from outside**
+**2:23.3 Check 4, Read it from outside**
 
 You don't need to open anything. Just look from the side. The level should be between the lines.
 
-**2:30.1 4. If it's low**
+**2:30.1 Check 4, If it's low**
 
 If it's low, use only the coolant your manual lists. And if it keeps dropping, get it checked before you go.
 
@@ -128,11 +128,11 @@ Four simple checks. A few minutes before you leave, and you can head out with a 
 
 (no voice, music only)
 
-**2:46.9 Part 2**
+**2:48.4 Part 2**
 
 But we're not quite done yet. There are four more things to check before you hit the road.
 
-**2:53.9 Logo**
+**2:55.3 Logo**
 
 MotorPal. Know your vehicle better.
 
@@ -178,109 +178,109 @@ The logo lines can reuse the recording from the earlier reels.
 - **Sound:** Four low notes, music returns with a steady beat
 - **On screen:** FOUR CHECKS. / AT HOME.
 
-**7. 1. Tyre pressure: why** (0:34.7 to 0:39.8, Phone clip)
+**7. Check 1, Tyre pressure: why** (0:34.7 to 0:39.8, Phone clip)
 - **Picture:** Ground-level view gliding towards the front tyre of a car parked at home.
 - **Camera and transition:** Camera lands on the tyre
 - **Sound:** Gravel, morning birds
 - **On screen:** CHECK 1 / TYRE PRESSURE
 
-**8. 1. Find your number** (0:39.8 to 0:47.1, Phone clip + label)
+**8. Check 1, Find your number** (0:39.8 to 0:47.1, Phone clip + label)
 - **Picture:** Driver's door opens, view moves to the sticker on the door frame. A thin green line draws round it. The two rows, normal load and full load, light up one after the other. Any figures are blurred or shown as – – so nobody copies them.
 - **Camera and transition:** Match cut from round tyre to door hinge
 - **Sound:** Door opening, one soft tick for the outline
 - **On screen:** YOUR NUMBER IS HERE. / DRIVER'S DOOR STICKER
 
-**9. 1. Measure it** (0:47.1 to 0:53.5, Phone clip + 3D)
+**9. Check 1, Measure it** (0:47.1 to 0:53.5, Phone clip + 3D)
 - **Picture:** Valve cap comes off. Gauge goes on square, a short hiss, the needle settles. Then a 3D cutaway of the valve showing why the gauge must sit straight.
 - **Camera and transition:** Push-in dissolve to the cutaway
 - **Sound:** Cap unscrewing, short hiss, needle settling
 - **On screen:** CHECK THEM COLD. / BEFORE YOU DRIVE
 
-**10. 1. Full car, and the spare** (0:53.5 to 0:60.0, 3D)
+**10. Check 1, Full car, and the spare** (0:53.5 to 1:00.0, 3D)
 - **Picture:** Our 3D car with four bags dropping in. The sticker's full-load row turns green. The boot floor lifts to show the spare.
 - **Camera and transition:** Bags land one by one
 - **Sound:** Soft thumps, air hose click
 - **On screen:** FULL CAR? USE THE / FULL LOAD NUMBER.
 
-**11. 1. What's at stake** (0:60.0 to 1:05.2, 3D)
+**11. Check 1, What's at stake** (1:00.0 to 1:05.2, 3D)
 - **Picture:** One tyre, three shapes: too soft, right, too hard. The patch touching the road changes underneath.
 - **Camera and transition:** The tyre changes shape in one move
 - **Sound:** Low stretch sound
 - **On screen:** GRIP. TYRE WEAR. / FUEL.
 
-**12. 2. Tyre condition: look closer** (1:05.2 to 1:08.8, Phone clip)
+**12. Check 2, Tyre condition: look closer** (1:05.2 to 1:08.8, Phone clip)
 - **Picture:** Macro view travelling slowly across the tread, with low side light.
 - **Camera and transition:** Camera stays down at the tyre, no cut in place
 - **Sound:** Fingertip brushing rubber
 - **On screen:** CHECK 2 / TYRE CONDITION
 
-**13. 2. Tread** (1:08.8 to 1:15.5, 3D)
+**13. Check 2, Tread** (1:08.8 to 1:15.5, 3D)
 - **Picture:** 3D tyre seen head on. The wear bars in the grooves light up, then one edge wears down beside a healthy edge.
 - **Camera and transition:** Macro tread dissolves into the 3D tread
 - **Sound:** Soft scrape
 - **On screen:** WORN ON ONE SIDE? / GET IT CHECKED.
 
-**14. 2. Damage** (1:15.5 to 1:20.8, 3D + phone clip)
+**14. Check 2, Damage** (1:15.5 to 1:20.8, 3D + phone clip)
 - **Picture:** Three true-to-size examples, one at a time, each with a thin ring and a one-word label. A hand turns the steering so the inner side shows too.
 - **Camera and transition:** Three matched close-ups, same angle
 - **Sound:** One tick for each ring
 - **On screen:** CUTS. CRACKS. / NAILS.
 
-**15. 2. The bulge** (1:20.8 to 1:27.3, 3D)
+**15. Check 2, The bulge** (1:20.8 to 1:27.3, 3D)
 - **Picture:** Side wall with a small bulge, lit from the side. A cutaway shows the broken cords inside. The only red moment in this check.
 - **Camera and transition:** Light moves across until the bulge shows
 - **Sound:** Music thins out, low note
 - **On screen:** A BULGE? / DON'T START THE TRIP.
 
-**16. 3. Engine oil: get set** (1:27.3 to 1:36.6, Phone clip)
+**16. Check 3, Engine oil: get set** (1:27.3 to 1:36.6, Phone clip)
 - **Picture:** Bonnet lifts and the prop goes in. Camera moves over the front into the engine bay.
 - **Camera and transition:** Bonnet lifts to clear the frame
 - **Sound:** Latch, creak, prop, ticking warm metal
 - **On screen:** CHECK 3 / ENGINE OIL
 
-**17. 3. Find the dipstick** (1:36.6 to 1:43.0, Phone clip into 3D)
+**17. Check 3, Find the dipstick** (1:36.6 to 1:43.0, Phone clip into 3D)
 - **Picture:** Hold on the whole real engine bay for orientation. It turns into a 3D bay in the same position, the other parts go see-through, and the tube is followed down to the oil pan. Only the handle is green.
 - **Camera and transition:** Real bay to see-through 3D bay, same framing
 - **Sound:** Low sweep, one clear tick on the handle
 - **On screen:** DIPSTICK / POSITION VARIES BY CAR
 
-**18. 3. Pull, wipe, push, pull** (1:43.0 to 1:52.8, Phone clip)
+**18. Check 3, Pull, wipe, push, pull** (1:43.0 to 1:52.8, Phone clip)
 - **Picture:** One continuous take at the height of the hands: out, wiped with a lint-free cloth, fully seated, out again, held level.
 - **Camera and transition:** No cuts inside the action
 - **Sound:** Metal slide, cloth, click home, slide
 - **On screen:** 1 PULL  2 WIPE / 3 PUSH IN  4 PULL
 
-**19. 3. Read it** (1:52.8 to 2:01.5, 3D + phone clip)
+**19. Check 3, Read it** (1:52.8 to 2:01.5, 3D + phone clip)
 - **Picture:** Extreme close-up of the tip. Beside it, the same tip in 3D: oil between the marks (green), then below the lower one (amber). Small line: some cars show L and F, or two dots.
 - **Camera and transition:** Tip lines up with the 3D tip
 - **Sound:** Drop of oil, soft confirm note
 - **On screen:** BETWEEN MIN AND MAX. / BELOW MIN? TOP UP.
 
-**20. 3. No dipstick?** (2:01.5 to 2:06.2, 3D)
+**20. Check 3, No dipstick?** (2:01.5 to 2:06.2, 3D)
 - **Picture:** Our own dashboard from the warning light reels, with a plain oil level bar.
 - **Camera and transition:** Push-in dissolve to the dashboard
 - **Sound:** Soft screen click
 - **On screen:** NO DIPSTICK? / CHECK THE SCREEN.
 
-**21. 4. Coolant: cold only** (2:06.2 to 2:14.2, Phone clip)
+**21. Check 4, Coolant: cold only** (2:06.2 to 2:14.2, Phone clip)
 - **Picture:** Morning light, same car, bonnet already open. A hand hovers near the engine, no heat. View moves across the bay.
 - **Camera and transition:** Time jump shown by the light changing
 - **Sound:** Quiet morning, music gentler
 - **On screen:** CHECK 4 / COOLANT. ENGINE COLD.
 
-**22. 4. Find the right tank** (2:14.2 to 2:23.3, Phone clip into 3D)
+**22. Check 4, Find the right tank** (2:14.2 to 2:23.3, Phone clip into 3D)
 - **Picture:** Whole bay first, then see-through 3D. The coolant tank is outlined green and its hose is followed to the radiator. The washer tank stays grey, its cap symbol shown close.
 - **Camera and transition:** Same real-to-3D move as the oil, so viewers learn it
 - **Sound:** Two different ticks: right, not this one
 - **On screen:** COOLANT TANK / NOT THE WASHER TANK
 
-**23. 4. Read it from outside** (2:23.3 to 2:30.1, Phone clip + 3D)
+**23. Check 4, Read it from outside** (2:23.3 to 2:30.1, Phone clip + 3D)
 - **Picture:** A torch held behind the tank shows the level. Beside it, the 3D tank: between the lines, then below the lower line. The cap stays shut in every frame.
 - **Camera and transition:** Torch light becomes the 3D backlight
 - **Sound:** Torch click, soft liquid
 - **On screen:** DON'T OPEN IT. / JUST LOOK.
 
-**24. 4. If it's low** (2:30.1 to 2:37.5, 3D)
+**24. Check 4, If it's low** (2:30.1 to 2:37.5, 3D)
 - **Picture:** The level in the 3D tank falls three times, a day apart. Then the red line: never open a hot cap.
 - **Camera and transition:** Level drops with the music
 - **Sound:** Three soft drips, one low note
@@ -292,19 +292,19 @@ The logo lines can reuse the recording from the earlier reels.
 - **Sound:** Bonnet thud, three clicks, engine, music opens up
 - **On screen:** FOUR CHECKS. / DONE.
 
-**26. Save this** (2:44.9 to 2:46.9, 3D)
+**26. Save this** (2:44.9 to 2:48.4, 3D)
 - **Picture:** Still summary board in the same layout as the warning light reels.
 - **Camera and transition:** Soft fade, then completely still
 - **Sound:** Music only
 - **On screen:** SAVE THIS. / four rows, see On-screen text
 
-**27. Part 2** (2:46.9 to 2:53.9, 3D)
+**27. Part 2** (2:48.4 to 2:55.3, 3D)
 - **Picture:** The 3D car from behind. Wipers, lights, battery and the ground underneath glow one by one, and go dark before you can study them.
 - **Camera and transition:** Push-in dissolve, lights go out on the last beat
 - **Sound:** Wiper swish, relay click, hum, one drip
 - **On screen:** NEXT: PART 2 / THE FINAL CHECKS
 
-**28. Logo** (2:53.9 to 2:57.6, Brand ending)
+**28. Logo** (2:55.3 to 2:59.0, Brand ending)
 - **Picture:** The same logo ending as the two warning light reels, no line between logo and tagline.
 - **Camera and transition:** Same as before
 - **Sound:** Same closing notes
