@@ -18,7 +18,7 @@ def frame(n,t):
     return src[n](round(t*FPS))
 def words(im,n,t,d):
     i=Image.fromarray(im[...,::-1]); out=1-pop((t-d+.25)/.25) if n!="away" else 1
-    def c(a,l,h,ch,b=99,sh=150): v=pop((t-a)/.4)*(1-pop((t-b)/.25)); v2=pop((t-a-.15)/.4)*(1-pop((t-b)/.25)); shade(i,sh*v) if v>0 else 0; card(i,l,h,ch,v*out,v2*out) if v*out>.01 else 0
+    def c(a,l,h,ch,b=99,sh=150): v=pop((t-a)/.4)*(1-pop((t-b)/.25)); v2=pop((t-a-.15)/.4)*(1-pop((t-b)/.25)); shade(i,sh*v*out) if v*out>0 else 0; card(i,l,h,ch,v*out,v2*out) if v*out>.01 else 0
     if n=="hero": c(.35,"HAVE YOU CHECKED","YOUR CAR?",0,sh=70)
     if n=="wheel": c(.42,"CHECK THEM COLD.","BEFORE YOU DRIVE.",1,sh=110)
     if n=="away": c(.45,"FOUR CHECKS.","DONE.",0,sh=70)

@@ -8,7 +8,7 @@ for n,(k,ch,l,h) in enumerate(L,1):
     im=Image.open(p).convert("RGB").resize((1080,1920),Image.LANCZOS)
     if h: shade(im,70 if k in("hero","away","bulge") else 175); card(im,l,h,ch)
     if k=="pillar_spot": ring(im,428,1010,62,150,1,["STICKER IS IN HERE"],(428,1190))
-    if k=="sticker": small(im,["Example only. Use the numbers","on your own car."])
+    if k=="sticker": small(im,["Example only. Use the numbers","on your own car."],1660)
     if k=="dipstick": ring(im,520,985,190,290,1,["DIPSTICK"],(520,1300)); small(im,V)
     if k=="tanks": ring(im,745,760,205,172,1,["COOLANT"],(860,960)); ring(im,348,855,172,86,1,["WASHER WATER","NOT THIS ONE"],(300,970),AM); small(im,V)
     if k in("bay","pull"): small(im,V)
