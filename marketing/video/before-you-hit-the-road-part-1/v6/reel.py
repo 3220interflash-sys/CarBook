@@ -29,13 +29,14 @@ def clay(n, u):
     if real: f = rd(F_[min(round(x), len(F_) - 1)])
     else: j = round(x); m = f"{CL}/{n}_mid/{j:04d}.jpg"; q = lambda i: rd(F_[min(i, len(F_) - 1)]); f = q(j // 2) if j % 2 == 0 else rd(m) if os.path.exists(m) else between(q(j // 2), q(j // 2 + 1))
     f = cv2.resize(f, (W, HH), interpolation=cv2.INTER_CUBIC); f = cv2.addWeighted(f, 1.3, cv2.GaussianBlur(f, (0, 0), 1.5), -.3, 0)
+    if n == "wipe": f = cv2.warpAffine(f, np.float32([[1, 0, 0], [0, 1, 84]]), (W, HH), borderMode=cv2.BORDER_REFLECT)      # the handle stays clear of the words
     if n == "nye": f = night(f, u)
     if n == "heat" and u > 5.0: f = smoke(f.astype(np.float32), u, STEAM, 40, (250, 250, 250), .62)      # it boils over
     return f
 rg = np.random.default_rng(4); PUFF = [(rg.uniform(.35, 2.9), rg.uniform(-60, 60), rg.uniform(.6, 1.3), rg.uniform(-40, 50)) for _ in range(26)]; yy, xx = np.mgrid[:480, :270].astype(np.float32)
 NS = sum(w_ * cv2.GaussianBlur(cv2.resize(rg.random((600 // c_, 272 // c_)).astype(np.float32), (270, 600), interpolation=cv2.INTER_CUBIC), (0, 0), c_ / 4) for c_, w_ in ((60, .5), (26, .32), (11, .18))); NS = (NS - NS.min()) / np.ptp(NS)
 def night(f, u):   # fireworks glow, and the smoke a string of crackers leaves behind
-    s = cv2.resize(f, (270, 480), interpolation=cv2.INTER_AREA).astype(np.float32); h = np.clip(s - 130, 0, 255); g = cv2.GaussianBlur(h, (0, 0), 5) * .9 + cv2.GaussianBlur(h, (0, 0), 20) * .9; f = f.astype(np.float32); f += cv2.resize(g, (W, HH), interpolation=cv2.INTER_LINEAR)
+    s = cv2.resize(f, (270, 480), interpolation=cv2.INTER_AREA).astype(np.float32); h = np.clip(s - 130, 0, 255) * (1 - .8 * np.clip((s[..., 2:] - s[..., 1:2]) / 90, 0, 1) * np.clip((s[..., :1] - s[..., 1:2]) / 60, 0, 1)); g = cv2.GaussianBlur(h, (0, 0), 5) * .9 + cv2.GaussianBlur(h, (0, 0), 20) * .9; f = f.astype(np.float32); f += cv2.resize(g, (W, HH), interpolation=cv2.INTER_LINEAR)
     return smoke(f, u, [(q, 835 + dx, 1450 - 800 * (q - .25) / 2.65, z, dr) for q, dx, z, dr in PUFF], 16, (170, 160, 158), .40)
 STEAM = [(5.0 + 2.4 * i / 20, 300 + rg.uniform(-120, 120), 930, rg.uniform(.5, 1.0), rg.uniform(-60, 90)) for i in range(20)]
 def smoke(f, u, P, rise, col, most):
@@ -68,7 +69,7 @@ def card(im, l, h, ch, c1, c2, a, a2):
     spaced(d, 540, 392 + 24 * (1 - a2), h, fo("ExtraBold", s), hx(c2, a2), s * .05); im.paste(o, (0, 0), o)
 def save(i, u):   # four names, one line about what comes next, and room around them
     o = Image.new("RGBA", i.size, (0, 0, 0, 0)); d = ImageDraw.Draw(o); k = pop((u - .2) / .4); spaced(d, 540, 330 + 18 * (1 - k), "BEFORE YOU GO", fo("Regular", 50), hx(INK, k), 7); k = pop((u - .35) / .4); spaced(d, 540, 392 + 24 * (1 - k), "SAVE THIS.", fo("ExtraBold", 84), hx(G2, k), 4.2)
-    for j, h in enumerate(("Tyre pressure", "Tyre condition", "Engine oil", "Coolant")): v = pop((u - .5 - .28 * j) / .4); d.text((420, 738 + 226.5 * j + 20 * (1 - v)), h, font=fo("Bold", 62), fill=hx(INK, v), anchor="lm")
+    for j, h in enumerate(("Tyre pressure", "Tyre condition", "Engine oil", "Coolant")): v = pop((u - .5 - .28 * j) / .4); d.text((420, 718 + 226 * j + 20 * (1 - v)), h, font=fo("Bold", 62), fill=hx(INK, v), anchor="lm")
     v = pop((u - 2.1) / .45); d.text((540, 1590 + 20 * (1 - v)), "Part 2 is next.", font=fo("SemiBold", 46), fill=hx(G2, v), anchor="ma"); i.paste(o, (0, 0), o); return i
 def note(f, L_, v, x=770, y=1500):
     if v < .01: return f

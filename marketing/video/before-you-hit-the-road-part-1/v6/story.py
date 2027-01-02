@@ -175,10 +175,15 @@ def wipe(D, T=(.25, 1.65, 2.05, 2.95, 3.5, 4.5)):   # out, wipe, all the way bac
     parts = [o for o in bpy.data.objects if o.type in ("MESH", "CURVE") and abs(o.location.y) < 2 and o.data.materials and o.data.materials[0] and o.data.materials[0].name.split(".")[0] in ("blade", "tuk", "ink")]
     me = bpy.data.meshes.new("o"); ol = bpy.data.objects.new("o", me); tip = [(x - .345, G + .49), (x - .21, G + .10), (x, G - .02), (x + .21, G + .10), (x + .345, G + .49)]; fin(ol, "oilc"); g = group(parts + [ol]); TZ = -2.72; n = 40
     cyl(x, .07, TZ - 1.6, .47, 3.2, "tb", "z", .03); cyl(x, .07, TZ - .06, .56, .2, "tb", "z", .03); cyl(x, .07, TZ + .045, .40, .02, "ink", "z", 0); rbox(0, 1.1, TZ - 5, 9, 2.4, 4.3, "eng", .12); [rbox(-2.4 + 1.6 * q, .2, TZ - 1.05, .5, .3, .28, "eng", .05) for q in range(4)]
-    cl = group([rbox(0, -.05, -.42, 1.30, .8, .84, "cloth", .16)] + [rbox(-.42 + .28 * q, -.48, -.40 + .03 * (q % 2), .17, .14, .80, "cloth", .06) for q in range(4)] + [rbox(.78, .05, -.55, .42, .5, .6, "cloth", .12)])
+    M["towel"] = mat("towel", "#F3EBDC", .95); M["stripe"] = mat("stripe", "#00A86B", .95); cw, ch, nx, nz_ = 2.05, 1.15, 60, 36; V_ = []; Q = []      # a tea towel, pinched round the stick and hanging in folds
+    for r_ in range(nz_ + 1):
+        for c_ in range(nx + 1): u_, w_ = c_ / nx - .5, r_ / nz_ - .5; fx_ = u_ * cw * (1 - .16 * (w_ + .5)); V_.append((fx_, -.16 - .17 * math.exp(-(fx_ / .42) ** 2) - .055 * math.sin(u_ * 24 + w_ * 2.2) * (.35 + .65 * min(1, abs(u_) * 4)) - .02 * math.sin(w_ * 9 + u_ * 5), w_ * ch + .05 * math.sin(u_ * 9 + .6) - .16 * abs(u_) ** 1.5))
+    Q = [(r_ * (nx + 1) + c_, r_ * (nx + 1) + c_ + 1, (r_ + 1) * (nx + 1) + c_ + 1, (r_ + 1) * (nx + 1) + c_) for r_ in range(nz_) for c_ in range(nx)]; mc = bpy.data.meshes.new("cl"); mc.from_pydata(V_, [], Q); mc.update(); co = fin(bpy.data.objects.new("cl", mc), "towel"); mc.materials.append(M["stripe"])
+    for i_, p_ in enumerate(mc.polygons): p_.use_smooth = True; p_.material_index = 1 if (i_ // nx) in (5, 6, 7, 10, 11) else 0
+    sd = co.modifiers.new("s", "SOLIDIFY"); sd.thickness = .05; sd.offset = 1; cl = group([co])
     def f(t):
         t1, t2, t3, t4, t5, t6 = T; top, bot = .24, -3.45; z = mix(mix(top, bot, ss(t, t3, t4)), top, ss(t, t5, t6)); loc(g, z=z)
-        cu = ss(t, t1 + .35, t2); cz = mix(zmax + .55, G - .25, cu) + top; inn = out(t, t1 - .2, t1 + .35); gone = ss(t, t2, t2 + .45); loc(cl, x + 3.6 * (1 - inn) + 3.8 * gone, -.12, cz - .2 * gone); rot(cl, y=R(5 * math.sin(t * 9) * (1 - gone)), z=0); cl_on = t < t2 + .6
+        cu = ss(t, t1 + .35, t2); cz = mix(zmax + .55, G - .25, cu) + top; inn = out(t, t1 - .2, t1 + .35); gone = ss(t, t2, t2 + .45); loc(cl, x + 3.6 * (1 - inn) + 3.8 * gone, -.12 - .62 * ss(cu, .72, 1), cz - .2 * gone); rot(cl, y=R(5 * math.sin(t * 9) * (1 - gone)), z=0); cl_on = t < t2 + .6
         for c in cl.children: c.hide_render = not cl_on
         if t < t4: lv = min(zmax + .30, cz - top + .1); w = .07
         else: lv = mix(zmin, zmax, .72); w = .015
