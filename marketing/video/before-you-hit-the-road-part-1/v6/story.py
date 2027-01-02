@@ -71,11 +71,18 @@ def bootpack(D, T=(.15, .55, .95, 1.35, 1.75), shut=2.75):   # everything drops 
     return f
 def nye(D, last=2.9):   # New Year's Eve: fireworks over Colombo, and a string of red crackers going off from the bottom up
     M = reset(); q = {"nsky": "#27324A", "n1": "#3A4560", "n2": "#2C364D", "n3": "#1F2738", "ground": "#3B3A44", "rope": "#C9B48A", "crk": "#D0281C", "crk2": "#F0B429"}; [M.__setitem__(k, mat(k, v, .9, .2 if k in ("nsky", "ground") else .1)) for k, v in q.items()]; M["lit"] = mat("lit", "#FFC061", .6, emit=1.5); M["sign"] = mat("sign", "#FFD27A", .5, emit=1.6); wall("nsky"); s = Sun(-40, 46, .85, .30, (.72, .80, 1)); s.l.angle = R(4); s.w[0].default_value = (.60, .70, .95, 1)
-    box(0, 3.3, -14, 30, .2, 13.4, "n1", b=0); lx = .15; [box(-5 + .62 * i, 3.2, -.8, .5 + .12 * rnd(i), .25, .55 + .95 * rnd(i, 2), "n1", b=.02) for i in range(17)]                       # far roofs
-    box(lx, 3.0, -.8, .17, .2, 2.5, "n2", b=.03); slab([(lx - .12, 1.66), (lx + .12, 1.66), (lx + .36, 1.98), (lx + .30, 2.16), (lx + .12, 2.32), (lx - .12, 2.32), (lx - .30, 2.16), (lx - .36, 1.98)], 2.85, 3.15, "n2", .04); box(lx, 3.0, 2.3, .045, .06, .62, "n2", b=0); [box(lx - .2 + .1 * i, 2.83, 2.02, .05, .03, .05, "lit", b=0) for i in range(5)]       # the Lotus Tower
+    box(0, 3.3, -14, 30, .2, 13.4, "n1", b=0); lx = .15; [box(-5 + .62 * i, 3.1, -.8, .5 + .12 * rnd(i), .25, .55 + .95 * rnd(i, 2), "n1", b=.02) for i in range(17)]                       # far roofs
+    for k, c, e in (("stem", "#2E8B57", .55), ("pet1", "#8E2A86", .55), ("pet2", "#C23E9C", .75), ("pet3", "#F07AC0", .95), ("cup", "#3FA36B", .7)): M[k] = mat(k, c, .55, emit=e)
+    Y = 2.72; zb = 1.42      # a green stem, a cup, then a lotus bud of pink and purple petals, and the mast
+    def petal(x0, z0, x1, z1, w, y, m, k=1.0):      # a pointed petal from its foot to its tip, fattest a third of the way up
+        q = [(0, .30), (.16, .72), (.34, 1.0), (.55, .92), (.76, .56), (.92, .20), (1, 0)]; L_ = [(mix(x0, x1, u ** k) - w * v, mix(z0, z1, u)) for u, v in q]; R_ = [(mix(x0, x1, u ** k) + w * v, mix(z0, z1, u)) for u, v in q[:-1]]; return slab([(lx + p, z) for p, z in L_ + R_[::-1]], y, y + .07, m, .02)
+    slab([(lx - .10, -.8), (lx + .10, -.8), (lx + .075, zb + .1), (lx - .075, zb + .1)], Y, Y + .2, "stem", .04)
+    slab([(lx - .09, zb - .06), (lx + .09, zb - .06), (lx + .30, zb + .17), (lx - .30, zb + .17)], Y - .04, Y + .2, "cup", .03)
+    for j, (d, h, w, m, k) in enumerate(((-.40, .80, .15, "pet1", .55), (.40, .80, .15, "pet1", .55), (-.13, 1.0, .17, "pet1", .9), (.13, 1.0, .17, "pet1", .9), (-.27, .90, .17, "pet2", .6), (.27, .90, .17, "pet2", .6), (-.13, .80, .15, "pet3", .8), (.13, .80, .15, "pet3", .8), (0, .92, .15, "pet2", 1), (0, .60, .15, "pet3", 1))): petal(d * .62, zb + .10, d, zb + .10 + h, w, Y - .05 - .035 * j, m, k)
+    [box(lx - .24 + .08 * i, Y - .42, zb + .135, .045, .03, .035, "lit", b=0) for i in range(7)]; cyl(lx, Y + .05, zb + 1.24, .028, .7, "sign", "z", 0, 16); cyl(lx, Y + .05, zb + 1.02, .07, .25, "pet3", "z", .02, 20); ball(lx, Y + .05, zb + 1.60, .035, "crk")
     x = -3.4; i = 0
     while x < 3.6:
-        w = .62 + .5 * rnd(i, 3); h = .62 + 1.0 * rnd(i, 4) * (.55 if abs(x + w / 2 - lx) < .7 else 1); box(x + w / 2, 2.2, -1.3, w, .5, h + .5, "n3" if i % 2 else "n2", b=.02)
+        w = .62 + .5 * rnd(i, 3); h = .62 + 1.0 * rnd(i, 4) * (.30 if abs(x + w / 2 - lx) < .62 else 1); box(x + w / 2, 2.2, -1.3, w, .5, h + .5, "n3" if i % 2 else "n2", b=.02)
         for a in range(int(w / .2)):
             for c in range(int(h / .26)):
                 if rnd(i * 7 + a * 3 + c, 5) < .5: box(x + .14 + .2 * a, 1.93, -.72 + .26 * c, .08, .04, .13, "lit", b=0)
@@ -107,10 +114,10 @@ def nye(D, last=2.9):   # New Year's Eve: fireworks over Colombo, and a string o
             o.hide_render = False; z = z0 + vz * 2 * u - 3.4 * u * u; zl = -1.18; tl = (vz * 2 + math.sqrt(4 * vz * vz + 13.6 * (z0 - zl))) / 6.8; uu = min(u, tl); loc(o, X0 + vx * uu * 1.3, y, max(zl, z) if u < tl else zl); rot(o, R(400 * sp * uu) if u < tl else 0, R(300 * uu) if u < tl else 0, sp * 6)
         for t0, x, z, r, sp, tr in B:
             u = (t - t0) / 1.25; rise = -.5 < u < 0; tr.hide_render = not rise
-            if rise: loc(tr, x, 2.6, mix(z, -.5, -u * 2))
+            if rise: loc(tr, x, 3.45, mix(z, -.5, -u * 2))
             for o, a, rr in sp:
                 o.hide_render = not 0 <= u < 1
-                if 0 <= u < 1: e = 1 - (1 - u) ** 3; d = r * rr * (.10 + .90 * e); loc(o, x + d * math.sin(a), 2.5, z + d * math.cos(a) - .45 * u * u); rot(o, y=a); w = max(.02, 1 - max(0, u - .35) / .65); o.scale = (w, w, w * (1.5 - .9 * u))
+                if 0 <= u < 1: e = 1 - (1 - u) ** 3; d = r * rr * (.10 + .90 * e); loc(o, x + d * math.sin(a), 3.45, z + d * math.cos(a) - .45 * u * u); rot(o, y=a); w = max(.02, 1 - max(0, u - .35) / .65); o.scale = (w, w, w * (1.5 - .9 * u))
         cam(0, mix(1.10, 1.0, ss(t, 0, D)), mix(1.06, 1.02, ss(t, 0, D)))
     return f
 def go(D):   # at home, packed and ready: the green car outside the house
@@ -129,15 +136,79 @@ def go(D):   # at home, packed and ready: the green car outside the house
     return f
 def body_of(name, nxt): src = open(HERE + "/../v4/looks.py").read(); a = src.index("def " + name + "("); return src[a:src.index("def " + nxt + "(", a)].rstrip()
 def built(body, name, *a): ns = dict(K.__dict__); exec(body, ns); return ns[name](*a)
-def press(D, hit=1.1):   # the gauge goes on, the needle climbs to the green
-    b = body_of("pressure", "tread").replace('    box(gx, -.79, gz, .05, .03, .5, "red", b=.01, ry=R(90 - 76));', '    nd = box(gx, -.79, gz, .05, .03, .5, "red", b=.01, ry=0);') + "\n    return nd\n"; nd = built(b, "pressure")
-    def f(t): u = out(t, hit, hit + .9); rot(nd, y=R(mix(-125, 14, u) + 7 * math.sin((t - hit) * 13) * math.exp(-max(0, t - hit - .35) * 4) * (t > hit + .35))); cam(.05 * ss(t, 0, D), .68, mix(1.0, 1.08, ss(t, 0, D)))
+def press(D, hit=3.9):   # first too low, the needle hanging in the red; then it is put right and climbs to the green
+    b = body_of("pressure", "tread").replace('    box(gx, -.79, gz, .05, .03, .5, "red", b=.01, ry=R(90 - 76));', '    ring(gx, -.76, gz, .47, .58, "red", .02, 150, 215, b=0); nd = box(gx, -.79, gz, .05, .03, .5, "ink", b=.01, ry=0);') + "\n    return nd\n"; nd = built(b, "pressure")
+    def f(t): a = -125 + 42 * out(t, .5, 1.3) + 4 * math.sin(t * 5) * (t > 1.2) * (1 - ss(t, hit - .2, hit)); u = out(t, hit, hit + .9); rot(nd, y=R(mix(a, 14, u) + 7 * math.sin((t - hit) * 13) * math.exp(-max(0, t - hit - .35) * 4) * (t > hit + .35))); cam(.05 * ss(t, 0, D), .68, mix(1.0, 1.08, ss(t, 0, D)))
+    return f
+def tint(m, u, c0, c1, e0=0, e1=0): i = F.M[m].node_tree.nodes["Principled BSDF"].inputs; u = put(round(u, 3)); c = [mix(a, b, u) for a, b in zip(F.lin(c0), F.lin(c1))] + [1]; i["Base Color"].default_value = c; i["Emission Color"].default_value = c; i["Emission Strength"].default_value = mix(e0, e1, u)
+def grooves(D, dry=3.5, worn=4.2):   # a slice through the tread: the grooves swallow the rain; worn down to the bars, they cannot
+    M = reset(); M["rub"] = mat("rub", "#2B2826", .8, .12); M["rub2"] = mat("rub2", "#35312E", .7, .1); M["water"] = mat("water", "#3E93B8", .12, coat=1); M["bar"] = mat("bar", "#6B635B", .6); M["cord"] = mat("cord", "#8A8279", .5); wall(); Sun(-50, 38, 4.9, .30); mi = slab([(3.7, 7), (7, 7), (7, -7), (0, -7)], 3.92, 3.98, "mint"); G = -2.0; H0 = 1.75; HB = .42
+    slab([(-2.35, G - 1.0), (-2.5, G - .5), (-2.42, G), (2.42, G), (2.5, G - .5), (2.35, G - 1.0), (1.9, G - 1.35), (-1.9, G - 1.35)], -.5, 2.2, "rub", .08); [box(0, -.52, G - .62 - .2 * i, 4.1 - .3 * i, .03, .05, "cord", b=.01) for i in range(3)]; box(0, 0, -14, 30, 7, 14 + G - 1.35, "sand", b=.03)
+    XS = [(-1.93, .86), (-.64, .92), (.64, .92), (1.93, .86)]; GX = [-1.30, 0, 1.30]; gw = .40; ribs = []
+    for x, w in XS: k = [rbox(x, .85, 0, w, 2.7, H0, "rub", .07)] + [box(x + w * q, .7, H0 * .985, .035, 2.4, .03, "ink", b=0) for q in (-.22, .22)]; ribs.append(group(k, 0, 0, G))
+    bars = [box(x, -.1, G, gw - .02, .5, HB, "bar", b=.03) for x in GX]; DR = []; fills = [box(x, .9, G + .02, gw - .01, 2.0, 1, "water", b=.0) for x in GX]
+    for i in range(27): gx = GX[i % 3]; DR.append((ball(0, 0, 0, .085, "water", (1, 1, 1.5)), gx, rnd(i) * .30 - .15, i * .118 + .1 * rnd(i, 2)))
+    def f(t):
+        w = ss(t, worn, worn + 1.3); k = put(mix(1, HB / H0 * 1.0, w)); [setattr(g, "scale", (1, 1, k)) for g in ribs]; tint("bar", out(t, worn + 1.0, worn + 1.4), "#6B635B", "#F08A1C", 0, .7); lv = put(max(.001, 1.0 * ss(t, .3, 1.3) * (1 - ss(t, dry - .3, dry + .4)) + .05 * math.sin(t * 7) * (0.8 < t < dry - .3)))
+        for b_ in fills: b_.scale = (1, 1, lv); b_.hide_render = lv < .02
+        for o, gx, dx, p in DR:
+            u = ((t - p) % .95) / .95; n_ = (t - p) // .95; on = t > p and p + n_ * .95 < dry - .5; o.hide_render = not on
+            if on: loc(o, gx + dx, -.28, mix(G + 4.6, G + .5, u * u * .6 + u * .4))
+        cam(0, mix(.62, .50, ss(t, 0, D)), mix(.84, .89, ss(t, 0, D)))
+    return f
+def engine(D, low=3.4):   # what the oil is for: everything in here slides on it; too little, and it runs hot and seizes
+    b = body_of("cutaway", "dip"); i = b.index("    dx = 1.98;"); b = b[:i]; b = b.replace("half([(-1.62, .58), (-1.31, .18), (1.01, .18), (1.32, .58)], -.42, 2.4, \"oilc\", .02)", "pan = half([(-1.62, .58), (-1.31, .18), (1.01, .18), (1.32, .58)], -.42, 2.4, \"oilc\", .02)").replace('M["oilc"] = mat("oilc", "#9A5206", .12, coat=1)', 'M["oilc"] = mat("oilc", "#C77A14", .12, coat=1); M["pst"] = mat("pst", "#B9B4AC", .35); PP = []')
+    i = b.index("    for x, u in ((-.95"); j = b.index("    box(-.15, .42"); b = b[:i] + '''    for x, ph in ((-.95, 0), (.0, math.pi), (.90, 0)):
+        [box(x + s * .41, .2, G + 1.95, .05, .5, 1.45, "alu", b=.01) for s in (-1, 1)]; z = G + 2.52; cz = G + 1.28; k = [rbox(x, .2, z, .74, .5, .46, "pst", .04)] + [box(x, -.065, z + .3 + .07 * i, .75, .02, .025, "ink", b=0) for i in range(2)] + [slab([(x - .1, cz), (x + .1, cz), (x + .07, z + .15), (x - .07, z + .15)], .05, .2, "pst", .01), cyl(x, .1, cz, .2, .2, "pst", b=.02)]; w = rbox(x, .35, G + 1.0, .42, .2, .62, "alu", .08); PP.append((group(k), group([w]), ph))
+''' + b[j:] + "    return PP, pan, G\n"; PP, pan, G = built(b, "cutaway"); F.M["film"] = mat("film", "#F0A52A", .1, coat=1, emit=.35); BD = [ball(0, 0, 0, .05, "film", (1, 1, 1.5)) for _ in range(18)]; ph0 = 0
+    def f(t):
+        a = 7.5 * min(t, low + .4) + (7.5 * 1.1 * (1 - math.exp(-max(0, t - low - .4) / 1.1))); hot = ss(t, low + .2, low + 1.8); jit = .012 * math.sin(t * 61) * hot * (t < low + 2.6)
+        for g, w, p in PP: z = .25 * math.cos(a + p); loc(g, z=z + jit); loc(w, z=-.18 * math.cos(a + p))
+        tint("pst", hot, "#B9B4AC", "#D8331C", 0, .9); k = put(mix(1, .16, ss(t, low - .2, low + 1.0))); pan.scale = (1, 1, k); loc(pan, z=(G + .18) * (1 - k))
+        for i, o in enumerate(BD):      # oil thrown up onto the moving parts and running back
+            u = (t * .9 + rnd(i)) % 1; x = (-.95, 0, .90)[i % 3] + (-.34 if i % 2 else .34) * (.9 + .15 * rnd(i, 4)); o.hide_render = t > low + .1 + .5 * rnd(i, 5); loc(o, x, -.16, mix(G + .6, G + 2.1 + .5 * rnd(i, 6), math.sin(math.pi * u) ** .8))
+        cam(-.15, mix(.62, .45, ss(t, 0, D)), mix(1.04, 1.14, ss(t, 0, D)))
+    return f
+def wipe(D, T=(.25, 1.65, 2.05, 2.95, 3.5, 4.5)):   # out, wipe, all the way back in, out again, and only then look
+    b = body_of("dip", "coolant"); i = b.index("    slab([(x - .345, lv)"); j = b.index("    for i in range(1, 8)"); k = b.index("    for z, w in ((zmin"); b = b[:i] + b[j:k] + "    return x, G, zmin, zmax\n"; x, G, zmin, zmax = built(b, "dip"); M = F.M; M["eng"] = mat("eng", "#3A3531", .6, .1); M["tb"] = mat("tb", "#8E8880", .4, metal=.4)
+    for z in (zmin, zmax): box(x, -.05, z, .68, .03, .04, "ink", b=0)
+    parts = [o for o in bpy.data.objects if o.type in ("MESH", "CURVE") and abs(o.location.y) < 2 and o.data.materials and o.data.materials[0] and o.data.materials[0].name.split(".")[0] in ("blade", "tuk", "ink")]
+    me = bpy.data.meshes.new("o"); ol = bpy.data.objects.new("o", me); tip = [(x - .345, G + .49), (x - .21, G + .10), (x, G - .02), (x + .21, G + .10), (x + .345, G + .49)]; fin(ol, "oilc"); g = group(parts + [ol]); TZ = -2.72; n = 40
+    cyl(x, .07, TZ - 1.6, .47, 3.2, "tb", "z", .03); cyl(x, .07, TZ - .06, .56, .2, "tb", "z", .03); cyl(x, .07, TZ + .045, .40, .02, "ink", "z", 0); rbox(0, 1.1, TZ - 5, 9, 2.4, 4.3, "eng", .12); [rbox(-2.4 + 1.6 * q, .2, TZ - 1.05, .5, .3, .28, "eng", .05) for q in range(4)]
+    cl = group([rbox(0, -.05, -.42, 1.30, .8, .84, "cloth", .16)] + [rbox(-.42 + .28 * q, -.48, -.40 + .03 * (q % 2), .17, .14, .80, "cloth", .06) for q in range(4)] + [rbox(.78, .05, -.55, .42, .5, .6, "cloth", .12)])
+    def f(t):
+        t1, t2, t3, t4, t5, t6 = T; top, bot = .24, -3.45; z = mix(mix(top, bot, ss(t, t3, t4)), top, ss(t, t5, t6)); loc(g, z=z)
+        cu = ss(t, t1 + .35, t2); cz = mix(zmax + .55, G - .25, cu) + top; inn = out(t, t1 - .2, t1 + .35); gone = ss(t, t2, t2 + .45); loc(cl, x + 3.6 * (1 - inn) + 3.8 * gone, -.12, cz - .2 * gone); rot(cl, y=R(5 * math.sin(t * 9) * (1 - gone)), z=0); cl_on = t < t2 + .6
+        for c in cl.children: c.hide_render = not cl_on
+        if t < t4: lv = min(zmax + .30, cz - top + .1); w = .07
+        else: lv = mix(zmin, zmax, .72); w = .015
+        put(lv); vis = lv > G + .55; ol.hide_render = not vis
+        if vis:
+            e = [(x + .345 - .69 * q / n, lv + w * (math.sin(q * .55) + .6 * math.sin(q * 1.3 + 1))) for q in range(n + 1)]; pts = tip + e; k_ = len(pts); v = [(px, -.035, pz) for px, pz in pts] + [(px, .16, pz) for px, pz in pts]; me.clear_geometry(); me.from_pydata(v, [], [tuple(range(k_)), tuple(range(2 * k_ - 1, k_ - 1, -1))] + [(q, k_ + q, k_ + (q + 1) % k_, (q + 1) % k_) for q in range(k_)]); me.materials.append(M["oilc"]); me.update()
+        cam(0, .55, mix(1.0, 1.04, ss(t, 0, D)))
+    return f
+def hue(D):   # the oil changes colour; what that means is for another video
+    f0 = oil(D + 9, rise=(-3, -2), low=99); C = ("#D08A1E", "#9A560A", "#4A2606", "#1D120B")
+    def f(t): f0(t + 1); u = 3 * ss(t, .3, 2.9); k = min(2, int(u)); tint("oilc", u - k, C[k], C[k + 1]); cam(.30, .50, mix(1.02, 1.08, ss(t, 0, D)))
+    return f
+def heat(D, low=3.7):   # the coolant goes round: hot out of the engine, cooled at the front of the car, back again
+    M = reset(); M["eng"] = mat("eng", "#A9A39A", .5); M["rad"] = mat("rad", "#3A3531", .6, .1); M["fin"] = mat("fin", "#8E8880", .4, metal=.4); M["hose"] = mat("hose", "#2B2825", .5); M["hotb"] = mat("hotb", "#FF7A2E", .3, emit=1.0); M["colb"] = mat("colb", "#19C98A", .3, emit=.7); M["pl"] = mat("pl", "#2B2825", .6, .06); wall(); Sun(-50, 38, 4.7, .30); slab([(3.7, 7), (7, 7), (7, -7), (0, -7)], 3.92, 3.98, "mint"); G = -2.2; box(0, 0, -14, 30, 8, 14 + G, "sand", b=.03)
+    ex = -1.05; rbox(ex, .9, G, 1.95, 1.7, .55, "pl", .10); rbox(ex, .9, G + .5, 2.15, 1.8, 1.9, "eng", .10); rbox(ex, .9, G + 2.36, 1.95, 1.6, .5, "pl", .12); [rbox(ex - .66 + .44 * i, -.03, G + .75, .26, .12, 1.35, "eng", .05) for i in range(4)]; [cyl(ex - .66 + .44 * i, .5, G + 2.92, .09, .2, "fin", "z", .02, 24) for i in range(4)]
+    rx = 1.62; rbox(rx, .8, G + .15, 1.25, .5, 2.9, "rad", .08); [box(rx, .53, G + .50 + .135 * i, 1.02, .04, .05, "fin", b=0) for i in range(17)]; rbox(rx, .8, G + 2.95, 1.35, .6, .28, "pl", .08); rbox(rx, .8, G + .02, 1.35, .6, .28, "pl", .08)
+    HT = [(ex + .55, -.1, G + 2.05), (ex + 1.05, -.45, G + 2.75), (.75, -.5, G + 3.45), (rx - .1, -.2, G + 3.35), (rx + .05, .3, G + 3.05)]; HB_ = [(rx - .1, .3, G + .22), (rx - .55, -.35, G + .30), (.45, -.5, G + .55), (ex + 1.05, -.35, G + .75), (ex + .62, -.05, G + .85)]
+    for P in (HT, HB_): tube([(x, y + .12, z) for x, y, z in P], .17, "hose")
+    def along(P, u): u = max(0, min(.9999, u)) * (len(P) - 1); k = int(u); q = u - k; a = [P[max(0, k - 1)], P[k], P[k + 1], P[min(len(P) - 1, k + 2)]]; return [.5 * (2 * a[1][c] + (a[2][c] - a[0][c]) * q + (2 * a[0][c] - 5 * a[1][c] + 4 * a[2][c] - a[3][c]) * q * q + (3 * a[1][c] - a[0][c] - 3 * a[2][c] + a[3][c]) * q ** 3) for c in range(3)]
+    BD = [(ball(0, 0, 0, .105, m), P, i / 6) for P, m in ((HT, "hotb"), (HB_, "colb")) for i in range(6)]
+    def f(t):
+        h = ss(t, low + .3, low + 2.0); tint("eng", h, "#A9A39A", "#E0371A", 0, .8); run = .55 * min(t, low) + .55 * .6 * (1 - math.exp(-max(0, t - low) / .6))
+        for i, (o, P, p) in enumerate(BD): u = (run + p) % 1; x, y, z = along(P, u); gone = ss(t, low + .15 * (i % 6) * .8, low + .5 + .15 * (i % 6) * .8); s_ = put(max(.001, min(1, u * 9, (1 - u) * 9) * (1 - gone))); loc(o, x, y - .08, z); o.scale = (s_,) * 3; o.hide_render = s_ < .02
+        cam(.12, mix(.72, .62, ss(t, 0, D)), mix(.90, .95, ss(t, 0, D)))
     return f
 def hood(D, a=.35, b=1.35):   # the bonnet lifts off the engine
     K.bay("all"); h = [o for o in bpy.data.objects if o.type == "EMPTY" and abs(o.location.y - 2.36) < .01][0]; rod = [o for o in bpy.data.objects if o.type == "MESH" and abs(o.location.x - 1.86) < .01 and abs(o.location.y - .3) < .01][0]; sc = bpy.context.scene; c0 = sc.camera.data.lens; st = [o for o in bpy.data.objects if o.type == "MESH" and abs(o.location.x + .33) < .04 and o.location.z > .1]
     def f(t): u = ss(t, a, b); k = max(0, t - b); rot(h, x=R(mix(88.5, -14, u) + 1.8 * math.sin(k * 16) * math.exp(-k * 6))); rod.hide_render = u < .98; [setattr(o, "hide_render", u < .10) for o in st]; sc.camera.data.lens = put(c0 * mix(.97, 1.10, ss(t, 0, D)))
     return f
-def oil(D, rise=(.5, 1.7), low=3.5):   # the tip of the dipstick: the oil climbs to its place between the marks; later, what too little looks like
+def oil(D, rise=(.5, 1.7), low=4.1):   # the tip of the dipstick: the oil climbs to its place between the marks; later, what too little looks like
     b = body_of("dip", "coolant"); i = b.index("    slab([(x - .345, lv)"); j = b.index("    for i in range(1, 8)"); b = b[:i] + b[j:]; b = b.replace('    box(x - .78, -.05, zmin, .17, .12, zmax - zmin, "car", b=.04); cam()', '    bar = box(x - .78, -.05, zmin, .17, .12, zmax - zmin, "car", b=.04); return x, G, zmin, zmax, bar')
     x, G, zmin, zmax, bar = built(b, "dip"); top = mix(zmin, zmax, .72); lo = zmin - .30; n = 70; F.M["warn"] = mat("warn", "#E07A12", .5, emit=.25); wb = box(x - .78, -.05, zmin - .12, .17, .12, .62, "warn", b=.04, org=(0, 0, -.62))
     me = bpy.data.meshes.new("o"); o = bpy.data.objects.new("o", me); tip = [(x - .345, G + .49), (x - .21, G + .10), (x, G - .02), (x + .21, G + .10), (x + .345, G + .49)]; fin(o, "oilc"); dr = ball(x, .05, G - .12, .1, "oilc", (1, 1, 1.4))
@@ -155,20 +226,16 @@ def away(D):   # off at last, bags on the roof
     b = body_of("hills", "xx") if False else None; src = open(HERE + "/../v4/looks.py").read(); i = src.index("def hills():"); b = src[i:src.index("LOOKS = {")].rstrip() + "\n    return g, ws, h\n"; g, ws, h = built(b, "hills"); sc = bpy.context.scene
     def f(t): u = min(1, t / D); x = -3.9 + 4.1 * (1 - (1 - u) ** 1.7); loc(g, x, z=h(x) + .02 + .012 * math.sin(t * 17)); rot(g, y=R(-5.7 + .5 * math.sin(t * 9))); [rot(q, y=x / g["r"]) for q in ws]; cam(mix(-.25, .15, ss(t, 0, D)), .68, mix(1.05, 1.0, ss(t, 0, D)), 1.0)
     return f
-def save(D):   # the cream wall list, as in the warning light reels
-    M = reset(); wall(); s = Sun(-58, 36); la = []; M["rubb"] = mat("rubb", "#2A2725", .8)
+def save(D):   # four signs on a cream wall, nothing else
+    M = reset(); wall(); s = Sun(-58, 36); la = []
     for i, k in enumerate(("tpms", "tyre", "oil", "temp")):
-        z = 1.62 - 1.12 * i
-        if k == "tyre": o = [ring(0, 0, 0, .27, .45, "rubb", .10, b=.02), ring(0, .01, 0, .19, .27, "steel", .07, b=.01), cyl(0, .05, 0, .07, .06, "steel")] + [box(.14 * math.cos(R(90 + 72 * j)), .04, .14 * math.sin(R(90 + 72 * j)), .17, .05, .045, "steel", ry=-R(90 + 72 * j), org=(0, 0, -.022), b=0) for j in range(5)] + [box(.45 * math.cos(R(15 * j)), .05, .45 * math.sin(R(15 * j)), .05, .10, .07, "rubb", ry=-R(15 * j), org=(0, 0, -.035), b=.01) for j in range(24)]; g = group(o, -1.66, 3.88, z); la.append((g, .45 + .22 * i)); continue
-        m = Lamp("mint", "#B9AA98", .35); q = {"tpms": .80, "oil": 1.0, "temp": .88}[k]; flat(k, -1.66, 3.95, z - .5 * q * SH[k]["h"], q, m, .08, 0, .008); la.append((m, .45 + .22 * i))
+        z = 1.42 - 1.18 * i; m = Lamp("mint", "#B9AA98", .35); la.append((m, .45 + .28 * i)); x = -1.42
+        if k == "tyre": [ring(x, 3.88, z, a, b_, m, .08, b=.01) for a, b_ in ((.27, .40), (.0, .09))]; [box(x + .18 * math.cos(R(90 + 72 * j)), 3.92, z + .18 * math.sin(R(90 + 72 * j)), .22, .06, .055, m, ry=-R(90 + 72 * j), org=(0, 0, -.027), b=0) for j in range(5)]; continue
+        q = {"tpms": .78, "oil": .95, "temp": .80}[k]; flat(k, x, 3.95, z - .5 * q * SH[k]["h"], q, m, .08, 0, .008)
     sh = Shade(s, 118)
-    def f(t):
-        for m, t0 in la:
-            if isinstance(m, Lamp): m.set(out(t, t0, t0 + .25))
-            else: q = max(.001, put(mix(.7, 1, out(t, t0, t0 + .25)))); m.scale = (q, q, q)
-        dawn(sh, t, 0, D, -6, 9); cam(0, .1, 1, .1)
+    def f(t): [m.set(out(t, t0, t0 + .25)) for m, t0 in la]; dawn(sh, t, 0, D, -6, 9); cam(0, .1, 1, .1)
     return f
-ALL = {"nye": nye, "go": go, "press": press, "hood": hood, "cut": cut, "away": away, "save": save, "party": party, "party": party, "beach": beach, "cal": cal, "bootpack": bootpack, "oil": oil}
+ALL = {"grooves": grooves, "engine": engine, "wipe": wipe, "hue": hue, "heat": heat, "nye": nye, "go": go, "press": press, "hood": hood, "cut": cut, "away": away, "save": save, "party": party, "party": party, "beach": beach, "cal": cal, "bootpack": bootpack, "oil": oil}
 if __name__ == "__main__":
     n, D, od = A[0], float(A[1]), A[2]; fps = int(opt("--fps", 15)); os.makedirs(od, exist_ok=True); f = ALL[n](D); N = math.ceil(D * fps) + 1; at = opt("--at", None); i0, k = [int(q) for q in opt("--part", "0/1").split("/")]
     F.WPX, F.SPP = WPX, SPP; seen = {}; import shutil
