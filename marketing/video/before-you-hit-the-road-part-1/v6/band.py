@@ -20,11 +20,11 @@ def play(notes, prog, drums=False):
     d = tempfile.mkdtemp(); open(d + "/a.mid", "wb").write(smf(notes, prog, 9 if drums else 0)); subprocess.run(["fluidsynth", "-ni", "-q", "-g", "0.6", "-r", str(SR), "-F", d + "/a.wav", SF2, d + "/a.mid"], check=True, capture_output=True); x, _ = sf.read(d + "/a.wav"); n = int((TOTAL + 3) * SR); o = np.zeros((n, 2)); k = min(n, len(x)); o[:k] = x[:k]; return o
 rg = np.random.default_rng(7); J = lambda s=.006: float(rg.normal(0, s))
 # how full the band plays under each shot: 0 chords alone, 1 with bass and light time, 2 the full kit, 3 with the tune on top
-LV = {"cal": 3, "bootpack": 3, "go": 3, "press": 1, "pillar_spot": 2, "sticker": 2, "tread": 2, "grooves": 2, "bulge": 0, "engine": 2, "hood": 2, "bay": 1, "pull": 2, "wipe": 3, "oil": 1, "hue": 1, "heat": 2, "cool": 1, "away": 3, "save": 2}
+LV = {"beach": 1, "cal": 3, "bootpack": 3, "go": 3, "press": 1, "pillar_spot": 2, "sticker": 2, "tread": 2, "grooves": 2, "bulge": 0, "engine": 2, "hood": 2, "bay": 1, "pull": 2, "wipe": 3, "oil": 1, "hue": 1, "heat": 2, "cool": 1, "away": 3, "save": 2}
 STOP = ST["bootpack"] + inv("bootpack", 3.09)
 def plan(bar):   # (start, length of a bar, level, number, fill?) for both stretches of music
     o = []
-    for a, e in ((ST["cal"], STOP), (ST["go"], ST["tag"])):
+    for a, e in ((ST["beach"], STOP), (ST["go"], ST["tag"])):
         n = round((e - a) / bar); b = (e - a) / n
         for k in range(n): t = a + k * b; s = [q for q in NAMES if t >= ST[q] - b * .45][-1]; nx = [q for q in NAMES if t + b >= ST[q] - b * .45][-1]; o.append((t, b, LV.get(s, 2), (k + (-n % 8 if a == ST["go"] else 0)) , LV.get(nx, 2) > LV.get(s, 2) or k == n - 1))
     return o
@@ -43,7 +43,6 @@ def coast():
             T["gtr"] += [(sw(x) + .01 * i + J(), d * q, m + 12, v + J(6)) for x, d, v in ((.5, .18, 60), (1.25, .16, 48), (1.5, .3, 64), (2.75, .18, 54), (3.5, .3, 62)) for i, m in enumerate(ch[1:])]
         if lv >= 3: T["lead"] += [(sw(x) + J(), d * q, m, 84 + J(6)) for x, m, d in L_[k % 4]]
         if fill: T["kit"] += [(sw(x), .1, n_, v) for x, n_, v in ((3.25, 38, 60), (3.5, 45, 84), (3.75, 43, 92))]
-    a = ST["beach"]; T["keys"] += [(a + .25 + .05 * i, 1.7, m, 58) for i, m in enumerate((53, 57, 60, 64, 67))] + [(a + 1.95 + .05 * i, 1.7, m, 54) for i, m in enumerate((52, 55, 59, 62, 66))]; T["lead"] += [(a + x, d, m, 66) for x, d, m in ((.9, .5, 72), (1.3, .5, 76), (1.7, 1.2, 79), (2.6, 1.1, 74))]
     T["bass"] += [(STOP + .75, .5, 43, 70), (STOP + 1.15, .9, 42, 74)]
     return T, {"keys": (4, 1.0, -.15), "gtr": (27, .55, .45), "bass": (33, .95, 0), "lead": (26, .8, .1), "kit": (8, 1.05, 0)}
 def road():
@@ -57,7 +56,6 @@ def road():
         if lv >= 2: T["kit"] += [(sw(x), .1, 36, 100) for x in (1.5, 2.5)] + [(sw(x), .1, 38, 108 + J(3)) for x in (1, 3)] + [(sw(3.5), .2, 46, 74)] + ([(sw(0), 1, 49, 84)] if k % 8 == 0 else [])
         if lv >= 3: T["lead"] += [(sw(x) + J(), d * q, m, 88) for x, m, d in L_[k % 4]]
         if fill: T["kit"] += [(sw(3 + .25 * i), .1, n_, 84 + 7 * i) for i, n_ in enumerate((38, 38, 45, 43))]
-    a = ST["beach"]; T["arp"] += [(a + .2 + .24 * i, 1.6, m, 62 - i % 3 * 5) for i, m in enumerate((55, 62, 67, 71, 74, 71, 67, 52, 59, 64, 67, 71))]
     T["mute"] += [(STOP + .75, .25, 40, 84), (STOP + 1.05, .25, 40, 78), (STOP + 1.4, .9, 39, 86)]
     return T, {"mute": (28, .85, -.45), "arp": (27, .85, .40), "bass": (34, .9, 0), "lead": (27, .75, 0), "kit": (16, 1.1, 0)}
 def baila():
@@ -70,7 +68,7 @@ def baila():
         if lv >= 2: T["kit"] += [(sw(0), .1, 36, 104), (sw(3), .1, 38, 76), (sw(3), .1, 39, 74), (sw(5), .1, 36, 70)] + [(sw(x), .05, 42, v) for x, v in ((0, 62), (2, 50), (3, 66), (5, 50))]
         if lv >= 3: [T[s].extend([(sw(x) + J(), .85 * d * q, m - o, 92 - o) for x, m, d in L_[k % 8]]) for s, o in (("brass", 0), ("brass2", 12))]
         if fill: T["kit"] += [(sw(x), .1, n_, v) for x, n_, v in ((3, 65, 92), (3.5, 65, 80), (4, 65, 96), (4.5, 66, 86), (5, 66, 100), (5.5, 66, 104))]
-    a = ST["beach"]; T["gtr"] += [(a + .2 + .22 * i, 1.5, m, 66 - i % 3 * 6) for i, m in enumerate((45, 57, 60, 64, 69, 64, 38, 57, 62, 65, 69, 65, 64))]; T["bass"] += [(STOP + .75, .4, 45, 78), (STOP + 1.05, .4, 45, 72), (STOP + 1.4, .9, 44, 80)]
+    T["bass"] += [(STOP + .75, .4, 45, 78), (STOP + 1.05, .4, 45, 72), (STOP + 1.4, .9, 44, 80)]
     return T, {"gtr": (25, 1.0, -.3), "bass": (32, .95, 0), "brass": (56, .62, .25), "brass2": (57, .45, .35), "kit": (0, 1.0, 0)}
 def party():   # the dance floor next door on New Year's Eve, heard through the wall
     N = []; B = []; b = 60 / 124

@@ -50,7 +50,7 @@ up(T("save", 2.1)); C(T("save", 4.25), whoosh_syn(.4, 1500, 200), .10)
 mu = room(mu, .07)
 # ---- the narrator: the recording with its pauses opened up; the music goes down under the words and comes back between them
 if os.environ.get("VOICE", "1") != "0":
-    v = wav(H + "/../assets/vo/master/narration-v2.mp3", 0, None, .005, .05).mean(1); vo = np.zeros(n + 3 * SR); E_ = [0] + [int(g[0] * SR) for g in GAP] + [len(v)]
+    v = wav(H + "/../assets/vo/narration-cut.flac", 0, None, .005, .05).mean(1); vo = np.zeros(n + 3 * SR); E_ = [0] + [int(g[0] * SR) for g in GAP] + [len(v)]
     for p_, q_ in zip(E_, E_[1:]): s_ = v[p_:q_].copy(); w_ = int(.01 * SR); s_[:w_] *= np.linspace(0, 1, w_); s_[-w_:] *= np.linspace(1, 0, w_); i = int(film(p_ / SR + 1e-4) * SR); vo[i:i + len(s_)] += s_
     vo = bandpass(vo, 75, 15000); lev = np.sqrt(lowpass(vo ** 2, 3).clip(1e-9)); vo *= np.clip((.11 / np.maximum(lev, .03)) ** .35, .75, 1.35); vo *= .125 / np.sqrt(np.mean(vo[np.abs(vo) > .02] ** 2))
     hit = (np.sqrt(lowpass(vo ** 2, 12).clip(0)) > .012).astype(float); k = np.convolve(hit[::441], np.ones(61), "same") > 0; k = k.astype(float); g_ = np.zeros(len(k)); z = 0
