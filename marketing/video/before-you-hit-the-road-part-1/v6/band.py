@@ -2,7 +2,7 @@
 coast: laid-back electric piano, clean guitar, bass and drums    road: driving indie guitars    baila: a Sri Lankan 6/8 party band"""
 import os, struct, subprocess, tempfile, numpy as np
 from music import SR, lowpass, bandpass
-from timeline import ST, TOTAL, NAMES
+from timeline import ST, TOTAL, NAMES, inv
 SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 def smf(notes, prog, ch):   # a minimal MIDI file: 1920 ticks a second
     E_ = [(0, 0, bytes([0xC0 | ch, prog])), (0, 0, bytes([0xB0 | ch, 91, 30])), (0, 0, bytes([0xB0 | ch, 93, 0]))]
@@ -21,7 +21,7 @@ def play(notes, prog, drums=False):
 rg = np.random.default_rng(7); J = lambda s=.006: float(rg.normal(0, s))
 # how full the band plays under each shot: 0 chords alone, 1 with bass and light time, 2 the full kit, 3 with the tune on top
 LV = {"cal": 3, "bootpack": 3, "go": 3, "press": 1, "pillar_spot": 2, "sticker": 2, "tread": 2, "grooves": 2, "bulge": 0, "engine": 2, "hood": 2, "bay": 1, "pull": 2, "wipe": 3, "oil": 1, "hue": 1, "heat": 2, "cool": 1, "away": 3, "save": 2}
-STOP = ST["bootpack"] + 2.75 + .34
+STOP = ST["bootpack"] + inv("bootpack", 3.09)
 def plan(bar):   # (start, length of a bar, level, number, fill?) for both stretches of music
     o = []
     for a, e in ((ST["cal"], STOP), (ST["go"], ST["tag"])):

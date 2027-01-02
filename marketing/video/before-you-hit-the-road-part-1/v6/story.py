@@ -279,11 +279,11 @@ def save(D):   # four signs on a cream wall, nothing else
     return f
 ALL = {"grooves": grooves, "engine": engine, "wipe": wipe, "hue": hue, "heat": heat, "nye": nye, "go": go, "press": press, "hood": hood, "cut": cut, "away": away, "save": save, "party": party, "party": party, "beach": beach, "cal": cal, "bootpack": bootpack, "oil": oil}
 if __name__ == "__main__":
-    n, D, od = A[0], float(A[1]), A[2]; fps = int(opt("--fps", 15)); os.makedirs(od, exist_ok=True); f = ALL[n](D); N = math.ceil(D * fps) + 1; at = opt("--at", None); i0, k = [int(q) for q in opt("--part", "0/1").split("/")]
+    n, D, od = A[0], float(A[1]), A[2]; fps = int(opt("--fps", 15)); os.makedirs(od, exist_ok=True); import timeline as TL; f = ALL[n](TL.warp(n, D)); N = math.ceil(D * fps) + 1; at = opt("--at", None); i0, k = [int(q) for q in opt("--part", "0/1").split("/")]
     F.WPX, F.SPP = WPX, SPP; seen = {}; import shutil
     for i in ([float(q) * fps for q in at.split(",")] if at else range(i0, min(N, math.ceil(float(opt("--upto", 999)) * fps)), k)):
         p = f"{od}/{n}_{i/fps:05.2f}.jpg" if at else f"{od}/{i:04d}.jpg"
         if os.path.exists(p) and not at: continue
-        F.KEY.clear(); f(i / fps); sc = F.setup(); sc.cycles.transparent_max_bounces = 12; sc.render.filepath = p; q = tuple(F.KEY)
+        F.KEY.clear(); f(TL.warp(n, i / fps)); sc = F.setup(); sc.cycles.transparent_max_bounces = 12; sc.render.filepath = p; q = tuple(F.KEY)
         if q in seen and not at: shutil.copy(seen[q], p); continue
         bpy.ops.render.render(write_still=True); seen[q] = p

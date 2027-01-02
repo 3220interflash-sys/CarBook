@@ -4,7 +4,7 @@ import sys, os, glob, functools; HERE = os.path.dirname(os.path.abspath(__file__
 import film as V5; import clock as C5; sys.path.insert(0, HERE); import timeline as TL
 from film import *; from timeline import span, NAMES, KIND, X, SAY
 r = C5.r; CL = B[0]; TOT = TL.TOTAL; NF = round(TOT * 30); SUBS = os.environ.get("SUBS"); ED6 = {n: span(n) for n in NAMES}
-REAL = {"pillar_spot", "sticker", "tread", "bulge", "bay", "pull", "cool"}; O = V5.ED; L = lambda n: ED6[n][1] - ED6[n][0]
+REAL = {"pillar_spot", "sticker", "tread", "bulge", "bay", "pull", "cool"}; O = V5.ED; L = lambda n: TL.warp(n, ED6[n][1] - ED6[n][0])      # the shot's length in scene time
 KN = {n: [(0, O[n][0]), (L(n), O[n][1] - .03)] for n in REAL}                                     # time in the new shot -> time in the old film
 KN["tread"] = [(0, O["tread"][0]), (L("tread"), r(27.6))]; KN["bay"] = [(0, r(40.15)), (1.5, r(41.55)), (2.1, r(43.3)), (L("bay"), r(46.3))]; KN["cool"] = [(a_, r(b_)) for a_, b_ in TL.COOL]
 SP = KN["sticker"]
@@ -25,7 +25,8 @@ def logo(i):
         for _ in range(160): LG.append(cv2.imencode(".png", c.read()[1])[1])
     return cv2.imdecode(LG[min(i, 159)], 1)
 def clay(n, u):
-    F_ = sorted(glob.glob(f"{CL}/{n}/*.jpg")); real = n in ("nye", "heat", "grooves", "wipe"); x = u * 30
+    v = u; u = TL.warp(n, u); v = u if os.environ.get("OLD") else v      # OLD=1: a rough cut with frames rendered before the voice
+    F_ = sorted(glob.glob(f"{CL}/{n}/*.jpg")); real = n in ("nye", "heat", "grooves", "wipe"); x = v * 30
     if real: f = rd(F_[min(round(x), len(F_) - 1)])
     else: j = round(x); m = f"{CL}/{n}_mid/{j:04d}.jpg"; q = lambda i: rd(F_[min(i, len(F_) - 1)]); f = q(j // 2) if j % 2 == 0 else rd(m) if os.path.exists(m) else between(q(j // 2), q(j // 2 + 1))
     f = cv2.resize(f, (W, HH), interpolation=cv2.INTER_CUBIC); f = cv2.addWeighted(f, 1.3, cv2.GaussianBlur(f, (0, 0), 1.5), -.3, 0)
@@ -59,7 +60,7 @@ T = [("nye", .3, .9, 4.0, "TIRED AFTER ALL THE", "CELEBRATIONS?", 0, WHT, GLD, 0
      ("heat", .4, .6, 1.5, "LAST ONE", "COOLANT.", 4, INK, G2, 0), ("heat", 1.8, 2.2, 3.6, "IT CARRIES", "THE HEAT AWAY.", 4, INK, G2, 0), ("heat", 3.9, 4.8, 7.0, "RUNNING LOW?", "IT CAN OVERHEAT.", 4, INK, RED, 0),
      ("cool", .5, .9, 2.95, "ENGINE COLD.", "CAP CLOSED.", 4, WHT, WHT, 175), ("cool", 3.3, 3.65, 6.1, "LOOK FOR A", "SEE-THROUGH TANK.", 4, WHT, WHT, 175), ("cool", 6.75, 7.3, 10.9, "LEVEL BETWEEN", "MIN AND MAX.", 4, WHT, WHT, 90), ("cool", 11.3, 13.2, 15.2, "KEEPS DROPPING?", "GET IT CHECKED.", 4, WHT, WHT, 90),
      ("away", .55, 1.1, 5.0, "FOUR CHECKS.", "DONE.", 0, INK, G2, 0)]
-T = [(ED6[n][0] + a, ED6[n][0] + a2, ED6[n][0] + b, *q) for n, a, a2, b, *q in T]
+T = [(ED6[n][0] + TL.inv(n, a), ED6[n][0] + TL.inv(n, a2), ED6[n][0] + TL.inv(n, b), *q) for n, a, a2, b, *q in T]
 SHD = [(c[0] - .3, (T[k + 1][0] + .1 if k + 1 < len(T) and T[k + 1][0] - c[2] < 1.3 and T[k + 1][8] else c[2]), c[8]) for k, c in enumerate(T) if c[8]]
 def card(im, l, h, ch, c1, c2, a, a2):
     o = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(o)
@@ -77,8 +78,8 @@ def note(f, L_, v, x=770, y=1500):
 def shot6(n, t):
     u = t - ED6[n][0]
     if n == "tag": return logo(round(u * 30))
-    if n in REAL: return V5.shot(n, old(n, min(u, L(n))))
-    f = clay(n, u)
+    if n in REAL: return V5.shot(n, old(n, min(TL.warp(n, u), L(n))))
+    f = clay(n, u); u = TL.warp(n, u)
     if n == "oil": f = note(note(f, ("Marks differ between cars.", "Check your owner’s manual."), show(u, 1.9, 4.0)), ("Use the oil your", "owner’s manual says."), pop((u - 4.5) / .4))
     if n == "go": f = note(f, ("Basic checks only. Not sure? Ask a mechanic.",), pop((u - 1.9) / .4), 540, 1560)
     if n == "save":
@@ -86,8 +87,7 @@ def shot6(n, t):
         if e < .3: f = (f * max(.05, e / .3)).astype(np.uint8)      # the lights go down before the logo, as in the warning light reels
     return f
 def subs(f, t):
-    for n, a, b, s in SAY:
-        a += ED6[n][0]; b += ED6[n][0]
+    for a, b, s in SAY:
         if a <= t < b:
             i = im_(f); o = Image.new("RGBA", i.size, (0, 0, 0, 0)); d = ImageDraw.Draw(o); ft = fo("SemiBold", 36); Ls = [""]
             for w in s.split(): Ls.append(w) if ft.getlength(Ls[-1] + " " + w) > 800 else Ls.__setitem__(-1, (Ls[-1] + " " + w).strip())

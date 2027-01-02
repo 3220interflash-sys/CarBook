@@ -23,9 +23,9 @@ The owner asked (2 January 2027) for the checks to teach: what each thing does, 
 | Save, Part 2 | playful | But don't go just yet. We've got four more for you in Part 2. | Four signs, four names, one line |
 | Logo | as before | MotorPal. Know your vehicle better. | The warning light reels' ending (recording reused) |
 
-**Order of work (owner, 2 January 2027):** the whole video is made and approved first; the voice is recorded last. Until then `v6/timeline.py` leaves about 2.8 words a second for it.
+**Order of work (owner, 2 January 2027):** the whole video is made and approved first; the voice is recorded last. Done in that order.
 
-**Cost of the voice (Higgsfield, quoted, not spent):** 6.15 credits on Eleven v4 Turbo, voice Imogen: the same voice and engine as the warning light reels. The fuller Eleven v4 would be 9.43. Waiting for the owner's go-ahead. Music and sound effects are made here for free (`v6/band.py`, `v6/sound.py`).
+**Voice:** recorded on 2 January 2027 with the owner's approval, 6.15 Higgsfield credits: Eleven v4 Turbo, voice Imogen, the same as the warning light reels (`assets/vo/master/narration-v2.mp3`). Do not record again without asking. `v6/hear.py` lists what is said and when; `v6/timeline.py` times the film to it. Music and sound effects are made here for free (`v6/band.py`, `v6/sound.py`).
 
 **Oil wording:** the marks are at the tip of the stick; some cars use two holes, a hatched area or L and H instead of MIN and MAX. Shown on screen: "Marks differ between cars. Check your owner's manual." Some manuals ask for a warm engine and a few minutes' wait instead of a cold one. The mechanic who reviews the reel should confirm the wording.
 
