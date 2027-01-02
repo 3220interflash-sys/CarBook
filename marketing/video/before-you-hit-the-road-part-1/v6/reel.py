@@ -22,7 +22,7 @@ LOGO = HERE + "/../../dashboard-lights-part-2/out/motorpal-dashboard-lights-part
 def logo(i):
     if not LG:
         c = cv2.VideoCapture(LOGO); c.set(cv2.CAP_PROP_POS_FRAMES, 2544)
-        for _ in range(160): LG.append(cv2.imencode(".png", c.read()[1], [1, 1])[1])
+        for _ in range(160): LG.append(cv2.imencode(".png", c.read()[1])[1])
     return cv2.imdecode(LG[min(i, 159)], 1)
 def clay(n, u):
     F_ = sorted(glob.glob(f"{CL}/{n}/*.jpg")); real = n in ("nye", "cut"); x = u * 30
@@ -87,7 +87,7 @@ def subs(f, t):
     return f
 def composed6(t):
     j = max(k for k, n in enumerate(NAMES) if t >= ED6[n][0] - 1e-6); n = NAMES[j]; a = ED6[n][0]; f = shot6(n, t); kind = KIND[n]; x = X[kind]
-    if j and t - a < x:
+    if j and x and t - a < x:
         k = (t - a) / x; p = shot6(NAMES[j - 1], t)
         if kind == "soft": e = sm(k); f = (zoom(p, 1 + .05 * e) * (1 - e) + f * e).astype(np.uint8)
         else: f = mixin(p, f, k, kind)

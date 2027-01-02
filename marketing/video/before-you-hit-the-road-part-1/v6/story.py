@@ -153,7 +153,7 @@ def cut(D):   # where the stick goes: the light runs down it into the oil
     return f
 def away(D):   # off at last, bags on the roof
     b = body_of("hills", "xx") if False else None; src = open(HERE + "/../v4/looks.py").read(); i = src.index("def hills():"); b = src[i:src.index("LOOKS = {")].rstrip() + "\n    return g, ws, h\n"; g, ws, h = built(b, "hills"); sc = bpy.context.scene
-    def f(t): u = t / D; x = -3.9 + 4.1 * (1 - (1 - u) ** 1.7); loc(g, x, z=h(x) + .02 + .012 * math.sin(t * 17)); rot(g, y=R(-5.7 + .5 * math.sin(t * 9))); [rot(q, y=x / g["r"]) for q in ws]; cam(mix(-.25, .15, ss(t, 0, D)), .68, mix(1.05, 1.0, ss(t, 0, D)), 1.0)
+    def f(t): u = min(1, t / D); x = -3.9 + 4.1 * (1 - (1 - u) ** 1.7); loc(g, x, z=h(x) + .02 + .012 * math.sin(t * 17)); rot(g, y=R(-5.7 + .5 * math.sin(t * 9))); [rot(q, y=x / g["r"]) for q in ws]; cam(mix(-.25, .15, ss(t, 0, D)), .68, mix(1.05, 1.0, ss(t, 0, D)), 1.0)
     return f
 def save(D):   # the cream wall list, as in the warning light reels
     M = reset(); wall(); s = Sun(-58, 36); la = []; M["rubb"] = mat("rubb", "#2A2725", .8)
