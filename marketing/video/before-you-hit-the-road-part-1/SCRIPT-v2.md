@@ -25,7 +25,7 @@ The owner asked (2 January 2027) for the checks to teach: what each thing does, 
 
 **Order of work (owner, 2 January 2027):** the whole video is made and approved first; the voice is recorded last. Until then `v6/timeline.py` leaves about 2.8 words a second for it.
 
-**Cost of the voice (Higgsfield, quoted, not spent):** the same narrator on the fuller engine, 9.43 credits for everything. Music and sound effects are made here for free (`v6/music.py`).
+**Cost of the voice (Higgsfield, quoted, not spent):** the same narrator on the fuller engine, 9.43 credits for everything. Music and sound effects are made here for free (`v6/band.py`, `v6/sound.py`).
 
 **Oil wording:** the marks are at the tip of the stick; some cars use two holes, a hatched area or L and H instead of MIN and MAX. Shown on screen: "Marks differ between cars. Check your owner's manual." Some manuals ask for a warm engine and a few minutes' wait instead of a cold one. The mechanic who reviews the reel should confirm the wording.
 
@@ -34,3 +34,12 @@ The owner asked (2 January 2027) for the checks to teach: what each thing does, 
 `v6/story.py` clay scenes, `v6/render.sh` renders them all, `v6/timeline.py` the lengths and the narrator's lines, `v6/reel.py` the edit (with the realistic shots of `v5`), `v6/music.py` and `v6/sound.py` the soundtrack.
 
 Recorded sounds in `assets/sfx`, all CC0 from freesound.org, taken from the ESC-50 collection: fireworks-near (117617, soundmary), sea (182613, Carlvus), birds (182795, keweldog). Car idle and wind: see `../dashboard-lights-part-2/assets/sfx/CREDITS.md`.
+
+## Changes of 2 January 2027
+
+Asked for by the owner: a tyre that looks like a tyre, a thinner dipstick, a smoother wipe, and a choice of music because the first tune sounded like a nursery rhyme.
+
+- The grooves are shown on a whole tyre rolling in the rain; then the same tyre wears down to its wear bars.
+- The dipstick is a thin strip, in every clay shot of it.
+- Music: three styles in `v6/band.py`, `coast`, `road` and `baila`. Make one with `STYLE=road python3 v6/sound.py out.wav`. The owner has still to choose.
+- The instruments are recorded ones from the Fluid R3 sound library by Frank Wen (MIT licence), played with FluidSynth: `apt-get install fluidsynth fluid-soundfont-gm`. The tunes are our own, so there is nothing to license.

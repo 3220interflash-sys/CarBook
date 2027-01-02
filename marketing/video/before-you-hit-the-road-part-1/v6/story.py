@@ -141,20 +141,49 @@ def press(D, hit=3.9):   # first too low, the needle hanging in the red; then it
     def f(t): a = -125 + 42 * out(t, .5, 1.3) + 4 * math.sin(t * 5) * (t > 1.2) * (1 - ss(t, hit - .2, hit)); u = out(t, hit, hit + .9); rot(nd, y=R(mix(a, 14, u) + 7 * math.sin((t - hit) * 13) * math.exp(-max(0, t - hit - .35) * 4) * (t > hit + .35))); cam(.05 * ss(t, 0, D), .68, mix(1.0, 1.08, ss(t, 0, D)))
     return f
 def tint(m, u, c0, c1, e0=0, e1=0): i = F.M[m].node_tree.nodes["Principled BSDF"].inputs; u = put(round(u, 3)); c = [mix(a, b, u) for a, b in zip(F.lin(c0), F.lin(c1))] + [1]; i["Base Color"].default_value = c; i["Emission Color"].default_value = c; i["Emission Strength"].default_value = mix(e0, e1, u)
-def grooves(D, dry=3.5, worn=4.2):   # a slice through the tread: the grooves swallow the rain; worn down to the bars, they cannot
-    M = reset(); M["rub"] = mat("rub", "#2B2826", .8, .12); M["rub2"] = mat("rub2", "#35312E", .7, .1); M["water"] = mat("water", "#3E93B8", .12, coat=1); M["bar"] = mat("bar", "#6B635B", .6); M["cord"] = mat("cord", "#8A8279", .5); wall(); Sun(-50, 38, 4.9, .30); mi = slab([(3.7, 7), (7, 7), (7, -7), (0, -7)], 3.92, 3.98, "mint"); G = -2.0; H0 = 1.75; HB = .42
-    slab([(-2.35, G - 1.0), (-2.5, G - .5), (-2.42, G), (2.42, G), (2.5, G - .5), (2.35, G - 1.0), (1.9, G - 1.35), (-1.9, G - 1.35)], -.5, 2.2, "rub", .08); [box(0, -.52, G - .62 - .2 * i, 4.1 - .3 * i, .03, .05, "cord", b=.01) for i in range(3)]; box(0, 0, -14, 30, 7, 14 + G - 1.35, "sand", b=.03)
-    XS = [(-1.93, .86), (-.64, .92), (.64, .92), (1.93, .86)]; GX = [-1.30, 0, 1.30]; gw = .40; ribs = []
-    for x, w in XS: k = [rbox(x, .85, 0, w, 2.7, H0, "rub", .07)] + [box(x + w * q, .7, H0 * .985, .035, 2.4, .03, "ink", b=0) for q in (-.22, .22)]; ribs.append(group(k, 0, 0, G))
-    bars = [box(x, -.1, G, gw - .02, .5, HB, "bar", b=.03) for x in GX]; DR = []; fills = [box(x, .9, G + .02, gw - .01, 2.0, 1, "water", b=.0) for x in GX]
-    for i in range(27): gx = GX[i % 3]; DR.append((ball(0, 0, 0, .085, "water", (1, 1, 1.5)), gx, rnd(i) * .30 - .15, i * .118 + .1 * rnd(i, 2)))
+def real_tyre(S=2.0, N=42):   # a whole tyre: four ribs of tread blocks, three deep grooves with wear bars in them, side walls and a wheel. A shape key wears it down to the bars
+    R0, h, hb, GC, gw = 1.0, .085, .030, (-.20, 0, .20), .036; e = .0025; W = [-.40]
+    for g_ in GC: W += [g_ - gw - e, g_ - gw + e, g_, g_ + gw - e, g_ + gw + e, (g_ + .10) if g_ < .2 else .30]
+    W[-1:] = [.30, .40]; W = sorted(set([-.30] + W)); rib = lambda w: 0 if w < GC[0] else 1 if w < GC[1] else 2 if w < GC[2] else 3
+    ing = lambda w: any(abs(w - g_) < gw for g_ in GC); base = lambda w: R0 - h - .045 * (w / .40) ** 4; SL = (0, .02, .15, .17, .45, .73); rows = [(p, q) for p in range(N) for q in SL]
+    side = [(.425, -.035), (.445, -.085), (.462, -.15), (.465, -.20), (.452, -.235), (.455, -.245), (.452, -.255), (.44, -.30), (.41, -.345), (.37, -.37)]       # width, radius under the tread
+    V, V2, cols = [], [], [(-w, r_, 1) for w, r_ in side[::-1]] + [(w, 0, 0) for w in W] + [(w, r_, 1) for w, r_ in side]; nc = len(cols)
+    for p, q in rows:
+        for w, dr, k in cols:
+            if k: r1 = r2 = R0 - .045 + dr; sh = .5 * .40 / .2
+            else:
+                slot = .01 < q < .16 and not ing(w); dp = 1 if rib(w) in (0, 3) else .55; bar = p % 7 == 3 and q >= .15; t_ = (hb if bar else 0) if ing(w) else h * (1 - dp) if slot else h; r1 = base(w) + t_; r2 = base(w) + min(t_, hb); sh = .5 * abs(w) / .2
+            an = 2 * math.pi * (p + q + sh) / N; [L_.append((w * S, -r_ * S * math.sin(an), r_ * S * math.cos(an))) for L_, r_ in ((V, r1), (V2, r2))]
+    n = len(rows); Q = [(i * nc + j, i * nc + j + 1, ((i + 1) % n) * nc + j + 1, ((i + 1) % n) * nc + j) for i in range(n) for j in range(nc - 1)]; me = bpy.data.meshes.new("ty"); me.from_pydata(V, [], Q); me.update(); o = fin(bpy.data.objects.new("ty", me), "rub"); me.materials.append(F.M["bar"])
+    for i, p_ in enumerate(me.polygons):
+        r_, c = divmod(i, nc - 1); w = (cols[c][0] + cols[c + 1][0]) / 2; p_.use_smooth = bool(cols[c][2] or cols[c + 1][2]); p_.material_index = 1 if not (cols[c][2] or cols[c + 1][2]) and ing(w) and rows[r_][0] % 7 == 3 and rows[r_][1] >= .15 else 0
+    import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    o.shape_key_add(name="new"); k = o.shape_key_add(name="worn"); [setattr(k.data[i], "co", v) for i, v in enumerate(V2)]
+    F.M["arm"] = mat("arm", "#C6C1B8", .32, metal=.4); c_ = .60; rm = [ring(0, .0, 0, .55 * S, .64 * S, "arm", .5, b=.03), cyl(0, .30, 0, .60 * S, .1, "panel", b=0), cyl(0, .06, 0, .15 * S, .22, "arm", b=.03)]
+    for i in range(5): q = R(90 + 72 * i); rm += [box(.34 * S * math.cos(q) + d * math.sin(q), .08, .34 * S * math.sin(q) - d * math.cos(q), .47 * S, .14, .15, "arm", ry=-q, org=(0, 0, -.075), b=.03) for d in (-.13, .13)] + [cyl(.085 * S * math.cos(q + .6), -.06, .085 * S * math.sin(q + .6), .04, .04, "ink", v=6, b=0)]
+    wh = group(rm, .39 * S, 0, 0); wh.rotation_euler = (0, 0, R(90)); spin = group([o, wh]); return spin, group([spin]), k, (GC, gw, base, h)
+def grooves(D, dry=3.4, worn=4.5):   # a tyre rolling in the rain, its grooves carrying the water off; then it stops, and wears down to its bars
+    M = reset(); M["rub"] = mat("rub", "#2D2A28", .72); M["bar"] = mat("bar", "#4A4541", .6); M["water"] = mat("water", "#4FA9D0", .10, coat=1, emit=.12); M["wet"] = mat("wet", "#4A4D50", .18, coat=1); wall(); Sun(-46, 40, 5.0, .34); slab([(3.7, 7), (7, 7), (7, -7), (0, -7)], 3.92, 3.98, "mint"); G = -2.12; S = 2.0; box(0, 0, -14, 30, 7, 14 + G - .03, "road", b=.03); box(0, 0, G - .05, 30, 6.96, .05, "wet", b=.01)
+    spin, yaw, key, (GC, gw, base, h) = real_tyre(S); yaw.location = (-.28, .6, G + S - .03); yaw.rotation_euler = (0, 0, R(-36)); STR = []
+    for g_ in GC:      # water held in each groove where the tyre meets the road
+        L_ = []; n = 30
+        for i in range(n + 1): a = math.pi - .05 - 1.35 * i / n; f_ = (1 - (i / n) ** 3); r_ = (base(g_) + h * .78 * f_) * S; L_ += [((g_ + s_ * gw * .96) * S, -r_ * math.sin(a), r_ * math.cos(a)) for s_ in (-1, 1)]
+        me = bpy.data.meshes.new("w"); me.from_pydata(L_, [], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n)]); me.update(); STR.append(fin(bpy.data.objects.new("w", me), "water"))
+    hold = group(STR); hold.parent = yaw; SP = [(ball(0, 0, 0, .05 + .035 * rnd(i, 3), "water", (1, 1, 1.25)), rnd(i), rnd(i, 2), rnd(i, 4), rnd(i, 5)) for i in range(54)]; RN = [(cyl(0, 0, 0, .013, .34, "water", "z", 0, 8), rnd(i, 6), rnd(i, 7), rnd(i, 8)) for i in range(46)]; cy, sy = math.cos(R(-36)), math.sin(R(-36))
+    RG = [ring(0, 0, 0, .96, 1.0, "water", .02, b=0) for _ in range(7)]; [setattr(r_, "rotation_euler", (R(90), 0, 0)) for r_ in RG]
     def f(t):
-        w = ss(t, worn, worn + 1.3); k = put(mix(1, HB / H0 * 1.0, w)); [setattr(g, "scale", (1, 1, k)) for g in ribs]; tint("bar", out(t, worn + 1.0, worn + 1.4), "#6B635B", "#F08A1C", 0, .7); lv = put(max(.001, 1.0 * ss(t, .3, 1.3) * (1 - ss(t, dry - .3, dry + .4)) + .05 * math.sin(t * 7) * (0.8 < t < dry - .3)))
-        for b_ in fills: b_.scale = (1, 1, lv); b_.hide_render = lv < .02
-        for o, gx, dx, p in DR:
-            u = ((t - p) % .95) / .95; n_ = (t - p) // .95; on = t > p and p + n_ * .95 < dry - .5; o.hide_render = not on
-            if on: loc(o, gx + dx, -.28, mix(G + 4.6, G + .5, u * u * .6 + u * .4))
-        cam(0, mix(.62, .50, ss(t, 0, D)), mix(.84, .89, ss(t, 0, D)))
+        w0 = 2.6; T0 = dry + .1; a = w0 * min(t, T0 - .8) + (w0 * .8 / 2 * (1 - (1 - min(1, max(0, (t - T0 + .8) / .8))) ** 2)); end = w0 * (T0 - .8) + w0 * .4; ph = 2 * math.pi / 6; rot(spin, x=a + (R(66) - end % ph) * ss(t, 0, T0)); wet = ss(t, .1, .7) * (1 - ss(t, dry - .5, dry + .2)); hold.scale = (1, 1, 1); put(wet)
+        for o in STR: o.hide_render = wet < .25
+        for o, p, q, s_, v in SP:      # thrown out from under the tyre, to both sides and ahead
+            per = .55 + .25 * s_; u = ((t + p * per) % per) / per; on = .35 < t < dry - .15; o.hide_render = not on
+            if on: k = -1 if q < .5 else 1; wx = k * (.55 + 1.5 * v * u); wy = -.55 - (.3 + 1.3 * s_) * u; X_, Y_ = wx * cy - wy * sy, wx * sy + wy * cy; loc(o, -.28 + X_, .6 + Y_, G + .04 + (.9 + 1.5 * s_) * 4 * u * (1 - u) * .62)
+        for o, p, q, v in RN:
+            u = (t * 1.9 + p) % 1; on = t < dry - .2 - .5 * v; o.hide_render = not on
+            if on: loc(o, -2.9 + 5.8 * q + .10 * u, -1.6 + 3.2 * v, mix(4.6, G + .15, u))
+        for i, o in enumerate(RG):
+            per = .8; u = ((t + i * .117) % per) / per; n_ = int((t + i * .117) / per); on = t < dry - .1; o.hide_render = not on
+            if on: loc(o, -2.5 + 5 * rnd(n_ * 7 + i, 12), -2.2 + 1.2 * rnd(n_ * 7 + i, 13), G + .015); q = put(.05 + .32 * u); o.scale = (q, q, .3 * (1 - u) + .01)
+        w = ss(t, worn, worn + 1.3); key.value = put(w); yaw.location.z = G + S - .03 - (h - .030) * S * w; tint("bar", out(t, worn + .7, worn + 1.2), "#4A4541", "#F28C1A", 0, .9); z_ = ss(t, dry, worn + .5); cam(mix(0, -.42, z_), mix(.62, .58, z_), mix(.95, 1.38, z_) * (1 + .02 * t / D))
     return f
 def engine(D, low=3.4):   # what the oil is for: everything in here slides on it; too little, and it runs hot and seizes
     b = body_of("cutaway", "dip"); i = b.index("    dx = 1.98;"); b = b[:i]; b = b.replace("half([(-1.62, .58), (-1.31, .18), (1.01, .18), (1.32, .58)], -.42, 2.4, \"oilc\", .02)", "pan = half([(-1.62, .58), (-1.31, .18), (1.01, .18), (1.32, .58)], -.42, 2.4, \"oilc\", .02)").replace('M["oilc"] = mat("oilc", "#9A5206", .12, coat=1)', 'M["oilc"] = mat("oilc", "#C77A14", .12, coat=1); M["pst"] = mat("pst", "#B9B4AC", .35); PP = []')
@@ -169,27 +198,32 @@ def engine(D, low=3.4):   # what the oil is for: everything in here slides on it
             u = (t * .9 + rnd(i)) % 1; x = (-.95, 0, .90)[i % 3] + (-.34 if i % 2 else .34) * (.9 + .15 * rnd(i, 4)); o.hide_render = t > low + .1 + .5 * rnd(i, 5); loc(o, x, -.16, mix(G + .6, G + 2.1 + .5 * rnd(i, 6), math.sin(math.pi * u) ** .8))
         cam(-.15, mix(.62, .45, ss(t, 0, D)), mix(1.04, 1.14, ss(t, 0, D)))
     return f
-def wipe(D, T=(.25, 1.65, 2.05, 2.95, 3.5, 4.5)):   # out, wipe, all the way back in, out again, and only then look
-    b = body_of("dip", "coolant"); i = b.index("    slab([(x - .345, lv)"); j = b.index("    for i in range(1, 8)"); k = b.index("    for z, w in ((zmin"); b = b[:i] + b[j:k] + "    return x, G, zmin, zmax\n"; x, G, zmin, zmax = built(b, "dip"); M = F.M; M["eng"] = mat("eng", "#3A3531", .6, .1); M["tb"] = mat("tb", "#8E8880", .4, metal=.4)
-    for z in (zmin, zmax): box(x, -.05, z, .68, .03, .04, "ink", b=0)
+def flow_(K_, t):   # a smooth path through timed points that never overshoots
+    if t <= K_[0][0]: return K_[0][1]
+    if t >= K_[-1][0]: return K_[-1][1]
+    d = [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(K_, K_[1:])]; m = [0] + [0 if p * q <= 0 else 2 * p * q / (p + q) for p, q in zip(d, d[1:])] + [0]; i = max(k for k in range(len(K_) - 1) if t >= K_[k][0]); (a, p), (b, q) = K_[i], K_[i + 1]; l = b - a; u = (t - a) / l
+    return (2 * u ** 3 - 3 * u * u + 1) * p + (u ** 3 - 2 * u * u + u) * l * m[i] + (3 * u * u - 2 * u ** 3) * q + (u ** 3 - u * u) * l * m[i + 1]
+def wipe(D, T=(.6, 2.05, 2.45, 3.5, 4.0, 5.1)):   # out, wipe, all the way back in, out again, and only then look
+    b = body_of("dip", "coolant"); i = b.index("    slab([(x - .345, lv)"); j = b.index("    for i in range(1, 8)"); k = b.index("    for z, w in ((zmin"); b = b[:i] + b[j:k] + "    return x, G, zmin, zmax\n"; x, G, zmin, zmax = built(thin(b), "dip"); M = F.M; M["eng"] = mat("eng", "#3A3531", .6, .1); M["tb"] = mat("tb", "#8E8880", .4, metal=.4)
+    for z in (zmin, zmax): box(x, -.05, z, .35, .03, .04, "ink", b=0)
     parts = [o for o in bpy.data.objects if o.type in ("MESH", "CURVE") and abs(o.location.y) < 2 and o.data.materials and o.data.materials[0] and o.data.materials[0].name.split(".")[0] in ("blade", "tuk", "ink")]
-    me = bpy.data.meshes.new("o"); ol = bpy.data.objects.new("o", me); tip = [(x - .345, G + .49), (x - .21, G + .10), (x, G - .02), (x + .21, G + .10), (x + .345, G + .49)]; fin(ol, "oilc"); g = group(parts + [ol]); TZ = -2.72; n = 40
-    cyl(x, .07, TZ - 1.6, .47, 3.2, "tb", "z", .03); cyl(x, .07, TZ - .06, .56, .2, "tb", "z", .03); cyl(x, .07, TZ + .045, .40, .02, "ink", "z", 0); rbox(0, 1.1, TZ - 5, 9, 2.4, 4.3, "eng", .12); [rbox(-2.4 + 1.6 * q, .2, TZ - 1.05, .5, .3, .28, "eng", .05) for q in range(4)]
-    M["towel"] = mat("towel", "#F3EBDC", .95); M["stripe"] = mat("stripe", "#00A86B", .95); cw, ch, nx, nz_ = 2.05, 1.15, 60, 36; V_ = []; Q = []      # a tea towel, pinched round the stick and hanging in folds
-    for r_ in range(nz_ + 1):
-        for c_ in range(nx + 1): u_, w_ = c_ / nx - .5, r_ / nz_ - .5; fx_ = u_ * cw * (1 - .16 * (w_ + .5)); V_.append((fx_, -.16 - .17 * math.exp(-(fx_ / .42) ** 2) - .055 * math.sin(u_ * 24 + w_ * 2.2) * (.35 + .65 * min(1, abs(u_) * 4)) - .02 * math.sin(w_ * 9 + u_ * 5), w_ * ch + .05 * math.sin(u_ * 9 + .6) - .16 * abs(u_) ** 1.5))
-    Q = [(r_ * (nx + 1) + c_, r_ * (nx + 1) + c_ + 1, (r_ + 1) * (nx + 1) + c_ + 1, (r_ + 1) * (nx + 1) + c_) for r_ in range(nz_) for c_ in range(nx)]; mc = bpy.data.meshes.new("cl"); mc.from_pydata(V_, [], Q); mc.update(); co = fin(bpy.data.objects.new("cl", mc), "towel"); mc.materials.append(M["stripe"])
-    for i_, p_ in enumerate(mc.polygons): p_.use_smooth = True; p_.material_index = 1 if (i_ // nx) in (5, 6, 7, 10, 11) else 0
-    sd = co.modifiers.new("s", "SOLIDIFY"); sd.thickness = .05; sd.offset = 1; cl = group([co])
+    me = bpy.data.meshes.new("o"); ol = bpy.data.objects.new("o", me); tip = [(x - .17, G + .49), (x - .11, G + .10), (x, G - .02), (x + .11, G + .10), (x + .17, G + .49)]; fin(ol, "oilc"); g = group(parts + [ol]); TZ = -2.72; n = 40
+    cyl(x, .07, TZ - 1.6, .30, 3.2, "tb", "z", .03); cyl(x, .07, TZ - .06, .38, .2, "tb", "z", .03); cyl(x, .07, TZ + .045, .26, .02, "ink", "z", 0); rbox(0, 1.1, TZ - 5, 9, 2.4, 4.3, "eng", .12); [rbox(-2.4 + 1.6 * q, .2, TZ - 1.05, .5, .3, .28, "eng", .05) for q in range(4)]
+    M["towel"] = mat("towel", "#F7F2E8", .95); cw, ch, nx, nz_ = 1.55, .98, 64, 40; GR = [(c_ / nx - .5, r_ / nz_ - .5) for r_ in range(nz_ + 1) for c_ in range(nx + 1)]; Q = [(r_ * (nx + 1) + c_, r_ * (nx + 1) + c_ + 1, (r_ + 1) * (nx + 1) + c_ + 1, (r_ + 1) * (nx + 1) + c_) for r_ in range(nz_) for c_ in range(nx)]
+    mc = bpy.data.meshes.new("cl"); mc.from_pydata([(u_, 0, w_) for u_, w_ in GR], [], Q); mc.update(); co = fin(bpy.data.objects.new("cl", mc), "towel"); [setattr(p_, "use_smooth", True) for p_ in mc.polygons]; sd = co.modifiers.new("s", "SOLIDIFY"); sd.thickness = .035; sd.offset = 1
+    t1, t2, t3, t4, t5, t6 = T; top, bot = .24, -3.45; z0, z1 = zmax + .62 + top, G - .42 + top; KX = [(-.35, x + 3.9), (t1, x), (t2, x), (t2 + .75, x + 4.0)]; KZ = [(-.35, z0 + .55), (t1, z0), (t2, z1), (t2 + .75, z1 - .10)]; KY = [(0, -.10), (t2 - .45, -.10), (t2 - .05, -.62), (t2 + 1, -.62)]
     def f(t):
-        t1, t2, t3, t4, t5, t6 = T; top, bot = .24, -3.45; z = mix(mix(top, bot, ss(t, t3, t4)), top, ss(t, t5, t6)); loc(g, z=z)
-        cu = ss(t, t1 + .35, t2); cz = mix(zmax + .55, G - .25, cu) + top; inn = out(t, t1 - .2, t1 + .35); gone = ss(t, t2, t2 + .45); loc(cl, x + 3.6 * (1 - inn) + 3.8 * gone, -.12 - .62 * ss(cu, .72, 1), cz - .2 * gone); rot(cl, y=R(5 * math.sin(t * 9) * (1 - gone)), z=0); cl_on = t < t2 + .6
-        for c in cl.children: c.hide_render = not cl_on
-        if t < t4: lv = min(zmax + .30, cz - top + .1); w = .07
-        else: lv = mix(zmin, zmax, .72); w = .015
+        z = mix(mix(top, bot, ss(t, t3, t4)), top, ss(t, t5, t6)); loc(g, z=z); cx, cy, cz = (flow_(k_, t) for k_ in (KX, KY, KZ)); co.hide_render = t > t2 + .8
+        if not co.hide_render:      # soft cloth: the loose ends trail behind the hand-hold, the folds drift
+            vx, vz = ((flow_(k_, t - .03) - flow_(k_, t - .11)) / .08 for k_ in (KX, KZ)); put(t); grip = ss(t, t1 - .35, t1) * (1 - ss(t, t2 - .05, t2 + .35))
+            for v_, (u_, w_) in zip(mc.vertices, GR):
+                e_ = abs(2 * u_) ** 1.6; fx_ = u_ * cw * (1 - .13 * grip * (.5 - w_)); v_.co = (cx + fx_ - .035 * vx * (.5 - w_), cy - .10 - .10 * math.exp(-(fx_ / .24) ** 2) * grip - .045 * math.sin(u_ * 17 + w_ * 2.4 + .9 * math.sin(t * 2.1)) * (.35 + .65 * e_) - .018 * math.sin(w_ * 8 + u_ * 4 + t * 1.7), cz + w_ * ch * (1 - .05 * grip * (1 - e_)) - .085 * vz * e_ - .13 * e_ + .035 * math.sin(u_ * 7 + .6 + t * 1.3))
+            mc.update()
+        if t < t4: lv = min(zmax + .30, cz - top + .1); w = .05
+        else: lv = mix(zmin, zmax, .72); w = .012
         put(lv); vis = lv > G + .55; ol.hide_render = not vis
         if vis:
-            e = [(x + .345 - .69 * q / n, lv + w * (math.sin(q * .55) + .6 * math.sin(q * 1.3 + 1))) for q in range(n + 1)]; pts = tip + e; k_ = len(pts); v = [(px, -.035, pz) for px, pz in pts] + [(px, .16, pz) for px, pz in pts]; me.clear_geometry(); me.from_pydata(v, [], [tuple(range(k_)), tuple(range(2 * k_ - 1, k_ - 1, -1))] + [(q, k_ + q, k_ + (q + 1) % k_, (q + 1) % k_) for q in range(k_)]); me.materials.append(M["oilc"]); me.update()
+            e = [(x + .17 - .34 * q / n, lv + w * (math.sin(q * .32) + .6 * math.sin(q * .8 + 1))) for q in range(n + 1)]; pts = tip + e; k_ = len(pts); v = [(px, -.035, pz) for px, pz in pts] + [(px, .16, pz) for px, pz in pts]; me.clear_geometry(); me.from_pydata(v, [], [tuple(range(k_)), tuple(range(2 * k_ - 1, k_ - 1, -1))] + [(q, k_ + q, k_ + (q + 1) % k_, (q + 1) % k_) for q in range(k_)]); me.materials.append(M["oilc"]); me.update()
         cam(0, .55, mix(1.0, 1.04, ss(t, 0, D)))
     return f
 def hue(D):   # the oil changes colour; what that means is for another video
@@ -213,14 +247,17 @@ def hood(D, a=.35, b=1.35):   # the bonnet lifts off the engine
     K.bay("all"); h = [o for o in bpy.data.objects if o.type == "EMPTY" and abs(o.location.y - 2.36) < .01][0]; rod = [o for o in bpy.data.objects if o.type == "MESH" and abs(o.location.x - 1.86) < .01 and abs(o.location.y - .3) < .01][0]; sc = bpy.context.scene; c0 = sc.camera.data.lens; st = [o for o in bpy.data.objects if o.type == "MESH" and abs(o.location.x + .33) < .04 and o.location.z > .1]
     def f(t): u = ss(t, a, b); k = max(0, t - b); rot(h, x=R(mix(88.5, -14, u) + 1.8 * math.sin(k * 16) * math.exp(-k * 6))); rod.hide_render = u < .98; [setattr(o, "hide_render", u < .10) for o in st]; sc.camera.data.lens = put(c0 * mix(.97, 1.10, ss(t, 0, D)))
     return f
+def thin(b):
+    for p, q in (("x - .33", "x - .16"), ("x + .33", "x + .16"), ("(x - .2, G + .12)", "(x - .10, G + .12)"), ("(x + .2, G + .12)", "(x + .10, G + .12)"), ("rbox(x, .07, 1.2, .5, .36, .42", "rbox(x, .07, 1.24, .34, .30, .36"), ("ring(x, -.06, 1.92, .22, .42, \"tuk\", .26, b=.07)", "ring(x, -.03, 1.84, .18, .31, \"tuk\", .20, b=.05)"), ("z, .03, .03, \"ink\", b=0, v=20) for dx in (-.11, .11)", "z, .018, .03, \"ink\", b=0, v=20) for dx in (-.055, .055)"), ("box(x, -.05, z, .68", "box(x, -.05, z, .35"), ("box(x + .78, -.02, z, .7", "box(x + .64, -.02, z, .8"), ("x + 1.62", "x + 1.56"), ("box(x - .78", "box(x - .50")): b = b.replace(p, q)
+    return b
 def oil(D, rise=(.5, 1.7), low=4.1):   # the tip of the dipstick: the oil climbs to its place between the marks; later, what too little looks like
     b = body_of("dip", "coolant"); i = b.index("    slab([(x - .345, lv)"); j = b.index("    for i in range(1, 8)"); b = b[:i] + b[j:]; b = b.replace('    box(x - .78, -.05, zmin, .17, .12, zmax - zmin, "car", b=.04); cam()', '    bar = box(x - .78, -.05, zmin, .17, .12, zmax - zmin, "car", b=.04); return x, G, zmin, zmax, bar')
-    x, G, zmin, zmax, bar = built(b, "dip"); top = mix(zmin, zmax, .72); lo = zmin - .30; n = 70; F.M["warn"] = mat("warn", "#E07A12", .5, emit=.25); wb = box(x - .78, -.05, zmin - .12, .17, .12, .62, "warn", b=.04, org=(0, 0, -.62))
-    me = bpy.data.meshes.new("o"); o = bpy.data.objects.new("o", me); tip = [(x - .345, G + .49), (x - .21, G + .10), (x, G - .02), (x + .21, G + .10), (x + .345, G + .49)]; fin(o, "oilc"); dr = ball(x, .05, G - .12, .1, "oilc", (1, 1, 1.4))
+    x, G, zmin, zmax, bar = built(thin(b), "dip"); top = mix(zmin, zmax, .72); lo = zmin - .30; n = 70; F.M["warn"] = mat("warn", "#E07A12", .5, emit=.25); wb = box(x - .50, -.05, zmin - .12, .17, .12, .62, "warn", b=.04, org=(0, 0, -.62))
+    me = bpy.data.meshes.new("o"); o = bpy.data.objects.new("o", me); tip = [(x - .17, G + .49), (x - .11, G + .10), (x, G - .02), (x + .11, G + .10), (x + .17, G + .49)]; fin(o, "oilc"); dr = ball(x, .05, G - .09, .07, "oilc", (1, 1, 1.4))
     def f(t):
-        u = ss(t, *rise); d = ss(t, low, low + .8); lv = put(mix(mix(G + .62, top, u), lo, d)); mv = max((1 - ss(t, rise[1], rise[1] + .6)) if t < low else 0, math.sin(math.pi * d)); w = .012 + .045 * mv; e = [(x + .345 - .69 * i / n, lv + w * math.sin(i * .135 + t * 5) * max(.0, mv)) for i in range(n + 1)]; pts = tip + e; put(t if mv > .01 else 0); k = len(pts)
+        u = ss(t, *rise); d = ss(t, low, low + .8); lv = put(mix(mix(G + .62, top, u), lo, d)); mv = max((1 - ss(t, rise[1], rise[1] + .6)) if t < low else 0, math.sin(math.pi * d)); w = .012 + .045 * mv; e = [(x + .17 - .34 * i / n, lv + w * math.sin(i * .135 + t * 5) * max(.0, mv)) for i in range(n + 1)]; pts = tip + e; put(t if mv > .01 else 0); k = len(pts)
         v = [(px, -.035, pz) for px, pz in pts] + [(px, .16, pz) for px, pz in pts]; me.clear_geometry(); me.from_pydata(v, [], [tuple(range(k)), tuple(range(2 * k - 1, k - 1, -1))] + [(i, k + i, k + (i + 1) % k, (i + 1) % k) for i in range(k)]); me.materials.append(F.M["oilc"]); me.update()
-        bar.scale = (1, 1, max(.001, put(out(t, rise[1] - .2, rise[1] + .35) * (1 - ss(t, low, low + .35))))); wb.scale = (1, 1, max(.001, put(out(t, low + .55, low + 1.0)))); loc(dr, z=G - .12); cam(.30, mix(.30, .50, ss(t, 0, rise[1])), mix(1.16, 1.0, ss(t, .1, rise[1])) * mix(1, 1.06, ss(t, low, D)))
+        bar.scale = (1, 1, max(.001, put(out(t, rise[1] - .2, rise[1] + .35) * (1 - ss(t, low, low + .35))))); wb.scale = (1, 1, max(.001, put(out(t, low + .55, low + 1.0)))); loc(dr, z=G - .09); cam(.30, mix(.30, .50, ss(t, 0, rise[1])), mix(1.16, 1.0, ss(t, .1, rise[1])) * mix(1, 1.06, ss(t, low, D)))
     return f
 def cut(D):   # where the stick goes: the light runs down it into the oil
     K.cutaway(); F.M["run"] = mat("run", "#DFFFF0", .4, emit=3.5); tr = [ball(0, 0, 0, .085, "run") for _ in range(1)]; G = -2.35; dx = 1.98; P = [Vector(p) for p in ((dx, -.80, G + 3.95), (dx, -.80, G + 2.6), (1.2, -.78, G + 1.35), (.72, -.76, G + .62), (.60, -.74, G + .30))]

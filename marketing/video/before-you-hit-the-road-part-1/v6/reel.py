@@ -25,7 +25,7 @@ def logo(i):
         for _ in range(160): LG.append(cv2.imencode(".png", c.read()[1])[1])
     return cv2.imdecode(LG[min(i, 159)], 1)
 def clay(n, u):
-    F_ = sorted(glob.glob(f"{CL}/{n}/*.jpg")); real = n in ("nye", "heat"); x = u * 30
+    F_ = sorted(glob.glob(f"{CL}/{n}/*.jpg")); real = n in ("nye", "heat", "grooves", "wipe"); x = u * 30
     if real: f = rd(F_[min(round(x), len(F_) - 1)])
     else: j = round(x); m = f"{CL}/{n}_mid/{j:04d}.jpg"; q = lambda i: rd(F_[min(i, len(F_) - 1)]); f = q(j // 2) if j % 2 == 0 else rd(m) if os.path.exists(m) else between(q(j // 2), q(j // 2 + 1))
     f = cv2.resize(f, (W, HH), interpolation=cv2.INTER_CUBIC); f = cv2.addWeighted(f, 1.3, cv2.GaussianBlur(f, (0, 0), 1.5), -.3, 0)
@@ -54,7 +54,7 @@ T = [("nye", .3, .9, 4.0, "TIRED AFTER ALL THE", "CELEBRATIONS?", 0, WHT, GLD, 0
      ("tread", .35, .55, 2.25, "NOW LOOK AT", "THE TYRES.", 2, WHT, WHT, 190), ("grooves", .45, 1.7, 3.55, "GROOVES CLEAR THE WATER.", "GRIP IN THE RAIN.", 2, INK, G2, 0), ("grooves", 3.95, 5.4, 7.1, "WORN DOWN TO THE BARS?", "TIME FOR NEW TYRES.", 2, INK, AMB, 0), ("bulge", .45, 1.4, 4.7, "A BULGE?", "DON’T START THE TRIP.", 2, WHT, WHT, 110),
      ("engine", .4, .6, 1.5, "NEXT", "ENGINE OIL.", 3, WHT, MNT, 0), ("engine", 1.8, 2.4, 3.5, "IT KEEPS THE PARTS", "SLIDING SMOOTHLY.", 3, WHT, MNT, 0), ("engine", 3.85, 4.9, 6.8, "RUNNING TOO LOW", "DAMAGES THE ENGINE.", 3, WHT, GLD, 0),
      ("hood", 1.05, 1.5, 3.2, "ENGINE OFF AND COLD.", "ON LEVEL GROUND.", 3, WHT, WHT, 0), ("bay", .45, .75, 4.0, "FIND", "THE DIPSTICK.", 3, WHT, WHT, 175), ("pull", .25, .35, 1.85, "STEP 1", "PULL IT OUT.", 3, WHT, WHT, 175),
-     ("wipe", .35, .45, 1.8, "STEP 2", "WIPE IT CLEAN.", 3, INK, G2, 0), ("wipe", 2.05, 2.15, 3.25, "STEP 3", "PUSH IT ALL THE WAY IN.", 3, INK, G2, 0), ("wipe", 3.5, 3.6, 5.2, "STEP 4", "PULL IT OUT AGAIN.", 3, INK, G2, 0),
+     ("wipe", .35, .45, 2.1, "STEP 2", "WIPE IT CLEAN.", 3, INK, G2, 0), ("wipe", 2.35, 2.45, 3.7, "STEP 3", "PUSH IT ALL THE WAY IN.", 3, INK, G2, 0), ("wipe", 3.95, 4.05, 5.8, "STEP 4", "PULL IT OUT AGAIN.", 3, INK, G2, 0),
      ("oil", .5, 1.5, 3.85, "YOUR OIL SHOULD SIT", "BETWEEN THE MARKS.", 3, INK, G2, 0), ("oil", 4.2, 4.9, 7.2, "BELOW THE LOWER MARK?", "TOP UP BEFORE YOU GO.", 3, INK, AMB, 0), ("hue", .45, 1.7, 4.45, "THE COLOUR TELLS YOU TOO.", "VIDEO COMING SOON.", 3, INK, G2, 0),
      ("heat", .4, .6, 1.5, "LAST ONE", "COOLANT.", 4, INK, G2, 0), ("heat", 1.8, 2.2, 3.6, "IT CARRIES", "THE HEAT AWAY.", 4, INK, G2, 0), ("heat", 3.9, 4.8, 7.0, "RUNNING LOW?", "IT CAN OVERHEAT.", 4, INK, RED, 0),
      ("cool", .5, .9, 2.95, "ENGINE COLD.", "CAP CLOSED.", 4, WHT, WHT, 175), ("cool", 3.3, 3.65, 6.1, "LOOK FOR A", "SEE-THROUGH TANK.", 4, WHT, WHT, 175), ("cool", 6.75, 7.3, 10.9, "LEVEL BETWEEN", "MIN AND MAX.", 4, WHT, WHT, 90), ("cool", 11.3, 13.2, 15.2, "KEEPS DROPPING?", "GET IT CHECKED.", 4, WHT, WHT, 90),
